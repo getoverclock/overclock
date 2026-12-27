@@ -44,6 +44,8 @@ const known = (more: Partial<CardFacts> = {}): CardFacts => ({
   ...cardFacts(PROMOTION, 'oc_ada', WAY, USER),
   ...more,
 });
+/** The person still has the rank of the promotion today. */
+const HELD = cardFacts(PROMOTION, 'oc_ada', WAY.slice(0, -1), USER);
 
 describe('cardFacts', () => {
   it('reads the contest of the promotion, not a later one', () => {
@@ -126,7 +128,7 @@ describe('createShareState', () => {
   });
 
   it('keeps the handle on a poster without the real name, and the rating that was taken off out of its text', () => {
-    const share = createShareState(known(), [ALL, poster('painting', ['handle', 'mark'])], {
+    const share = createShareState(HELD, [ALL, poster('painting', ['handle', 'mark'])], {
       choices: { poster: 'painting', off: ['handle', 'rating'] },
       turnedOn: ['name'],
       language: 'en',
@@ -150,7 +152,7 @@ describe('createShareState', () => {
     canFitWithHistory: () => true,
   };
   const beforeHistory = (choices: ShareChoices = {}) =>
-    createShareState(known({ ratings: [] }), [ALL, RESULT, WAY_CARD], {
+    createShareState(cardFacts(PROMOTION, 'oc_ada', [], USER), [ALL, RESULT, WAY_CARD], {
       choices,
       language: 'en',
       pageTone: 'dark',
@@ -200,12 +202,12 @@ describe('createShareState', () => {
     const short = 'Specialist on Codeforces.';
     const untouched = beforeHistory({ place: 'instagram' });
     expect(untouched.text()).toBe(short);
-    untouched.learn(known(), false);
+    untouched.learn(HELD, false);
     expect(untouched.text()).toBe(long);
 
     const copied = beforeHistory({ place: 'instagram' });
     copied.settleText();
-    copied.learn(known(), false);
+    copied.learn(HELD, false);
     expect(copied.text()).toBe(short);
     copied.goTo('instagram');
     expect(copied.text()).toBe(short);
@@ -214,7 +216,7 @@ describe('createShareState', () => {
 
     const moved = beforeHistory();
     moved.goTo('instagram');
-    moved.learn(known(), false);
+    moved.learn(HELD, false);
     expect(moved.text()).toBe(short);
   });
 
@@ -232,7 +234,7 @@ describe('createShareState', () => {
   });
 
   it('writes a text that is true, and keeps what the person wrote for each kind of place', () => {
-    const share = state(known());
+    const share = state(HELD);
     expect(share.text()).toBe("I'm a Specialist on Codeforces now! My rating: 1408.");
     share.setText('Hello');
     share.goTo('instagram');
@@ -240,6 +242,32 @@ describe('createShareState', () => {
     share.setPart('rating', false);
     share.goTo('telegram');
     expect(share.text()).toBe('Hello');
+  });
+
+  it('says "now" and "my rating" only of what the person has today', () => {
+    const later = (rating: number) =>
+      state(cardFacts(PROMOTION, 'oc_ada', [...WAY.slice(0, -1), change(rating, 2000)], USER));
+    expect(later(1450).text()).toBe("I'm a Specialist on Codeforces now! My rating: 1450.");
+    for (const rating of [1390, 1700]) {
+      const share = later(rating);
+      expect(share.text()).toBe('I became a Specialist on Codeforces!');
+      share.goTo('instagram');
+      expect(share.text()).toBe('I became a Specialist on Codeforces. It took me 10 contests.');
+      share.goTo('linkedin');
+      expect(share.text()).toMatch(/^I became a Specialist on Codeforces, a site/);
+    }
+  });
+
+  it('names no contest, date or place that did not bring the rating on the card', () => {
+    const history = [change(1190, 1), change(1410, 1000), change(1390, 2000)];
+    const promotion = { ...PROMOTION, was: 1190, now: 1390, from: 0, to: 1200, contest: '', contestAt: 2000 };
+    const facts = cardFacts(promotion, 'oc_ada', history, USER);
+    expect(facts).toMatchObject({ rating: 1390, contest: null, date: null, place: null, fieldSize: null });
+    expect(facts.ratings).toEqual([1190, 1410, 1390]);
+    const share = state(facts);
+    expect(share.text()).toBe("I'm a Pupil on Codeforces now! My rating: 1390.");
+    share.goTo('instagram');
+    expect(share.text()).toBe('Pupil on Codeforces. It took me 2 contests.');
   });
 
   it('saves a story and copies everything else', () => {

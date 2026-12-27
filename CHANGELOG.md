@@ -21,6 +21,7 @@ The first public version. Overclock runs on codeforces.com and needs Chrome 123 
 - The verdict says what is known: "Pretests passed" during a round, and Accepted only after the full tests. It comes back after a reload, on other pages and after a long queue, also in private groups and for a team. While Codeforces does not answer, it says so and never "In queue".
 - A submit box that is gone no longer takes a pasted text and saves it over your newer draft.
 - "Run samples" compares as the checkers of Codeforces usually do. Other output is "Different from the sample", because it can still be right.
+- When the popup of Codeforces names the verdict first, the submit box and the pill show it at the same moment.
 - "View test" stands in the submit box after a failure, when Codeforces shows the test.
 - In a contest of a group the keys work as in any other contest: `]` and `[` for the next and previous problem, `S` for the submit box, `G` then `S` for the standings. The line with the time left and the contest sounds are there too.
 - A form of Codeforces that asks for something the box cannot send, such as a file, stays in view.
@@ -31,6 +32,7 @@ The first public version. Overclock runs on codeforces.com and needs Chrome 123 
 - Zen mode (`Z`) shows only the problem and a slim editor.
 - With an Overclock theme you can put the statement beside your code: Desk shows all samples that fit over the code and gives the editor the rest, Bench keeps the tests under it. `D` switches.
 - On a rejected submission, "Edit and resubmit" puts that code back in the submit box.
+- With an Overclock theme, "Show tests" on the page of a submission opens its tests under the code, on the failed one. Input, expected output and your output stand side by side, and "Hide tests" closes them again.
 
 ### Find things
 

@@ -10,11 +10,14 @@ export interface RankRecord {
 }
 export interface Promotion {
   readonly was: number;
+  /** The rating when it was first shown. It always belongs to the rank `to`. */
   readonly now: number;
   /** Lower limits of the rank before and the new rank; `from` is null for a first rating. */
   readonly from: number | null;
   readonly to: number;
+  /** The contest that brought both the rank and `now`; empty when later contests changed the rating before the showing. */
   readonly contest: string;
+  /** The time of the last contest behind `now`. */
   readonly contestAt: number;
   /** When it was first shown, in milliseconds. */
   readonly shownAt: number;
@@ -48,7 +51,8 @@ export const mayBePromoted = (record: RankRecord, rating: number | null): boolea
 
 /**
  * The upgrade to show and the record to keep. The history has the last word: a rank reached before Overclock came is
- * only noted, and a rating that was taken back in the meantime shows nothing and notes nothing.
+ * only noted, and a rating that was taken back in the meantime shows nothing and notes nothing. With several contests
+ * since the last visit the way starts before the one that brought the rank for good and ends at the present rating.
  */
 export function promotionOf(
   record: RankRecord,
@@ -59,17 +63,17 @@ export function promotionOf(
   if (!last || !mayBePromoted(record, last.newRating)) return { record, show: null };
   const to = rankFloor(last.newRating);
   const before = history.filter((step) => step.ratingUpdateTimeSeconds < record.since);
-  if (before.some((step) => step.newRating >= to)) return { record: { ...record, best: to }, show: null };
-  const step = history.find((s) => s.ratingUpdateTimeSeconds >= record.since && s.newRating >= to);
-  if (!step) return { record: { ...record, best: to }, show: null };
+  const reaches = (step: RatingStep): boolean => rankFloor(step.newRating) >= to;
+  if (before.some(reaches)) return { record: { ...record, best: to }, show: null };
+  const step = history[history.findLastIndex((one) => !reaches(one)) + 1] ?? last;
   const first = history[0] === step;
   const show: Promotion = {
     was: first ? 0 : step.oldRating,
-    now: step.newRating,
+    now: last.newRating,
     from: first ? null : rankFloor(step.oldRating),
     to,
-    contest: step.contestName,
-    contestAt: step.ratingUpdateTimeSeconds,
+    contest: step === last ? step.contestName : '',
+    contestAt: last.ratingUpdateTimeSeconds,
     shownAt: nowMs,
   };
   return { record: { ...record, best: to, last: show }, show };

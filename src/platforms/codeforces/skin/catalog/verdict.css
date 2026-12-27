@@ -45,12 +45,3 @@
 @custom-selector :--oc-verdict-rejected span.verdict-rejected;
 @custom-selector :--oc-verdict-judged span.verdict-format-judged;
 @custom-selector :--oc-verdict-source-link a.view-source;
-
-/* Test details on a submission: one box per test with time, memory, verdict and the data panes. */
-@custom-selector :--oc-verdict-tests div.tests-placeholder;
-@custom-selector :--oc-verdict-test-number .caption.titled span.test;
-@custom-selector :--oc-verdict-test-line div.infoline, div.verdict_type;
-@custom-selector :--oc-verdict-test-figure span.timeConsumed, span.memoryConsumed, .verdict_type span.verdict;
-@custom-selector :--oc-verdict-test-name .tests-placeholder .file div.name;
-@custom-selector :--oc-verdict-test-data .file div.text;
-@custom-selector :--oc-verdict-test-data-text .tests-placeholder .file div.text pre;

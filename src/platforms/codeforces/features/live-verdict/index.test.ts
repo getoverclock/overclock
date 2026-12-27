@@ -77,6 +77,74 @@ describe('the live verdict poll', () => {
     expect(await verdictOf(1)).toBe('OK');
   });
 
+  describe('with a notice of Codeforces', () => {
+    // What a notice said stays known for the life of the page, so each test follows its own submission.
+    let id = 100;
+    beforeEach(async () => {
+      id++;
+      await updateLiveState((state) => {
+        state.subs = {};
+      });
+      await trackSubmission({ handle: 'me', id, key: '2294A', cid: 2294 });
+    });
+    const notify = async (text: string): Promise<void> => {
+      if (!document.querySelector('#jGrowl')) document.body.append(el('div', { id: 'jGrowl' }));
+      document
+        .querySelector('#jGrowl')
+        ?.append(el('div', { class: 'jGrowl-notification' }, el('div', { class: 'message' }, text)));
+      await vi.advanceTimersByTimeAsync(1);
+    };
+    const pill = (): Element | null => document.querySelector(`.oc-live-pill[data-id="${id}"]`);
+    const pillText = (): string | null | undefined => pill()?.querySelector('.oc-toast__title')?.textContent;
+
+    it('shows its verdict at once, stores nothing, and asks in place of the next poll', async () => {
+      for (let i = 0; i < 9; i++) answerIn(100, [{ ...judged(id, 'TESTING'), passedTestCount: 1 }]);
+      await liveVerdict.start(new URL('https://codeforces.com/'));
+      await vi.advanceTimersByTimeAsync(500);
+      expect(pillText()).toBe('Running on test 2');
+      await notify('Wrong answer on test 2');
+      expect(pillText()).toBe('Wrong answer on test 2');
+      expect(pill()?.className).toContain('oc-toast--bad');
+      expect(pill()?.querySelector('.oc-live-view')).toBeNull();
+      expect((await readLiveState()).subs[String(id)]).toMatchObject({ verdict: 'TESTING', passed: 1 });
+      expect((await readLiveState()).subs[String(id)]?.doneAt).toBeUndefined();
+      expect(calls()).toBe(1);
+      await vi.advanceTimersByTimeAsync(1650);
+      expect(calls()).toBe(2);
+      await vi.advanceTimersByTimeAsync(2700);
+      expect(calls()).toBe(2);
+      expect(pillText()).toBe('Wrong answer on test 2');
+      await vi.advanceTimersByTimeAsync(300);
+      expect(calls()).toBe(3);
+    });
+
+    it('only asks after "Pretests passed", and does nothing after an announcement', async () => {
+      for (let i = 0; i < 9; i++) answerIn(100, [judged(id, 'TESTING')]);
+      await liveVerdict.start(new URL('https://codeforces.com/'));
+      await vi.advanceTimersByTimeAsync(500);
+      await notify('Accepted solutions are published now');
+      await vi.advanceTimersByTimeAsync(1800);
+      expect(calls()).toBe(1);
+      await vi.advanceTimersByTimeAsync(300);
+      expect(calls()).toBe(2);
+      await notify('Pretests passed');
+      expect(pillText()).toBe('Running on test 4');
+      await vi.advanceTimersByTimeAsync(2150);
+      expect(calls()).toBe(3);
+    });
+
+    it('asks nothing from a hidden tab', async () => {
+      const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+      await liveVerdict.start(new URL('https://codeforces.com/'));
+      await vi.advanceTimersByTimeAsync(500);
+      const before = calls();
+      await notify('Wrong answer on test 9');
+      await vi.advanceTimersByTimeAsync(1800);
+      expect(calls()).toBe(before);
+      visibility.mockRestore();
+    });
+  });
+
   it('has one poll in flight, however long the answer takes, and rests as long after it', async () => {
     answerIn(20_000, [judged(1, 'TESTING')]);
     answerIn(300, [judged(1, 'TESTING')]);

@@ -9,6 +9,8 @@ import { currentHandle } from '@/platforms/codeforces/session';
 import { serverOffsetMinutes } from '@/platforms/codeforces/skin/adapters/codeforces-time';
 import { shortDate } from '@/platforms/codeforces/skin/adapters/contest-dates';
 
+import { submissionTestsSwitch } from './submission-tests';
+
 /** Moscow time, which Codeforces prints when the page does not name its zone. */
 const SERVER_OFFSET_MINUTES = 180;
 
@@ -85,7 +87,8 @@ export function mountSubmissionHead(id: string, offersEdit: boolean): void {
   const revision = problemCell?.querySelector<HTMLElement>('span[title]');
   const author = cell('author', '.rated-user, a[href*="/team/"]');
   const compare = row.querySelector<HTMLButtonElement>('button.showDiff');
-  const tests = document.querySelector<HTMLAnchorElement>('a.click-to-view-tests');
+  const tests = document.querySelector('a.click-to-view-tests');
+  const nativeTests = tests?.closest<HTMLElement>('.tests-placeholder');
 
   const handle = currentHandle();
   const isOwn = !!handle && isInParty(author, handle);
@@ -170,20 +173,7 @@ export function mountSubmissionHead(id: string, offersEdit: boolean): void {
   const starCell = star?.parentElement;
   const afterStar = star?.nextSibling ?? null;
   const actions = el('span', { class: 'oc-subhead__actions' }, [
-    tests
-      ? el(
-          'button',
-          {
-            class: 'oc-button oc-button--ghost oc-button--sm',
-            type: 'button',
-            'data-oc-works-alone': 'submission-tests',
-            onclick: () => {
-              tests.click();
-            },
-          },
-          'Test details',
-        )
-      : null,
+    tests && nativeTests ? submissionTestsSwitch(id, nativeTests, isOwn) : null,
     compare
       ? el(
           'button',
@@ -221,7 +211,7 @@ export function mountSubmissionHead(id: string, offersEdit: boolean): void {
     ),
   ]);
   // Inline, so the kit's own display rules for tables and boxes cannot show the replaced parts again.
-  for (const replaced of [table, tests?.parentElement])
+  for (const replaced of [table, nativeTests])
     replaced?.style.setProperty('display', 'var(--oc-subhead-replaced-display)');
   table.before(head);
   if (!star || !starCell) return;

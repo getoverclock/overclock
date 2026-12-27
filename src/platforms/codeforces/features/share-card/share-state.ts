@@ -1,4 +1,5 @@
 import type { Tone } from '@/platforms/codeforces/promotion/moment-ranks';
+import { rankFloor } from '@/platforms/codeforces/promotion/rank-record';
 
 import type { CardFacts, CardPart, Poster, Shape } from './card-model';
 import { isPlaceId, type PlaceId, placeOf, placesFor, type TextKind } from './places';
@@ -125,7 +126,7 @@ export function createShareState(
   ]);
   for (const part of turnedOn) off.delete(part);
   const written = new Map<TextKind, string>();
-  let contestsInText = known.ratings.length;
+  let factsInText = known;
   let isTextSettled = false;
 
   const has = (part: CardPart): boolean =>
@@ -141,19 +142,23 @@ export function createShareState(
   const textKind = (): TextKind => (shape === 'story' ? 'story' : placeOf(place).text);
 
   const ownText = (): string => {
-    const { title } = facts.rank;
-    const contests = contestsInText;
+    const { rank } = facts;
+    const { ratingToday, contestsToRank: contests } = factsInText;
+    const { title } = rank;
+    // The person can share a promotion of long ago.
+    const isHeld = ratingToday === null || rankFloor(ratingToday) === rank.min;
+    const became = `I became ${withArticle(title)} on Codeforces`;
     // Not `shows`: a poster without a rating would bring back one that the person took off.
-    const rating = !off.has('rating') && facts.rating !== null ? ` My rating: ${String(facts.rating)}.` : '';
+    const rating = !off.has('rating') && ratingToday !== null ? ` My rating: ${String(ratingToday)}.` : '';
     switch (textKind()) {
       case 'story':
         return '';
       case 'work':
-        return `I am now ${withArticle(title)} on Codeforces, a site for timed programming contests.${contests > 1 ? ` It took ${countOf(contests)}.` : ''}`;
+        return `${isHeld ? `I am now ${withArticle(title)} on Codeforces` : became}, a site for timed programming contests.${contests > 1 ? ` It took ${countOf(contests)}.` : ''}`;
       case 'chat':
-        return `I'm ${withArticle(title)} on Codeforces now!${rating}`;
+        return isHeld ? `I'm ${withArticle(title)} on Codeforces now!${rating}` : `${became}!`;
       case 'post':
-        return `${title} on Codeforces.${contests > 1 ? ` It took me ${countOf(contests)}.` : ''}`;
+        return `${isHeld ? `${title} on Codeforces` : became}.${contests > 1 ? ` It took me ${countOf(contests)}.` : ''}`;
     }
   };
 
@@ -200,7 +205,7 @@ export function createShareState(
     }),
     turnedOn: () => PRIVATE_PARTS.filter((part) => !off.has(part)),
     goTo(next) {
-      if (next !== place) contestsInText = facts.ratings.length;
+      if (next !== place) factsInText = facts;
       isTextSettled = true;
       place = next;
       [shape] = placeOf(next).shapes;
@@ -232,7 +237,7 @@ export function createShareState(
     learn(next, isStillComing) {
       facts = { ...next, crop: facts.crop };
       isComing = isStillComing;
-      if (!isTextSettled) contestsInText = facts.ratings.length;
+      if (!isTextSettled) factsInText = facts;
     },
     settleText() {
       isTextSettled = true;

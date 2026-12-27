@@ -167,6 +167,8 @@ async function startPracticeTimer(
   let note = '';
   let noteOpen = false;
   let noteHidden = false;
+  /** The timer keeps its room and shows nothing until then, or it would run for a moment on a solved problem. */
+  let isSolveKnown = false;
   let noteSaver: NoteSaver | null = null;
   let noteEditor: NoteEditor | null = null;
   let chip: HTMLElement | null = null;
@@ -286,7 +288,7 @@ async function startPracticeTimer(
         (stuck && !timer.done ? ' is-over' : '');
       if (chip.className !== className) chip.className = className;
       // Problems solved before the timer existed have no time to show; the state line already says Solved.
-      const hidden = timer.done && (timer.solvedIn || timer.spent) < 60_000;
+      const hidden = !isSolveKnown || (timer.done && (timer.solvedIn || timer.spent) < 60_000);
       if (chip.hidden !== hidden) chip.hidden = hidden;
       const title = stuck
         ? `From your Stuck clock model: after this long on a problem like this, you get an accept in the next 30 minutes ${Math.round(100 * chance)}% of the time. Consider the editorial, or park it in your upsolve inbox.`
@@ -766,7 +768,11 @@ async function startPracticeTimer(
     paint();
   }
 
+  // Before the wait: the submissions are hundreds of kilobytes, and a note drawn after them pushed the statement down
+  // on a page that was painted already.
+  mount();
   const solvedAtMs = await cachedSolvedAtMs(problemKey);
+  isSolveKnown = true;
   if (solvedAtMs) finishTimer(solvedAtMs, false);
   onFreshSolve((freshSolvedAtMs) => {
     finishTimer(freshSolvedAtMs, false);
@@ -822,7 +828,7 @@ async function startPracticeTimer(
     if (settings.notes && noteChange) adoptNoteSavedInOtherTab(noteChange.newValue as StoredNote | undefined);
   });
 
-  mount();
+  paint();
   void readStuckCurve().catch(() => undefined);
   setInterval(() => {
     if (timer.since !== null) paint();
