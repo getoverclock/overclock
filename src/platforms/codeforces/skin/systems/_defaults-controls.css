@@ -12,6 +12,7 @@
    */
   --oc-form-table-field-width: clamp(200px, 26vw, 400px);
   --oc-form-settings-field-width: min(360px, 100cqi);
+  --oc-form-account-width: 420px;
   --oc-form-settings-photo-width: 184px;
   --oc-submit-problem-field-width: 280px;
   --oc-input-number-min-width: calc(var(--oc-input-height) * 2);

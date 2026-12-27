@@ -13,7 +13,8 @@
 /* The same tables in the page, for a narrow window. Popups and the settings pages have an order of their own. */
 @custom-selector :--oc-form-page-table #pageContent table.table-form:not(.commentReplyForm *);
 @custom-selector :--oc-form-page-body #pageContent table.table-form:not(.commentReplyForm *) > tbody;
-@custom-selector :--oc-form-page-row #pageContent table.table-form:not(.commentReplyForm *) > * > tr;
+@custom-selector :--oc-form-page-row
+  #pageContent table.table-form:not(.commentReplyForm *) > * > tr:not(.additional-field);
 @custom-selector :--oc-form-page-cell #pageContent table.table-form:not(.commentReplyForm *) > * > tr > td;
 @custom-selector :--oc-form-page-label-cell
   #pageContent table.table-form:not(.commentReplyForm *) > * > tr > td.field-name;
@@ -158,3 +159,28 @@
 /* The box Codeforces floats the location filter in, and the line break after it; the ratings filter bar replaces both. */
 @custom-selector :--oc-form-location-box div[data-oc-location-box];
 @custom-selector :--oc-form-location-break div[data-oc-location-box] + br.clearfix;
+
+/*
+ * The forms of a person who is signed out: Enter, Register and Password recovery. Codeforces writes one box of 30em on
+ * each, with the title of the page over it.
+ * Parts: page (title and box), box, form, table (with its body), row, next row (not the first), help row (help or an error under a field), cell, label cell, blank cell (stands in the place
+ * of a label), block (the button line and the lines under it), next block (those lines), submit, choice (Remember me).
+ */
+@custom-selector :--oc-form-account-page #pageContent > div[data-oc-account-page];
+@custom-selector :--oc-form-account-box #pageContent div[data-oc-account-box];
+@custom-selector :--oc-form-account-form #pageContent div[data-oc-account-box] > form;
+@custom-selector :--oc-form-account-table
+  #pageContent div[data-oc-account-box] > form > .table-form,
+  #pageContent div[data-oc-account-box] > form > .table-form > tbody;
+@custom-selector :--oc-form-account-row #pageContent div[data-oc-account-box] > form tr:not(.additional-field);
+@custom-selector :--oc-form-account-next-row #pageContent [data-oc-account-box] > form tr + tr:not(.additional-field);
+@custom-selector :--oc-form-account-help-row #pageContent [data-oc-account-box] > form tr.subscription-row;
+@custom-selector :--oc-form-account-cell #pageContent div[data-oc-account-box] > form td;
+@custom-selector :--oc-form-account-label-cell #pageContent div[data-oc-account-box] > form td.field-name;
+@custom-selector :--oc-form-account-blank-cell
+  #pageContent div[data-oc-account-box] > form td:first-child:not(.field-name, [colspan], [data-oc-rest]);
+@custom-selector :--oc-form-account-block #pageContent div[data-oc-account-box] td[colspan] > div;
+@custom-selector :--oc-form-account-next-block #pageContent [data-oc-account-box] td[colspan] > div + div;
+@custom-selector :--oc-form-account-submit #pageContent div[data-oc-account-box] input.submit;
+@custom-selector :--oc-form-account-choice #pageContent div[data-oc-account-box] td > label;
+@custom-selector :--oc-form-account-choice-box #pageContent div[data-oc-account-box] label > input[type='checkbox'];

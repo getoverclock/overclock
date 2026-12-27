@@ -64,6 +64,9 @@ export const LAB_PAGES: readonly LabPage[] = [
   { id: 'settings-social', path: '/settings/social', label: 'Settings, social' },
   { id: 'talks', path: '/usertalk', label: 'Talks' },
   { id: 'search', path: '/search?query=dp', label: 'Search' },
+  { id: 'enter', path: '/enter', label: 'Enter, signed out' },
+  { id: 'register', path: '/register', label: 'Register, signed out' },
+  { id: 'password-recovery', path: '/passwordRecovery', label: 'Password recovery, signed out' },
   { id: 'not-found', path: '/this-page-does-not-exist', label: 'Missing page' },
 ];
 

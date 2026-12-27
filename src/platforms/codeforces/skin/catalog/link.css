@@ -33,3 +33,12 @@
 /* The Lists page: the action's row, the bitmap link before the button, and the two sections under it. */
 @custom-selector :--oc-link-lists-action #pageContent > div.action-link:has(> div > a[href='/lists/new']);
 @custom-selector :--oc-link-lists-action-icon #pageContent div.action-link a[href='/lists/new']:has(> img);
+
+/*
+ * Links of a form: every link on the pages Enter, Register and Password recovery, and links with a class in a label and
+ * field table (Add coauthors). Codeforces gives these its dark blue, and `:--oc-link` leaves out links with a class.
+ */
+@custom-selector :--oc-link-form
+  #pageContent > div[data-oc-account-page] > a,
+  #pageContent div[data-oc-account-box] a,
+  #pageContent table.table-form a[class]:not([class^='oc-'], .rated-user, .markItUp a);

@@ -630,3 +630,78 @@
 :--oc-form-location-break {
   display: none;
 }
+
+/*
+ * Enter, Register and Password recovery: one centred column, the title on the edge of its box, a label over its field
+ * and every field, note and button as wide as the box allows.
+ */
+:--oc-form-account-page {
+  box-sizing: border-box;
+  max-width: var(--oc-form-account-width);
+  margin: 0 auto;
+}
+
+:--oc-form-account-box {
+  --oc-form-table-field-width: 100%;
+
+  box-sizing: border-box;
+  min-width: 100%;
+  max-width: 100%;
+  margin: var(--oc-space-4) 0 var(--oc-space-8);
+}
+
+:--oc-form-account-form {
+  padding: var(--oc-card-padding);
+}
+
+:--oc-form-account-table,
+:--oc-form-account-row,
+:--oc-form-account-cell {
+  display: block;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  white-space: normal;
+}
+
+:--oc-form-account-next-row {
+  padding-top: var(--oc-space-4);
+}
+
+:--oc-form-account-help-row {
+  padding-top: var(--oc-field-gap);
+}
+
+:--oc-form-account-label-cell {
+  padding-bottom: var(--oc-field-gap);
+}
+
+:--oc-form-account-blank-cell {
+  display: none;
+}
+
+:--oc-form-account-block {
+  margin: 0;
+  text-align: left;
+}
+
+:--oc-form-account-next-block {
+  margin-top: var(--oc-space-4);
+}
+
+:--oc-form-account-submit {
+  width: 100%;
+}
+
+:--oc-form-account-choice {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Codeforces moves the box down by an inline top of 0.25em; the margin takes that back in the centred line. */
+:--oc-form-account-choice-box {
+  margin-bottom: 0.5em;
+}
