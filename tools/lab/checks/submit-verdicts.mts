@@ -45,6 +45,8 @@ interface Site {
   verdict: { readonly verdict: string; readonly testset?: string; readonly passedTestCount: number };
   /** An API that is over its limit, never answers, or lists no submission. */
   api?: 'limited' | 'silent' | 'empty';
+  /** How many calls the API got. */
+  calls?: number;
   /** The API knows nothing about the contest. */
   readonly refuses?: boolean;
   /** The page with the person's own submissions. */
@@ -62,7 +64,7 @@ const lab = await launchLab({
   userSettings: false,
 });
 
-async function clearStorage(problemLayout: Layout): Promise<void> {
+async function clearStorage(problemLayout: Layout, theme: string): Promise<void> {
   const worker = lab.context.serviceWorkers()[0] ?? (await lab.context.waitForEvent('serviceworker'));
   await worker.evaluate(
     async (settings) => {
@@ -79,13 +81,13 @@ async function clearStorage(problemLayout: Layout): Promise<void> {
       // Every case sends the same id, so the list of submissions that an earlier case left would judge this one.
       await chrome.storage.local.remove(keys.filter((key) => /live|draft|openSubmit|lastFail|^cache:user/i.test(key)));
     },
-    { theme: THEME, samplesBeforeSubmit: false, verdictAnimation: false, problemLayout },
+    { theme, samplesBeforeSubmit: false, verdictAnimation: false, problemLayout },
   );
 }
 
-async function open(site: Site, layout: Layout = 'column'): Promise<Page> {
-  await clearStorage(layout);
-  const { page } = await openLabPage(lab.context, site.path, THEME, async (tab) => {
+async function open(site: Site, layout: Layout = 'column', theme = THEME): Promise<Page> {
+  await clearStorage(layout, theme);
+  const { page } = await openLabPage(lab.context, site.path, theme, async (tab) => {
     // The worker of the mirror would answer for the page before a route sees the request.
     const session = await lab.context.newCDPSession(tab);
     await session.send('Network.enable');
@@ -103,6 +105,7 @@ async function open(site: Site, layout: Layout = 'column'): Promise<Page> {
         : route.fulfill({ contentType: 'text/html; charset=utf-8', body: site.myPage }),
     );
     await tab.route(/\/api\/(contest|user)\.status\?/, (route) => {
+      site.calls = (site.calls ?? 0) + 1;
       if (site.api === 'silent') return undefined;
       if (site.api === 'limited')
         return route.fulfill({ status: 400, json: { status: 'FAILED', comment: 'Call limit exceeded' } });
@@ -205,6 +208,65 @@ const CASES: Record<string, () => Promise<void>> = {
     await shoot(page, 'after-reload');
     await says(page, /Wrong answer on test 3/, 8000);
     await page.getByRole('button', { name: 'View test 3' }).first().waitFor();
+  },
+  /** The popup of Codeforces names the verdict before the API does. The API follows in the next poll, or 6 s later. */
+  async 'verdict-from-a-notice'() {
+    const wrong: string[] = [];
+    const views = [
+      ['column', THEME, false],
+      ['desk', THEME, false],
+      ['bench', THEME, false],
+      ['column', THEME, true],
+      ['column', 'classic', false],
+    ] as const;
+    for (const [layout, theme, zen] of views) {
+      for (const lagMs of [0, 6000]) {
+        const site: Site = { html: problemPage, path: PROBLEM, verdict: RUNNING };
+        const page = await open(site, layout, theme);
+        await send(page);
+        await says(page, /Running on test 2/);
+        if (zen) {
+          await page.locator('body').evaluate(() => {
+            (document.activeElement as HTMLElement | null)?.blur();
+          });
+          await page.keyboard.press('z');
+          await page.locator('html[data-oc-zen]').waitFor({ state: 'attached' });
+        }
+        const name = `${zen ? 'zen' : layout}-${theme}-${lagMs ? 'late-api' : 'api'}`;
+        await page.waitForTimeout(1000);
+        const judged = { verdict: 'WRONG_ANSWER', testset: 'TESTS', passedTestCount: 1 };
+        if (lagMs)
+          setTimeout(() => {
+            site.verdict = judged;
+          }, lagMs);
+        else site.verdict = judged;
+        // As text, because tsx adds a helper to a named function that the page does not have.
+        const afterMs = await page.evaluate<number>(`new Promise((resolve) => {
+          const line = document.querySelector('.oc-result');
+          const start = performance.now();
+          const look = () => line.textContent.includes('Wrong answer on test 2') && resolve(performance.now() - start);
+          new MutationObserver(look).observe(line, { childList: true, subtree: true, characterData: true });
+          window.ocWentBack = false;
+          new MutationObserver(() => { if (line.textContent.includes('Wrong')) window.ocSaid = true; else if (window.ocSaid) window.ocWentBack = true; })
+            .observe(line, { childList: true, subtree: true, characterData: true });
+          Codeforces.showMessage('Wrong answer on test 2');
+        })`);
+        await page.waitForTimeout(400);
+        await shoot(page, `notice-${name}`, zen ? 'body' : '.oc-submit');
+        // Codeforces closes its popup after 10 s.
+        if (!(await isShown(page, '#jGrowl .jGrowl-notification .message')))
+          wrong.push(`${name}: the popup of Codeforces is gone`);
+        if (lagMs && (await isShown(page, '.oc-live-view'))) wrong.push(`${name}: "View test" before the API`);
+        // The strip of Zen keeps the line out of sight, so only the element is asked for.
+        await page.locator('.oc-result .oc-live-view').waitFor({ state: 'attached', timeout: 15_000 });
+        await page.waitForTimeout(3000);
+        if (await page.evaluate('window.ocWentBack')) wrong.push(`${name}: the line went back`);
+        if (afterMs >= 100) wrong.push(`${name}: the line came ${afterMs.toFixed(0)} ms after the notice`);
+        console.log(`  ${name}: ${afterMs.toFixed(1)} ms after the notice, ${String(site.calls ?? 0)} API calls`);
+        await page.close();
+      }
+    }
+    assert.deepEqual(wrong, []);
   },
   async 'unknown-verdict'() {
     const cases = [

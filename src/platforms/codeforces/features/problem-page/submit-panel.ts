@@ -68,6 +68,7 @@ import { languagePicker } from '@/platforms/codeforces/ui/language-picker';
 import { lineIcon } from '@/platforms/codeforces/ui/line-icon';
 import { readProblemTitle } from '@/platforms/codeforces/ui/problem-title';
 import { playVerdictBloom, TONE_ICONS, verdictTone } from '@/platforms/codeforces/verdict-motion';
+import { noticedVerdict, onVerdictNoticed } from '@/platforms/codeforces/verdict-notice';
 import { playVerdictSoundOnce, verdictSound } from '@/platforms/codeforces/verdict-sound';
 import { isFinalAccept, isOnPretests, judgedVerdictText, pendingVerdictText } from '@/platforms/codeforces/verdicts';
 import { pasteBelongsToStrip } from '@/platforms/codeforces/zen-state';
@@ -1572,18 +1573,20 @@ export function submitPanel(
     const id = String(submission.id);
     const isJudged = !!submission.doneAt;
     const unknown = unknownState(submission, state);
-    const text = isJudged
-      ? judgedVerdictText(submission)
+    const noticed = noticedVerdict(submission);
+    const known = isJudged ? submission : noticed;
+    const text = known
+      ? judgedVerdictText(known)
       : unknown === 'silent'
         ? 'Sent. Overclock cannot get the verdict now. It keeps asking.'
         : unknown
           ? 'Sent. Codeforces shows no verdict yet. Overclock keeps asking.'
           : pendingVerdictText(submission);
     // The result is a live region, so the same text is not written again on every poll.
-    const drawn = `${id} ${text}`;
+    const drawn = `${id} ${isJudged ? 'judged' : 'open'} ${text}`;
     if (shown?.drawn === drawn) return;
     const hasJustLanded = isJudged && shown?.id === id && !shown.isJudged;
-    drawResult(isJudged ? verdictTone(submission.verdict) : 'pending', text, {
+    drawResult(known ? verdictTone(known.verdict) : 'pending', text, {
       id,
       link:
         problem.kind === 'problemset'
@@ -1629,7 +1632,7 @@ export function submitPanel(
     }
     if (current) {
       const { passed, verdict } = current;
-      if (verdict === 'TESTING' && passed > shownPassed) playSound('judging-progress');
+      if (verdict === 'TESTING' && passed > shownPassed && !noticedVerdict(current)) playSound('judging-progress');
       shownPassed = passed;
       showVerdictOf(current, state);
     } else if (shown && !shown.isJudged) {
@@ -1648,6 +1651,10 @@ export function submitPanel(
     };
     const stopFollowingVerdicts = onStorageChanged(onLiveState);
     page.unmounted?.addEventListener('abort', stopFollowingVerdicts);
+    const stopFollowingNotices = onVerdictNoticed(() => {
+      if (!isExtensionGone()) void readLiveState().then(followLiveState);
+    });
+    page.unmounted?.addEventListener('abort', stopFollowingNotices);
     void readLiveState().then((state) => {
       followLiveState(state);
       if (shown && !shown.isJudged) void startLivePoller(handle);

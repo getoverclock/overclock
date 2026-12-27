@@ -251,7 +251,7 @@
   {
     "native": "click-to-view-tests",
     "shownBy": ".oc-subhead__actions",
-    "rewritten": [["^(Click|to see test details)$", "Test details"]],
+    "rewritten": [["^(Click|to see test details)$", "Show tests"]],
     "reason": "A button in the head of the submission."
   },
   {

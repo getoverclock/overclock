@@ -9,7 +9,7 @@
 }
 
 /* Codeforces gives the source box an inline 2em margin; the submission head above it already holds the gap */
-.oc-subview > div {
+:--oc-code-submission {
   margin-top: 0;
 }
 

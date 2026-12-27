@@ -121,6 +121,23 @@ describe('rank up moment', () => {
     expect(await storedRecord()).toEqual({ best: 1600, since: expect.any(Number) as number });
   });
 
+  it('says "now" in a replay only while the person has that rating', async () => {
+    await fakeBrowser.storage.sync.set({ [KEY]: SEEN });
+    await visit(1612);
+    const { emitPageEvent } = await import('@/platforms/codeforces/page-events');
+    show.mock.lastCall?.[0].onClose();
+    emitPageEvent('oc-relive-promotion');
+    await vi.waitFor(() => {
+      expect(show.mock.lastCall?.[0]).toMatchObject({ isReplay: true, isPast: false });
+    });
+    show.mock.lastCall?.[0].onClose();
+    rememberOwnRating(HANDLE, 1700);
+    emitPageEvent('oc-relive-promotion');
+    await vi.waitFor(() => {
+      expect(show.mock.lastCall?.[0]).toMatchObject({ isReplay: true, isPast: true });
+    });
+  });
+
   it('costs no request while the rank is the same', async () => {
     await fakeBrowser.storage.sync.set({ [KEY]: SEEN });
     await visit(1590);

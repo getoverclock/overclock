@@ -83,7 +83,8 @@ function verdictLookOf(span: Element | null | undefined): VerdictLook {
   return 'wait';
 }
 
-function chip(text: string, look: VerdictLook): HTMLElement {
+/** A verdict as a chip with a dot. */
+export function verdictChip(text: string, look: VerdictLook): HTMLElement {
   return keepUntranslated(
     el('span', { class: `oc-subhead__verdict oc-subhead__verdict--${look}` }, [
       el('i', { 'aria-hidden': 'true' }),
@@ -92,7 +93,8 @@ function chip(text: string, look: VerdictLook): HTMLElement {
   );
 }
 
-function fact(label: string, value: string): HTMLElement {
+/** A quiet label and its value, as "Time 15 ms". */
+export function testFact(label: string, value: string): HTMLElement {
   return el('span', { class: 'oc-subhead__fact' }, [el('span', { class: 'oc-subhead__label' }, label), value]);
 }
 
@@ -183,7 +185,7 @@ export const sourcePopupHead: SkinAdapter = {
     const head = el('div', { class: 'oc oc-subhead oc-popup-head', 'data-oc-popup-head': '' }, [
       el('div', { class: 'oc-subhead__top' }, [
         el('h2', { class: 'oc-subhead__title' }, title || 'Submission'),
-        verdict?.textContent.trim() ? chip(squash(verdict.textContent), verdictLookOf(verdict)) : null,
+        verdict?.textContent.trim() ? verdictChip(squash(verdict.textContent), verdictLookOf(verdict)) : null,
         el('span', { class: 'oc-subhead__actions' }, [
           copy,
           link
@@ -264,17 +266,17 @@ export const sourcePopupTest: SkinAdapter = {
     if (!fields.test) return;
     const verdict = popupTestVerdict(fields.verdict);
     const facts = [
-      fields.time ? fact('Time', `${fields.time} ms`) : null,
-      fields.memory ? fact('Memory', `${fields.memory} KB`) : null,
-      fields.exitCode && fields.exitCode !== '0' ? fact('Exit code', fields.exitCode) : null,
+      fields.time ? testFact('Time', `${fields.time} ms`) : null,
+      fields.memory ? testFact('Memory', `${fields.memory} KB`) : null,
+      fields.exitCode && fields.exitCode !== '0' ? testFact('Exit code', fields.exitCode) : null,
       fields.checkerExitCode && fields.checkerExitCode !== '0'
-        ? fact('Checker exit code', fields.checkerExitCode)
+        ? testFact('Checker exit code', fields.checkerExitCode)
         : null,
     ].filter((item) => item !== null);
     header.before(
       el('div', { class: 'oc oc-popup-test-head', 'data-oc-test-head': '' }, [
         el('span', { class: 'oc-popup-test-head__title' }, `Test ${fields.test}`),
-        verdict.text ? chip(verdict.text, verdict.look) : null,
+        verdict.text ? verdictChip(verdict.text, verdict.look) : null,
         el('span', { class: 'oc-subhead__facts' }, facts),
       ]),
     );
