@@ -90,6 +90,10 @@ export const REPLACED_BOXES: readonly ReplacedBox[] = [
   },
   // An empty cell in the place of a label, and the choice of the graph that the chart head has too.
   { box: 'tr.subscription-row > td:first-child', shown: '.oc' },
+  {
+    box: '#pageContent > div > .roundbox[style*="width: 30em"] > form tr:not(.subscription-row) > td:first-child:not(.field-name, [colspan])',
+    shown: '.oc',
+  },
   { box: 'div.roundbox > div:has(> #typeSelectForm)', shown: '#typeSelectForm' },
   { box: '#footer > div:nth-child(2):not(.smaller)', shown: '#footer', words: /Web 2\.0/ },
 ];

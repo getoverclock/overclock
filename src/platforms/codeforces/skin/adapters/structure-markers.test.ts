@@ -50,6 +50,17 @@ describe('childMarkers', () => {
     history.replaceState(null, '', '/');
   });
 
+  it('marks the box and the page of a signed out form, and no other box of a page', () => {
+    document.body.innerHTML =
+      '<div id="pageContent"><div class="page"><div class="roundbox box" style="width: 30em;margin: 2em auto;"><form></form></div></div>' +
+      '<div class="other"><div class="roundbox"><form></form></div></div></div>';
+    adaptAll(childMarkers);
+    const marked = (name: string): string[] =>
+      [...document.querySelectorAll(`[${name}]`)].map((node) => node.className);
+    expect(marked('data-oc-account-box')).toEqual(['roundbox box']);
+    expect(marked('data-oc-account-page')).toEqual(['page']);
+  });
+
   it('tells the difficulty box from the tag list box', () => {
     document.body.innerHTML =
       '<div id="sidebar"><div class="roundbox a"><div class="tag-box" title="Сложность">*800</div></div>' +

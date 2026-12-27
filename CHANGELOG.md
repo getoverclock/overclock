@@ -108,6 +108,7 @@ The first public version. Overclock runs on codeforces.com and needs Chrome 123 
 - Sounds for verdicts, contest times and actions, in seven profiles. They are off until you turn them on.
 - With an Overclock theme nothing of Codeforces goes missing: a message, a link or a star that Overclock does not show itself stays where Codeforces puts it. A text that ends in "…" says the rest in its tooltip.
 - With an Overclock theme: the photos of the writers in a contest list open the list of all writers.
+- With an Overclock theme the pages Enter, Register and Password recovery are one clear column, on a phone too, with readable links and error messages.
 
 ### Settings
 

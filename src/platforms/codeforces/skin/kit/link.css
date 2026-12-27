@@ -114,3 +114,27 @@
 :--oc-link-lists-action-icon {
   display: none;
 }
+
+/* Links of a form have no text of their own around them that says they are links, so they carry the link color. */
+:--oc-link-form,
+:--oc-link-form:visited {
+  color: var(--site-link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--site-link) 35%, transparent);
+  text-decoration-thickness: var(--oc-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-link-form:hover,
+:--oc-link-form:active {
+  color: var(--site-link);
+  text-decoration-color: currentcolor;
+}
+
+:--oc-link-form:focus-visible {
+  border-radius: var(--oc-radius-xs);
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}

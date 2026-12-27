@@ -72,6 +72,16 @@ export const CHILD_MARKERS: readonly ChildMarker[] = [
     anchor: parent,
     attribute: 'data-oc-handle-change',
   },
+  {
+    child: "#pageContent > div > .roundbox[style*='width: 30em'] > form",
+    anchor: parent,
+    attribute: 'data-oc-account-box',
+  },
+  {
+    child: "#pageContent > div > .roundbox[style*='width: 30em'] > form",
+    anchor: (child) => child.parentElement?.parentElement ?? null,
+    attribute: 'data-oc-account-page',
+  },
   { child: 'div > form#locationSelect', anchor: parent, attribute: 'data-oc-location-box' },
   { child: '.topic > div:not([class]) > span > a.tag', anchor: parent, attribute: 'data-oc-tag-list' },
   { child: 'td > table.subformContainer', anchor: parent, attribute: 'data-oc-subform-cell' },

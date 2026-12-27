@@ -14,11 +14,12 @@
 
 /*
  * The one main action of a view: Submit on the submit pages, Run on the custom test page, Save changes in the
- * settings, OK in a Codeforces.confirm dialog (its Cancel stays secondary) and the button that sends a popup. An aside never holds a primary button,
+ * settings, Enter, Register and Recover, OK in a Codeforces.confirm dialog (its Cancel stays secondary) and the button that sends a popup. An aside never holds a primary button,
  * so the problem page's sidebar Submit stays secondary.
  */
 @custom-selector :--oc-button-primary
   #singlePageSubmitButton,
+  #pageContent div[data-oc-account-box] > form input.submit,
   #facebox div.confirm-proto input.ok,
   #facebox div.content input[type='submit'],
   #facebox div.new-organization-form input.submit,
