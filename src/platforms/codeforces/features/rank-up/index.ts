@@ -38,10 +38,12 @@ async function openMoment(
   record: RankRecord | null,
 ): Promise<() => void> {
   const [settings, script] = await Promise.all([getSettings(), loadRankUpScript()]);
+  const rating = ratingOnPage(handle) ?? savedOwnRating(handle);
   return script.prepare({
     promotion,
     handle,
     isReplay,
+    isPast: isReplay && rating !== null && rating !== promotion.now,
     // A browser plays no sound before a press, so the first showing is always silent.
     startsWithSound: isReplay && (record?.withSound ?? settings.soundEnabled),
     soundVolume: settings.soundVolume,

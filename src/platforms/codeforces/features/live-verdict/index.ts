@@ -35,6 +35,7 @@ import { lineIcon } from '@/platforms/codeforces/ui/line-icon';
 import { closeSideSheet } from '@/platforms/codeforces/ui/side-sheet';
 import { dismissToast, toastStack } from '@/platforms/codeforces/ui/toast-stack';
 import { playRowBloom, playVerdictBloom, TONE_ICONS, verdictTone } from '@/platforms/codeforces/verdict-motion';
+import { noticedVerdict, onVerdictNoticed } from '@/platforms/codeforces/verdict-notice';
 import { playVerdictSoundOnce } from '@/platforms/codeforces/verdict-sound';
 import { getSettings, onSettingsChanged } from '@/settings/settings';
 import { count } from '@/telemetry/count';
@@ -230,7 +231,8 @@ async function startLiveVerdict(handle: string): Promise<void> {
 
   const fillToast = (node: HTMLElement, submission: LiveSubmission): void => {
     const isLost = isOld && !submission.doneAt;
-    const look = submission.doneAt ? verdictTone(submission.verdict) : isLost ? 'plain' : 'run';
+    const verdict = submission.doneAt ? submission.verdict : noticedVerdict(submission)?.verdict;
+    const look = isLost ? 'plain' : verdict === undefined ? 'run' : verdictTone(verdict);
     const markPaths = look === 'run' ? null : TONE_ICONS[look];
     node.className = `oc oc-toast oc-live-pill${look === 'plain' ? '' : ` oc-toast--${look}`}`;
     node.replaceChildren(
@@ -385,6 +387,7 @@ async function startLiveVerdict(handle: string): Promise<void> {
   draw();
   showJudging();
   onBoxVerdictChanged(draw);
+  onVerdictNoticed(draw);
   await startLivePoller(handle);
   if (/\/(status|my)\b|\/submissions\//.test(location.pathname)) {
     syncRows();
@@ -404,6 +407,7 @@ async function startLiveVerdict(handle: string): Promise<void> {
       if (
         previous &&
         !submission.doneAt &&
+        !noticedVerdict(submission) &&
         submission.passed > previous.passed &&
         !isShownInBox(id) &&
         document.hasFocus()

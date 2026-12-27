@@ -43,7 +43,7 @@ describe('the polish standard on the contest pages (D124)', () => {
   });
 
   it('S2: a submission starts its source at the margin of its head', () => {
-    expect(kit('contest.css', '.oc-subview > div', 'margin-top')).toBe('0');
+    expect(kit('contest.css', ':--oc-code-submission', 'margin-top')).toBe('0');
   });
 
   it('S4: the head cell of a problem in the standings is one line in the head font', () => {

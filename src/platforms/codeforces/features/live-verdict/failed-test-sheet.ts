@@ -11,55 +11,21 @@ import {
 } from '@/platforms/codeforces/submission-source';
 import { lineIcon } from '@/platforms/codeforces/ui/line-icon';
 import { openSideSheet } from '@/platforms/codeforces/ui/side-sheet';
+import {
+  cutNote,
+  differenceNote,
+  DONE_ICON,
+  firstDifferentLine,
+  formatMemory,
+  isTestCut,
+  readSubmissionTest,
+  testDataBlock,
+} from '@/platforms/codeforces/ui/test-blocks';
 import { VERDICT_LABELS } from '@/platforms/codeforces/verdicts';
 import { count } from '@/telemetry/count';
 
-const COPY_ICON = [
-  'M8 8h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z',
-  'M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3',
-];
-const COPIED_ICON = ['M20 6 9 17l-5-5'];
-
 /** The submission whose failing test the sheet shows. */
 export type FailedSubmission = Pick<LiveSubmission, 'id' | 'key' | 'cid' | 'verdict' | 'passed' | 'ms' | 'kb'>;
-
-/** Codeforces cuts long tests after 510 characters and marks the cut with "...". */
-function isCut(text: string): boolean {
-  return text.endsWith('...');
-}
-
-/**
- * The first line where the output differs from the answer, ignoring surrounding spaces; -1 when they match or when
- * the difference is in text Codeforces cut.
- */
-export function firstDifferentLine(answer: string, output: string): number {
-  const answerLines = answer.split('\n');
-  const outputLines = output.split('\n');
-  for (let i = 0; i < Math.max(answerLines.length, outputLines.length); i++) {
-    const expected = answerLines[i] ?? '';
-    const actual = outputLines[i] ?? '';
-    if (expected.trim() !== actual.trim()) return isCut(expected) || isCut(actual) ? -1 : i;
-  }
-  return -1;
-}
-
-/** The token number in a checker message such as "wrong answer 1st numbers differ [3rd token]"; 0 without one. */
-export function checkerTokenNumber(checkerOutput: string): number {
-  return Number(/\[(\d+)(?:st|nd|rd|th) token\]/.exec(checkerOutput)?.[1]) || 0;
-}
-
-/** The number of whitespace separated tokens in `text`, not counting a trailing cut mark. */
-export function countTokens(text: string): number {
-  return text
-    .replace(/\.\.\.$/, '')
-    .split(/\s+/)
-    .filter(Boolean).length;
-}
-
-/** A memory amount in kilobytes as Codeforces writes it: KB below 1 MB, else MB with one decimal. */
-export function formatMemory(kb: number): string {
-  return kb < 1024 ? `${Math.round(kb)} KB` : `${(kb / 1024).toFixed(1).replace(/\.0$/, '')} MB`;
-}
 
 /** True when `pathname` is the page of submission `submissionId`, where a link to it would only reload the page. */
 export function isSubmissionPage(pathname: string, submissionId: string): boolean {
@@ -164,54 +130,19 @@ export async function openFailedTestSheet(submission: FailedSubmission, onClose:
   async function load(): Promise<void> {
     try {
       const data = await readSubmissionData(submissionId);
-      const field = (name: string): string => (data[`${name}#${testNumber}`] ?? '').replace(/\r\n/g, '\n');
-      const input = field('input');
-      const answer = field('answer');
-      const output = field('output');
-      const checker = field('checkerStdoutAndStderr').trim();
+      const test = readSubmissionTest(data, testNumber);
+      const { input, answer, output, checker } = test;
       if (!input && !answer)
         throw new SubmissionDataUnavailableError(
           'Codeforces did not return this test. Open the submission page to see it.',
         );
-      const truncated = isCut(input) || isCut(answer);
-      const firstDifference = firstDifferentLine(answer, output);
-      const pane = (label: string, text: string, differenceLook: 'ok' | 'bad' | null = null): HTMLElement => {
-        const copyButton: HTMLButtonElement = el(
-          'button',
-          {
-            class: 'oc-button oc-button--ghost oc-button--xs',
-            'data-oc-works-alone': 'copy-failed-test',
-            onclick: () => {
-              void navigator.clipboard.writeText(text.replace(/\.\.\.$/, ''));
-              copyButton.replaceChildren(lineIcon(COPIED_ICON, 14), 'Copied');
-            },
-          },
-          [lineIcon(COPY_ICON, 14), 'Copy'],
-        );
-        return el('section', { class: 'oc-test-code', 'aria-label': label }, [
-          el('div', { class: 'oc-test-code__head' }, [label, copyButton]),
-          el(
-            'pre',
-            { class: 'oc-test-code__text' },
-            text.split('\n').map((line, i) =>
-              el(
-                'span',
-                {
-                  class:
-                    'oc-test-code__line' +
-                    (differenceLook && i === firstDifference ? ` is-diff-${differenceLook}` : ''),
-                },
-                line + '\n',
-              ),
-            ),
-          ),
-        ]);
-      };
+      const truncated = isTestCut(test);
+      const line = firstDifferentLine(answer, output);
       const keepArea = el('span', { class: 'oc-test-keep' });
       const drawKeepArea = (kept: boolean): void => {
         if (kept) {
           keepArea.replaceChildren(
-            el('span', { class: 'oc-test-kept' }, [lineIcon(COPIED_ICON, 14), 'Kept as a sample']),
+            el('span', { class: 'oc-test-kept' }, [lineIcon(DONE_ICON, 14), 'Kept as a sample']),
             el(
               'button',
               {
@@ -252,13 +183,7 @@ export async function openFailedTestSheet(submission: FailedSubmission, onClose:
         drawKeepArea(keep);
       };
       drawKeepArea((await readKeptTests(submission.key)).some((test) => test.input === input));
-      const tokenNumber = checkerTokenNumber(checker);
-      const shownTokens = countTokens(answer);
-      const pastCut = truncated && tokenNumber > shownTokens;
-      const testMs = Number(data[`timeConsumed#${testNumber}`] ?? NaN);
-      const testBytes = Number(data[`memoryConsumed#${testNumber}`] ?? NaN);
-      const ms = Number.isFinite(testMs) ? testMs : submission.ms;
-      const kb = Number.isFinite(testBytes) ? testBytes / 1024 : submission.kb;
+      const { ms = submission.ms, kb = submission.kb } = test;
       const stat = (label: string, value: Node | string): HTMLElement =>
         el('div', { class: 'oc-test-stat' }, [
           el('span', { class: 'oc-test-stat__label' }, label),
@@ -280,25 +205,14 @@ export async function openFailedTestSheet(submission: FailedSubmission, onClose:
             ms === undefined ? null : stat('Time', `${ms} ms`),
             kb === undefined ? null : stat('Memory', formatMemory(kb)),
           ]),
-          pane('Input', input),
-          el('div', { class: 'oc-test-grid' }, [pane('Expected', answer, 'ok'), pane('Your output', output, 'bad')]),
-          checker ? pane('Checker comment', checker) : null,
-          firstDifference >= 0
-            ? el('p', { class: 'oc-test-note' }, `First different line: ${firstDifference + 1}.`)
-            : pastCut
-              ? el(
-                  'p',
-                  { class: 'oc-test-note' },
-                  `The difference is at token ${tokenNumber}, past the ${shownTokens} tokens Codeforces shows.`,
-                )
-              : null,
-          truncated
-            ? el(
-                'p',
-                { class: 'oc-test-note is-warn' },
-                'Codeforces shows only the first 510 characters of this test. The rest is cut, marked "...".',
-              )
-            : null,
+          testDataBlock('Input', input),
+          el('div', { class: 'oc-test-grid' }, [
+            testDataBlock('Expected', answer, { line, look: 'ok' }),
+            testDataBlock('Your output', output, { line, look: 'bad' }),
+          ]),
+          checker ? testDataBlock('Checker comment', checker) : null,
+          differenceNote(test),
+          cutNote(test),
         ].filter((node) => node !== null),
       );
       sheet.append(

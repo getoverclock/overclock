@@ -4,6 +4,8 @@ export interface MomentOptions {
   readonly promotion: Promotion;
   readonly handle: string;
   readonly isReplay: boolean;
+  /** The person has another rating by now, so the moment does not say "now". */
+  readonly isPast: boolean;
   readonly startsWithSound: boolean;
   /** 0 to 1, from the settings. */
   readonly soundVolume: number;

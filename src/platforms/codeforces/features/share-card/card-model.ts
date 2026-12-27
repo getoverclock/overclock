@@ -29,6 +29,8 @@ export interface CardFacts {
   readonly line: string | null;
   readonly ratingBefore: number | null;
   readonly rating: number | null;
+  /** The rating of today, also long after the promotion; null when Codeforces did not answer. */
+  readonly ratingToday: number | null;
   /** The number of rated contests, only while it is six or less: those carry gift points, so the gain says little. */
   readonly earlyContests: number | null;
   readonly contest: string | null;
@@ -39,6 +41,8 @@ export interface CardFacts {
    * gives it only as the whole result list, a few megabytes for a large round.
    */
   readonly fieldSize: number | null;
+  /** The number of rated contests until the rank was reached for the first time; 0 when it is not known. */
+  readonly contestsToRank: number;
   /** The ratings after each contest, the oldest first. */
   readonly ratings: readonly number[];
   readonly hasMark: boolean;

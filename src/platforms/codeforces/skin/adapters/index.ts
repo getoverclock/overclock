@@ -104,7 +104,6 @@ import { statementImageBackdrop } from './statement-image-backdrop';
 import { statusSortOrder, statusSortOrderRoom, statusSortOrderRoomEnds } from './status-sort-order';
 import { childMarkers, tabRowLayout } from './structure-markers';
 import { submissionColumns, submissionRows, submissionsOfOnePerson } from './submission-columns';
-import { submissionViewColumns } from './submission-view-columns';
 import { submitFormLayout } from './submit-form-layout';
 import { chosenColumns, tableColumns } from './table-columns';
 import {
@@ -241,7 +240,6 @@ export const SKIN_ADAPTERS: readonly SkinAdapter[] = [
   eduCourseSummary,
   eduLessonTotal,
   eduCourseSteps,
-  submissionViewColumns,
   submitFormLayout,
   tabRowLayout,
   childMarkers,

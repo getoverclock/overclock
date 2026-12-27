@@ -3,10 +3,12 @@
  * two tabs or while a round runs, when Esc, the keys or the focus do not behave, when a word leaves the window or
  * stands on another one, when a part of the symbol touches the large number, when reduced motion still moves, when Classic opens it by itself, when a block of the page
  * behind moves in any frame, and when that page is not as it was after it. It also fails when the sound is not heard with
- * the picture, when a part locks without its strike, and when the moment sounds before a press or in a hidden tab.
+ * the picture, when a part locks without its strike, and when the moment sounds before a press or in a hidden tab. With
+ * several rounds since the last visit it fails when a rating that is gone stands beside the rank, or the card names a
+ * round that did not bring it.
  *
  * pnpm lab derive-profiles && pnpm exec tsx tools/lab/checks/rank-up.mts <lab build> [--out <folder for pictures>]
- *   [--parts moment,calm,tabs,round,classic,replay,sound,still,sizes,air,ranks]
+ *   [--parts moment,calm,tabs,round,classic,replay,sound,still,sizes,air,ranks,rounds]
  */
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -44,6 +46,8 @@ interface Step {
   readonly best: number | null;
   readonly was: number;
   readonly now: number;
+  /** Every rating of the person, when the history has more rounds than the one that brought the rank. */
+  readonly ratings?: readonly number[];
 }
 const SPECIALIST: Step = { name: 'specialist', best: 1200, was: 1368, now: 1417 };
 const EXPERT: Step = { name: 'expert', best: 1400, was: 1574, now: 1612 };
@@ -97,7 +101,7 @@ async function beforePromotion(context: BrowserContext, { best }: Step): Promise
 
 const storedRecord = async (
   context: BrowserContext,
-): Promise<{ best?: number; last?: { shownAt: number } } | undefined> =>
+): Promise<{ best?: number; last?: { shownAt: number; contest: string } } | undefined> =>
   (await workerOf(context)).evaluate(
     async (key) =>
       (await (globalThis as unknown as WorkerChrome).chrome.storage.sync.get(key))[key] as
@@ -140,11 +144,17 @@ async function launch(viewport = { width: 1536, height: 730 }, pageScrollbars = 
   await lab.context.route(
     (url) => url.pathname === '/api/user.rating',
     (route) => {
-      const { was, now } = present;
+      const { was, now, ratings } = present;
       const step = (at: number, oldRating: number, newRating: number) => ({
         ...{ contestId: at, contestName: `Example Round ${String(at)}`, handle, rank: 7 },
         ...{ ratingUpdateTimeSeconds: at, oldRating, newRating },
       });
+      if (ratings) {
+        // The first round is from before the last visit, and the last one is round 1700000000, as in the other parts.
+        const timeOf = (at: number): number => (at ? 1_700_000_000 - (ratings.length - 1 - at) * 86_400 : 50);
+        const result = ratings.map((rating, at) => step(timeOf(at), ratings[at - 1] ?? 0, rating));
+        return route.fulfill({ json: { status: 'OK', result } });
+      }
       const result = was ? [step(50, 0, was), step(1_700_000_000, was, now)] : [step(1_700_000_000, 0, now)];
       return route.fulfill({ json: { status: 'OK', result } });
     },
@@ -264,8 +274,9 @@ async function judgeRest(page: Page, where: string, title: RegExp): Promise<void
   expect(title.test(seen.label), `${where}: a screen reader hears "${seen.label}"`);
   const heard = await page.locator(SCENE).ariaSnapshot();
   expect(
-    /heading "(You are now .+\. Rating \d+ to \d+, plus \d+|Your first rank is .+\. Rating \d+)\."/.test(heard) &&
-      !/text: ("?[\d+]|You are now|Your first rank)/.test(heard),
+    /heading "(You (?:are now|became) .+\. Rating \d+ to \d+, plus \d+|Your first rank is .+\. Rating \d+)\."/.test(
+      heard,
+    ) && !/text: ("?[\d+]|You are now|You became|Your first rank)/.test(heard),
     `${where}: a screen reader reads on with ${heard}`,
   );
   expect(seen.words.includes('Continue') && seen.words.includes('Play with sound'), `${where}: shows "${seen.words}"`);
@@ -571,6 +582,22 @@ function locksOf(): { part: string; at: number }[] {
   });
 }
 
+/** Runs a function in the world of the extension, which has its own copy of every class of the browser. */
+async function extensionWorld(context: BrowserContext, page: Page): Promise<<T>(run: () => T) => Promise<T>> {
+  const session = await context.newCDPSession(page);
+  let world = 0;
+  session.on('Runtime.executionContextCreated', ({ context: { id, origin } }) => {
+    if (origin.startsWith('chrome-extension://')) world = id;
+  });
+  await session.send('Runtime.enable');
+  return async <T,>(run: () => T): Promise<T> => {
+    const expression = `globalThis.__name ??= (inner) => inner; (${run.toString()})()`;
+    const answer = await session.send('Runtime.evaluate', { expression, contextId: world, returnByValue: true });
+    if (answer.exceptionDetails) throw new Error(answer.exceptionDetails.exception?.description ?? 'no answer');
+    return answer.result.value as T;
+  };
+}
+
 async function sound(): Promise<void> {
   const context = await launch();
   for (const step of [SPECIALIST, EXPERT, ...STEPS.slice(-1)]) {
@@ -578,18 +605,7 @@ async function sound(): Promise<void> {
     await beforePromotion(context, step);
     const page = await open(context, 'overclock-dark');
     const where = `sound, ${step.name}`;
-    const session = await context.newCDPSession(page);
-    let world = 0;
-    session.on('Runtime.executionContextCreated', ({ context: { id, origin } }) => {
-      if (origin.startsWith('chrome-extension://')) world = id;
-    });
-    await session.send('Runtime.enable');
-    const inside = async <T,>(run: () => T): Promise<T> => {
-      const expression = `globalThis.__name ??= (inner) => inner; (${run.toString()})()`;
-      const answer = await session.send('Runtime.evaluate', { expression, contextId: world, returnByValue: true });
-      if (answer.exceptionDetails) throw new Error(answer.exceptionDetails.exception?.description ?? 'no answer');
-      return answer.result.value as T;
-    };
+    const inside = await extensionWorld(context, page);
     await inside(listen);
     expect(await isOpenWithin(page, OPENS_WITHIN_MS), `${where}: opens nothing`);
     await page.waitForTimeout(FULL_LENGTH_MS);
@@ -818,6 +834,84 @@ async function ranks(): Promise<void> {
   }
 }
 
+interface Drawing {
+  drawnWords?: string[];
+}
+/** Runs in the world of the extension: notes every text that is drawn on a canvas, for a card is only a picture. */
+function noteDrawnWords(): void {
+  const words: string[] = [];
+  (globalThis as Drawing).drawnWords = words;
+  const { prototype } = CanvasRenderingContext2D;
+  const fillText = Reflect.get(prototype, 'fillText') as CanvasRenderingContext2D['fillText'];
+  prototype.fillText = function (text, ...place) {
+    words.push(text);
+    fillText.call(this, text, ...place);
+  };
+}
+
+/** Several rounds between two visits: the way goes from before the rank to the rating of today. */
+async function rounds(): Promise<void> {
+  const context = await launch();
+  const cases = [
+    {
+      step: { name: 'pupil', best: 0, was: 1190, now: 1390, ratings: [1190, 1410, 1390] },
+      score: '11901390+200',
+      gone: '1410',
+      contest: '',
+    },
+    {
+      step: { name: 'specialist', best: 0, was: 1210, now: 1410, ratings: [1190, 1210, 1410] },
+      score: '12101410+200',
+      gone: '1190',
+      contest: 'Example Round 1700000000',
+    },
+  ];
+  for (const { step, score, gone, contest } of cases) {
+    const where = `ratings ${step.ratings.join(', ')}`;
+    present = step;
+    await beforePromotion(context, step);
+    const page = await open(context, 'overclock-dark');
+    const isShown = await isOpenWithin(page, OPENS_WITHIN_MS);
+    expect(isShown, `${where}: opens nothing`);
+    if (!isShown) {
+      await page.close();
+      continue;
+    }
+    await page.waitForTimeout(FULL_LENGTH_MS);
+    await judgeRest(page, where, new RegExp(`${step.name}.*${String(step.now)}`, 'i'));
+    const words = (await look(page))?.words ?? '';
+    expect(words.includes(score) && !words.includes(gone), `${where}: the moment shows "${words}"`);
+    await picture(page, `rounds-${step.name}-moment`);
+
+    const noted = (await storedRecord(context))?.last?.contest;
+    expect(noted === contest, `${where}: the card gets the contest "${String(noted)}"`);
+    const inside = await extensionWorld(context, page);
+    await inside(noteDrawnWords);
+    await page.locator(SCENE).getByRole('button', { name: 'Share', exact: true }).click();
+    await page.waitForFunction(
+      () => {
+        const cards = [...document.querySelectorAll<HTMLCanvasElement>('dialog.oc-share canvas')].filter(
+          (canvas) => canvas.checkVisibility() && !canvas.closest('button:disabled'),
+        );
+        return cards.length > 1 && cards.every((canvas) => canvas.width !== 300);
+      },
+      undefined,
+      { timeout: OPENS_WITHIN_MS },
+    );
+    const drawn = (await inside(() => (globalThis as Drawing).drawnWords ?? [])).join(' | ');
+    expect(drawn.includes(String(step.now)) && !drawn.includes(gone), `${where}: the cards show "${drawn}"`);
+    // No poster of today writes the contest, and one that does may only name the round that brought the rank.
+    expect(contest !== '' || !drawn.includes('Example Round'), `${where}: a card names a contest: "${drawn}"`);
+    const text = await page.getByRole('textbox', { name: 'Text to go with it' }).inputValue();
+    expect(
+      text.toLowerCase().includes(step.name) && text.includes(`My rating: ${String(step.now)}.`),
+      `${where}: the text to post is "${text}"`,
+    );
+    await picture(page, `rounds-${step.name}-card`);
+    await page.close();
+  }
+}
+
 /** The rows of the window that only this part of the scene fills. */
 async function rowsOf(page: Page, part: string): Promise<{ top: number; bottom: number }> {
   await page.evaluate(
@@ -888,6 +982,7 @@ for (const [name, run] of Object.entries({
   sizes,
   air,
   ranks,
+  rounds,
 })) {
   if (!isWanted(name)) continue;
   await run().catch((error: unknown) => {

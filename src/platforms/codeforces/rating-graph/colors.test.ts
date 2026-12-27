@@ -8,10 +8,11 @@ import { GRAPH_RANKS } from './model';
 const TOKENS = readFileSync(join(import.meta.dirname, '../themes/site-tokens.css'), 'utf8').split(
   '@media (color-gamut',
 )[0];
+const DARK_TOKENS = /html\.oc-ui-dark \{[^}]*\}/.exec(TOKENS ?? '')?.[0] ?? '';
 
 /** A token's sRGB value as hex, and its alpha: hex values as they are, `oklch()` converted. */
-function token(name: string): { hex: string; alpha: number } {
-  const value = new RegExp(`--${name}: ([^;]+);`).exec(TOKENS ?? '')?.[1]?.trim();
+function token(name: string, tokens = TOKENS ?? ''): { hex: string; alpha: number } {
+  const value = new RegExp(`--${name}: ([^;]+);`).exec(tokens)?.[1]?.trim();
   if (!value) throw new Error(`missing --${name}`);
   if (value.startsWith('#')) return { hex: value.length === 4 ? value.replace(/\w/g, '$&$&') : value, alpha: 1 };
   const parts = /oklch\(([\d.]+)% ([\d.]+) ([\d.]+)deg(?: \/ ([\d.]+)%)?\)/.exec(value);
@@ -58,11 +59,17 @@ function resolve(value: string): Ink {
 }
 
 const over = (ink: Ink, under: string): string => mix(ink.hex, ink.alpha * 100, under);
-const BANDS = GRAPH_RANKS.map((rank) => ({ id: rank.id, band: token(`oc-rank-${rank.id}-band`).hex }));
+const BANDS = [...GRAPH_RANKS.map(({ id }) => ({ id, tokens: TOKENS })), { id: 'newbie', tokens: DARK_TOKENS }].map(
+  ({ id, tokens }) => ({
+    id,
+    band: token(`oc-rank-${id}-band`, tokens).hex,
+    text: token(`oc-rank-${id}-band-text`, tokens).hex,
+  }),
+);
 
 describe('rating graph colors', () => {
-  it.each(BANDS)('reads the $id band name at 4.5:1 or more', ({ id, band }) => {
-    expect(contrast(token(`oc-rank-${id}-band-text`).hex, band)).toBeGreaterThanOrEqual(4.5);
+  it.each(BANDS)('reads the $id band name at 4.5:1 or more', ({ text, band }) => {
+    expect(contrast(text, band)).toBeGreaterThanOrEqual(4.5);
   });
 
   it.each(BANDS)('separates the line and the points from the $id band at 3:1 or more', ({ band }) => {
@@ -84,7 +91,8 @@ describe('rating graph colors', () => {
     }
   });
 
-  it('uses the same band colors in light and dark themes', () => {
-    expect(TOKENS?.match(/html\.oc-ui-dark \{[^}]*-band:/)).toBeNull();
+  it('uses the same band colors in light and dark themes, except a calmer grey for a newbie', () => {
+    expect([...DARK_TOKENS.matchAll(/--oc-rank-([a-z-]+)-band:/g)].map(([, id]) => id)).toEqual(['newbie']);
+    expect(contrast(token('oc-rank-newbie-band', DARK_TOKENS).hex, '#0e0e0c')).toBeLessThan(5);
   });
 });
