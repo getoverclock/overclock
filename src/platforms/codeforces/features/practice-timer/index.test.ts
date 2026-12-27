@@ -102,6 +102,31 @@ describe('practice timer while storage answers', () => {
     expect(room).toContain('oc-timer-slot');
   });
 
+  it('draws a saved note, and no timer yet, while the stored submissions are still being read', async () => {
+    vi.restoreAllMocks();
+    fakeBrowser.reset();
+    await fakeBrowser.storage.local.set({ [STORAGE_KEYS.note('8D')]: { text: 'Sort first', t: 1 } });
+    const get = fakeBrowser.storage.local.get.bind(fakeBrowser.storage.local) as (keys: unknown) => Promise<object>;
+    let answer = (): void => undefined;
+    const reads = vi.spyOn(fakeBrowser.storage.local, 'get').mockImplementation(async (keys?: unknown) => {
+      if (JSON.stringify(keys).includes('cache:user'))
+        await new Promise<void>((resolve) => {
+          answer = resolve;
+        });
+      return get(keys);
+    });
+    const started = startOn('/problemset/problem/8/D', undefined, 'me');
+    await vi.waitFor(() => {
+      expect(document.querySelector('.oc-note:not([hidden])')).not.toBeNull();
+    });
+    expect(chip().hidden).toBe(true);
+    expect(chip().closest('.oc-timer-slot')).not.toBeNull();
+    answer();
+    await started;
+    expect(chip().hidden).toBe(false);
+    reads.mockRestore();
+  });
+
   it('keeps the room when the problem turns out to be solved and the timer leaves', async () => {
     const key = await startOn('/problemset/problem/4/A');
     sendProgress({ key, solvedAt: LONG_AGO_SECONDS });

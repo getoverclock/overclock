@@ -22,6 +22,7 @@ import { readCodeforcesPage } from './page-read';
 import { hasAccountChanged, onAccountChanged } from './signed-in-account';
 import { readNativeRow, updateFromRow } from './status-rows';
 import { STORAGE_KEYS } from './storage-keys';
+import { NoticeMatcher, readVerdictNotice, watchNotices } from './verdict-notice';
 
 /** Identifies this tab among the tabs that share the polling. */
 const TAB_ID = Math.random().toString(36).slice(2);
@@ -166,7 +167,8 @@ export async function startLivePoller(handle: string): Promise<void> {
   let lastPollAt = 0;
   let failuresInRow = 0;
 
-  async function tick(): Promise<void> {
+  /** `isPulled`: a notice says that a verdict is there, so the next poll does not wait for its time. */
+  async function tick(isPulled = false): Promise<void> {
     const now = Date.now();
     const expired = Object.keys(state.subs).filter((id) => {
       const submission = state.subs[id];
@@ -194,7 +196,7 @@ export async function startLivePoller(handle: string): Promise<void> {
       page: open.some((submission) => submission.byPage),
       unlisted: open.every((submission) => submission.unlisted),
     });
-    if (now >= lastPollAt && now - lastPollAt < gapMs - TIMER_SLACK_MS) return;
+    if (!isPulled && now >= lastPollAt && now - lastPollAt < gapMs - TIMER_SLACK_MS) return;
     const polling = isPollingTab(
       { hasLocks, holdsLock: holdsPollerLock, owner: state.owner, tabId: TAB_ID },
       now,
@@ -226,8 +228,8 @@ export async function startLivePoller(handle: string): Promise<void> {
     // The answer took longer than one interval. The API client keeps the calls apart.
     if (ticksWhilePolling > 0 && !hasStopped()) await tick();
   }
-  function tickSafely(): void {
-    tick().catch((error: unknown) => {
+  function tickSafely(isPulled = false): void {
+    tick(isPulled).catch((error: unknown) => {
       if (!isExtensionGone()) throw error;
     });
   }
@@ -337,11 +339,38 @@ export async function startLivePoller(handle: string): Promise<void> {
     return rows.map((row) => row.id);
   }
 
+  const matcher = new NoticeMatcher();
+  let stopWatchingNotices: (() => void) | undefined;
+  let pulledPoll: ReturnType<typeof setTimeout> | undefined;
+  function readNotice(text: string): void {
+    const open = openOnes();
+    const notice = readVerdictNotice(text);
+    if (!notice || !open.length) return;
+    if (notice !== 'ask') matcher.match(notice, open);
+    // The page that a group needs is a background request, which keeps its own time.
+    if (document.visibilityState !== 'visible' || open.some((submission) => submission.byPage)) return;
+    clearTimeout(pulledPoll);
+    const waitMs = Math.max(0, Math.min(lastPollAt + POLL_GAP_MS - Date.now(), POLL_GAP_MS));
+    pulledPoll = setTimeout(() => {
+      if (!hasStopped() && document.visibilityState === 'visible') tickSafely(true);
+    }, waitMs);
+  }
+  /** Notices matter only while a submission waits for its verdict. */
+  function followNotices(): void {
+    matcher.followJudged(Object.values(state.subs).filter((submission) => isSentBy(submission, handle)));
+    if (openOnes().length) stopWatchingNotices ??= watchNotices(readNotice);
+    else {
+      stopWatchingNotices?.();
+      stopWatchingNotices = undefined;
+    }
+  }
+
   const followState: Parameters<typeof browser.storage.onChanged.addListener>[0] = (changes, area) => {
     const change = changes[STORAGE_KEYS.liveVerdicts];
     if (area !== 'local' || !change) return;
     const before = state.subs;
     state = (change.newValue as LiveState | undefined) ?? { subs: {}, owner: null };
+    followNotices();
     if (!openOnes().some((submission) => !before[String(submission.id)])) return;
     if (document.hasFocus()) lockEvent('submitted');
     tickSafely();
@@ -354,10 +383,13 @@ export async function startLivePoller(handle: string): Promise<void> {
   stopRunning = () => {
     listening.abort();
     clearInterval(timer);
+    clearTimeout(pulledPoll);
+    stopWatchingNotices?.();
     queuedLock?.abort();
     releasePollerLock?.();
     stopFollowing();
   };
+  followNotices();
   lockEvent('start');
   tickSafely();
 }

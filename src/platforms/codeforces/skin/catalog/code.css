@@ -4,7 +4,7 @@
  * function), block inside a card (flush), source popup, editor, copy button.
  * States: copied (set by the copy-feedback feature for a moment after a click).
  */
-@custom-selector :--oc-code #pageContent pre:not(.sample-test > div > pre), pre.prettyprint;
+@custom-selector :--oc-code #pageContent pre:not(.sample-test > div > pre, .oc-test-code__text), pre.prettyprint;
 @custom-selector :--oc-code-lines .prettyprint ol, ol.linenums;
 @custom-selector :--oc-code-line .prettyprint li, ol.linenums li;
 @custom-selector :--oc-code-token .prettyprint > span, .linenums > li > span;
@@ -41,14 +41,8 @@
 @custom-selector :--oc-code-copy div.source-copier;
 @custom-selector :--oc-code-copy-done div.source-copier[data-oc-copied];
 
-/*
- * Submission view: the wrapper the submission-view-columns adapter puts around the source box and the tests.
- * Parts: wrapper with test results loaded, tests column, test data block.
- */
-@custom-selector :--oc-code-subview-with-tests
-  div.oc-subview:has(.tests-placeholder .roundbox:not(.testResultBoxPrototype));
-@custom-selector :--oc-code-subview-tests div.oc-subview > div.tests-placeholder;
-@custom-selector :--oc-code-subview-test-data .oc-subview .tests-placeholder pre;
+/* Submission page: the box with the source. */
+@custom-selector :--oc-code-submission #pageContent > div.roundbox[class*='SubmissionDetailsFrameRoundBox'];
 
 /* Custom test history: the source and run history panes. */
 @custom-selector :--oc-code-history div.history-div, div.source-and-history-div;

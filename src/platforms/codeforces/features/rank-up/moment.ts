@@ -107,7 +107,7 @@ function openMoment(options: MomentOptions, { from, to, fromFile, toFile, tone }
   dialog.showModal();
   const giveScrollbarRoomBack = takeScrollbarRoom();
   const scene = createScene(shadow, {
-    ...{ from, to, was: promotion.was, now: promotion.now, handle, tone, fromFile, toFile },
+    ...{ from, to, was: promotion.was, now: promotion.now, isPast: options.isPast, handle, tone, fromFile, toFile },
     buttons: shareButton ? [shareButton, goOn] : [goOn],
     corner: soundButton,
   });

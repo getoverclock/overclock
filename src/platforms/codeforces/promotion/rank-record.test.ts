@@ -70,6 +70,46 @@ describe('rank up record', () => {
       to: 0,
     });
   });
+  describe('after several rounds since the last visit', () => {
+    const NEWBIE = firstRecord(1190, 1190, 100);
+    const START = step(10, 0, 1190);
+    const after = (...ratings: number[]): RatingStep[] => {
+      const all = [1190, ...ratings];
+      return [START, ...ratings.map((rating, i) => step(200 + i, all[i] ?? 0, rating))];
+    };
+    it.each([
+      ['up over two limits and down by one', [1410, 1390], { was: 1190, now: 1390, from: 0, to: 1200, contest: '' }],
+      ['up and up in the same rank', [1210, 1350], { was: 1190, now: 1350, from: 0, to: 1200, contest: '' }],
+      ['up twice', [1210, 1410], { was: 1210, now: 1410, from: 1200, to: 1400, contest: 'Round 201' }],
+      ['up, down and up again', [1410, 1150, 1250], { was: 1150, now: 1250, from: 0, to: 1200, contest: 'Round 202' }],
+    ])('%s: the numbers end at the present rating, and a contest is named only for its own', (_, ratings, wanted) => {
+      const history = after(...ratings);
+      const { record, show } = promotionOf(NEWBIE, history, 5);
+      expect(show).toMatchObject({ ...wanted, contestAt: history.at(-1)?.ratingUpdateTimeSeconds });
+      expect(rankFloor(show?.now ?? 0)).toBe(show?.to);
+      expect(promotionOf(record, history, 6)).toEqual({ record, show: null });
+    });
+    it('up and down below the old limit: no moment, and the rank is still new when it is held', () => {
+      expect(promotionOf(NEWBIE, after(1410, 1150), 5)).toEqual({ record: NEWBIE, show: null });
+      expect(promotionOf(NEWBIE, after(1410, 1150, 1230), 6).show).toMatchObject({ was: 1150, now: 1230 });
+    });
+    it('gives the higher rank its own moment when it comes back', () => {
+      const { record } = promotionOf(NEWBIE, after(1410, 1390), 5);
+      expect(promotionOf(record, after(1410, 1390, 1420), 6).show).toMatchObject({
+        ...{ was: 1390, now: 1420, from: 1200, to: 1400, contest: 'Round 202' },
+      });
+    });
+    it('shows a first rank with the rating that the person has', () => {
+      const unrated = firstRecord(null, null, 100);
+      expect(promotionOf(unrated, [step(200, 0, 1250), step(201, 1250, 1150)], 5).show).toMatchObject({
+        ...{ was: 0, now: 1150, from: null, to: 0, contest: '' },
+      });
+      expect(promotionOf(unrated, [step(200, 0, -20)], 5).show).toMatchObject({ now: -20, from: null, to: 0 });
+      expect(promotionOf(unrated, [step(200, 0, -20), step(201, -20, 30)], 5).show).toMatchObject({
+        ...{ now: 30, from: null, to: 0 },
+      });
+    });
+  });
   it('keeps the button three days while the rank is held, then the quiet entry', () => {
     const { record } = promotionOf(seen, [...old, step(200, 1574, 1612)], 5);
     expect(replayPlace(record, 1612, 6)).toBe('button');

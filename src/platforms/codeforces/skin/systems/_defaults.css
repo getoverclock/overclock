@@ -397,7 +397,6 @@
   --oc-insight-title-font: 600 13px/20px var(--oc-font-sans);
   --oc-heat-cell-max: 14px;
   --oc-pagestate-offset: calc(var(--oc-space-8) * 3);
-  --oc-subview-tests-width: 400px;
   --oc-page-max-grow: var(--oc-page-max);
   --oc-tag-sep-size: 2px;
   --oc-tag-sep-color: var(--site-text-3);

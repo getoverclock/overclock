@@ -2,7 +2,7 @@ import { sleep } from '@/core/async/sleep';
 import { getRatingHistory, getUserInfo } from '@/platforms/codeforces/api/queries';
 import type { RatingChange, User } from '@/platforms/codeforces/api/types';
 import { momentRank } from '@/platforms/codeforces/promotion/moment-ranks';
-import type { Promotion } from '@/platforms/codeforces/promotion/rank-record';
+import { type Promotion, rankFloor } from '@/platforms/codeforces/promotion/rank-record';
 
 import type { CardFacts } from './card-model';
 
@@ -22,10 +22,12 @@ export function cardFacts(
   user: User | null,
 ): CardFacts {
   const at = history.findIndex(
-    (change) => change.ratingUpdateTimeSeconds === promotion.contestAt && change.contestName === promotion.contest,
+    (change) =>
+      change.ratingUpdateTimeSeconds === promotion.contestAt &&
+      (!promotion.contest || change.contestName === promotion.contest),
   );
   const way = history.slice(0, at + 1);
-  const place = way.at(-1)?.rank ?? 0;
+  const place = promotion.contest ? (way.at(-1)?.rank ?? 0) : 0;
   const isFirst = promotion.from === null;
   const name = [user?.firstName, user?.lastName]
     .map((part) => part?.trim())
@@ -39,11 +41,13 @@ export function cardFacts(
     line: isFirst ? 'First rank' : 'New rank',
     ratingBefore: isFirst ? null : promotion.was,
     rating: promotion.now,
+    ratingToday: history.at(-1)?.newRating ?? null,
     earlyContests: way.length > 1 && way.length <= GIFTED_CONTESTS ? way.length : null,
     contest: promotion.contest || null,
-    date: promotion.contestAt > 0 ? LONG_DATE.format(promotion.contestAt * 1000) : null,
+    date: promotion.contest && promotion.contestAt > 0 ? LONG_DATE.format(promotion.contestAt * 1000) : null,
     place: place > 0 ? place : null,
     fieldSize: null,
+    contestsToRank: way.findIndex((change) => rankFloor(change.newRating) >= promotion.to) + 1,
     ratings: way.map(({ newRating }) => newRating),
     hasMark: true,
     crop: { zoom: 1, x: 0, y: 0 },

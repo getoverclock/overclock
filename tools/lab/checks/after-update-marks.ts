@@ -95,6 +95,11 @@ export const MARK_CASES: readonly MarkCase[] = [
   {
     name: 'submission',
     path: '/contest/2294/submission/401175924',
+    answers: { '/data/submitSource': TEST },
+    before: async (page) => {
+      await page.getByRole('button', { name: 'Show tests' }).click();
+      await page.locator('.oc-submission-test').first().waitFor();
+    },
     marks: ['submission-tests', 'submission-compare'],
   },
   { name: 'problem box', path: UNSOLVED, marks: ['code-box', 'practice-timer', 'tags-of-problem'] },

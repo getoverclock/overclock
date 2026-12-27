@@ -13,6 +13,7 @@ export interface SceneOptions {
   readonly to: MomentRank;
   readonly was: number;
   readonly now: number;
+  readonly isPast: boolean;
   readonly handle: string;
   readonly tone: Tone;
   /** The files of the two symbols, as `readRankFile` gives them. */
@@ -136,7 +137,7 @@ function readFeathers(layers: RankLayers): Feather[] {
 
 /** Builds the moment in `host` as one timeline that can play or stand at any millisecond. */
 export function createScene(host: ShadowRoot, options: SceneOptions): Scene {
-  const { from, to, was, now, handle, tone, buttons, corner } = options;
+  const { from, to, was, now, isPast, handle, tone, buttons, corner } = options;
   const { level } = to;
   const isPaper = tone === 'light';
   const isFirst = from.id === 'unrated';
@@ -191,9 +192,10 @@ export function createScene(host: ShadowRoot, options: SceneOptions): Scene {
     ),
   );
   // The letters move one by one and the numbers stand alone, but a screen reader reads one sentence.
+  const became = isPast ? 'You became' : 'You are now';
   const sentence = isFirst
     ? `Your first rank is ${to.title}. Rating ${String(now)}.`
-    : `You are now ${to.title}. Rating ${String(was)} to ${String(now)}, plus ${String(now - was)}.`;
+    : `${became} ${to.title}. Rating ${String(was)} to ${String(now)}, plus ${String(now - was)}.`;
   const name = el(
     'div',
     { class: 'name', role: 'heading', 'aria-level': 2, 'aria-label': sentence },
@@ -204,7 +206,7 @@ export function createScene(host: ShadowRoot, options: SceneOptions): Scene {
     ),
   );
   const nameWords = name.firstElementChild as HTMLElement;
-  const eyebrow = el('div', { class: 'eyebrow', 'aria-hidden': 'true' }, isFirst ? 'Your first rank' : 'You are now');
+  const eyebrow = el('div', { class: 'eyebrow', 'aria-hidden': 'true' }, isFirst ? 'Your first rank' : became);
   const rating = el('span', { class: 'is' }, now);
   const score = el(
     'div',

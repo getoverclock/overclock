@@ -1,0 +1,140 @@
+/* The tests of a submission: a bar that stays in view while the tests scroll, then the tests under each other. */
+.oc-submission-tests {
+  display: var(--oc-subhead-display);
+  flex-direction: column;
+  margin: var(--oc-space-6) 0 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  text-align: left;
+}
+
+.oc-submission-tests[hidden] {
+  display: none;
+}
+
+.oc-submission-tests__bar {
+  position: sticky;
+  top: var(--oc-bar-stuck-height, 0);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  min-height: 48px;
+  background: var(--site-bg);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line);
+}
+
+.oc-submission-tests__bar > .oc-button {
+  flex: none;
+  margin-left: auto;
+}
+
+.oc-submission-tests__title {
+  margin: 0;
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+}
+
+.oc-submission-tests__summary {
+  min-width: 0;
+}
+
+.oc-submission-tests__list > .oc-button,
+.oc-submission-tests__list > .oc-skeleton {
+  margin-top: var(--oc-space-4);
+}
+
+.oc-submission-test {
+  scroll-margin-top: 48px;
+  padding: 0 0 var(--oc-space-5);
+}
+
+.oc-submission-test:not([open]) {
+  padding: 0;
+}
+
+.oc-submission-test + .oc-submission-test {
+  border-top: var(--oc-border) solid var(--site-line-soft);
+}
+
+.oc-submission-test__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-3);
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: var(--oc-space-2) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.oc-submission-test__head::-webkit-details-marker {
+  display: none;
+}
+
+.oc-submission-test__head::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  border: solid var(--site-text-3);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: -45deg;
+}
+
+.oc-submission-test[open] > .oc-submission-test__head::before {
+  rotate: 45deg;
+}
+
+.oc-submission-test__head:hover .oc-submission-test__title {
+  text-decoration: underline;
+}
+
+.oc-submission-test__title {
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-submission-test > .oc-test-code,
+.oc-submission-test > .oc-test-note {
+  margin-top: var(--oc-space-3);
+}
+
+/* One column on a phone, the input over the two others on a tablet, three of one height on a wide window */
+.oc-submission-test__data {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--oc-space-3);
+}
+
+.oc-submission-test .oc-test-code__text {
+  max-height: min(40vh, 260px);
+}
+
+@media (width >= 760px) {
+  .oc-submission-test__data {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oc-submission-test__data > .oc-test-code:first-child,
+  .oc-submission-test__data > .oc-test-code:nth-child(2):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 1200px) {
+  .oc-submission-test__data {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .oc-submission-test__data > .oc-test-code:is(:first-child, :nth-child(2):last-child) {
+    grid-column: auto;
+  }
+}

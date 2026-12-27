@@ -129,7 +129,7 @@ html {
   --site-row-ok-ink: var(--site-ok);
   --site-row-bad-ink: var(--site-bad);
 
-  /* Rating graph: Codeforces' own band colors in every theme, never dimmed by mode (see the P3 rule at the end) */
+  /* Rating graph: Codeforces' own band colors, never dimmed by mode except the grey of a newbie (see the P3 rule at the end) */
   --oc-rank-newbie-band: #ced2d9;
   --oc-rank-newbie-band-text: oklch(30% 0.03 262deg);
   --oc-rank-pupil-band: #7f7;
@@ -194,11 +194,15 @@ html.oc-ui-dark {
   --oc-rank-display-violet: #e004e0;
   --oc-rank-display-orange: #ff8c00;
   --oc-rank-display-legendary: #ff0704;
+
+  /* The one band that a dark theme changes: it has no hue to lose, and a new account has nothing but it in the graph */
+  --oc-rank-newbie-band: #626976;
+  --oc-rank-newbie-band-text: #fff;
 }
 
 /*
  * Rating graph bands on P3 screens: the same lightness and hue as Codeforces' band colors, with up to a quarter more
- * chroma. Light and dark themes share them: the graph is a vivid panel in both.
+ * chroma. Light and dark themes share them, except the grey of a newbie: the graph is a vivid panel in both.
  */
 @media (color-gamut: p3) {
   html {

@@ -24,7 +24,16 @@ const RANKS = [...GRAPH_RANKS.map(({ min }) => momentRank(Math.max(0, min))), mo
 const ALL_SHAPES = Object.keys(SHAPES) as Shape[];
 const FACTS: CardFacts = {
   ...{ rank: momentRank(1400), before: null, name: null, handle: 'oc_ada', line: null, ratingBefore: null },
-  ...{ rating: 1408, earlyContests: null, contest: null, date: null, place: null, fieldSize: null },
+  ...{
+    rating: 1408,
+    ratingToday: 1408,
+    contestsToRank: 43,
+    earlyContests: null,
+    contest: null,
+    date: null,
+    place: null,
+    fieldSize: null,
+  },
   ...{ ratings: Array.from({ length: 43 }, (_, i) => 1000 + i), hasMark: true, crop: { zoom: 1, x: 0, y: 0 } },
 };
 

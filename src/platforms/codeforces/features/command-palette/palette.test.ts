@@ -509,6 +509,13 @@ describe('createCommandPalette', () => {
         new Promise((resolve) => {
           answer = resolve;
         });
+      // The handle search says in its own row when it did not answer, which is not the change that is judged here.
+      vi.stubGlobal(
+        'fetch',
+        vi.fn((url: string) =>
+          url.startsWith('/data/handles') ? new Promise(() => undefined) : Promise.reject(new Error('offline')),
+        ),
+      );
       document.body.innerHTML = SIGNED_IN;
       await createCommandPalette({ kind: 'other' }).show('theme');
       field().value = 'contests';
