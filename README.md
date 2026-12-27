@@ -38,16 +38,24 @@ Every feature, its switch and its key: **[docs/features.md](docs/features.md)**
 
 ## Install
 
-**Chrome Web Store:** coming soon. There is no release on GitHub yet either. Until then you can [build Overclock yourself](#build-it-yourself).
+**[Download the full version](../../releases/latest/download/overclock-full.zip)**, then follow the **[install guide with pictures and a video](https://overclock.page/install/)**. It takes about a minute.
+
+1. Unpack the zip file and keep the folder. Chrome loads Overclock from there.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Press **Load unpacked** and choose the folder **Overclock**. Then reload Codeforces.
+
+Developer mode is only for code that you trust. Read the source, ask your own AI agent to audit it, or start with the [security audit by Codex](docs/security-audit-1.0.0.md).
+
+**Chrome Web Store:** coming soon.
 
 <!-- STORE LINK: replace the line above with the store address on the day the item is public. No other file names it. -->
 
 Two builds come from the same code. Overclock needs Chrome 123 or newer.
 
-| Build  | How you get it                                                                | What is different                                                                                                                                                                                 |
-| ------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Store  | Chrome Web Store, soon. Updates by itself.                                    | Asks whether it may send anonymous usage counts. Holds only logos of organizations with a free licence.                                                                                           |
-| GitHub | Zip file on the [Releases](../../releases) page, soon. You update it by hand. | Adds [Submit from VS Code](docs/features.md#submit-from-vs-code), more logos of organizations, 16 more photos of places and the home marks drawn from the Codeforces logo. Sends no usage counts. |
+| Build  | How you get it                                                          | What is different                                                                                                                                                                                 |
+| ------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Store  | Chrome Web Store, soon. Updates by itself.                              | Asks whether it may send anonymous usage counts. Holds only logos of organizations with a free licence.                                                                                           |
+| GitHub | Zip file on the [Releases](../../releases) page. You update it by hand. | Adds [Submit from VS Code](docs/features.md#submit-from-vs-code), more logos of organizations, 16 more photos of places and the home marks drawn from the Codeforces logo. Sends no usage counts. |
 
 The package on GitHub also shows the logos of 15 places in the share window; their files are not in this source, and a build from it shows the names ([list](tools/release/github-overlay.json)).
 
