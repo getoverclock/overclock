@@ -1,0 +1,173 @@
+/*
+ * Profile poster that replaces the Codeforces user box in palette themes while html.oc-pc-on is set.
+ * Classic (no data-oc-ds on html) keeps the user box, the rating graph and the activity calendar exactly as
+ * Codeforces draws them: every part below stays hidden there.
+ */
+
+html.oc-pc-on[data-oc-ds] .oc-native-userbox {
+  display: none !important;
+}
+
+html[data-oc-ds]:not(.oc-pc-on) .oc-pc-restore {
+  display: inline-flex;
+}
+
+.oc .oc-pc-btn,
+.oc .oc-pc-btn:link,
+.oc .oc-pc-btn:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 13px/1 var(--oc-font);
+  cursor: pointer;
+  transition:
+    background 0.15s var(--ease),
+    border-color 0.15s var(--ease);
+}
+
+.oc .oc-pc-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--ink-4);
+}
+
+.oc .oc-pc-btn.is-on {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--site-warn) 45%, var(--line));
+  background: color-mix(in srgb, var(--site-warn) 10%, var(--surface));
+}
+
+.oc .oc-pc-btn.is-on .oc-ico {
+  fill: var(--site-warn);
+  stroke: var(--site-warn);
+}
+
+html[data-oc-mode='dark'] .oc .oc-pc-btn.is-on {
+  color: var(--site-warn);
+}
+
+.oc-pc-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background 0.15s var(--ease),
+    border-color 0.15s var(--ease);
+}
+
+.oc-pc-icon-btn:hover,
+.oc-pc-icon-btn[aria-expanded='true'] {
+  background: var(--surface-2);
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+
+.oc-pc-more {
+  position: relative;
+}
+
+.oc-pc-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--site-shadow-color) 6%, transparent),
+    0 12px 32px -8px color-mix(in srgb, var(--site-shadow-color) 22%, transparent);
+  animation: oc-in 0.14s var(--ease);
+}
+
+.oc-pc-menu[hidden] {
+  display: none;
+}
+
+.oc .oc-pc-menu-item,
+.oc .oc-pc-menu-item:link,
+.oc .oc-pc-menu-item:visited {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
+  font: 500 13px/1 var(--oc-font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.oc .oc-pc-menu-item:hover {
+  background: var(--surface-2);
+}
+
+.oc-pc-menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--line);
+}
+
+.oc-pc-email {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-family: var(--oc-mono);
+}
+
+.oc-pc-email[data-copied]::after {
+  content: ' ✓';
+  color: var(--ok);
+}
+
+.oc-pc-email[data-copied='Failed']::after {
+  content: ' Copy failed';
+  color: var(--bad);
+}
+
+.oc-pc-restore {
+  float: right;
+  position: relative;
+  z-index: 1;
+  margin: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 500 12px/1.4 var(--oc-font);
+  cursor: pointer;
+}
+
+/* The poster, the heatmap and the title rows of the graph and heatmap are drawn by the skin kit (kit/profile.css). */
+.oc-pc-restore,
+#oc-profile-hero,
+#oc-heat,
+.oc-heat-head,
+.oc-heat-scale,
+.oc-activity-button,
+.oc-plot-head {
+  display: none;
+}
+
+html:not(.oc-pc-on) #oc-profile-hero {
+  display: none !important;
+}

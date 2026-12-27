@@ -1,0 +1,67 @@
+/*
+ * Rail: a proof design system, not a design to ship (the mock's ds-proof-rail.css). It proves that a second system
+ * changes the look and the layout with token values only: navigation in a left rail, square corners, Inter,
+ * denser rows, a flat bar with no glass, a hard edged current item with a bar at its left. Development builds only.
+ */
+
+:--oc-root {
+  /* Shape and type */
+  --oc-font-sans: 'Overclock Inter', system-ui, sans-serif;
+  --oc-radius-xs: 2px;
+  --oc-radius-sm: 2px;
+  --oc-radius-md: 3px;
+  --oc-radius-lg: 4px;
+  --oc-radius-xl: 4px;
+  --oc-table-row-height: 36px;
+  --oc-shadow-xs: 0 0 transparent;
+
+  /* Layout: the bar becomes a left rail */
+  --oc-app-display: grid;
+  --oc-app-columns: 208px minmax(0, 1fr);
+  --oc-app-areas: 'bar shell' 'bar footer';
+  --oc-page-max: 1180px;
+  --oc-bar-height: 100vh;
+  --oc-bar-offset: 0px;
+  --oc-bar-reserve: 0px;
+  --oc-bar-stuck-height: 56px;
+  --oc-bar-short-position: sticky;
+  --oc-bar-short-stuck-height: 56px;
+  --oc-bar-radius: 0px;
+  --oc-bar-padding: 14px 8px 10px;
+  --oc-bar-gap: 14px;
+  --oc-bar-background: var(--site-surface-2);
+  --oc-bar-blur: none;
+  --oc-bar-shadow: 0 0 transparent;
+  --oc-bar-wrap-height: 100vh;
+  --oc-bar-wrap-padding: 0;
+  --oc-bar-direction: column;
+  --oc-bar-align: stretch;
+  --oc-bar-max-width: none;
+  --oc-jump-width: auto;
+  --oc-tools-direction: column;
+  --oc-tools-align: stretch;
+  --oc-tools-margin: auto 0 0;
+
+  /* Navigation: a column with a hard edged current item */
+  --oc-nav-direction: column;
+  --oc-nav-gap: 1px;
+  --oc-nav-align: stretch;
+  --oc-nav-self: auto;
+  --oc-nav-item-height: 30px;
+  --oc-nav-item-justify: start;
+  --oc-nav-item-hover-background: var(--site-hover);
+  --oc-nav-marker-inset: 0;
+  --oc-nav-marker-radius: var(--oc-radius-md);
+  --oc-nav-marker-fill: var(--site-selected);
+  --oc-nav-marker-blur: 0px;
+  --oc-nav-marker-mask: none;
+  --oc-nav-edge-width: 3px;
+  --oc-nav-edge-height: 16px;
+  --oc-nav-edge-left: 0;
+  --oc-nav-edge-bottom: calc(50% - var(--oc-nav-edge-height) / 2);
+  --oc-nav-edge-shift: 0 0;
+  --oc-nav-edge-color: var(--oc-bar-accent);
+  --oc-nav-edge-glow: none;
+  --oc-nav-edge-mask: none;
+  --oc-nav-glow-opacity: 0;
+}

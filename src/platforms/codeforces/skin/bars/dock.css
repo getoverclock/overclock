@@ -1,0 +1,24 @@
+/*
+ * Dock: one floating body as wide as the page column. The current tab stands in a light that the user picks
+ * (kit/topbar-lights.css). The default style, so the compiler puts this file into the kit.
+ */
+
+:--oc-root {
+  --oc-bar-style: dock;
+  --oc-bar-home: logo;
+  --oc-bar-home-with-icons: logo;
+  --oc-bar-offset: 8px;
+  --oc-bar-max-width: calc(var(--oc-page-max) - 2 * var(--oc-page-pad));
+  --oc-bar-padding: 0 14px;
+  --oc-bar-radius: var(--oc-radius-xl);
+  --oc-bar-background: var(--site-bar);
+  --oc-bar-blur: blur(20px) saturate(1.6);
+  --oc-bar-border-width: var(--oc-border);
+  --oc-bar-shadow: var(--oc-shadow-bar), var(--oc-top-light);
+  --oc-bar-wrap-padding: var(--oc-bar-offset) var(--oc-page-pad) 0;
+  --oc-home-padding: 0 8px;
+  --oc-home-margin: 0 0 0 -8px;
+
+  /* The last tool has 6 px of its own room inside, so its chevron ends as far from the edge as the home mark starts. */
+  --oc-tools-margin: 0 -6px 0 auto;
+}

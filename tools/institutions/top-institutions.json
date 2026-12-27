@@ -1,0 +1,322 @@
+[
+  {
+    "id": "01kh5gc44",
+    "users": 3488,
+    "name": "Indian Institute of Technology BHU",
+    "shortName": "IIT BHU",
+    "country": "IN",
+    "city": "Varanasi"
+  },
+  {
+    "id": "00582g326",
+    "users": 3112,
+    "name": "Indian Institute of Technology Roorkee",
+    "shortName": "IIT Roorkee",
+    "country": "IN",
+    "city": "Roorkee"
+  },
+  {
+    "id": "03w5sq511",
+    "users": 2498,
+    "name": "Indian Institute of Technology Kharagpur",
+    "shortName": "IIT Kharagpur",
+    "country": "IN",
+    "city": "Kharagpur"
+  },
+  {
+    "id": "0022nd079",
+    "users": 2034,
+    "name": "Indian Institute of Technology Guwahati",
+    "shortName": "IIT Guwahati",
+    "country": "IN",
+    "city": "Guwahati"
+  },
+  {
+    "id": "05f11g639",
+    "users": 1965,
+    "name": "International Institute of Information Technology, Hyderabad",
+    "shortName": "IIIT Hyderabad",
+    "country": "IN",
+    "city": "Hyderabad"
+  },
+  {
+    "id": "049tgcd06",
+    "users": 1938,
+    "name": "Indian Institute of Technology Delhi",
+    "shortName": "IIT Delhi",
+    "country": "IN",
+    "city": "New Delhi"
+  },
+  {
+    "id": "05pjsgx75",
+    "users": 1887,
+    "name": "Indian Institute of Technology Kanpur",
+    "shortName": "IIT Kanpur",
+    "country": "IN",
+    "city": "Kanpur"
+  },
+  {
+    "id": "01ztcvt22",
+    "users": 1858,
+    "name": "Delhi Technological University",
+    "shortName": null,
+    "country": "IN",
+    "city": "New Delhi"
+  },
+  {
+    "id": "013v3cc28",
+    "users": 1838,
+    "name": "Indian Institute of Technology Dhanbad",
+    "shortName": "IIT Dhanbad",
+    "country": "IN",
+    "city": "Dhanbad"
+  },
+  {
+    "id": "03q21mh05",
+    "users": 1663,
+    "name": "Cairo University",
+    "shortName": null,
+    "country": "EG",
+    "city": "Giza"
+  },
+  {
+    "id": "04dp7tp96",
+    "users": 1501,
+    "name": "Motilal Nehru National Institute of Technology",
+    "shortName": "NIT Allahabad",
+    "country": "IN",
+    "city": "Prayagraj"
+  },
+  {
+    "id": "02d5b7g69",
+    "users": 1380,
+    "name": "Dhirubhai Ambani University",
+    "shortName": "DA-IICT",
+    "country": "IN",
+    "city": "Gandhinagar"
+  },
+  {
+    "id": "03rgjt374",
+    "users": 1313,
+    "name": "Indian Institute of Information Technology Allahabad",
+    "shortName": "IIIT Allahabad",
+    "country": "IN",
+    "city": "Prayagraj"
+  },
+  {
+    "id": "00cb9w016",
+    "users": 1292,
+    "name": "Ain Shams University",
+    "shortName": null,
+    "country": "EG",
+    "city": "Cairo"
+  },
+  {
+    "id": "01fczmh85",
+    "users": 1225,
+    "name": "Netaji Subhas University of Technology",
+    "shortName": null,
+    "country": "IN",
+    "city": "New Delhi"
+  },
+  {
+    "id": "01ft5vz71",
+    "users": 1216,
+    "name": "Indian Institute of Technology Patna",
+    "shortName": "IIT Patna",
+    "country": "IN",
+    "city": "Patna"
+  },
+  {
+    "id": "028vtqb15",
+    "users": 1184,
+    "name": "Birla Institute of Technology, Mesra",
+    "shortName": null,
+    "country": "IN",
+    "city": "Ranchi"
+  },
+  {
+    "id": "03v0r5n49",
+    "users": 1117,
+    "name": "Indian Institute of Technology Madras",
+    "shortName": "IIT Madras",
+    "country": "IN",
+    "city": "Chennai"
+  },
+  {
+    "id": "05qkq7x38",
+    "users": 1106,
+    "name": "Nirma University",
+    "shortName": null,
+    "country": "IN",
+    "city": "Ahmedabad"
+  },
+  {
+    "id": "001p3jz28",
+    "users": 1032,
+    "name": "Birla Institute of Technology and Science, Pilani",
+    "shortName": "BITS Pilani",
+    "country": "IN",
+    "city": "Pilāni"
+  },
+  {
+    "id": "03jp7rg16",
+    "users": 1032,
+    "name": "LNM Institute of Information Technology",
+    "shortName": "LNMIIT",
+    "country": "IN",
+    "city": "Jaipur"
+  },
+  {
+    "id": "014ctt859",
+    "users": 970,
+    "name": "Birla Institute of Technology and Science - Hyderabad Campus",
+    "shortName": "BITS Hyderabad",
+    "country": "IN",
+    "city": "Hyderabad"
+  },
+  {
+    "id": "03vfp4g33",
+    "users": 954,
+    "name": "Indraprastha Institute of Information Technology Delhi",
+    "shortName": "IIIT Delhi",
+    "country": "IN",
+    "city": "Delhi"
+  },
+  {
+    "id": "02qyf5152",
+    "users": 925,
+    "name": "Indian Institute of Technology Bombay",
+    "shortName": "IIT Bombay",
+    "country": "IN",
+    "city": "Mumbai"
+  },
+  {
+    "id": "046sh6j17",
+    "users": 894,
+    "name": "Birla Institute of Technology and Science, Pilani - Goa Campus",
+    "shortName": "BITS Goa",
+    "country": "IN",
+    "city": "Sancoale"
+  },
+  {
+    "id": "048m7sg95",
+    "users": 872,
+    "name": "Indian Institute of Information Technology Lucknow",
+    "shortName": "IIIT Lucknow",
+    "country": "IN",
+    "city": "Lucknow"
+  },
+  {
+    "id": "01hhf7w52",
+    "users": 868,
+    "name": "Indian Institute of Technology Indore",
+    "shortName": "IIT Indore",
+    "country": "IN",
+    "city": "Indore"
+  },
+  {
+    "id": "05a1qpv97",
+    "users": 858,
+    "name": "Bangladesh University of Engineering and Technology",
+    "shortName": "BUET",
+    "country": "BD",
+    "city": "Dhaka"
+  },
+  {
+    "id": "049ysg747",
+    "users": 849,
+    "name": "Rajshahi University of Engineering and Technology",
+    "shortName": null,
+    "country": "BD",
+    "city": "Rajshahi"
+  },
+  {
+    "id": "05hm0vv72",
+    "users": 848,
+    "name": "Shahjalal University of Science and Technology",
+    "shortName": null,
+    "country": "BD",
+    "city": "Sylhet"
+  },
+  {
+    "id": "01sebzx27",
+    "users": 839,
+    "name": "National Institute of Technology Jamshedpur",
+    "shortName": "NIT Jamshedpur",
+    "country": "IN",
+    "city": "Jamshedpur"
+  },
+  {
+    "id": "02d03ve54",
+    "users": 799,
+    "name": "VIT Bhopal University",
+    "shortName": "VIT Bhopal",
+    "country": "IN",
+    "city": "Kothri Kalān"
+  },
+  {
+    "id": "02qkhhn56",
+    "users": 785,
+    "name": "Indian Institute of Technology Ropar",
+    "shortName": "IIT Ropar",
+    "country": "IN",
+    "city": "Ropar"
+  },
+  {
+    "id": "026vtd268",
+    "users": 769,
+    "name": "Maulana Azad National Institute of Technology",
+    "shortName": "NIT Bhopal",
+    "country": "IN",
+    "city": "Bhopal"
+  },
+  {
+    "id": "01j4v3x97",
+    "users": 762,
+    "name": "Indian Institute of Technology Hyderabad",
+    "shortName": "IIT Hyderabad",
+    "country": "IN",
+    "city": "Sangāreddi"
+  },
+  {
+    "id": "Q7260106",
+    "users": 757,
+    "name": "Pune Institute of Computer Technology",
+    "shortName": null,
+    "country": "IN",
+    "city": "Pune"
+  },
+  {
+    "id": "05sttyy11",
+    "users": 753,
+    "name": "Jaypee Institute of Information Technology",
+    "shortName": null,
+    "country": "IN",
+    "city": "Noida"
+  },
+  {
+    "id": "05r9r2f34",
+    "users": 752,
+    "name": "Indian Institute of Technology Mandi",
+    "shortName": "IIT Mandi",
+    "country": "IN",
+    "city": "Mandi"
+  },
+  {
+    "id": "03m098d13",
+    "users": 735,
+    "name": "Damascus University",
+    "shortName": null,
+    "country": "SY",
+    "city": "Damascus"
+  },
+  {
+    "id": "05gqbhv12",
+    "users": 731,
+    "name": "Army Institute of Technology, Pune",
+    "shortName": null,
+    "country": "IN",
+    "city": "Pune"
+  }
+]

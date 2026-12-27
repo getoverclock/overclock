@@ -1,0 +1,192 @@
+/*
+ * Footer (the mock's oc-footer): one quiet line of small text, items split by middle dots, the sponsor at the right end.
+ * Codeforces writes its separators and notes as loose text ("|", "Desktop version, switch to"), which a stylesheet
+ * cannot remove, so those lines get font-size 0 and only their links get a size back. The time line is all loose text
+ * once a site script formats the time, so it keeps its words.
+ */
+
+/* One line down to a phone's width: the copyright gives way with an ellipsis, so "Supported by Telegram" never splits. */
+:--oc-footer {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: start;
+  height: auto; /* Codeforces fixes it, with 32 px more than one line needs */
+  margin: 0;
+  padding: var(--oc-space-2) 0 var(--oc-space-4);
+  border: 0;
+  background: none;
+  font: var(--oc-footer-font);
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--site-text-3);
+}
+
+:--oc-footer-line {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  font: var(--oc-footer-font);
+  white-space: nowrap;
+  text-align: left;
+  color: var(--site-text-3);
+}
+
+:--oc-footer-copyright {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:--oc-footer-tagline {
+  display: none;
+}
+
+:--oc-footer-mobile,
+:--oc-footer-legal {
+  font-size: 0;
+}
+
+/* Its links become items of the line, so the dots and the order apply to each of them. */
+:--oc-footer-legal {
+  display: contents;
+  line-height: 0; /* The loose "|" would hang 4 px under the line and make it higher */
+}
+
+:--oc-footer-mobile {
+  order: 1;
+}
+
+:--oc-footer-time {
+  font: var(--oc-footer-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+}
+
+:--oc-footer-zone {
+  margin: 0 0 0 0.25em;
+  font: inherit;
+  vertical-align: baseline;
+  color: var(--site-text-3);
+}
+
+:--oc-footer-time-line::before,
+:--oc-footer-mobile::before,
+:--oc-footer-legal-link::before {
+  content: '\00b7';
+  display: inline-block;
+  padding: 0 var(--oc-space-2);
+  vertical-align: top;
+  font: var(--oc-footer-font);
+  color: var(--site-text-3);
+}
+
+:--oc-footer-sponsor-label {
+  order: 2;
+  margin: 0 var(--oc-space-1) 0 auto;
+}
+
+:--oc-footer-sponsor {
+  order: 3;
+  margin: 0;
+}
+
+/* An inline block is as high as the line, 24 px, so a small text is still easy to press. */
+:--oc-footer-link {
+  display: inline-block;
+  vertical-align: top;
+  border-radius: var(--oc-radius-xs);
+  font: var(--oc-footer-font);
+  background: none;
+  color: var(--site-text-2);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition:
+    color var(--oc-dur-2) var(--oc-ease-out),
+    text-decoration-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-footer-link:hover,
+:--oc-footer-link:active {
+  color: var(--site-text);
+  text-decoration-color: currentcolor;
+}
+
+:--oc-footer-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* "mobile version" reads "Mobile version" */
+:--oc-footer-mobile-link::first-letter {
+  text-transform: uppercase;
+}
+
+:--oc-footer-sponsor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+:--oc-footer-sponsor-link::before {
+  content: 'Telegram';
+}
+
+/* The logo carries an inline width, which a stylesheet cannot replace; a cap can. */
+:--oc-footer-image {
+  display: block;
+  max-width: var(--oc-icon-size);
+  border-radius: var(--oc-radius-full);
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+/*
+ * A site script writes the zone behind the time after the first paint. The time stands last on its side and has the
+ * width of the longer text from the start, so it pushes nothing.
+ */
+@media (width >= 880px) {
+  :--oc-footer-time-line {
+    order: 2;
+    min-width: 26em;
+  }
+}
+
+/*
+ * Under 880 px one line is wider than the screen and the whole page scrolls sideways: each item takes its own line, the
+ * two legal links share one, and so do the sponsor's label and link. A line that starts with an item needs no dot.
+ */
+@media (width < 880px) {
+  :--oc-footer {
+    flex-wrap: wrap;
+  }
+
+  :--oc-footer-line {
+    flex: 1 0 100%;
+    white-space: normal;
+  }
+
+  :--oc-footer-sponsor-label,
+  :--oc-footer-sponsor {
+    flex: none;
+  }
+
+  :--oc-footer-sponsor-label {
+    margin-left: 0;
+  }
+
+  :--oc-footer-time-line::before,
+  :--oc-footer-mobile::before,
+  :--oc-footer-legal-link-first::before {
+    content: none;
+  }
+}
+
+/*
+ * Its items get their places by what follows them, so a frame painted halfway would move them all. Last in the file,
+ * because the legal links set a display of their own with the same weight.
+ */
+:--oc-footer-line-unfinished {
+  display: none;
+}

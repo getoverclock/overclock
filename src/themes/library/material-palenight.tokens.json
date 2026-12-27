@@ -1,0 +1,40 @@
+{
+  "$schema": "./theme.schema.json",
+  "$description": "Material Palenight by Olaolu Olawuyi, MIT: https://github.com/whizkydee/vscode-palenight-theme",
+  "$extensions": {
+    "io.github.dipankar-kumar-singh.overclock": {
+      "id": "material-palenight",
+      "name": "Material Palenight",
+      "kind": "dark",
+      "author": "Olaolu Olawuyi",
+      "source": "https://github.com/whizkydee/vscode-palenight-theme",
+      "license": "MIT"
+    }
+  },
+  "base": {
+    "$type": "color",
+    "bg": { "$value": { "colorSpace": "srgb", "components": [0.1608, 0.1765, 0.2431], "hex": "#292d3e" } },
+    "surface": { "$value": { "colorSpace": "srgb", "components": [0.1922, 0.2118, 0.2902], "hex": "#31364a" } },
+    "text": { "$value": { "colorSpace": "srgb", "components": [0.9333, 1, 1], "hex": "#eeffff" } },
+    "text2": { "$value": { "colorSpace": "srgb", "components": [0.7608, 0.8118, 0.8627], "hex": "#c2cfdc" } },
+    "text3": { "$value": { "colorSpace": "srgb", "components": [0.5843, 0.6235, 0.7255], "hex": "#959fb9" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.3059, 0.3333, 0.4745], "hex": "#4e5579" } },
+    "accent": { "$value": { "colorSpace": "srgb", "components": [0.7804, 0.5725, 0.9176], "hex": "#c792ea" } },
+    "onAccent": { "$value": { "colorSpace": "srgb", "components": [0.1608, 0.1765, 0.2431], "hex": "#292d3e" } },
+    "link": { "$value": { "colorSpace": "srgb", "components": [0.5098, 0.6667, 1], "hex": "#82aaff" } },
+    "ok": { "$value": { "colorSpace": "srgb", "components": [0.7647, 0.9098, 0.5529], "hex": "#c3e88d" } },
+    "bad": { "$value": { "colorSpace": "srgb", "components": [1, 0.3333, 0.4471], "hex": "#ff5572" } },
+    "warn": { "$value": { "colorSpace": "srgb", "components": [1, 0.7961, 0.4196], "hex": "#ffcb6b" } },
+    "comment": { "$value": { "colorSpace": "srgb", "components": [0.4118, 0.4392, 0.5961], "hex": "#697098" } },
+    "keyword": { "$value": { "colorSpace": "srgb", "components": [0.7804, 0.5725, 0.9176], "hex": "#c792ea" } },
+    "string": { "$value": { "colorSpace": "srgb", "components": [0.7647, 0.9098, 0.5529], "hex": "#c3e88d" } },
+    "number": { "$value": { "colorSpace": "srgb", "components": [0.9686, 0.549, 0.4235], "hex": "#f78c6c" } },
+    "function": { "$value": { "colorSpace": "srgb", "components": [0.5098, 0.6667, 1], "hex": "#82aaff" } },
+    "type": { "$value": { "colorSpace": "srgb", "components": [1, 0.7961, 0.4196], "hex": "#ffcb6b" } }
+  },
+  "override": {
+    "$type": "color",
+    "surface2": { "$value": { "colorSpace": "srgb", "components": [0.1569, 0.1725, 0.2392], "hex": "#282c3d" } },
+    "lineStrong": { "$value": { "colorSpace": "srgb", "components": [0.4588, 0.502, 0.7216], "hex": "#7580b8" } }
+  }
+}

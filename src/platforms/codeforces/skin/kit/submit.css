@@ -1,0 +1,268 @@
+/*
+ * Submit and custom test pages (the mock's submit.html): Problem and Language as labeled fields side by side, one
+ * editor card under them, the file chooser on its own line. Custom test: the language field, the card, then Input
+ * and Output side by side. The card itself is an Overclock element with its own stylesheet.
+ */
+
+:--oc-submit-table {
+  display: contents;
+}
+
+:--oc-submit-table-body {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  column-gap: var(--oc-space-3);
+  align-items: start;
+}
+
+@media (width < 720px) {
+  :--oc-submit-file-table-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oc-space-3);
+  }
+}
+
+:--oc-submit-row,
+:--oc-submit-row-cell {
+  height: auto;
+}
+
+:--oc-submit-problem-row,
+:--oc-submit-language-row {
+  display: flex;
+  flex-direction: column;
+  grid-row: 1;
+}
+
+:--oc-submit-problem-row {
+  grid-column: 1;
+}
+
+:--oc-submit-problem-row > td,
+:--oc-submit-language-row > td {
+  padding: 0;
+}
+
+/* The label's text starts level with the first title of the aside, and its field follows at the field gap */
+:--oc-submit-problem-row > td:first-child,
+:--oc-submit-language-row > td:first-child {
+  padding: var(--oc-space-2) 0 var(--oc-field-gap);
+}
+
+/* The problemset page's code field has a hint; it goes under the field so the two fields stay level. */
+:--oc-submit-problem-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--oc-field-gap);
+}
+
+/* As wide as the code field of the problemset page; the table's name in front outweighs the width of selects in forms */
+:--oc-submit-table-body :--oc-submit-problem-choice {
+  min-width: var(--oc-submit-problem-field-width);
+  max-width: var(--oc-submit-problem-field-width);
+}
+
+:--oc-submit-language-row {
+  grid-column: 2;
+}
+
+/* The line under the fields holds the problem errors and limits; empty, it is the gap above the card. */
+:--oc-submit-message-row {
+  display: grid;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  min-height: var(--oc-space-4);
+}
+
+/* The limits of the problem float, so the box keeps their height; the padding holds the card off the text */
+:--oc-submit-message {
+  display: flow-root;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--oc-space-1) 0 var(--oc-space-3);
+}
+
+:--oc-submit-message-blank-note {
+  font-size: 0;
+  line-height: 0;
+}
+
+:--oc-submit-message-spacer,
+:--oc-submit-source-label,
+:--oc-submit-file-label,
+:--oc-submit-submit-row,
+:--oc-submit-customtest-source-label,
+:--oc-submit-customtest-run {
+  display: none;
+}
+
+:--oc-submit-source-row {
+  display: grid;
+  grid-row: 3;
+  grid-column: 1 / -1;
+}
+
+:--oc-submit-file-row {
+  display: flex;
+  grid-row: 4;
+  grid-column: 1 / -1;
+  align-items: center;
+  margin-top: var(--oc-space-3);
+}
+
+/* The editor and the plain field draw no frame of their own: the card is the frame. */
+:--oc-submit-editor,
+:--oc-submit-source-field {
+  --oc-input-border-width: 0;
+  --oc-input-ring-width: 0;
+  --oc-input-radius: 0;
+  --oc-input-background: var(--oc-card-background);
+}
+
+:--oc-submit-source-field {
+  display: block;
+}
+
+:--oc-submit-tab-size {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin: 0 0 0 var(--oc-space-3);
+}
+
+/* The row spans the whole form grid, so the card and the Input and Output card fill the column. */
+:--oc-submit-customtest-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 0;
+}
+
+:--oc-submit-customtest-cell {
+  display: contents;
+}
+
+:--oc-submit-customtest-language {
+  display: flex;
+  grid-row: 1;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--oc-field-gap);
+  margin: 0 0 var(--oc-space-4);
+  color: var(--site-text-2);
+  font: var(--oc-label-font);
+}
+
+:--oc-submit-customtest-source {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+:--oc-submit-customtest-error {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  line-height: var(--oc-size-md);
+}
+
+/* Without the blank note an error row has no height until Codeforces shows an error in it */
+:--oc-submit-customtest-blank-note {
+  display: none;
+}
+
+/* Input and Output: one card split in two halves, each with a head, a frameless field and its hints. */
+:--oc-submit-customtest-io {
+  display: flex;
+  grid-row: 4;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  margin: var(--oc-space-6) 0 0;
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  background: var(--oc-card-background);
+  overflow: hidden;
+}
+
+:--oc-submit-customtest-input {
+  grid-column: 1;
+  border-radius: var(--oc-card-radius) 0 0 var(--oc-card-radius);
+}
+
+:--oc-submit-customtest-output {
+  grid-column: 2;
+  border-left-width: 0;
+  border-radius: 0 var(--oc-card-radius) var(--oc-card-radius) 0;
+}
+
+:--oc-submit-customtest-io-label {
+  display: flex;
+  align-items: center;
+  min-height: var(--oc-card-head-height);
+  padding: 0 var(--oc-card-padding);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+  color: var(--site-text);
+  font: var(--oc-card-title-font);
+}
+
+/* The row's name in front outweighs the padding of a text area, so the text starts under the title of its pane */
+:--oc-submit-customtest-row :--oc-submit-customtest-io-field {
+  --oc-input-border-width: 0;
+  --oc-input-ring-width: 0;
+  --oc-input-radius: 0;
+  --oc-input-background: var(--oc-card-background);
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 200px;
+  padding: var(--oc-space-3) var(--oc-card-padding);
+  overflow: auto;
+  font: var(--oc-text-mono-small);
+}
+
+:--oc-submit-customtest-io-foot {
+  margin: 0 var(--oc-card-padding) var(--oc-field-gap);
+}
+
+/* Both notes sit on the last line of the card, so they share one line whatever is above them */
+:--oc-submit-customtest-io-note {
+  margin: auto var(--oc-card-padding) var(--oc-space-3);
+}
+
+:--oc-submit-customtest-file-error {
+  margin-bottom: 0;
+  line-height: var(--oc-size-md);
+}
+
+/* Codeforces' own words in the rows that the card hides: the note about the picked language and the error of the source */
+.oc-submit-language-note {
+  padding: var(--oc-space-2) var(--oc-card-padding);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+/* On a problem page Codeforces lifts it by `bottom: 7px` inline, and `top` wins over that */
+.oc-submit-language-note > span {
+  top: 0;
+  color: var(--site-text-2);
+}
+
+/* Words of the site from the hidden rows, such as the time of the next submission; its scripts show and hide them */
+.oc-submit-site-words {
+  padding: 0 var(--oc-card-padding);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-submit-site-word {
+  display: block;
+  padding: var(--oc-space-2) 0;
+}
+
+.oc-submit-error {
+  margin: var(--oc-space-3) 0 0;
+  color: var(--site-bad);
+  font: var(--oc-text-ui);
+}

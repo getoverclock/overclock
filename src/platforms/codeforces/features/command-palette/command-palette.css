@@ -1,0 +1,858 @@
+/* The "Jump to" button in Codeforces' menu bar */
+.oc-k-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  height: var(--oc-size-sm);
+  margin-right: var(--oc-space-2);
+  padding: 0 6px 0 10px;
+  border: 0;
+  border-radius: var(--oc-button-radius);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  vertical-align: middle;
+  cursor: pointer;
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-k-btn:hover {
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+}
+
+.oc-k-btn:active {
+  background: var(--site-pressed);
+}
+
+/* Takes the clicks and the wheel that would reach the page behind the palette */
+.oc-palette-shield {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* ---------- The palette: a modal dialog in the upper part of the window ---------- */
+.oc-palette {
+  width: min(var(--oc-palette-width), calc(100vw - 2 * var(--oc-space-4)));
+  max-height: none;
+  margin: var(--oc-palette-top) auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-dialog-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-dialog-shadow);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  overflow: clip;
+  transform-origin: 50% 0;
+}
+
+.oc-palette__input {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  height: var(--oc-palette-input-height);
+  padding: 0 var(--oc-space-4);
+  color: var(--site-text-3);
+}
+
+.oc-palette__input input,
+.oc-palette__input input:focus,
+.oc-palette__input input:focus-visible {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  font-weight: var(--oc-weight-regular);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+.oc-palette__input input::placeholder {
+  color: var(--site-text-3);
+  opacity: 1;
+}
+
+/* The way to every setting of Overclock: the one coloured control beside the field */
+.oc-palette__gear {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  height: 32px;
+  padding: 0 var(--oc-space-3);
+  border: 0;
+  border-radius: var(--oc-button-radius);
+  background: color-mix(in oklab, var(--site-accent) 14%, transparent);
+  color: var(--site-accent-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.oc-palette__gear:hover {
+  background: color-mix(in oklab, var(--site-accent) 24%, transparent);
+}
+
+/* ---------- The kinds: one colour for each, the same here, in the headings and in the rows ---------- */
+.oc-palette [data-kind='people'] {
+  --oc-kind: var(--oc-kind-people);
+}
+
+.oc-palette [data-kind='problems'] {
+  --oc-kind: var(--oc-kind-problems);
+}
+
+.oc-palette [data-kind='contests'] {
+  --oc-kind: var(--oc-kind-contests);
+}
+
+.oc-palette [data-kind='organizations'] {
+  --oc-kind: var(--oc-kind-organizations);
+}
+
+.oc-palette [data-kind='places'] {
+  --oc-kind: var(--oc-kind-places);
+}
+
+.oc-palette [data-kind='settings'] {
+  --oc-kind: var(--oc-kind-settings);
+}
+
+.oc-palette [data-kind='pages'] {
+  --oc-kind: var(--oc-kind-pages);
+}
+
+.oc-palette [data-kind='notes'] {
+  --oc-kind: var(--oc-kind-notes);
+}
+
+.oc-palette__kinds {
+  display: grid;
+
+  /* "Organizations" is wider than a ninth of the row */
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(max-content, 1fr) repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 0 var(--oc-space-2) var(--oc-space-2);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line);
+}
+
+.oc-palette__kind {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: var(--oc-menu-item-radius);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  cursor: pointer;
+}
+
+.oc-palette__kind:hover {
+  background: var(--site-hover);
+}
+
+.oc-palette__kind.is-current {
+  background: color-mix(in oklab, var(--oc-kind, var(--site-accent)) 16%, transparent);
+  color: var(--site-text);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-palette__kind-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 18px;
+  color: var(--oc-kind, var(--site-accent-text));
+}
+
+.oc-palette__kind-count {
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-palette__kind-count:empty {
+  display: none;
+}
+
+.oc-palette__kind.is-nothing .oc-palette__kind-top,
+.oc-palette__kind.is-nothing .oc-palette__kind-count,
+.oc-palette__kind.is-nothing .oc-palette__kind-label {
+  color: var(--site-text-3);
+  font-weight: var(--oc-weight-regular);
+}
+
+.oc-palette__list {
+  min-height: 200px;
+  max-height: min(
+    460px,
+    calc(94vh - var(--oc-palette-top) - var(--oc-palette-input-height) - var(--oc-palette-kinds-height) - 36px)
+  );
+  padding: var(--oc-space-1) var(--oc-space-2) var(--oc-space-2);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-line-strong) transparent;
+}
+
+.oc-palette__try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: var(--oc-space-2) var(--oc-space-3) var(--oc-space-1);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-palette__try button {
+  height: 24px;
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text);
+  font: var(--oc-text-small);
+  cursor: pointer;
+}
+
+.oc-palette__try button:hover {
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+}
+
+.oc-palette__group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: var(--oc-space-2) var(--oc-space-3) var(--oc-space-1);
+  color: var(--site-text-2);
+  font: var(--oc-text-caption);
+  letter-spacing: var(--oc-tracking-caption);
+}
+
+.oc-palette__group > .oc-icon,
+.oc-palette__group > svg {
+  flex: none;
+  color: var(--oc-kind, currentcolor);
+}
+
+.oc-palette__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 0 auto;
+  padding: 2px 0 2px var(--oc-space-2);
+  border: 0;
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  cursor: pointer;
+}
+
+.oc-palette__all:hover {
+  color: var(--site-accent-text);
+}
+
+/* The selected row is the only fill: the pointer moves the selection, so hover itself paints nothing */
+.oc-palette__item {
+  --oc-palette-ink: var(--site-text);
+
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  min-width: 0;
+  height: var(--oc-palette-item-height);
+  padding: 0 var(--oc-space-3);
+  border-radius: var(--oc-menu-item-radius);
+  color: var(--oc-palette-ink) !important;
+  text-decoration: none;
+  scroll-margin: var(--oc-space-1);
+  cursor: default;
+}
+
+.oc-palette__item.is-active {
+  background: var(--site-selected);
+}
+
+/* An information row cannot be opened to read the rest, so its sentence wraps instead of being cut */
+.oc-palette__item.is-info {
+  --oc-palette-ink: var(--site-text-2);
+
+  flex-wrap: nowrap;
+  height: auto;
+  min-height: var(--oc-palette-item-height);
+  padding-block: 6px;
+}
+
+.oc-palette__item.is-info .oc-palette__title {
+  text-wrap: pretty;
+  white-space: normal;
+}
+
+/* What a row is, before its words: a picture, a flag, the letter of a problem, or the icon of a page or a setting */
+.oc-palette__item .oc-palette__tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--oc-radius-sm);
+  background: color-mix(in oklab, var(--oc-kind, var(--site-text-3)) 15%, transparent);
+  box-shadow: none;
+  color: var(--oc-kind, var(--site-text-2));
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-strong);
+  overflow: clip;
+}
+
+.oc-palette__item .oc-palette__tile.is-letter.is-solved {
+  background: color-mix(in oklab, var(--site-ok) 18%, transparent);
+  color: var(--oc-kind-places);
+}
+
+.oc-palette__item .oc-palette__tile.is-letter.is-tried {
+  background: color-mix(in oklab, var(--site-warn) 20%, transparent);
+  color: var(--oc-kind-notes);
+}
+
+.oc-palette__item .oc-palette__tile.is-logo {
+  background: var(--site-knob);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+.oc-palette__item .oc-palette__tile.is-logo::before {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--oc-menu-background);
+  background: color-mix(in oklab, var(--oc-kind, var(--site-text-3)) 15%, var(--oc-menu-background));
+}
+
+.oc-palette__item .oc-palette__tile.is-logo:has(> img) {
+  background: var(--site-knob);
+}
+
+.oc-palette__item .oc-palette__tile.is-logo:has(> img)::before {
+  content: none;
+}
+
+.oc-palette__item .oc-palette__tile.is-logo > img {
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  object-fit: contain;
+}
+
+/* A group of companies: the logos of two to four members */
+.oc-palette__item .oc-palette__tile.is-logos {
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 4px;
+  background: var(--site-knob);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+.oc-palette__tile.is-logos > span {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.oc-palette__tile.is-logos > span:nth-child(3):last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 1px);
+}
+
+.oc-palette__tile.is-logos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.oc-palette__item .oc-palette__tile.is-flag {
+  background: none;
+}
+
+.oc-palette__tile.is-flag > img {
+  width: 24px;
+  height: 18px;
+  border-radius: var(--oc-radius-xs);
+  box-shadow: 0 0 0 var(--oc-border) var(--site-line);
+  object-fit: cover;
+}
+
+.oc-palette__spinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--site-line-strong);
+  border-top-color: var(--site-accent);
+  border-radius: var(--oc-radius-full);
+  animation: oc-palette-spin 0.8s linear infinite;
+}
+
+.oc-palette__text {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  gap: var(--oc-space-2);
+  min-width: 0;
+}
+
+/* What was typed, in the title that has it */
+.oc-palette__mark {
+  background: none;
+  color: inherit;
+  font-weight: var(--oc-weight-strong);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--oc-kind, var(--site-accent)) 70%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.oc-palette__detail {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-palette__detail.oc-palette__id {
+  flex: 0 0 auto;
+}
+
+/* The other name that found the row */
+.oc-palette__found {
+  flex: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* The best match: larger, so the eye lands on it */
+.oc-palette__item.is-best {
+  height: 52px;
+}
+
+.oc-palette__item.is-best .oc-palette__tile {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--oc-radius-md);
+  font: var(--oc-text-title-s);
+}
+
+.oc-palette__item.is-best .oc-palette__tile.is-logos {
+  padding: 5px;
+}
+
+.oc-palette__item.is-best .oc-palette__tile.is-flag > img {
+  width: 36px;
+  height: 27px;
+}
+
+.oc-palette__item.is-best .oc-palette__title {
+  font: var(--oc-text-title-s);
+}
+
+.oc-palette__value {
+  color: var(--site-text-2);
+}
+
+/* A switch of the settings, in the state it has now */
+.oc-palette__meta > .oc-palette__switch {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-line-strong);
+}
+
+.oc-palette__switch > i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-knob);
+}
+
+.oc-palette__switch.is-on {
+  background: var(--site-accent);
+}
+
+.oc-palette__switch.is-on > i {
+  left: 14px;
+}
+
+.oc-palette__title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-palette__item.is-done .oc-palette__title {
+  color: var(--site-text-3);
+  text-decoration: line-through;
+}
+
+.oc-palette__tags {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-palette__meta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  max-width: 60%;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+}
+
+.oc-palette__meta > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--oc-space-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oc-palette__id,
+.oc-palette__example {
+  font: var(--oc-text-mono-small);
+}
+
+.oc-palette__example {
+  padding: 2px 6px;
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-surface-2);
+  color: var(--site-text-2);
+}
+
+.oc-palette__count,
+.oc-palette__when,
+.oc-palette__rating {
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-palette__when {
+  color: var(--site-text-2);
+}
+
+.oc-palette__cta {
+  color: var(--site-accent-text);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-palette__rating {
+  flex: none;
+  min-width: 36px;
+  font-weight: var(--oc-weight-strong);
+  text-align: right;
+}
+
+.oc-palette__rating.is-hidden {
+  display: inline-flex;
+  justify-content: flex-end;
+}
+
+.oc-palette__keys {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* Keycaps hold glyphs of different sizes, so they line up by their boxes. The padding keeps their lower edge unclipped */
+.oc-palette__meta > .oc-palette__keys {
+  align-items: center;
+  gap: var(--oc-space-1);
+  padding-block: 1px;
+}
+
+.oc-palette__hint {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--oc-space-1) var(--oc-space-3);
+}
+
+.oc-palette__note {
+  padding: var(--oc-space-1) var(--oc-space-3) var(--oc-space-2);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-wrap: pretty;
+}
+
+.oc-palette__empty {
+  padding: var(--oc-space-6) var(--oc-space-4);
+  color: var(--site-text-3);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* Hints that do not fit in a narrow window wrap below the one visible line, so none is cut in half */
+.oc-palette__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  column-gap: var(--oc-space-3);
+  height: 36px;
+  padding: 0 var(--oc-space-4);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+  overflow: clip;
+}
+
+.oc-palette__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+}
+
+/* On a narrow window the details go under the title, the kinds keep their icons and counts, and nothing is cut */
+@media (width <= 560px) {
+  .oc-palette__gear {
+    width: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .oc-palette__gear > span,
+  .oc-palette__kind-label {
+    display: none;
+  }
+
+  .oc-palette__kinds {
+    padding-inline: var(--oc-space-1);
+  }
+
+  .oc-palette__kind {
+    font: var(--oc-text-caption);
+  }
+
+  .oc-palette__kind-top {
+    flex-flow: column;
+    gap: 2px;
+    height: auto;
+  }
+
+  .oc-palette__kind-count:empty {
+    display: block;
+    min-height: 1lh;
+  }
+
+  .oc-palette__item,
+  .oc-palette__item.is-best {
+    height: auto;
+    min-height: 44px;
+    padding-block: 5px;
+  }
+
+  .oc-palette__text {
+    flex-flow: column;
+    gap: 0;
+  }
+
+  .oc-palette__title {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .oc-palette__detail,
+  .oc-palette__detail.oc-palette__id {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .oc-palette__tags {
+    display: none;
+  }
+
+  .oc-palette__meta {
+    max-width: 48%;
+  }
+
+  .oc-palette__meta > .oc-palette__when {
+    flex-flow: column;
+    align-items: flex-end;
+    gap: 0;
+    text-align: right;
+    white-space: normal;
+  }
+}
+
+/* ---------- Theme rows: swatch, name, state text and the check of the kept theme ---------- */
+.oc-theme {
+  flex-wrap: nowrap;
+}
+
+.oc-theme__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-theme[aria-selected='true'] .oc-theme__name {
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-theme .oc-palette__meta {
+  display: block;
+  max-width: 60%;
+  margin-left: 0;
+  text-overflow: ellipsis;
+}
+
+.oc-theme__check {
+  flex: none;
+  color: var(--site-accent-text);
+  visibility: hidden;
+}
+
+.oc-theme[aria-selected='true'] .oc-theme__check {
+  visibility: visible;
+}
+
+.oc-theme__glyph {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--oc-swatch-width);
+  color: var(--site-text-3);
+}
+
+/* The swatch shows the theme in its own colors, which the script sets on it: background with a text sample, accent, surface */
+.oc-swatch {
+  display: grid;
+  flex: none;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1fr 10px;
+  box-sizing: border-box;
+  width: var(--oc-swatch-width);
+  height: var(--oc-swatch-height);
+  border: var(--oc-border) solid color-mix(in oklab, var(--oc-swatch-text) 14%, var(--oc-swatch-line));
+  border-radius: var(--oc-swatch-radius);
+  background: var(--oc-swatch-bg);
+  color: var(--oc-swatch-text);
+  overflow: clip;
+}
+
+.oc-swatch::before {
+  content: 'Aa';
+  grid-row: 1 / span 2;
+  place-self: center;
+  font: var(--oc-text-caption);
+  font-weight: var(--oc-weight-strong);
+  line-height: 1;
+}
+
+.oc-swatch > i {
+  background: color-mix(in oklab, var(--oc-swatch-text) 4%, var(--oc-swatch-surface));
+}
+
+.oc-swatch > i:first-child {
+  background: var(--oc-swatch-accent);
+}
+
+/* ---------- Person and organization rows: picture, name, a muted second name, a number at the right ---------- */
+.oc-pic {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text-3);
+  font: var(--oc-text-caption);
+  font-size: 9px;
+  font-weight: var(--oc-weight-strong);
+  letter-spacing: 0;
+  overflow: clip;
+}
+
+.oc-pic::before {
+  content: attr(data-letters);
+}
+
+.oc-pic > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A block, because a flex box cuts its text with no ellipsis */
+.oc-palette__meta > .oc-person__source {
+  display: block;
+}
+
+.oc-person__flag {
+  flex: none;
+  width: 16px;
+  height: 12px;
+  border-radius: var(--oc-radius-xs);
+  object-fit: cover;
+}
+
+@keyframes oc-palette-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-palette__spinner {
+    animation-duration: 2.4s;
+  }
+}

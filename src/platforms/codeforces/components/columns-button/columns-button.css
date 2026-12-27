@@ -1,0 +1,73 @@
+/* The Columns button of a table and its list. The list is a layer like the menus of the bar (skin/kit/barmenu.css). */
+.oc-columns-button {
+  position: relative;
+  flex: none;
+  color: var(--site-text-3);
+  font-weight: var(--oc-weight-regular);
+}
+
+.oc-columns-button[aria-expanded='true'] {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+/* A mark on the icon, so the button is as wide with a hidden column as without and moves nothing beside it */
+.oc-columns-button__count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 7px;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font: var(--oc-text-small);
+  font-size: 10px;
+  font-weight: var(--oc-weight-strong);
+  line-height: 14px;
+  text-align: center;
+}
+
+/* A filter bar can be full, so there the button is an icon, as its neighbours are */
+.oc-columns-button[data-place='bar'] .oc-columns-button__word,
+.oc-columns-button__count:empty {
+  display: none;
+}
+
+.oc-columns-button[data-place='bar'] {
+  width: var(--oc-button-h);
+  padding: 0;
+}
+
+th > .oc-columns-button {
+  position: absolute;
+  inset: 0 var(--oc-space-2) 0 auto;
+  height: var(--oc-size-sm);
+  margin: auto 0;
+}
+
+/* With its words the button says it in full */
+@container oc-main (width >= 900px) {
+  .oc-columns-button:not([data-place='bar']) .oc-columns-button__count {
+    display: none;
+  }
+}
+
+@container oc-main (width < 900px) {
+  .oc-columns-button .oc-columns-button__word {
+    display: none;
+  }
+
+  .oc-columns-button {
+    width: var(--oc-button-h);
+    padding: 0;
+  }
+
+  /* Beside the word of the head: its far end can be outside a table that scrolls sideways */
+  th > .oc-columns-button {
+    inset-inline: auto;
+    margin-left: var(--oc-space-1);
+  }
+}

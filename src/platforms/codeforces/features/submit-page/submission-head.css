@@ -1,0 +1,105 @@
+/* Submission head: title, verdict and actions on one row, then one facts line, above the source and tests. */
+.oc-subhead {
+  display: var(--oc-subhead-display);
+  flex-direction: column;
+  gap: var(--oc-space-2);
+  margin: 0 0 var(--oc-space-6);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+}
+
+.oc-subhead__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-3);
+  min-width: 0;
+}
+
+.oc-subhead__title {
+  margin: 0;
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+}
+
+.oc-subhead__verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--oc-badge-height);
+  padding: var(--oc-badge-padding);
+  border-radius: var(--oc-badge-radius);
+  font: var(--oc-badge-font);
+  white-space: nowrap;
+}
+
+.oc-subhead__verdict > i {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+}
+
+.oc-subhead__verdict--ok {
+  background: var(--site-ok-soft);
+  color: var(--site-ok);
+}
+
+.oc-subhead__verdict--bad {
+  background: var(--site-bad-soft);
+  color: var(--site-bad);
+}
+
+.oc-subhead__verdict--wait {
+  background: var(--site-hover);
+  color: var(--site-text-2);
+}
+
+.oc-subhead__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin-left: auto;
+}
+
+.oc-subhead__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-4);
+  min-width: 0;
+}
+
+.oc-subhead__fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-subhead__label {
+  color: var(--site-text-3);
+}
+
+.oc-subhead__problem,
+.oc-subhead__problem:visited {
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+.oc-subhead__problem:hover {
+  text-decoration: underline;
+}
+
+a.oc-subhead__label {
+  text-decoration: none;
+}
+
+a.oc-subhead__label:hover {
+  color: var(--site-text);
+  text-decoration: underline;
+}

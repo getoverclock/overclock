@@ -1,0 +1,1520 @@
+/*
+ * Practice insights on the profile: sections on the page with no box, each with one title row and a hairline. Every
+ * value is a design token or a color role, so one rule draws the panel in Classic and in every palette theme.
+ */
+
+.oc-pi {
+  /* The chart system of every panel and Labs model: one axis style, one grid, one neutral series, one accent series */
+  --oc-pi-chart-font: var(--oc-text-small);
+  --oc-pi-chart-axis: var(--chart-axis);
+  --oc-pi-chart-grid: var(--chart-grid);
+  --oc-pi-chart-base: var(--site-line);
+  --oc-pi-chart-neutral: color-mix(in oklab, var(--site-text-3) 40%, transparent);
+  --oc-pi-chart-neutral-hover: color-mix(in oklab, var(--site-text-3) 75%, transparent);
+  --oc-pi-chart-series: var(--chart-1);
+
+  container: oc-pi / inline-size;
+  display: flex;
+  flex-direction: column;
+  margin: var(--oc-space-8) 0 var(--oc-space-6);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-pi .oc-part {
+  --oc-part-room: var(--h);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-3);
+  min-width: 0;
+}
+
+.oc-pi .oc-part + .oc-part {
+  margin-top: var(--oc-profile-part-gap, var(--oc-space-6));
+}
+
+.oc-pi .oc-pi-sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.oc-pi .oc-pi-sections > * + .oc-part,
+.oc-pi .oc-pi-sections > * + .oc-pi-pair,
+.oc-pi .oc-pi-bar,
+.oc-pi .oc-pi-sections:not(:empty) + .oc-pi-bar + .oc-pi-sections,
+.oc-pi .oc-pi-bar + .oc-pi-sections:not(:empty) {
+  margin-top: var(--oc-profile-part-gap, var(--oc-space-6));
+}
+
+.oc-pi .oc-pi-sections:empty + .oc-pi-bar {
+  margin-top: 0;
+}
+
+.oc-pi .oc-pi-strengths {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.oc-pi .oc-pi-strengths .oc-lab-grid {
+  margin-top: var(--oc-space-1);
+}
+
+.oc-pi .oc-pi-strengths .oc-lab-name {
+  color: var(--site-text);
+  font: var(--oc-insight-title-font);
+}
+
+/* The room of a section at this width (section-room.ts): a loading one has it, and one on the page keeps it */
+@container oc-pi (width < 1100px) {
+  .oc-pi .oc-part {
+    --oc-part-room: var(--h-laptop);
+  }
+}
+
+@container oc-pi (width < 900px) {
+  .oc-pi .oc-part {
+    --oc-part-room: var(--h-tablet);
+  }
+}
+
+@container oc-pi (width < 460px) {
+  .oc-pi .oc-part {
+    --oc-part-room: var(--h-phone);
+  }
+}
+
+.oc-pi .oc-part[data-loading] {
+  box-sizing: border-box;
+  height: var(--oc-part-room);
+}
+
+.oc-pi .oc-part[data-held] {
+  box-sizing: border-box;
+  min-height: var(--oc-part-room);
+}
+
+/* An empty queue keeps its room, so its sentence stands in the middle of a frame instead of over a hole. The tracker
+   beside it has the same height and gets the same frame, and so does the chart of a person who solved nothing. */
+.oc-pi .oc-part[data-held][data-sec='upsolve']:not([data-nothing-yet]) > .oc-blocknote,
+.oc-pi .oc-part[data-held][data-sec='solved']:not([data-nothing-yet]) > .oc-blocknote,
+.oc-pi .oc-pi-pair > .oc-part[data-held]:not([data-nothing-yet]) > .oc-blocknote {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--oc-space-2);
+  max-width: none;
+  padding: 0 var(--oc-space-5);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-md);
+  text-align: center;
+}
+
+.oc-pi .oc-pi-skel {
+  flex: 1;
+  min-height: 0;
+  border-radius: 0;
+}
+
+/* ---------- The bar under the sections: More insights, Reload, Customize profile ---------- */
+.oc-pi .oc-pi-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding-top: var(--oc-space-3);
+  border-top: var(--oc-border) solid var(--site-line);
+}
+
+.oc-pi .oc-pi-bar__more .oc-faint {
+  margin-inline-start: var(--oc-space-1);
+}
+
+.oc-pi .oc-pi-bar__end {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  margin-inline-start: auto;
+}
+
+/* The two buttons go under More insights on a phone; beside it they made the page scroll sideways */
+@container oc-pi (width < 400px) {
+  .oc-pi .oc-pi-bar {
+    flex-wrap: wrap;
+  }
+
+  .oc-pi .oc-pi-bar__end {
+    flex: 1 0 100%;
+    margin-inline-start: 0;
+  }
+}
+
+/* ---------- Customize profile: the looks, then every section with a handle and a switch ---------- */
+
+/* Always as tall as two lines, so a longer message never changes the height of the sheet */
+.oc-pi .oc-arrange-result {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--oc-space-2);
+  min-width: 0;
+  height: 32px;
+}
+
+.oc-pi .oc-arrange-undo {
+  --oc-button-ink: var(--site-accent-text);
+}
+
+.oc-pi .oc-arrange-undo[hidden] {
+  display: none;
+}
+
+/* Two lines fit beside the 28 px button without making the foot taller */
+.oc-pi .oc-arrange-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  max-height: 32px;
+  margin-block: -2px;
+  overflow: hidden;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  text-align: right;
+  text-wrap: balance;
+}
+
+.oc-pi .oc-arrange-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.oc-pi .oc-arrange-looks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-4) var(--oc-space-5) 0;
+}
+
+.oc-pi .oc-arrange-look:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.oc-pi .oc-arrange-looks[hidden] {
+  display: none;
+}
+
+.oc-pi .oc-arrange-look {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--oc-space-2);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface);
+  color: var(--site-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-pi .oc-arrange-look:hover {
+  background: var(--site-surface-2);
+}
+
+.oc-pi .oc-arrange-look:focus-visible,
+.oc-pi .oc-arrange-handle:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* Inside the handle, clear of the rows around it */
+.oc-pi .oc-arrange-row .oc-arrange-handle:focus-visible {
+  outline-offset: calc(-1 * var(--oc-focus-width));
+}
+
+/* The ring of a lifted row also shows where the keys act */
+.oc-pi .oc-arrange-row[data-lifted] .oc-arrange-handle:focus-visible {
+  outline: none;
+}
+
+.oc-pi .oc-arrange-look > svg {
+  color: var(--site-text-3);
+}
+
+.oc-pi .oc-arrange-look__preview {
+  display: block;
+  width: 64px;
+  height: 38px;
+  overflow: hidden;
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-surface-2);
+}
+
+.oc-pi .oc-arrange-look__preview > span {
+  display: block;
+  height: 100%;
+}
+
+.oc-pi .oc-arrange-look__preview > [hidden] {
+  display: none;
+}
+
+.oc-pi .oc-arrange-look__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.oc-pi .oc-arrange-look__label {
+  color: var(--site-text-2);
+  font: var(--oc-text-caption);
+}
+
+.oc-pi .oc-arrange-look__value {
+  font: 600 13px/18px var(--oc-font-sans);
+}
+
+.oc-pi .oc-arrange-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: var(--oc-space-2);
+  list-style: none;
+  user-select: none;
+}
+
+.oc-pi .oc-arrange-list[data-dragging] {
+  cursor: grabbing;
+}
+
+.oc-pi .oc-arrange-group {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin: 0;
+  padding: var(--oc-space-2) var(--oc-space-3) var(--oc-space-1);
+  color: var(--site-text-2);
+  font: 600 11px/16px var(--oc-font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* More room above a group than between two rows, so the break reads first */
+.oc-pi .oc-arrange-group:not(:first-child) {
+  padding-top: var(--oc-space-5);
+}
+
+.oc-pi .oc-arrange-group::after {
+  content: '';
+  flex: 1;
+  height: var(--oc-border);
+  background: var(--site-line);
+}
+
+.oc-pi .oc-arrange-empty {
+  margin: 0;
+  padding: var(--oc-space-3);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-pi .oc-arrange-hint {
+  margin: var(--oc-space-3) 0 var(--oc-space-1);
+  padding: 0 var(--oc-space-5);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-arrange-classic {
+  margin: 0;
+  padding: 0 var(--oc-space-3) var(--oc-space-1);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+/* The padding puts the dots of the handle and the end of the switch on the 20 px inset of the sheet */
+.oc-pi .oc-arrange-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--oc-size-md) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--oc-space-3);
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0;
+  padding: 0 var(--oc-space-3) 0 2px;
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-surface);
+  transition:
+    transform var(--oc-dur-2) var(--oc-ease-out),
+    background-color var(--oc-dur-1) var(--oc-ease-out),
+    box-shadow var(--oc-dur-2) var(--oc-ease-out),
+    z-index var(--oc-dur-2) linear;
+}
+
+.oc-pi .oc-arrange-list:not([data-dragging]) > .oc-arrange-row:hover {
+  background: var(--site-surface-2);
+}
+
+.oc-pi .oc-arrange-list > .oc-arrange-row[data-lifted] {
+  z-index: 3;
+  background: var(--site-surface);
+  box-shadow:
+    0 0 0 var(--oc-focus-width) var(--site-accent),
+    0 10px 24px -8px color-mix(in srgb, var(--site-shadow-color) 45%, transparent);
+}
+
+/* The dragged row stays under the pointer; only the rows that make room slide */
+.oc-pi .oc-arrange-list[data-dragging] > .oc-arrange-row[data-lifted] {
+  transition: none;
+}
+
+.oc-pi .oc-arrange-row__text {
+  display: flex;
+  grid-area: 1 / 2;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--site-text);
+}
+
+.oc-pi .oc-arrange-row__label,
+.oc-pi .oc-arrange-row__note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-pi .oc-arrange-row__label {
+  font: 550 13px/18px var(--oc-font-sans);
+}
+
+.oc-pi .oc-arrange-row[data-off] .oc-arrange-row__label {
+  color: var(--site-text-2);
+}
+
+.oc-pi .oc-arrange-row__note {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-arrange-row__note:empty {
+  display: none;
+}
+
+.oc-pi .oc-arrange-row > .oc-switch {
+  grid-area: 1 / 3;
+}
+
+.oc-pi .oc-arrange-handle,
+.oc-pi .oc-arrange-lock {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--oc-size-md);
+  height: var(--oc-size-md);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-xs);
+  background: transparent;
+  color: var(--site-text-3);
+}
+
+.oc-pi .oc-arrange-handle {
+  cursor: grab;
+  touch-action: none;
+  transition:
+    background-color var(--oc-dur-1) var(--oc-ease-out),
+    color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-pi .oc-arrange-handle[hidden] {
+  display: none;
+}
+
+.oc-pi .oc-arrange-handle:hover {
+  background: color-mix(in oklab, var(--site-text) 8%, var(--site-surface));
+  color: var(--site-text);
+}
+
+.oc-pi .oc-arrange-row[data-lifted] .oc-arrange-handle {
+  background: transparent;
+  color: var(--site-accent-text);
+  cursor: grabbing;
+}
+
+@media (width < 460px) {
+  .oc-pi .oc-arrange-looks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* No room for a sentence beside the button */
+  .oc-pi .oc-profile-sheet__foot {
+    flex-wrap: wrap;
+  }
+
+  .oc-pi .oc-arrange-result {
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+
+  /* No empty line under Reset while there is nothing to say */
+  .oc-pi .oc-arrange-result:has(> .oc-arrange-status:empty) {
+    display: none;
+  }
+
+  .oc-pi .oc-arrange-status {
+    text-align: left;
+  }
+}
+
+/* ---------- Contest tracker and upsolve queue on one row ---------- */
+.oc-pi .oc-pi-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  column-gap: var(--oc-space-10);
+}
+
+.oc-pi .oc-pi-pair > .oc-part + .oc-part {
+  margin-top: 0;
+}
+
+@container oc-pi (width < 900px) {
+  .oc-pi .oc-pi-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oc-pi .oc-pi-pair > .oc-part + .oc-part {
+    margin-top: var(--oc-profile-part-gap, var(--oc-space-6));
+  }
+
+  .oc-pi .oc-pi-strengths .oc-lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.oc-pi [data-sec='upsolve'] {
+  max-width: 440px;
+}
+
+.oc-pi .oc-pi-pair > [data-sec='upsolve'] {
+  max-width: none;
+}
+
+.oc-pi .oc-row.oc-upsolve-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  height: auto;
+  margin: 0;
+  padding: var(--oc-space-2) var(--oc-space-4);
+  border-radius: 0;
+}
+
+.oc-pi .oc-upsolve-row__main {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-width: 0;
+}
+
+.oc-pi .oc-upsolve-row__main > .oc-row-name {
+  min-width: 0;
+}
+
+.oc-pi .oc-upsolve-row > .oc-row-meta {
+  text-align: left;
+}
+
+/* ---------- Title row ---------- */
+.oc-pi .oc-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  min-height: 37px;
+  padding-bottom: calc(var(--oc-space-2) + var(--oc-border));
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line);
+}
+
+.oc-pi .oc-toolbar__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+}
+
+.oc-pi .oc-toolbar__sub {
+  min-width: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/*
+ * The handle in a note takes only room that is left, so a long one never wraps the title row and moves the sections
+ * under it (LOADED_ROOM in profile-panel.ts). With less than its basis left it falls on the clipped second line.
+ */
+.oc-pi .oc-toolbar__sub:has(> .oc-pi-whose) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  height: 1lh;
+  overflow: hidden;
+}
+
+.oc-pi .oc-pi-whose {
+  flex: 1 1 7em;
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.oc-pi .oc-toolbar__end {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--oc-space-4);
+  margin-left: auto;
+}
+
+.oc-pi .oc-toolbar__end > .oc-button--icon {
+  margin-left: calc(-1 * var(--oc-space-2));
+}
+
+/* The range control starts right after the note, so presets and an opened Custom grow to the right and never move
+   a segment under the pointer */
+.oc-pi .oc-toolbar__end:has(> .oc-range-seg, > .oc-range-skel) {
+  flex: 1 1 auto;
+}
+
+.oc-pi .oc-range-seg,
+.oc-pi .oc-range-skel {
+  margin-right: auto;
+}
+
+.oc-pi .oc-toolbar__sub:has(+ .oc-toolbar__end > .oc-range-seg, + .oc-toolbar__end > .oc-range-skel) {
+  margin-right: var(--oc-space-2);
+}
+
+.oc-pi .oc-range-skel {
+  width: min(100%, 360px);
+  height: var(--oc-segmented-height-sm);
+  border-radius: var(--oc-segmented-radius);
+}
+
+.oc-pi .oc-range-seg > button {
+  gap: var(--oc-space-1);
+}
+
+/* On a phone the ranges scroll inside their track, not the page */
+@container oc-pi (width < 460px) {
+  .oc-pi .oc-toolbar__end:has(> .oc-range-seg) {
+    max-width: 100%;
+  }
+
+  .oc-pi .oc-range-seg {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .oc-pi .oc-range-seg > button,
+  .oc-pi .oc-range-seg__custom {
+    flex: none;
+  }
+
+  .oc-pi .oc-range-seg > button:focus-visible,
+  .oc-pi .oc-range-seg__custom > .oc-seg-btn:focus-visible {
+    outline-offset: calc(-1 * var(--oc-focus-width));
+  }
+
+  .oc-pi .oc-range-seg .oc-faint {
+    display: none;
+  }
+}
+
+/* Custom, once pressed, is one raised segment that holds its two pickers in place of a separate row */
+.oc-pi .oc-range-seg__custom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  padding-right: var(--oc-segmented-padding);
+  border-radius: var(--oc-segmented-item-radius);
+  background: var(--oc-segmented-thumb);
+  box-shadow: var(--oc-segmented-thumb-shadow);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-range-seg__custom > .oc-seg-btn {
+  align-self: stretch;
+  padding-right: 0;
+  color: var(--site-text);
+}
+
+.oc-pi .oc-range-seg__to {
+  color: var(--site-text-3);
+}
+
+.oc-pi .oc-range-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.oc-pi .oc-range-pick__select {
+  width: auto;
+  height: calc(var(--oc-segmented-height-sm) - 4 * var(--oc-segmented-padding));
+  padding: 0 calc(var(--oc-space-1) + 14px) 0 var(--oc-space-1);
+  border-radius: var(--oc-radius-xs);
+  appearance: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--site-text);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-pi .oc-range-pick__select:hover {
+  background: var(--site-hover);
+  box-shadow: none;
+}
+
+.oc-pi .oc-range-pick__select:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.oc-pi .oc-range-pick > svg {
+  position: absolute;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  color: var(--site-text-3);
+  pointer-events: none;
+}
+
+.oc-pi .oc-faint {
+  color: var(--site-text-3);
+}
+
+.oc-pi .oc-blocknote {
+  max-width: var(--oc-read-measure);
+  margin: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-pi .oc-blocknote:has(> .oc-button) {
+  display: grid;
+  justify-items: start;
+  gap: var(--oc-space-2);
+}
+
+/* One line over a list of which a part did not load */
+.oc-pi .oc-blocknote.oc-pi-missing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--oc-space-2) var(--oc-space-3);
+  max-width: none;
+  margin-bottom: var(--oc-space-2);
+}
+
+.oc-pi .oc-cells__rest {
+  align-self: center;
+  color: var(--site-text-3);
+}
+
+.oc-pi .oc-blocknote--error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--oc-space-2);
+  color: var(--site-bad);
+}
+
+.oc-pi .oc-link {
+  color: var(--site-link);
+  font: var(--oc-text-ui);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--site-link) 35%, transparent);
+  text-decoration-thickness: var(--oc-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-pi .oc-link:hover {
+  text-decoration-color: currentcolor;
+}
+
+.oc-pi .oc-more {
+  align-self: flex-start;
+  margin-left: calc(-1 * var(--oc-space-2));
+  color: var(--site-text-2);
+}
+
+/* One line of facts: label then value */
+.oc-pi .oc-factline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1) var(--oc-space-6);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-insight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-3);
+  min-width: 0;
+}
+
+.oc-pi .oc-skel-rows {
+  --oc-pi-skel-step: calc(var(--oc-table-row-height) + var(--oc-space-2));
+
+  height: calc(var(--rows) * var(--oc-pi-skel-step) - var(--oc-space-2));
+  border-radius: 0;
+  mask: repeating-linear-gradient(currentcolor 0 var(--oc-table-row-height), transparent 0 var(--oc-pi-skel-step));
+}
+
+/* ---------- Legend ---------- */
+.oc-pi .oc-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1) var(--oc-space-4);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oc-pi .oc-legend__hint {
+  margin-left: auto;
+}
+
+/* On a narrow panel the sentence would take a row of its own and move the section under it */
+@container oc-pi (width < 900px) {
+  .oc-pi .oc-legend > .oc-legend__fact {
+    display: none;
+  }
+}
+
+.oc-pi .oc-upsolve-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-legend__key {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--oc-radius-full);
+  background: var(--rank, var(--site-text-3));
+}
+
+.oc-pi .oc-legend__key--tried {
+  background: var(--oc-pi-chart-neutral);
+}
+
+.oc-pi .oc-legend__key--me {
+  height: 2px;
+  border-radius: 0;
+  background: var(--site-text);
+}
+
+/* ---------- Solved by rating: a column per rating, a thin cap for tried and not solved ---------- */
+.oc-pi .oc-bars {
+  position: relative;
+  flex: none;
+  height: 300px;
+
+  /* Room below for lying labels, or for upright ones once a column gets narrower than about 40px. */
+  margin: var(--oc-space-1) 0 clamp(22px, (41px - (100cqi - 44px) / var(--bars)) * 99, 42px);
+  padding: 0 0 0 44px;
+  color: var(--oc-pi-chart-axis);
+  font: var(--oc-pi-chart-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-pi .oc-bars__line {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--at) / var(--max) * 100%);
+  left: 44px;
+  border-top: var(--oc-border) solid var(--oc-pi-chart-grid);
+}
+
+.oc-pi .oc-bars__line--base {
+  border-top-color: var(--oc-pi-chart-base);
+}
+
+.oc-pi .oc-bars__line--base > b {
+  color: var(--site-text-2);
+}
+
+.oc-pi .oc-bars__line > b {
+  position: absolute;
+  right: 100%;
+  bottom: -8px;
+  margin-right: var(--oc-space-2);
+  font-weight: inherit;
+  line-height: 16px;
+}
+
+.oc-pi .oc-bars__plot {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  height: 100%;
+}
+
+/* Each column is a container: its label lies or stands by the room in its own column. */
+.oc-pi .oc-bars__col {
+  position: relative;
+  container: oc-bar / inline-size;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-xs) var(--oc-radius-xs) 0 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-pi .oc-bars__col:hover,
+.oc-pi .oc-bars__col[aria-pressed='true'] {
+  background: var(--site-hover);
+}
+
+.oc-pi .oc-bars__col:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-pi .oc-bars__bar,
+.oc-pi .oc-bars__tried {
+  position: absolute;
+  left: 50%;
+  width: min(50% + 12px, 84%, 160px);
+  translate: -50% 0;
+}
+
+.oc-pi .oc-bars__bar {
+  bottom: 0;
+  height: calc(var(--v) / var(--max) * 100%);
+  min-height: 2px;
+  border-radius: var(--oc-radius-xs) var(--oc-radius-xs) 0 0;
+  background: var(--rank);
+}
+
+.oc-pi .oc-bars__col[aria-pressed='true'] .oc-bars__bar {
+  outline: 2px solid var(--site-text);
+}
+
+.oc-pi .oc-bars__tried {
+  bottom: calc(var(--v) / var(--max) * 100%);
+  height: calc(var(--t) / var(--max) * 100%);
+  border-radius: var(--oc-radius-xs) var(--oc-radius-xs) 0 0;
+  background: var(--oc-pi-chart-neutral);
+}
+
+.oc-pi .oc-bars__tried + .oc-bars__bar {
+  border-radius: 0;
+}
+
+.oc-pi .oc-bars__me {
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: calc(var(--me) / var(--max) * 100%);
+  height: var(--oc-border);
+  background: var(--site-text-2);
+}
+
+.oc-pi .oc-bars__x {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 6px;
+  line-height: 16px;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+/* Every rating stays written: in a column narrower than its number the number stands upright. */
+@container oc-bar (width < 36px) {
+  .oc-pi .oc-bars__x {
+    line-height: 1;
+    rotate: 180deg;
+    writing-mode: vertical-rl;
+  }
+}
+
+@container oc-bar (width < 13px) {
+  .oc-pi .oc-bars__x {
+    font-size: 11px;
+    line-height: 9px;
+  }
+}
+
+.oc-pi .oc-bars__col[aria-pressed='true'] .oc-bars__x {
+  color: var(--site-text);
+  font-weight: var(--oc-weight-medium);
+}
+
+/* The problems of the picked column */
+.oc-pi .oc-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+  padding-top: var(--oc-space-3);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+.oc-pi .oc-drawer-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--oc-space-2);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-drawer-head > strong {
+  color: var(--rank, var(--site-text));
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-pi .oc-drawer-head > .oc-link {
+  margin-left: auto;
+}
+
+.oc-pi .oc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1);
+}
+
+.oc-pi .oc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: var(--oc-size-xs);
+  padding: 0 var(--oc-space-2);
+  overflow: hidden;
+  border-radius: var(--oc-radius-sm);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text);
+  font: var(--oc-text-small);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-pi .oc-pill:hover {
+  background: var(--site-hover);
+  text-decoration: none;
+}
+
+.oc-pi .oc-pill-key {
+  color: var(--site-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-pi .oc-pill-tried {
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-warn-line);
+}
+
+.oc-pi .oc-pill-tried .oc-pill-key {
+  color: var(--site-warn);
+}
+
+.oc-pi .oc-pill-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--oc-radius-full);
+  background: var(--rank, var(--site-text-3));
+}
+
+/* ---------- Totals ---------- */
+
+/* ---------- Tables ---------- */
+.oc-pi .oc-table {
+  --oc-pi-row: var(--oc-table-row-height);
+  --oc-pi-pad: var(--oc-table-cell-padding);
+
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--site-text);
+  font: var(--oc-table-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-pi .oc-table--dense {
+  --oc-pi-row: var(--oc-table-row-height-dense);
+  --oc-pi-pad: var(--oc-table-cell-padding-dense);
+}
+
+.oc-pi .oc-table > thead > tr > th {
+  height: var(--oc-table-head-height);
+  padding: var(--oc-pi-pad);
+  border: 0;
+  background: var(--oc-table-head-background);
+  box-shadow: inset 0 calc(-1 * var(--oc-table-divider-width)) 0 var(--site-line);
+  color: var(--oc-table-head-color);
+  font: var(--oc-table-head-font);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.oc-pi .oc-table > tbody > tr > td {
+  height: var(--oc-pi-row);
+  padding: var(--oc-pi-pad);
+  border: 0;
+  background: transparent;
+  box-shadow: inset 0 calc(-1 * var(--oc-table-divider-width)) 0 var(--oc-table-divider-color);
+  white-space: nowrap;
+  transition: background var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-pi .oc-table > tbody > tr:last-child > td {
+  box-shadow: none;
+}
+
+.oc-pi .oc-table > tbody > tr:hover > td {
+  background: var(--site-hover);
+}
+
+.oc-pi .oc-table > thead > tr > th.oc-table__num,
+.oc-pi .oc-table > tbody > tr > td.oc-table__num {
+  text-align: right;
+}
+
+.oc-pi .oc-table > thead > tr > th.oc-table__fit,
+.oc-pi .oc-table > tbody > tr > td.oc-table__fit {
+  width: 1%;
+}
+
+.oc-pi .oc-table .oc-table__meta {
+  color: var(--site-text-2);
+}
+
+.oc-pi .oc-table > tbody > tr > td.oc-table__name {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oc-pi .oc-table__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.oc-pi .oc-table > tbody > tr > td.oc-table__name .oc-table__link {
+  font-weight: var(--oc-table-name-weight);
+}
+
+.oc-pi .oc-table__link:hover {
+  color: var(--site-accent-text);
+  text-decoration: none;
+}
+
+.oc-pi .oc-panel {
+  overflow: clip;
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  box-shadow: inset 0 0 0 var(--oc-card-border-width) var(--oc-card-border-color);
+}
+
+.oc-pi .oc-panel .oc-table > thead > tr > th:first-child,
+.oc-pi .oc-panel .oc-table > tbody > tr > td:first-child {
+  padding-left: var(--oc-space-4);
+}
+
+.oc-pi .oc-panel .oc-table > thead > tr > th:last-child,
+.oc-pi .oc-panel .oc-table > tbody > tr > td:last-child {
+  padding-right: var(--oc-space-4);
+}
+
+/* ---------- Topics ---------- */
+.oc-pi .oc-topics > thead > tr > th {
+  background: transparent;
+}
+
+.oc-pi .oc-topics > thead > tr > th:first-child,
+.oc-pi .oc-topics > tbody > tr > td:first-child {
+  padding-left: 0;
+}
+
+.oc-pi .oc-topics > thead > tr > th:last-child,
+.oc-pi .oc-topics > tbody > tr > td:last-child {
+  padding-right: 0;
+}
+
+.oc-pi .oc-topics > tbody > tr > td:nth-child(2) {
+  width: 44%;
+}
+
+.oc-pi .oc-topics__count {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+}
+
+.oc-pi .oc-topics__count > .oc-meter {
+  flex: 1;
+  background: transparent;
+}
+
+.oc-pi .oc-topics__count > span {
+  flex: none;
+  width: 28px;
+  text-align: right;
+}
+
+.oc-pi .oc-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  color: var(--site-text);
+  font-weight: var(--oc-table-name-weight);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.oc-pi .oc-topic:hover {
+  color: var(--site-accent-text);
+  text-decoration: none;
+}
+
+.oc-pi .oc-topic__mark {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--topic, var(--topic-other));
+}
+
+.oc-pi .oc-meter {
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-hover);
+}
+
+.oc-pi .oc-meter > i {
+  display: block;
+  height: 100%;
+  border-radius: var(--oc-radius-full);
+  background: var(--rank, var(--site-accent));
+}
+
+.oc-pi .oc-meter--topic > i {
+  background: var(--topic, var(--topic-other));
+}
+
+/* ---------- Upsolve tracker: one square per problem, colored by what happened ---------- */
+.oc-pi .oc-cells {
+  display: flex;
+  gap: var(--oc-space-1);
+}
+
+.oc-pi .oc-cell {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--oc-size-xs);
+  height: var(--oc-size-xs);
+  padding: 0 3px;
+  border-radius: var(--oc-radius-sm);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text-3);
+  font: var(--oc-text-caption);
+  font-weight: var(--oc-weight-strong);
+  text-decoration: none;
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-pi a.oc-cell:hover {
+  background: var(--site-hover);
+  text-decoration: none;
+}
+
+/* a bottom bar in the state color, so a soft fill never reads as the outlined "not tried" square */
+.oc-pi .oc-cell--ok {
+  box-shadow: inset 0 -2px 0 var(--site-ok);
+  background: var(--site-ok-soft);
+  color: var(--site-ok);
+}
+
+.oc-pi .oc-cell--later {
+  box-shadow: inset 0 -2px 0 var(--site-accent);
+  background: var(--site-accent-soft);
+  color: var(--site-accent-text);
+}
+
+/* an outline, not a fill: in a theme with an amber accent, accent and warn are close hues */
+.oc-pi .oc-cell--tried {
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-warn-line);
+  color: var(--site-warn);
+}
+
+.oc-pi a.oc-cell--ok:hover {
+  background: color-mix(in oklab, var(--site-ok) 22%, transparent);
+}
+
+.oc-pi a.oc-cell--later:hover {
+  background: color-mix(in oklab, var(--site-accent) 22%, transparent);
+}
+
+.oc-pi .oc-cell--key {
+  min-width: 12px;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: var(--oc-radius-xs);
+}
+
+/* ---------- Upsolve queue ---------- */
+.oc-pi .oc-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.oc-pi .oc-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--oc-space-3);
+  min-height: var(--oc-table-row-height-dense);
+  padding: 0 var(--oc-space-2);
+  margin: 0 calc(-1 * var(--oc-space-2));
+  border-radius: var(--oc-radius-sm);
+  color: var(--site-text);
+  text-decoration: none;
+  transition: background var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-pi .oc-row + .oc-row {
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+.oc-pi .oc-row:hover {
+  background: var(--site-hover);
+  text-decoration: none;
+}
+
+.oc-pi .oc-row-name {
+  overflow: hidden;
+  font-weight: var(--oc-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-pi .oc-row-key {
+  margin-right: var(--oc-space-2);
+  color: var(--site-text-3);
+  font-weight: var(--oc-weight-text);
+}
+
+.oc-pi .oc-row-meta {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.oc-pi .oc-rating-badge {
+  background: color-mix(in oklab, var(--rank) 12%, transparent);
+  color: var(--rank);
+}
+
+.oc-pi .oc-badge.is-hidden {
+  padding-inline: 0;
+  background: none;
+  color: var(--site-text-3);
+  cursor: help;
+}
+
+/* In the narrow rating column a hidden rating shows only the eye icon; the word stays for screen readers */
+.oc-pi .oc-row .oc-badge.is-hidden .oc-rating-hidden > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Progress ---------- */
+.oc-pi .oc-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.oc-pi .oc-chart > text,
+.oc-pi .oc-chart > g > text {
+  fill: var(--oc-pi-chart-axis);
+  font: var(--oc-pi-chart-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-pi [data-sec='trend'] .oc-segmented {
+  align-self: flex-start;
+}
+
+/* ---------- Next practice and compare ---------- */
+.oc-pi .oc-weak {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--oc-space-2);
+}
+
+.oc-pi .oc-weak-label {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-weak-chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1);
+  min-width: 0;
+}
+
+.oc-pi .oc-practice-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--oc-space-3);
+}
+
+@container oc-pi (width < 720px) {
+  .oc-pi .oc-practice-picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.oc-pi .oc-pcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-1);
+  min-width: 0;
+  padding: var(--oc-space-3);
+  border-radius: var(--oc-card-radius);
+  box-shadow: inset 0 0 0 var(--oc-card-border-width) var(--oc-card-border-color);
+  color: var(--site-text);
+  text-decoration: none;
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-pi .oc-pcard:hover {
+  background: var(--site-hover);
+  text-decoration: none;
+}
+
+.oc-pi .oc-pcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-2);
+}
+
+.oc-pi .oc-pcard-key {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-pcard-name {
+  overflow: hidden;
+  font-weight: var(--oc-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-pi .oc-pcard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--oc-space-2);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-pcard-tags > .is-weak {
+  color: var(--site-warn);
+}
+
+.oc-pi .oc-pcard-foot {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-pi .oc-lang-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- The panel's one tooltip (attachPanelTooltip): it sits in the top layer, outside .oc-pi ---------- */
+.oc-pi-tip.oc-tooltip {
+  height: auto;
+  min-height: var(--oc-tooltip-height);
+  max-width: min(320px, calc(100vw - 16px));
+  padding: var(--oc-space-1) var(--oc-space-2);
+  white-space: normal;
+  text-wrap: pretty;
+}
+
+.oc-pi-tip.oc-tooltip[data-side='bottom'] {
+  --oc-layer-travel: calc(-1 * var(--oc-tooltip-shift));
+}

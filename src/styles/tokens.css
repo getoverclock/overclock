@@ -1,0 +1,611 @@
+/*
+ * Tokens for Overclock's own components (elements with oc- classes), which exist in every look.
+ * A component stylesheet reads design tokens (--oc-*) and color roles (--site-*). In a palette theme the skin
+ * engine sets both on <html>: the design system gives the tokens, the theme gives the roles. Classic never loads
+ * the engine, so the Classic set below gives every token and role a value that sits well on Codeforces' own page.
+ * own-component-tokens.test.ts fails when a component reads a name that one of the looks does not define.
+ */
+
+/*
+ * Each unicode-range lists the characters its file has (font-coverage.test.ts compares them). Without it Chrome loads
+ * every file of a font stack to look for a character that none of them has: the command key sign in the site bar made
+ * every page load Inter and read Geist twice.
+ */
+@font-face {
+  font-family: 'Overclock Inter';
+  src: url('/fonts/inter-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+20-7e, U+a0-ac, U+ae-ff, U+131, U+152-153, U+2bb-2bc, U+2c6, U+2da, U+2dc, U+300-301, U+303-304, U+308-309, U+323,
+    U+2002, U+2009, U+200b, U+2013-2014, U+2018-201a, U+201c-201e, U+2022, U+2026, U+2032-2033, U+2039-203a, U+2044,
+    U+2074, U+20ac, U+2122, U+2191, U+2193, U+2212, U+feff;
+}
+
+@font-face {
+  font-family: 'Overclock Mono';
+  src: url('/fonts/jetbrains-mono-var.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range:
+    U+20-7e, U+a0-ff, U+102, U+131, U+152-153, U+2bc, U+2c6, U+2da, U+2dc, U+300-301, U+303-304, U+308-309, U+323,
+    U+2013-2014, U+2018-201a, U+201c-201e, U+2022, U+2026, U+2032-2033, U+2039-203a, U+2044, U+2074, U+20ac, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+feff;
+}
+
+@font-face {
+  font-family: 'Overclock Geist';
+  src: url('/fonts/geist-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+20-7e, U+a0-ac, U+ae-113, U+116-12b, U+12e-137, U+139-13e, U+141-148, U+14a-14d, U+150-17e, U+18f, U+192,
+    U+1a0-1a1, U+1af-1b0, U+1cd-1ce, U+1e4-1e9, U+218-21b, U+237, U+259, U+2b9, U+2bc, U+2c6-2c8, U+2d8-2dd, U+300-304,
+    U+306-30c, U+312, U+31b, U+323, U+326-328, U+335-338, U+39b, U+3a9, U+3bb-3bc, U+3c0, U+400-45f, U+462-463,
+    U+46a-46b, U+472-475, U+490-493, U+496-497, U+49a-49b, U+4a2-4a3, U+4ae-4b3, U+4b6-4b7, U+4ba-4bb, U+4c0, U+4cf,
+    U+4d8-4d9, U+4e2-4e3, U+4e8-4e9, U+4ee-4ef, U+e3f, U+1e20-1e21, U+1e80-1e85, U+1e9e, U+1ea0-1ef9, U+2013-2014,
+    U+2018-201a, U+201c-201e, U+2020-2022, U+2026, U+2028-2029, U+2030, U+2032-2033, U+2039-203a, U+2044, U+2070,
+    U+2074-2079, U+2080-2089, U+20aa, U+20ac, U+20b1, U+20b4, U+20b9, U+20bd, U+2116-2117, U+2122, U+2126, U+2153-2155,
+    U+215b-215e, U+2190-2199, U+219d, U+21a9-21aa, U+21b0-21b1, U+21b3-21b5, U+21e4-21e5, U+21e7, U+2202, U+2206,
+    U+220f, U+2211-2212, U+221a, U+221e, U+222b, U+2236, U+2248, U+2260, U+2264-2265, U+2460-2468, U+24ea, U+24ff,
+    U+25b2-25b3, U+25b6-25b7, U+25bc-25bd, U+25c0-25c1, U+25ca-25cc, U+25cf, U+2639-263a, U+2776-277e, U+3003, U+301c,
+    U+a78b-a78c, U+f8ff, U+fb01-fb02;
+}
+
+@font-face {
+  font-family: 'Overclock Geist Mono';
+  src: url('/fonts/geist-mono-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+20-7e, U+a0-ac, U+ae-113, U+116-12b, U+12e-131, U+134-137, U+139-13e, U+141-148, U+14a-14d, U+150-17e, U+18f,
+    U+192, U+1a0-1a1, U+1af-1b0, U+1cd-1ce, U+1e4-1e9, U+218-21b, U+237, U+259, U+2b9, U+2bc, U+2c6-2c8, U+2d8-2dd,
+    U+300-304, U+306-30c, U+312, U+31b, U+323, U+326-328, U+335-338, U+39b, U+3a9, U+3bb-3bc, U+3c0, U+400-45f,
+    U+462-463, U+46a-46b, U+472-475, U+490-493, U+496-497, U+49a-49b, U+4a2-4a3, U+4ae-4b3, U+4b6-4b7, U+4ba-4bb, U+4c0,
+    U+4cf, U+4d8-4d9, U+4e2-4e3, U+4e8-4e9, U+4ee-4ef, U+e3f, U+1e20-1e21, U+1e80-1e85, U+1e9e, U+1ea0-1ef9,
+    U+2013-2014, U+2018-201a, U+201c-201e, U+2020-2022, U+2026, U+2028-2029, U+2030, U+2032-2033, U+2039-203a, U+2044,
+    U+2070, U+2074-2079, U+2080-2089, U+20aa, U+20ac, U+20b1, U+20b4, U+20b9, U+20bd, U+2107, U+2116-2117, U+2122,
+    U+2153-2155, U+215b-215e, U+2190-2199, U+219d, U+21a9-21aa, U+21b0-21b1, U+21b3-21b5, U+21e4-21e5, U+21e7, U+2202,
+    U+2206, U+220f, U+2211-2212, U+221a, U+221e, U+222b, U+2236, U+2248, U+2260, U+2264-2265, U+2326-2327, U+232b,
+    U+23ce, U+240b-240c, U+2423, U+2460-2468, U+24ea, U+24ff-259f, U+25b2-25b3, U+25b6-25b7, U+25bc-25bd, U+25c0-25c1,
+    U+25ca-25cc, U+25cf, U+2776-277e, U+3003, U+301c, U+a78b-a78c, U+f8ff;
+}
+
+/*
+ * The Classic set. <html> has no data-oc-theme in Classic and always has one in a palette theme, so this block
+ * and the engine's values never meet. What differs from the engine's defaults is what makes a component look
+ * native here: Codeforces' radii (3, 4 and 6 px), its gray line, flat fills and no shadow. Inter stays the typeface.
+ * Custom properties change nothing on Codeforces' own elements: its stylesheets read none of them.
+ */
+html:not([data-oc-theme]) {
+  --oc-motion: 1;
+
+  /* Type */
+  --oc-font-sans: 'Overclock Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', system-ui, sans-serif;
+  --oc-font-mono: 'Overclock Mono', ui-monospace, 'SF Mono', menlo, monospace;
+  --oc-weight-regular: 400;
+  --oc-weight-text: 450;
+  --oc-weight-medium: 500;
+  --oc-weight-strong: 600;
+  --oc-text-caption: 500 11px/16px var(--oc-font-sans);
+  --oc-text-small: 450 12px/16px var(--oc-font-sans);
+  --oc-text-ui: 450 13px/20px var(--oc-font-sans);
+  --oc-text-body: 400 14px/22px var(--oc-font-sans);
+  --oc-text-title-s: 600 15px/22px var(--oc-font-sans);
+  --oc-text-title: 600 20px/28px var(--oc-font-sans);
+  --oc-text-mono: 400 13px/20px var(--oc-font-mono);
+  --oc-text-mono-small: 450 12px/16px var(--oc-font-mono);
+  --oc-tracking-caption: 0.01em;
+  --oc-tracking-ui: -0.003em;
+  --oc-tracking-title: -0.015em;
+
+  /* Space */
+  --oc-space-0: 2px;
+  --oc-space-1: 4px;
+  --oc-space-2: 8px;
+  --oc-space-3: 12px;
+  --oc-space-4: 16px;
+  --oc-space-5: 20px;
+  --oc-space-6: 24px;
+  --oc-space-8: 32px;
+  --oc-space-10: 40px;
+
+  /* Shape: Codeforces' boxes are 6 px, its controls 3 to 4 px */
+  --oc-radius-xs: 3px;
+  --oc-radius-sm: 3px;
+  --oc-radius-md: 4px;
+  --oc-radius-lg: 6px;
+  --oc-radius-xl: 6px;
+  --oc-radius-full: 999px;
+
+  /* Classic keeps Codeforces' circular corners. The build adds this shape after every rounded corner. */
+  --oc-corner-shape: round;
+
+  /* Density */
+  --oc-size-xs: 20px;
+  --oc-size-sm: 24px;
+  --oc-size-md: 28px;
+  --oc-size-lg: 32px;
+  --oc-size-xl: 40px;
+
+  /* Borders and elevation: flat. A floating layer is set apart by the gray line alone */
+  --oc-border: 1px;
+  --oc-shadow-xs: 0 0 0 0 transparent;
+  --oc-top-light: 0 0 0 0 transparent;
+  --oc-shadow-pop: 0 0 0 1px var(--site-line);
+  --oc-shadow-modal: 0 0 0 1px var(--site-line);
+  --oc-focus-width: 2px;
+  --oc-focus-offset: 2px;
+  --oc-focus-color: var(--site-accent);
+  --oc-focus-ring: var(--oc-focus-width) solid var(--oc-focus-color);
+  --oc-icon-size: 16px;
+  --oc-icon-stroke: 1.5;
+
+  /* Motion */
+  --oc-dur-1: calc(90ms * var(--oc-motion));
+  --oc-dur-2: calc(150ms * var(--oc-motion));
+  --oc-dur-3: calc(220ms * var(--oc-motion));
+  --oc-dur-4: calc(380ms * var(--oc-motion));
+  --oc-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --oc-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --oc-ease-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+  --oc-enter-shift: calc(4px * var(--oc-motion));
+  --oc-enter-scale: calc(1 - 0.02 * var(--oc-motion));
+
+  /* A layer still fades under reduced motion, where every --oc-dur-* is 0; its shift is 0 there */
+  --oc-layer-fade: 90ms;
+  --oc-layer-in: calc(var(--oc-dur-2) + var(--oc-layer-fade) * (1 - var(--oc-motion)));
+  --oc-layer-in-large: calc(var(--oc-dur-3) + var(--oc-layer-fade) * (1 - var(--oc-motion)));
+  --oc-layer-out: calc(var(--oc-dur-1) + var(--oc-layer-fade) * (1 - var(--oc-motion)));
+  --oc-layer-gap: 6px;
+  --oc-layer-edge: var(--oc-space-2);
+  --oc-overlay-z: 99980;
+  --oc-tooltip-shift: calc(2px * var(--oc-motion));
+  --oc-toast-shift: calc(8px * var(--oc-motion));
+  --oc-sheet-shift: calc(32px * var(--oc-motion));
+  --oc-sheet-inset: var(--oc-space-3);
+  --oc-palette-top: 12vh;
+
+  /* States */
+  --oc-disabled-opacity: 0.45;
+  --oc-spinner-size: 14px;
+  --oc-spinner-stroke: 1.5px;
+  --oc-spinner-turn: 700ms;
+  --oc-skeleton-delay: 300ms;
+  --oc-skeleton-radius: var(--oc-radius-sm);
+
+  /* Button */
+  --oc-button-height: var(--oc-size-lg);
+  --oc-button-height-sm: var(--oc-size-md);
+  --oc-button-height-xs: var(--oc-size-sm);
+  --oc-button-height-lg: var(--oc-size-xl);
+  --oc-button-padding: 0 12px;
+  --oc-button-padding-sm: 0 10px;
+  --oc-button-padding-xs: 0 8px;
+  --oc-button-padding-lg: 0 18px;
+  --oc-button-radius: var(--oc-radius-md);
+  --oc-button-radius-xs: var(--oc-radius-sm);
+  --oc-button-radius-lg: var(--oc-radius-md);
+  --oc-button-gap: 6px;
+  --oc-button-font: var(--oc-text-ui);
+  --oc-button-font-size-sm: 13px;
+  --oc-button-font-size-xs: 12px;
+  --oc-button-font-size-lg: 14px;
+  --oc-button-weight: 500;
+  --oc-button-weight-primary: 600;
+  --oc-button-background: var(--site-raised);
+  --oc-button-border-width: var(--oc-border);
+  --oc-button-border-color: var(--site-line-strong);
+  --oc-button-shadow: var(--oc-shadow-xs);
+  --oc-button-primary-background: var(--site-accent);
+  --oc-button-primary-color: var(--site-on-accent);
+  --oc-button-primary-shadow: var(--oc-shadow-xs);
+  --oc-button-press-scale: 1;
+  --oc-button-text-transform: none;
+
+  /* Field, checkbox, switch, segmented control */
+  --oc-input-height: var(--oc-size-lg);
+  --oc-input-padding: 0 10px;
+  --oc-input-radius: var(--oc-radius-md);
+  --oc-input-font: var(--oc-text-ui);
+  --oc-input-background: var(--site-well);
+  --oc-input-border-width: var(--oc-border);
+  --oc-input-border-color: var(--site-line-strong);
+  --oc-input-ring-width: 3px;
+  --oc-input-hover-border: color-mix(in oklab, var(--oc-input-border-color), var(--site-text) 22%);
+  --oc-input-focus-ring: color-mix(in oklab, var(--site-accent) 24%, transparent);
+  --oc-input-invalid-ring: color-mix(in oklab, var(--site-bad) 18%, transparent);
+  --oc-checkbox-size: 16px;
+  --oc-checkbox-radius: var(--oc-radius-xs);
+  --oc-checkbox-mark: 10px;
+  --oc-switch-width: 30px;
+  --oc-switch-height: 18px;
+  --oc-switch-knob: 14px;
+  --oc-switch-radius: var(--oc-radius-full);
+  --oc-segmented-height: var(--oc-size-lg);
+  --oc-segmented-height-sm: var(--oc-size-md);
+  --oc-segmented-padding: 2px;
+  --oc-segmented-radius: var(--oc-radius-md);
+  --oc-segmented-item-radius: var(--oc-radius-sm);
+  --oc-segmented-item-padding: 0 10px;
+  --oc-segmented-track: var(--site-hover);
+  --oc-segmented-thumb: var(--site-raised);
+  --oc-segmented-thumb-shadow: 0 0 0 1px var(--site-line);
+  --oc-segmented-font: var(--oc-text-ui);
+
+  /* Chip, badge, key hint */
+  --oc-chip-height: var(--oc-size-md);
+  --oc-chip-padding: 0 10px 0 8px;
+  --oc-chip-radius: var(--oc-radius-md);
+  --oc-chip-font: 500 12px/20px var(--oc-font-sans);
+  --oc-chip-background: var(--site-hover);
+  --oc-chip-border-width: 0px;
+  --oc-chip-gap: 6px;
+  --oc-badge-height: var(--oc-size-xs);
+  --oc-badge-padding: 0 6px;
+  --oc-badge-radius: var(--oc-radius-sm);
+  --oc-badge-font: 500 12px/16px var(--oc-font-sans);
+  --oc-rating-level-width: 48px;
+  --oc-kbd-size: 20px;
+  --oc-kbd-radius: var(--oc-radius-xs);
+  --oc-kbd-font: 500 11px/1 var(--oc-font-sans);
+
+  /* The letter of a problem's ID as a tile, by solve state, and the contest number after it */
+  --oc-problem-tile-width: var(--oc-size-md);
+  --oc-problem-tile-height: var(--oc-badge-height);
+  --oc-problem-tile-padding: 0 var(--oc-space-1);
+  --oc-problem-tile-radius: var(--oc-badge-radius);
+  --oc-problem-tile-font: 600 13px/16px var(--oc-font-sans);
+  --oc-problem-tile-gap: var(--oc-space-2);
+  --oc-problem-tile-ring: 1.5px;
+  --oc-problem-tile-background: var(--site-hover);
+  --oc-problem-tile-color: var(--site-text);
+  --oc-problem-tile-tried: var(--site-warn);
+  --oc-problem-tile-unsent: var(--site-text-3);
+  --oc-problem-tile-solved: var(--site-ok);
+  --oc-problem-tile-on-solved: var(--site-surface);
+  --oc-problem-number-font: var(--oc-text-small);
+  --oc-problem-number-color: var(--site-text-3);
+  --oc-problem-number-width: 4ch;
+
+  /* The button back to the top: the clock of a problem stands over it. Only a theme shows both. */
+  --oc-scroll-top-size: var(--oc-size-lg);
+  --oc-scroll-top-edge: var(--oc-space-6);
+
+  /* Floating layers */
+  --oc-menu-min-width: 200px;
+  --oc-menu-padding: 4px;
+  --oc-menu-radius: var(--oc-radius-lg);
+  --oc-menu-background: var(--site-raised);
+  --oc-menu-shadow: var(--oc-shadow-pop);
+  --oc-menu-item-height: var(--oc-size-lg);
+  --oc-menu-item-radius: var(--oc-radius-md);
+  --oc-menu-font: var(--oc-text-ui);
+  --oc-tooltip-height: 26px;
+  --oc-tooltip-radius: var(--oc-radius-sm);
+  --oc-tooltip-font: 500 12px/16px var(--oc-font-sans);
+  --oc-hovercard-width: 320px;
+  --oc-hovercard-padding: 16px;
+  --oc-hovercard-radius: var(--oc-radius-lg);
+  --oc-hovercard-shadow: var(--oc-shadow-pop);
+  --oc-hovercard-delay: 350ms;
+  --oc-toast-width: 340px;
+  --oc-toast-radius: var(--oc-radius-lg);
+  --oc-toast-padding: 12px 12px 12px 16px;
+  --oc-toast-min-height: 52px;
+  --oc-toast-shadow: var(--oc-shadow-pop);
+  --oc-dialog-width: 420px;
+  --oc-dialog-padding: 20px;
+  --oc-dialog-radius: var(--oc-radius-xl);
+  --oc-dialog-shadow: var(--oc-shadow-modal);
+  --oc-sheet-width: 420px;
+  --oc-palette-width: 720px;
+  --oc-palette-input-height: 56px;
+  --oc-palette-kinds-height: 58px;
+
+  /* One colour for each kind of thing the palette finds. A part of the text colour keeps them readable everywhere */
+  --oc-kind-people: color-mix(in oklab, var(--oc-rank-cyan) 82%, var(--site-text));
+  --oc-kind-problems: color-mix(in oklab, var(--oc-rank-blue) 82%, var(--site-text));
+  --oc-kind-contests: color-mix(in oklab, var(--oc-rank-orange) 82%, var(--site-text));
+  --oc-kind-organizations: color-mix(in oklab, var(--oc-rank-red) 82%, var(--site-text));
+  --oc-kind-places: color-mix(in oklab, var(--oc-rank-green) 82%, var(--site-text));
+  --oc-kind-settings: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--oc-rank-violet), var(--oc-rank-blue)) 82%,
+    var(--site-text)
+  );
+  --oc-kind-pages: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--oc-rank-violet) 70%, var(--oc-rank-red)) 82%,
+    var(--site-text)
+  );
+  --oc-kind-notes: color-mix(in oklab, var(--site-warn) 82%, var(--site-text));
+  --oc-palette-item-height: 40px;
+  --oc-theme-row-height: 32px;
+  --oc-swatch-width: 36px;
+  --oc-swatch-height: 22px;
+  --oc-swatch-radius: var(--oc-radius-sm);
+
+  /* Problem page tools and the editor card: one flat bar above the statement, Codeforces' 6 px boxes */
+  --oc-problem-head-row-height: 46px;
+  --oc-problem-head-gap: 12px;
+  --oc-problem-head-padding: 0 12px;
+  --oc-problem-head-radius: var(--oc-radius-lg);
+  --oc-problem-head-background: var(--site-surface);
+  --oc-problem-head-border-color: var(--site-line);
+  --oc-problem-head-crumb-display: none;
+  --oc-problem-head-note-line-display: none;
+  --oc-subhead-display: none;
+  --oc-subhead-replaced-display: block;
+  --oc-problem-head-tools-height: auto;
+  --oc-card-radius: var(--oc-radius-lg);
+  --oc-card-background: var(--site-surface);
+  --oc-card-border-width: var(--oc-border);
+  --oc-card-border-color: var(--site-line);
+  --oc-card-shadow: 0 0 transparent;
+  --oc-card-padding: 16px;
+  --oc-card-head-height: 44px;
+  --oc-card-title-font: 700 13px/20px var(--oc-font-sans);
+  --oc-editor-card-foot-padding: 12px var(--oc-card-padding);
+  --oc-editor-card-margin: 24px 0 12px;
+  --oc-editor-card-max-width: none;
+  --oc-editor-min-height: 238px;
+  --oc-editor-gutter-padding: 12px 12px 12px var(--oc-card-padding);
+  --oc-code-font: var(--oc-text-mono);
+  --oc-table-row-height-dense: 28px;
+  --oc-code-radius: var(--oc-radius-md);
+  --oc-code-padding: 8px 10px;
+  --oc-code-head-height: 32px;
+  --oc-code-head-padding: 0 4px 0 10px;
+  --oc-label-font: 500 12px/16px var(--oc-font-sans);
+  --oc-verdict-font: 500 13px/20px var(--oc-font-sans);
+  --oc-verdict-dot: 6px;
+  --oc-veil-dot-size: 4px;
+  --oc-veil-dot-gap: 3px;
+  --oc-veil-tag-gap: 5px;
+  --oc-veil-color: color-mix(in oklab, var(--site-text) 30%, transparent);
+  --oc-tag-dot-size: 5px;
+  --oc-tag-dot-radius: 2px;
+  --oc-aside-title-font: 700 13px/20px var(--oc-font-sans);
+  --oc-aside-title-color: var(--site-text);
+  --oc-aside-title-tracking: 0;
+  --syn-keyword: #008;
+  --syn-string: #080;
+  --syn-comment: #800;
+  --syn-type: #606;
+  --syn-number: #066;
+  --syn-function: #606;
+
+  /* Roles: Codeforces' own neutrals. Status colors keep the values of site-tokens.css */
+  --site-bg: #fff;
+  --site-surface: #fff;
+  --site-surface-2: #f8f8f8;
+  --site-raised: #fff;
+  --site-well: #fff;
+  --site-glass: rgb(255 255 255 / 80%);
+  --site-text: #222;
+  --site-text-2: #4d4d4d;
+  --site-text-3: #6b6b6b;
+  --site-line: #b9b9b9;
+  --site-line-soft: #e1e1e1;
+  --site-line-strong: #b9b9b9;
+  --site-hover: color-mix(in oklab, var(--site-text) 6%, transparent);
+  --site-pressed: color-mix(in oklab, var(--site-text) 11%, transparent);
+  --site-selected: color-mix(in oklab, var(--site-text) 8%, transparent);
+  --site-accent: #3b5998;
+  --site-on-accent: #fff;
+  --site-knob: #fff;
+  --site-link: #00c;
+  --site-accent-text: #3b5998;
+  --site-accent-soft: color-mix(in oklab, var(--site-accent) 12%, var(--site-surface));
+  --site-accent-line: color-mix(in oklab, var(--site-accent) 42%, var(--site-surface));
+  --site-accent-hover: color-mix(in oklab, var(--site-accent) 90%, var(--site-on-accent));
+  --site-accent-pressed: color-mix(in oklab, var(--site-accent) 80%, var(--site-on-accent));
+  --site-accent-rim: var(--site-accent);
+  --site-accent-shine: transparent;
+  --site-ok-line: color-mix(in oklab, var(--site-ok) 36%, var(--site-surface));
+  --site-bad-line: color-mix(in oklab, var(--site-bad) 36%, var(--site-surface));
+  --site-warn-line: color-mix(in oklab, var(--site-warn) 36%, var(--site-surface));
+  --site-on-status: #fff;
+  --site-scrim: rgb(0 0 0 / 28%);
+  --site-tooltip: #333;
+  --site-on-tooltip: #fff;
+  --site-shine: transparent;
+  --shadow-ink: rgb(0 0 0 / 10%);
+  --shadow-ring: var(--site-line);
+  --rank-gray: var(--oc-rank-gray);
+  --rank-green: var(--oc-rank-green);
+  --rank-cyan: var(--oc-rank-cyan);
+  --rank-blue: var(--oc-rank-blue);
+  --rank-violet: var(--oc-rank-violet);
+  --rank-orange: var(--oc-rank-orange);
+  --rank-red: var(--oc-rank-red);
+
+  /* Profile insights: topic families, chart lines, the card frame and tables on Codeforces' own scale */
+  --topic-math: oklch(55% 0.17 258deg);
+  --topic-graphs: oklch(55% 0.19 305deg);
+  --topic-dp: oklch(56% 0.2 355deg);
+  --topic-greedy: oklch(60% 0.15 65deg);
+  --topic-search: oklch(56% 0.1 200deg);
+  --topic-structures: oklch(55% 0.15 150deg);
+  --topic-strings: oklch(57% 0.17 30deg);
+  --topic-other: var(--site-text-3);
+  --chart-1: var(--site-accent);
+  --chart-2: var(--topic-search);
+  --chart-3: var(--topic-graphs);
+  --chart-4: var(--topic-dp);
+  --chart-grid: var(--site-line-soft);
+  --chart-axis: var(--site-text-3);
+  --oc-read-measure: 720px;
+  --oc-insights-columns: minmax(0, 7fr) minmax(0, 5fr);
+  --oc-insight-title-font: 600 13px/20px var(--oc-font-sans);
+  --oc-stat-font: 600 20px/28px var(--oc-font-sans);
+  --oc-table-font: var(--oc-text-ui);
+  --oc-table-row-height: 36px;
+  --oc-table-head-height: 32px;
+  --oc-table-head-font: 600 12px/16px var(--oc-font-sans);
+  --oc-table-head-background: var(--site-surface);
+  --oc-table-head-color: var(--site-text-2);
+  --oc-table-cell-padding: 0 10px;
+  --oc-table-cell-padding-dense: 0 8px;
+  --oc-table-divider-width: var(--oc-border);
+  --oc-table-divider-color: var(--site-line-soft);
+  --oc-table-name-weight: 500;
+
+  /* Older radius names of site-tokens.css, on Classic's scale */
+  --site-radius-xs: var(--oc-radius-sm);
+  --site-radius-sm: var(--oc-radius-md);
+  --site-radius-md: var(--oc-radius-lg);
+  --site-radius-lg: var(--oc-radius-xl);
+}
+
+/* The Classic card of the Customize Overclock theme picker shows Codeforces' own colors in every look */
+.oc-theme-card__page[data-theme='classic'] {
+  color-scheme: light;
+
+  --site-bg: #fff;
+  --site-surface: #f8f8f8;
+  --site-text: #222;
+  --site-text-3: #6b6b6b;
+  --site-line: #b9b9b9;
+  --site-accent: #3b5998;
+  --rank-red: #f00;
+  --rank-blue: #00f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-oc-theme]) {
+    --oc-motion: 0;
+  }
+}
+
+/*
+ * Older short names, kept as aliases of tokens and roles until the last feature that reads them is ported.
+ * The radii sit on the root because some Overclock elements have no .oc ancestor.
+ */
+html {
+  --r-lg: var(--oc-radius-xl);
+  --r-md: var(--oc-radius-lg);
+  --r-sm: var(--oc-radius-md);
+  --r-xs: var(--oc-radius-sm);
+}
+
+.oc {
+  --ink: var(--site-text);
+  --ink-2: var(--site-text-2);
+  --ink-3: var(--site-text-3);
+  --ink-4: color-mix(in oklab, var(--site-text-3) 70%, var(--site-surface));
+  --line: var(--site-line);
+  --line-2: var(--site-line-soft);
+  --surface: var(--site-surface);
+  --surface-2: var(--site-surface-2);
+  --surface-3: color-mix(in oklab, var(--site-text) 6%, var(--site-surface));
+  --accent: var(--site-accent-text);
+  --accent-soft: var(--site-accent-soft);
+  --ok: var(--site-ok);
+  --ok-soft: var(--site-ok-soft);
+  --bad: var(--site-bad);
+  --bad-soft: var(--site-bad-soft);
+  --warn: var(--site-warn);
+  --shadow: var(--oc-shadow-xs);
+  --ease: var(--oc-ease-out);
+  --oc-font: var(--oc-font-sans);
+  --oc-mono: var(--oc-font-mono);
+
+  box-sizing: border-box;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+
+  /* A ratio, because a feature that sets only a font size must get a line height that fits that size */
+  line-height: 1.45;
+  letter-spacing: var(--oc-tracking-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.oc *,
+.oc *::before,
+.oc *::after {
+  box-sizing: border-box;
+}
+
+.oc a,
+.oc a:link,
+.oc a:visited,
+.oc a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.oc) button {
+  font: inherit;
+  color: inherit;
+}
+
+.oc :focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* Weaker than one class: a link that is a button, a tab or a card keeps its own corners, and the ring follows them */
+:where(html[data-oc-ds]) a:where(:focus-visible) {
+  border-radius: var(--oc-radius-sm);
+}
+
+.oc svg {
+  flex: none;
+}
+
+.oc kbd {
+  font-family: var(--oc-font-sans);
+}
+
+/*
+ * Features that are not ported yet still write literal times, so reduced motion stops them here. A floating layer
+ * (a popover, a dialog, a toast) is left out: its own duration tokens leave it a short fade and no travel.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .oc *,
+  .oc:not([popover], dialog, .oc-toast) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/*
+ * A colour a person chose (a note's text colour) stays readable on every theme: it keeps its hue, and its
+ * lightness is clamped, brighter on dark themes and deeper on light ones. Set --oc-ink on the element.
+ */
+.oc-ink {
+  --oc-ink-shown: light-dark(oklch(from var(--oc-ink) min(l, 0.55) c h), oklch(from var(--oc-ink) max(l, 0.76) c h));
+}
+
+/* The end of the lightness scale: a rank colour goes toward it to stay readable on the soft fill of its own colour. */
+.oc-list-peak {
+  --oc-color-end: light-dark(#000, #fff);
+}

@@ -1,0 +1,1569 @@
+{
+  "aabu": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "014ft4k69": {
+        "name": "Aviation and Aerospace University, Bangladesh",
+        "country": "BD",
+        "users": 0
+      },
+      "028jh2126": {
+        "name": "Al al-Bayt University",
+        "country": "JO",
+        "users": 5
+      }
+    }
+  },
+  "astu": {
+    "reason": "keeps its own row",
+    "people": {
+      "ET": 1
+    },
+    "candidates": {
+      "0389pzc90": {
+        "name": "Altai State Technical University",
+        "country": "RU",
+        "users": 17
+      },
+      "04fbh8j71": {
+        "name": "Arkhangelsk State Technical University",
+        "country": "RU",
+        "users": 0
+      },
+      "05192rv21": {
+        "name": "Assam Science and Technology University",
+        "country": "IN",
+        "users": 0
+      },
+      "02ccba128": {
+        "name": "Adama Science and Technology University",
+        "country": "ET",
+        "users": 67
+      },
+      "013z3yn41": {
+        "name": "Adana Science and Technology University",
+        "country": "TR",
+        "users": 0
+      },
+      "00jzexr10": {
+        "name": "Astrakhan State Technical University",
+        "country": "RU",
+        "users": 0
+      }
+    }
+  },
+  "aust": {
+    "reason": "13 of 13 people with a country are from BD",
+    "people": {
+      "BD": 13
+    },
+    "candidates": {
+      "05rcqrz41": {
+        "name": "African Institute of Science and Technology",
+        "country": "NG",
+        "users": 0
+      },
+      "04spwz235": {
+        "name": "American University of Science and Technology",
+        "country": "LB",
+        "users": 0
+      },
+      "04wfbp123": {
+        "name": "Ahsanullah University of Science and Technology",
+        "country": "BD",
+        "users": 75
+      },
+      "00q9atg80": {
+        "name": "Anhui University of Science and Technology",
+        "country": "CN",
+        "users": 5
+      },
+      "01j1rma10": {
+        "name": "Ajman University",
+        "country": "AE",
+        "users": 0
+      },
+      "04jy6j173": {
+        "name": "Alandalus University For Science & Technology",
+        "country": "YE",
+        "users": 0
+      },
+      "0549hdw45": {
+        "name": "Abbottabad University of Science and Technology",
+        "country": "PK",
+        "users": 0
+      }
+    }
+  },
+  "bme": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "02j15s898": {
+        "name": "The Wallace H. Coulter Department of Biomedical Engineering",
+        "country": "US",
+        "users": 0
+      },
+      "02w42ss30": {
+        "name": "Budapest University of Technology and Economics",
+        "country": "HU",
+        "users": 7
+      },
+      "03hakdk41": {
+        "name": "Lampe Joint Department of Biomedical Engineering",
+        "country": "US",
+        "users": 0
+      }
+    }
+  },
+  "bnu": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "03e6rv013": {
+        "name": "Beaconhouse National University",
+        "country": "PK",
+        "users": 0
+      },
+      "04g536d70": {
+        "name": "Bayan University",
+        "country": "IQ",
+        "users": 0
+      },
+      "01qaf6z41": {
+        "name": "Bhupal Nobles University",
+        "country": "IN",
+        "users": 0
+      },
+      "01eem7e49": {
+        "name": "Benha National University",
+        "country": "EG",
+        "users": 39
+      },
+      "01vf11073": {
+        "name": "Bengaluru North University",
+        "country": "IN",
+        "users": 0
+      },
+      "025nwkd90": {
+        "name": "Bibliothèque nationale et universitaire de Strasbourg",
+        "country": "FR",
+        "users": 0
+      },
+      "022k4wk35": {
+        "name": "Beijing Normal University",
+        "country": "CN",
+        "users": 48
+      },
+      "03zmf4s77": {
+        "name": "Binus University",
+        "country": "ID",
+        "users": 103
+      }
+    }
+  },
+  "bsu": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "01yjyvb35": {
+        "name": "Bemidji State University",
+        "country": "US",
+        "users": 0
+      },
+      "0567w8j84": {
+        "name": "Bowie State University",
+        "country": "US",
+        "users": 0
+      },
+      "02x3skf39": {
+        "name": "Bridgewater State University",
+        "country": "US",
+        "users": 0
+      },
+      "0212gyx73": {
+        "name": "Batumi Shota Rustaveli State University",
+        "country": "GE",
+        "users": 0
+      },
+      "04rfsd440": {
+        "name": "Buryat State University",
+        "country": "RU",
+        "users": 16
+      },
+      "026gk3798": {
+        "name": "Baku Slavic University",
+        "country": "AZ",
+        "users": 0
+      },
+      "01kx1an46": {
+        "name": "Batken State University",
+        "country": "KG",
+        "users": 0
+      },
+      "05k4xnj24": {
+        "name": "Bukhara State University",
+        "country": "UZ",
+        "users": 0
+      },
+      "00k6tx165": {
+        "name": "Ball State University",
+        "country": "US",
+        "users": 0
+      },
+      "02e3zdp86": {
+        "name": "Boise State University",
+        "country": "US",
+        "users": 0
+      },
+      "01821ts51": {
+        "name": "Bishkek Humanities University",
+        "country": "KG",
+        "users": 0
+      },
+      "00v6d2h12": {
+        "name": "Bertha von Suttner Privatuniversität St. Pölten GmbH",
+        "country": "AT",
+        "users": 0
+      },
+      "024fhbm82": {
+        "name": "Baikal State University",
+        "country": "RU",
+        "users": 2
+      },
+      "01zy6vk67": {
+        "name": "Bishop Stuart University",
+        "country": "UG",
+        "users": 0
+      },
+      "02kwews32": {
+        "name": "Bangkok Suvarnabhumi University",
+        "country": "TH",
+        "users": 0
+      },
+      "021036w13": {
+        "name": "Belarusian State University",
+        "country": "BY",
+        "users": 163
+      },
+      "019en2y21": {
+        "name": "Batangas State University",
+        "country": "PH",
+        "users": 0
+      },
+      "037wmkw40": {
+        "name": "Benguet State University",
+        "country": "PH",
+        "users": 0
+      },
+      "03w0k0x36": {
+        "name": "Beijing Sport University",
+        "country": "CN",
+        "users": 0
+      },
+      "04knmnr48": {
+        "name": "Bukidnon State University",
+        "country": "PH",
+        "users": 0
+      },
+      "01c5aqg65": {
+        "name": "Bulacan State University",
+        "country": "PH",
+        "users": 0
+      },
+      "054gw3b40": {
+        "name": "Baku State University",
+        "country": "AZ",
+        "users": 5
+      },
+      "05pn4yv70": {
+        "name": "Beni-Suef University",
+        "country": "EG",
+        "users": 124
+      }
+    }
+  },
+  "buet": {
+    "reason": "23 of 23 people with a country are from BD",
+    "people": {
+      "BD": 23
+    },
+    "candidates": {
+      "041qsth84": {
+        "name": "Balochistan University of Engineering and Technology",
+        "country": "PK",
+        "users": 0
+      },
+      "05a1qpv97": {
+        "name": "Bangladesh University of Engineering and Technology",
+        "country": "BD",
+        "users": 185
+      }
+    }
+  },
+  "ccut": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "03kytj789": {
+        "name": "Chung Chou University of Science and Technology",
+        "country": "TW",
+        "users": 0
+      },
+      "052pakb34": {
+        "name": "Changchun University of Technology",
+        "country": "CN",
+        "users": 4
+      }
+    }
+  },
+  "cumt": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "031m0eg77": {
+        "name": "Chung Hwa University of Medical Technology",
+        "country": "TW",
+        "users": 0
+      },
+      "01xt2dr21": {
+        "name": "China University of Mining and Technology",
+        "country": "CN",
+        "users": 11
+      }
+    }
+  },
+  "dtu": {
+    "reason": "3 of 3 people with a country are from IN",
+    "people": {
+      "IN": 3
+    },
+    "candidates": {
+      "01ztcvt22": {
+        "name": "Delhi Technological University",
+        "country": "IN",
+        "users": 1795
+      },
+      "04qtj9h94": {
+        "name": "Technical University of Denmark",
+        "country": "DK",
+        "users": 4
+      },
+      "02bzfxf13": {
+        "name": "Debre Tabor University",
+        "country": "ET",
+        "users": 0
+      },
+      "05ezss144": {
+        "name": "Duy Tan University",
+        "country": "VN",
+        "users": 5
+      }
+    }
+  },
+  "duet": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "030xw6n96": {
+        "name": "Dawood University of Engineering and Technology",
+        "country": "PK",
+        "users": 0
+      },
+      "03qxvyy35": {
+        "name": "Dhaka University of Engineering & Technology",
+        "country": "BD",
+        "users": 163
+      }
+    }
+  },
+  "enit": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "TN": 1
+    },
+    "candidates": {
+      "03b1zjt31": {
+        "name": "National Engineering School of Tunis",
+        "country": "TN",
+        "users": 11
+      },
+      "01fdvj254": {
+        "name": "École Nationale d'Ingénieurs de Tarbes",
+        "country": "FR",
+        "users": 0
+      }
+    }
+  },
+  "guc": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "EG": 1
+    },
+    "candidates": {
+      "00b9m5f16": {
+        "name": "Gaborone University College Of Law and Professional Studies",
+        "country": "BW",
+        "users": 0
+      },
+      "03rjt0z37": {
+        "name": "German University in Cairo",
+        "country": "EG",
+        "users": 351
+      }
+    }
+  },
+  "hhu": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "024z2rq82": {
+        "name": "Heinrich Heine University Düsseldorf",
+        "country": "DE",
+        "users": 5
+      },
+      "01wd4xt90": {
+        "name": "Hohai University",
+        "country": "CN",
+        "users": 74
+      }
+    }
+  },
+  "hkust": {
+    "reason": "the Guangzhou campus is named HKUST (GZ) and its people write that",
+    "byHand": {
+      "institution": "00q4vv597"
+    },
+    "people": {
+      "MM": 1,
+      "BD": 1,
+      "HK": 1
+    },
+    "candidates": {
+      "050h0vm43": {
+        "name": "The Hong Kong University of Science and Technology (Guangzhou)",
+        "country": "CN",
+        "users": 11
+      },
+      "00q4vv597": {
+        "name": "Hong Kong University of Science and Technology",
+        "country": "HK",
+        "users": 22
+      }
+    }
+  },
+  "hust": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "04szp2m52": {
+        "name": "Hsiuping University of Science and Technology",
+        "country": "TW",
+        "users": 0
+      },
+      "04e6y1282": {
+        "name": "Harbin University of Science and Technology",
+        "country": "CN",
+        "users": 35
+      },
+      "00p991c53": {
+        "name": "Huazhong University of Science and Technology",
+        "country": "CN",
+        "users": 227
+      },
+      "04nyv3z04": {
+        "name": "Hanoi University of Science and Technology",
+        "country": "VN",
+        "users": 139
+      }
+    }
+  },
+  "iftm": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "BR": 1
+    },
+    "candidates": {
+      "00ge23k91": {
+        "name": "Instituto Federal de Educação, Ciência e Tecnologia do Triângulo Mineiro",
+        "country": "BR",
+        "users": 0
+      },
+      "00nx0vn86": {
+        "name": "Macao University of Tourism",
+        "country": "MO",
+        "users": 0
+      }
+    }
+  },
+  "inpt": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "MA": 1
+    },
+    "candidates": {
+      "052bnvt46": {
+        "name": "Institut National des Postes et Télécommunications",
+        "country": "MA",
+        "users": 5
+      },
+      "033p9g875": {
+        "name": "Institut National Polytechnique de Toulouse",
+        "country": "FR",
+        "users": 0
+      }
+    }
+  },
+  "insat": {
+    "reason": "15 of 15 people with a country are from TN",
+    "people": {
+      "TN": 15
+    },
+    "candidates": {
+      "01h8pf755": {
+        "name": "Institut National des Sciences Appliquées de Toulouse",
+        "country": "FR",
+        "users": 0
+      },
+      "00qn2rd91": {
+        "name": "National Institute of Applied Science and Technology",
+        "country": "TN",
+        "users": 0
+      }
+    }
+  },
+  "iust": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "01rk9d029": {
+        "name": "International University of Struga",
+        "country": "MK",
+        "users": 0
+      },
+      "02kdtt649": {
+        "name": "Islamic University of Science and Technology",
+        "country": "IN",
+        "users": 0
+      },
+      "03frvp088": {
+        "name": "International University for Science and Technology",
+        "country": "SY",
+        "users": 0
+      },
+      "043jp9q35": {
+        "name": "Islamic University of Science and Technology, Kashmir",
+        "country": "IN",
+        "users": 0
+      },
+      "01jw2p796": {
+        "name": "Iran University of Science and Technology",
+        "country": "IR",
+        "users": 101
+      }
+    }
+  },
+  "kfu": {
+    "reason": "keeps its own row",
+    "people": {
+      "RU": 2
+    },
+    "candidates": {
+      "05256ym39": {
+        "name": "Kazan Federal University",
+        "country": "RU",
+        "users": 51
+      },
+      "03b1ff176": {
+        "name": "King Faisal University of N'Djamena",
+        "country": "TD",
+        "users": 0
+      },
+      "00dn43547": {
+        "name": "King Faisal University",
+        "country": "SA",
+        "users": 3
+      }
+    }
+  },
+  "kntu": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "0433abe34": {
+        "name": "K. N. Toosi University of Technology",
+        "country": "IR",
+        "users": 4
+      },
+      "04trbj059": {
+        "name": "Kherson National Technical University",
+        "country": "UA",
+        "users": 0
+      }
+    }
+  },
+  "lpu": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "038d7ve10": {
+        "name": "Liupanshui Normal University",
+        "country": "CN",
+        "users": 0
+      },
+      "01r494568": {
+        "name": "Life Pacific University",
+        "country": "US",
+        "users": 0
+      },
+      "027e56k73": {
+        "name": "Lyceum of the Philippines University",
+        "country": "PH",
+        "users": 0
+      },
+      "00et6q107": {
+        "name": "Lovely Professional University",
+        "country": "IN",
+        "users": 722
+      }
+    }
+  },
+  "mit": {
+    "reason": "keeps its own row",
+    "people": {
+      "US": 3,
+      "IN": 2,
+      "CA": 1,
+      "PK": 1,
+      "IT": 1,
+      "TM": 1,
+      "UZ": 1,
+      "AZ": 1
+    },
+    "candidates": {
+      "04mtcj695": {
+        "name": "University of Southern Mindanao",
+        "country": "PH",
+        "users": 0
+      },
+      "02mb6z761": {
+        "name": "Myanmar Institute of Theology",
+        "country": "MM",
+        "users": 0
+      },
+      "002r67t24": {
+        "name": "Manukau Institute of Technology",
+        "country": "NZ",
+        "users": 0
+      },
+      "0132xxe06": {
+        "name": "Melbourne Institute of Technology",
+        "country": "AU",
+        "users": 0
+      },
+      "058hj4z31": {
+        "name": "Mien Dong Innovative Technology University",
+        "country": "VN",
+        "users": 0
+      },
+      "00f2ys339": {
+        "name": "Manipal Institute of Technology",
+        "country": "IN",
+        "users": 175
+      },
+      "042nb2s44": {
+        "name": "Massachusetts Institute of Technology",
+        "country": "US",
+        "users": 48
+      },
+      "004ymxd45": {
+        "name": "MIT World Peace University",
+        "country": "IN",
+        "users": 103
+      },
+      "05sjf8653": {
+        "name": "MIT Academy of Engineering",
+        "country": "IN",
+        "users": 68
+      },
+      "05b69xa56": {
+        "name": "MIT Art, Design and Technology University",
+        "country": "IN",
+        "users": 10
+      },
+      "Q6728493": {
+        "name": "Madras Institute of Technology",
+        "country": "IN",
+        "users": 51
+      }
+    }
+  },
+  "msu": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "032knn732": {
+        "name": "Mayville State University",
+        "country": "US",
+        "users": 0
+      },
+      "00t30ch44": {
+        "name": "Midwestern State University",
+        "country": "US",
+        "users": 0
+      },
+      "04ygywa46": {
+        "name": "Montana State University–Northern",
+        "country": "US",
+        "users": 0
+      },
+      "01f51gm92": {
+        "name": "Mindanao State University Naawan",
+        "country": "PH",
+        "users": 0
+      },
+      "02qtq4y04": {
+        "name": "International Slavic University Gavrilo Romanovich Derzhavin",
+        "country": "MK",
+        "users": 0
+      },
+      "03x95bs79": {
+        "name": "Mariupol State University",
+        "country": "UA",
+        "users": 0
+      },
+      "02gv1gw80": {
+        "name": "Midlands State University",
+        "country": "ZW",
+        "users": 0
+      },
+      "04j0rnj48": {
+        "name": "Mingachevir State University",
+        "country": "AZ",
+        "users": 0
+      },
+      "017d8gk22": {
+        "name": "Morgan State University",
+        "country": "US",
+        "users": 0
+      },
+      "018yta094": {
+        "name": "Morehead State University",
+        "country": "US",
+        "users": 0
+      },
+      "01nxc2t48": {
+        "name": "Montclair State University",
+        "country": "US",
+        "users": 0
+      },
+      "01fmwcn13": {
+        "name": "Murray State University",
+        "country": "US",
+        "users": 0
+      },
+      "0453j3c58": {
+        "name": "Mahasarakham University",
+        "country": "TH",
+        "users": 0
+      },
+      "010t24d82": {
+        "name": "Milli Savunma Üniversitesi",
+        "country": "TR",
+        "users": 0
+      },
+      "0432jq872": {
+        "name": "Mississippi State University",
+        "country": "US",
+        "users": 2
+      },
+      "051j7cj03": {
+        "name": "Minot State University",
+        "country": "US",
+        "users": 0
+      },
+      "04vwnq582": {
+        "name": "Admiral Nevelskoy Maritime State University",
+        "country": "RU",
+        "users": 0
+      },
+      "03r2cgy05": {
+        "name": "Medhavi Skills University",
+        "country": "IN",
+        "users": 0
+      },
+      "02w0trx84": {
+        "name": "Montana State University",
+        "country": "US",
+        "users": 0
+      },
+      "01bx8ja67": {
+        "name": "Maharaja Sayajirao University of Baroda",
+        "country": "IN",
+        "users": 17
+      },
+      "04att9732": {
+        "name": "Minnesota State University, Mankato",
+        "country": "US",
+        "users": 0
+      },
+      "027zr9y17": {
+        "name": "Management and Science University",
+        "country": "MY",
+        "users": 0
+      },
+      "026441d17": {
+        "name": "Mindanao State University",
+        "country": "PH",
+        "users": 0
+      },
+      "01d2sez20": {
+        "name": "Missouri State University",
+        "country": "US",
+        "users": 0
+      },
+      "010pmpe69": {
+        "name": "Lomonosov Moscow State University",
+        "country": "RU",
+        "users": 269
+      },
+      "05hs6h993": {
+        "name": "Michigan State University",
+        "country": "US",
+        "users": 4
+      },
+      "01njzma31": {
+        "name": "Mokpo Science University",
+        "country": "KR",
+        "users": 0
+      },
+      "02qgw5c67": {
+        "name": "Manonmaniam Sundaranar University",
+        "country": "IN",
+        "users": 0
+      },
+      "0475kvb92": {
+        "name": "Moldova State University",
+        "country": "MD",
+        "users": 1
+      }
+    }
+  },
+  "nju": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "02m77cm13": {
+        "name": "Nan Jeon University of Science and Technology",
+        "country": "TW",
+        "users": 0
+      },
+      "01rxvg760": {
+        "name": "Nanjing University",
+        "country": "CN",
+        "users": 144
+      }
+    }
+  },
+  "nsu": {
+    "reason": "North South University in Bangladesh is large on Codeforces, so one person from Russia proves nothing",
+    "byHand": {
+      "institution": null
+    },
+    "people": {
+      "RU": 1
+    },
+    "candidates": {
+      "049ams583": {
+        "name": "Northwestern State University",
+        "country": "US",
+        "users": 0
+      },
+      "04gqpx257": {
+        "name": "Niigata Sangyo University",
+        "country": "JP",
+        "users": 0
+      },
+      "037wmsn67": {
+        "name": "Nagoya Sangyo University",
+        "country": "JP",
+        "users": 0
+      },
+      "01kwgrb31": {
+        "name": "Northern State University",
+        "country": "US",
+        "users": 0
+      },
+      "01z7kzb45": {
+        "name": "Northeastern State University",
+        "country": "US",
+        "users": 0
+      },
+      "0081xr281": {
+        "name": "Nevada State University",
+        "country": "US",
+        "users": 0
+      },
+      "045dk1x92": {
+        "name": "Naryn State University named after Satybaldy Naamatov",
+        "country": "KG",
+        "users": 0
+      },
+      "01x1ygj73": {
+        "name": "Noman Sadat Institute of Higher Education",
+        "country": "AF",
+        "users": 0
+      },
+      "05wdbfp45": {
+        "name": "North South University",
+        "country": "BD",
+        "users": 392
+      },
+      "030pydv62": {
+        "name": "Norfolk State University",
+        "country": "US",
+        "users": 0
+      },
+      "042bbge36": {
+        "name": "Nova Southeastern University",
+        "country": "US",
+        "users": 0
+      },
+      "01d6zbp64": {
+        "name": "Netaji Subhas University",
+        "country": "IN",
+        "users": 6
+      },
+      "0509ndt57": {
+        "name": "Namseoul University",
+        "country": "KR",
+        "users": 0
+      },
+      "04t2ss102": {
+        "name": "Novosibirsk State University",
+        "country": "RU",
+        "users": 36
+      }
+    }
+  },
+  "ntu": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "030dak672": {
+        "name": "National Textile University",
+        "country": "PK",
+        "users": 2
+      },
+      "047van922": {
+        "name": "Nha Trang University",
+        "country": "VN",
+        "users": 6
+      },
+      "04xyxjd90": {
+        "name": "Nottingham Trent University",
+        "country": "GB",
+        "users": 0
+      },
+      "03rj79307": {
+        "name": "Universitatea Nicolae Titulescu din București",
+        "country": "RO",
+        "users": 0
+      },
+      "02e7b5302": {
+        "name": "Nanyang Technological University",
+        "country": "SG",
+        "users": 114
+      },
+      "03ytenv10": {
+        "name": "Northern Technical University",
+        "country": "IQ",
+        "users": 0
+      },
+      "01akgs808": {
+        "name": "National Transport University",
+        "country": "UA",
+        "users": 0
+      },
+      "05bqach95": {
+        "name": "National Taiwan University",
+        "country": "TW",
+        "users": 171
+      },
+      "02afcvw97": {
+        "name": "Nantong University",
+        "country": "CN",
+        "users": 9
+      }
+    }
+  },
+  "ppu": {
+    "reason": "5 of 5 people with a country are from PS",
+    "people": {
+      "PS": 5
+    },
+    "candidates": {
+      "03wwspn40": {
+        "name": "Palestine Polytechnic University",
+        "country": "PS",
+        "users": 0
+      },
+      "04rjeh836": {
+        "name": "Patliputra University",
+        "country": "IN",
+        "users": 1
+      },
+      "024j7nb58": {
+        "name": "Margulan University",
+        "country": "KZ",
+        "users": 0
+      }
+    }
+  },
+  "scau": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "CN": 1
+    },
+    "candidates": {
+      "05v9jqt67": {
+        "name": "South China Agricultural University",
+        "country": "CN",
+        "users": 2
+      },
+      "05sfbhm21": {
+        "name": "Digital Seoul Culture Arts University",
+        "country": "KR",
+        "users": 0
+      }
+    }
+  },
+  "sdu": {
+    "reason": "keeps its own row",
+    "people": {
+      "KZ": 1
+    },
+    "candidates": {
+      "00x7vzk16": {
+        "name": "Suan Dusit University",
+        "country": "TH",
+        "users": 0
+      },
+      "04fjtte88": {
+        "name": "Süleyman Demirel Üniversitesi",
+        "country": "TR",
+        "users": 0
+      },
+      "03yrrjy16": {
+        "name": "University of Southern Denmark",
+        "country": "DK",
+        "users": 0
+      },
+      "0207yh398": {
+        "name": "Shandong University",
+        "country": "CN",
+        "users": 128
+      },
+      "03s8xc553": {
+        "name": "Shanxi Datong University",
+        "country": "CN",
+        "users": 0
+      },
+      "04zf66g39": {
+        "name": "Sumgayit State University",
+        "country": "AZ",
+        "users": 0
+      },
+      "02s8x5a25": {
+        "name": "SDU University",
+        "country": "KZ",
+        "users": 248
+      },
+      "01e666568": {
+        "name": "Seoul Digital University",
+        "country": "KR",
+        "users": 0
+      }
+    }
+  },
+  "sns": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "IT": 1
+    },
+    "candidates": {
+      "04dxwt824": {
+        "name": "Studieförbundet Näringsliv och Samhälle",
+        "country": "SE",
+        "users": 0
+      },
+      "03aydme10": {
+        "name": "Scuola Normale Superiore",
+        "country": "IT",
+        "users": 0
+      }
+    }
+  },
+  "sust": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "02fwtg066": {
+        "name": "Sudan University of Science and Technology",
+        "country": "SD",
+        "users": 0
+      },
+      "034t3zs45": {
+        "name": "Shaanxi University of Science and Technology",
+        "country": "CN",
+        "users": 0
+      },
+      "05hm0vv72": {
+        "name": "Shahjalal University of Science and Technology",
+        "country": "BD",
+        "users": 848
+      },
+      "049tv2d57": {
+        "name": "Southern University of Science and Technology",
+        "country": "CN",
+        "users": 46
+      },
+      "04en8wb91": {
+        "name": "Suzhou University of Science and Technology",
+        "country": "CN",
+        "users": 14
+      },
+      "04gtjhw98": {
+        "name": "Shandong University of Science and Technology",
+        "country": "CN",
+        "users": 67
+      }
+    }
+  },
+  "sztu": {
+    "reason": "3 of 3 people with a country are from CN",
+    "people": {
+      "CN": 3
+    },
+    "candidates": {
+      "04dm8yx03": {
+        "name": "North-West State Technical University",
+        "country": "RU",
+        "users": 0
+      },
+      "04qzpec27": {
+        "name": "Shenzhen Technology University",
+        "country": "CN",
+        "users": 0
+      }
+    }
+  },
+  "tcs": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "IN": 1
+    },
+    "candidates": {
+      "049x3vp31": {
+        "name": "Tuscaloosa City Schools",
+        "country": "US",
+        "users": 0
+      },
+      "000bng022": {
+        "name": "Technology College Sarawak",
+        "country": "MY",
+        "users": 0
+      },
+      "01b9n8m42": {
+        "name": "Tata Consultancy Services",
+        "country": "IN",
+        "users": 37
+      }
+    }
+  },
+  "ubc": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "CA": 2
+    },
+    "candidates": {
+      "03rmrcq20": {
+        "name": "University of British Columbia",
+        "country": "CA",
+        "users": 16
+      },
+      "041zaaf26": {
+        "name": "Universidad Braulio Carrillo",
+        "country": "CR",
+        "users": 0
+      }
+    }
+  },
+  "ucas": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "00f72x493": {
+        "name": "University College of Applied Science",
+        "country": "PS",
+        "users": 0
+      },
+      "05qbk4x57": {
+        "name": "University of Chinese Academy of Sciences",
+        "country": "CN",
+        "users": 35
+      }
+    }
+  },
+  "ucla": {
+    "reason": "keeps its own row",
+    "people": {
+      "US": 1
+    },
+    "candidates": {
+      "046rm7j60": {
+        "name": "University of California, Los Angeles",
+        "country": "US",
+        "users": 5
+      },
+      "03qgg3111": {
+        "name": "Universidad Centroccidental Lisandro Alvarado",
+        "country": "VE",
+        "users": 1
+      }
+    }
+  },
+  "uet": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "05r7c5x85": {
+        "name": "European University of Tirana",
+        "country": "AL",
+        "users": 0
+      },
+      "019sx5d52": {
+        "name": "VNU University of Engineering and Technology",
+        "country": "VN",
+        "users": 151
+      },
+      "0051w2v06": {
+        "name": "University of Engineering and Technology Lahore",
+        "country": "PK",
+        "users": 2
+      },
+      "03v00ka07": {
+        "name": "University of Engineering and Technology Taxila",
+        "country": "PK",
+        "users": 1
+      }
+    }
+  },
+  "ufv": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "BR": 2
+    },
+    "candidates": {
+      "04h6w7946": {
+        "name": "University of the Fraser Valley",
+        "country": "CA",
+        "users": 0
+      },
+      "03ha64j07": {
+        "name": "Universidad Francisco de Vitoria",
+        "country": "ES",
+        "users": 0
+      },
+      "0409dgb37": {
+        "name": "Universidade Federal de Viçosa",
+        "country": "BR",
+        "users": 2
+      }
+    }
+  },
+  "umss": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "03z27es23": {
+        "name": "Universidad Mayor de San Simón",
+        "country": "BO",
+        "users": 34
+      },
+      "04xskzp68": {
+        "name": "University of Medicine and Social Sciences",
+        "country": "UA",
+        "users": 0
+      }
+    }
+  },
+  "unam": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "00vv27t93": {
+        "name": "Universidad del Atlántico Medio",
+        "country": "ES",
+        "users": 0
+      },
+      "016xje988": {
+        "name": "University of Namibia",
+        "country": "NA",
+        "users": 0
+      },
+      "03kr8x191": {
+        "name": "National University of Misiones",
+        "country": "AR",
+        "users": 0
+      },
+      "004fan886": {
+        "name": "Universidad Autónoma de Monterrey",
+        "country": "CR",
+        "users": 0
+      },
+      "05v2asf50": {
+        "name": "Universidad Nacional de Moquegua",
+        "country": "PE",
+        "users": 0
+      },
+      "01tmp8f25": {
+        "name": "Universidad Nacional Autónoma de México",
+        "country": "MX",
+        "users": 53
+      }
+    }
+  },
+  "unb": {
+    "reason": "keeps its own row",
+    "people": {
+      "BR": 2
+    },
+    "candidates": {
+      "03n5w2v49": {
+        "name": "Universitas Nusa Bangsa",
+        "country": "ID",
+        "users": 0
+      },
+      "04cq90n15": {
+        "name": "Nazi Boni University",
+        "country": "BF",
+        "users": 0
+      },
+      "02xfp8v59": {
+        "name": "Universidade de Brasília",
+        "country": "BR",
+        "users": 301
+      },
+      "05nkf0n29": {
+        "name": "University of New Brunswick",
+        "country": "CA",
+        "users": 1
+      }
+    }
+  },
+  "upc": {
+    "reason": "keeps its own row",
+    "people": {
+      "PE": 2
+    },
+    "candidates": {
+      "0117q7625": {
+        "name": "Université Protestante au Congo",
+        "country": "CD",
+        "users": 0
+      },
+      "05nfx1325": {
+        "name": "University of the Philippines Cebu",
+        "country": "PH",
+        "users": 0
+      },
+      "05yfwpr80": {
+        "name": "Universidad Provincial de Córdoba",
+        "country": "AR",
+        "users": 0
+      },
+      "03mb6wj31": {
+        "name": "Universitat Politècnica de Catalunya",
+        "country": "ES",
+        "users": 75
+      },
+      "047xrr705": {
+        "name": "Universidad Peruana de Ciencias Aplicadas",
+        "country": "PE",
+        "users": 90
+      },
+      "01n8x4993": {
+        "name": "Universidade Politécnica de Coimbra",
+        "country": "PT",
+        "users": 0
+      }
+    }
+  },
+  "usp": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "001vq2a15": {
+        "name": "University of the South Pacific - Solomon Islands Campus",
+        "country": "SB",
+        "users": 0
+      },
+      "008stv805": {
+        "name": "University of the South Pacific",
+        "country": "FJ",
+        "users": 0
+      },
+      "00mc9k596": {
+        "name": "Universitas Safin Pati",
+        "country": "ID",
+        "users": 0
+      },
+      "03fehwj53": {
+        "name": "Universidad San Pedro",
+        "country": "PE",
+        "users": 2
+      },
+      "036rp1748": {
+        "name": "Universidade de São Paulo",
+        "country": "BR",
+        "users": 196
+      },
+      "01v8mkp61": {
+        "name": "Universidad Santa Paula",
+        "country": "CR",
+        "users": 0
+      }
+    }
+  },
+  "ustc": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "00w9tx359": {
+        "name": "University of Science and Technology Chittagong",
+        "country": "BD",
+        "users": 5
+      },
+      "04c4dkn09": {
+        "name": "University of Science and Technology of China",
+        "country": "CN",
+        "users": 133
+      }
+    }
+  },
+  "vstu": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "RU": 2
+    },
+    "candidates": {
+      "00q96wx12": {
+        "name": "Vitebsk State Technological University",
+        "country": "BY",
+        "users": 0
+      },
+      "041szz343": {
+        "name": "Volgograd State Technical University",
+        "country": "RU",
+        "users": 23
+      },
+      "01m20f643": {
+        "name": "Voronezh State Technical University",
+        "country": "RU",
+        "users": 0
+      }
+    }
+  },
+  "vsu": {
+    "reason": "keeps its own row",
+    "people": {},
+    "candidates": {
+      "04esvpn06": {
+        "name": "Virginia State University",
+        "country": "US",
+        "users": 0
+      },
+      "00rt3cy21": {
+        "name": "Visayas State University",
+        "country": "PH",
+        "users": 3
+      },
+      "00rb8n537": {
+        "name": "University of Structural Engineering and Architecture Lyuben Karavelov",
+        "country": "BG",
+        "users": 0
+      },
+      "03phees55": {
+        "name": "Vikrama Simhapuri University",
+        "country": "IN",
+        "users": 0
+      },
+      "04zjcaq85": {
+        "name": "Valdosta State University",
+        "country": "US",
+        "users": 0
+      },
+      "02ec8dv15": {
+        "name": "Vanadzor State University",
+        "country": "AM",
+        "users": 0
+      },
+      "04j6k3054": {
+        "name": "Vitebsk State University named after P.M. Masherov",
+        "country": "BY",
+        "users": 1
+      },
+      "0543j5e78": {
+        "name": "Voronezh State University",
+        "country": "RU",
+        "users": 42
+      }
+    }
+  },
+  "whu": {
+    "reason": "only candidate present on Codeforces",
+    "people": {},
+    "candidates": {
+      "01yhahq71": {
+        "name": "WHU – Otto Beisheim School of Management",
+        "country": "DE",
+        "users": 0
+      },
+      "04fg7wk38": {
+        "name": "Wadie Helmand University",
+        "country": "AF",
+        "users": 0
+      },
+      "033vjfk17": {
+        "name": "Wuhan University",
+        "country": "CN",
+        "users": 153
+      }
+    }
+  },
+  "zust": {
+    "reason": "only candidate present on Codeforces",
+    "people": {
+      "CN": 1
+    },
+    "candidates": {
+      "02brqpg75": {
+        "name": "Zamzam University of Science and Technology",
+        "country": "SO",
+        "users": 0
+      },
+      "02gk0fv06": {
+        "name": "Alzaytona University of Science & Technology",
+        "country": "PS",
+        "users": 0
+      },
+      "05mx0wr29": {
+        "name": "Zhejiang University of Science and Technology",
+        "country": "CN",
+        "users": 65
+      }
+    }
+  }
+}

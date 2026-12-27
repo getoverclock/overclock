@@ -1,0 +1,60 @@
+/*
+ * What only the two forms of the home mark Original draw: the three bars in the colours of Codeforces and
+ * the sponsor line. Only the full build has them: the store build leaves out this file, themes/logo-tokens.css, the two
+ * drawings and their rows (tools/build/store-logo.ts).
+ */
+
+/* The three bars keep the colours of the Codeforces mark in every theme and in every colour preset. */
+.oc-brand__bar-1 {
+  fill: var(--logo-bar-1);
+}
+
+.oc-brand__bar-2 {
+  fill: var(--logo-bar-2);
+}
+
+.oc-brand__bar-3 {
+  fill: var(--logo-bar-3);
+}
+
+/* The name and the sponsor line as the first row of More, for a bar that has no room for the line */
+.oc-brand__row {
+  display: none;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0 calc(-1 * var(--oc-menu-padding)) var(--oc-menu-padding);
+  padding: var(--oc-space-2) calc(var(--oc-space-2) + var(--oc-menu-padding)) var(--oc-space-3);
+  border-bottom: var(--oc-border) solid var(--site-line-soft);
+  color: var(--site-text);
+  font: 600 15px/16px var(--oc-font-sans);
+  letter-spacing: -0.02em;
+}
+
+.oc-brand__forces {
+  color: var(--site-brand);
+}
+
+.oc-brand__row-sub {
+  color: var(--site-text-2);
+  font: 450 11px/12px var(--oc-font-sans);
+  letter-spacing: 0;
+}
+
+/*
+ * The tabs need the room first, and a style that sets its name as text has one line: the sponsor line then stands in
+ * More. A preview in Customize shows the bar of a wide window.
+ */
+@container oc-bar style(--oc-bar-home: text) or ((width < 880px) and style(--oc-nav-direction: row)) {
+  .oc-bar-wrap:not([data-oc-bar-preview]) .oc-brand__sub {
+    display: none;
+  }
+
+  /* Without its line the name goes down onto the line of the tabs. */
+  .oc-bar-wrap:not([data-oc-bar-preview]) .oc-home-mark__full > svg:has(> .oc-brand__sub) {
+    translate: 0 2px;
+  }
+
+  :--oc-root[data-oc-bar-mark='logo-sponsor'] .oc-brand__row {
+    display: flex;
+  }
+}

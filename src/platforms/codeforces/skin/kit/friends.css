@@ -1,0 +1,879 @@
+/*
+ * The Friends page (features/friends-page, D165). Codeforces' own rows stay in their one table body, which is the grid.
+ * A group is one box: a title row draws the box behind itself and the friends that follow it, so no row needs a
+ * wrapper. The title is the outer level; every friend stands one step inside, under the first letter of the title.
+ * Every rule starts with both page attributes, so it wins over the table kit, whatever the order of the files is.
+ */
+
+/* Until the first draw the list keeps its room unseen, so nobody sees the bare table change into the grid */
+:--oc-root[data-oc-friends-view]:not([data-oc-friends-drawn]) :--oc-table-frame {
+  visibility: hidden;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-table-frame {
+  --oc-friends-step: 40px;
+  --oc-friends-title: 48px;
+
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-table-holder {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+/* The toolbar's own field replaces Codeforces' filter */
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-table-title,
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-head,
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-mark {
+  display: none;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-table {
+  display: block;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-body {
+  display: grid;
+  grid-template-columns: repeat(var(--oc-friends-columns, 1), minmax(0, 1fr));
+  align-content: start;
+  padding: 0 1px;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group]:not([data-oc-friends-group='none']) :--oc-friends-body {
+  padding-left: calc(var(--oc-friends-step) + 1px);
+}
+
+:--oc-root[data-oc-friends-view='grid'] {
+  --oc-friends-row: 56px;
+}
+
+:--oc-root[data-oc-friends-view='list'] {
+  --oc-friends-row: 40px;
+}
+
+/* ---- The title row of a group, and the box it draws ---- */
+.oc-friends-box {
+  position: relative;
+  display: block;
+  grid-column: 1 / -1;
+  height: calc(var(--oc-friends-title) + 1px);
+  margin: 0 -1px;
+}
+
+:--oc-root:not([data-oc-friends-group='none']) .oc-friends-box {
+  --oc-friends-line-start: var(--oc-friends-step);
+
+  margin-left: calc(-1 * var(--oc-friends-step) - 1px);
+}
+
+.oc-friends-box ~ .oc-friends-box {
+  margin-top: var(--oc-space-4);
+}
+
+.oc-friends-labels + .oc-friends-box {
+  margin-top: var(--oc-space-1);
+}
+
+/* A hairline under every row, from the edge of the friends to the end of the box, also under an empty place */
+.oc-friends-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  box-sizing: border-box;
+  height: calc(100% + var(--oc-friends-rows, 0) * var(--oc-friends-row));
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-lg);
+  background:
+    linear-gradient(to top, var(--site-line-soft) 1px, transparent 1px) var(--oc-friends-line-start, 0)
+      var(--oc-friends-title) / 100% var(--oc-friends-row) repeat-y,
+    var(--site-surface);
+}
+
+.oc-friends-box--plain {
+  --oc-friends-title: 0px;
+}
+
+.oc-friends-box--labels {
+  --oc-friends-title: 34px;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-box-cell {
+  position: relative;
+  display: block;
+  overflow: visible;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  padding: 1px 1px 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--site-text);
+  text-align: left;
+}
+
+.oc-friends-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--oc-friends-title);
+  margin: 0;
+  padding: 0 10px 0 var(--oc-space-4);
+  border: 0;
+  border-radius: calc(var(--oc-radius-lg) - 1px) calc(var(--oc-radius-lg) - 1px) 0 0;
+  background: var(--site-surface-2);
+  box-shadow: inset 0 -1px 0 var(--site-line-soft);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.oc-friends-title[aria-expanded='false'] {
+  border-radius: calc(var(--oc-radius-lg) - 1px);
+  box-shadow: none;
+}
+
+.oc-friends-title:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: -2px;
+}
+
+/* One 24 px slot for the mark of the group: a logo, a flag, a rank emblem, or one plain plate with a glyph */
+.oc-friends-title__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.oc-friends-title__mark--plain {
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--site-text) 10%, transparent);
+  color: var(--site-text-3);
+}
+
+.oc-friends-title__mark > .oc-org-tile:not(.oc-org-tile--logo) {
+  background: var(--site-surface);
+}
+
+.oc-friends-title__mark > .oc-friend__flag {
+  width: 24px;
+  height: 18px;
+}
+
+.oc-friends-title__name {
+  overflow: hidden;
+  font-weight: var(--oc-weight-strong);
+  font-size: 15px;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-friends-title__meta {
+  flex: none;
+  color: var(--site-text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-friends-title__average {
+  color: var(--oc-friend-rank);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-friends-title__chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--oc-size-md);
+  height: var(--oc-size-md);
+  margin-left: auto;
+  border-radius: var(--oc-radius-md);
+  color: var(--site-text-3);
+}
+
+.oc-friends-title:hover .oc-friends-title__chevron {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-friends-title[aria-expanded='false'] .oc-friends-title__chevron > svg {
+  transform: rotate(-90deg);
+}
+
+.oc-friends-box[data-oc-friend-hidden],
+.oc-friends-labels[data-oc-friend-hidden],
+.oc-friends-find[hidden] {
+  display: none;
+}
+
+/* ---- The names of the columns, List only: over the first group, or as the head of the one box ---- */
+.oc-friends-labels {
+  display: block;
+  grid-column: 1 / -1;
+  height: 28px;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-labels-cell {
+  display: block;
+  overflow: visible;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.oc-friends-columns {
+  display: grid;
+  grid-template-columns: var(--oc-friends-facts);
+  align-items: center;
+  column-gap: var(--oc-space-4);
+  height: 100%;
+  padding: 0 4px 0 12px;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+  text-align: left;
+}
+
+.oc-friends-box .oc-friends-columns {
+  height: var(--oc-friends-title);
+  padding-left: var(--oc-space-4);
+  box-shadow: inset 0 -1px 0 var(--site-line);
+}
+
+.oc-friends-columns > [data-fact='seen'] {
+  text-align: right;
+}
+
+/* ---- A friend ---- */
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-friend {
+  --oc-friend-cell: var(--site-surface);
+
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--oc-friends-row);
+  padding: 0 var(--oc-space-3);
+  background: transparent;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group='none'] :--oc-friends-friend {
+  padding-left: var(--oc-space-4);
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-friend:hover,
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-friend:focus-within {
+  --oc-friend-cell: color-mix(in oklab, var(--site-text) 6%, var(--site-surface));
+
+  background: var(--oc-friend-cell);
+  background-clip: padding-box;
+  box-shadow: inset 0 -1px 0 var(--site-line-soft);
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-friend[data-oc-friend-hidden] {
+  display: none;
+}
+
+:--oc-root[data-oc-friends-view] :--oc-friends-friend[data-oc-friend-corners~='top-left'] {
+  border-top-left-radius: calc(var(--oc-radius-lg) - 1px);
+}
+
+:--oc-root[data-oc-friends-view] :--oc-friends-friend[data-oc-friend-corners~='top-right'] {
+  border-top-right-radius: calc(var(--oc-radius-lg) - 1px);
+}
+
+/* Under a title the friends start one step inside the box, so only the box without titles has a left corner */
+:--oc-root[data-oc-friends-view][data-oc-friends-group='none']
+  :--oc-friends-friend[data-oc-friend-corners~='bottom-left'] {
+  border-bottom-left-radius: calc(var(--oc-radius-lg) - 1px);
+}
+
+:--oc-root[data-oc-friends-view] :--oc-friends-friend[data-oc-friend-corners~='bottom-right'] {
+  border-bottom-right-radius: calc(var(--oc-radius-lg) - 1px);
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-cell {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-align: left;
+  white-space: nowrap;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-number {
+  display: none;
+}
+
+.oc-friend__picture {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--oc-radius-full);
+  background: color-mix(in oklab, var(--oc-friend-rank) 14%, var(--site-surface));
+  color: var(--oc-friend-rank);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  line-height: 1;
+}
+
+.oc-friend__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.oc-friend__flag {
+  flex: none;
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--site-text) 12%, transparent);
+  object-fit: cover;
+}
+
+.oc-friend__picture > .oc-friend__flag {
+  position: absolute;
+  right: -4px;
+  bottom: -1px;
+  box-shadow: 0 0 0 2px var(--oc-friend-cell);
+}
+
+/* The whole cell opens the profile: the link reaches over it, and the star stands above the link */
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-link {
+  overflow: hidden;
+  font-weight: var(--oc-weight-strong);
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-link:focus-visible {
+  outline: none;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-link:focus-visible::after {
+  outline: var(--oc-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Four digits keep their room from the first paint, so the late rating pushes nothing */
+.oc-friend__rating {
+  flex: none;
+  min-width: 4ch;
+  color: var(--oc-friend-rank);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-friend__rating[data-unrated] {
+  color: var(--site-text-3);
+  font-weight: inherit;
+}
+
+.oc-friend__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-friend__also {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--site-text-3);
+}
+
+/* ---- Grid: cells of 56 px; the picture at the left of two lines ---- */
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group] :--oc-friends-friend {
+  grid-template: 20px 18px / minmax(0, 1fr);
+  align-content: center;
+  border-right: 1px solid var(--site-line-soft);
+}
+
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group] :--oc-friends-friend[data-oc-friend-last-column] {
+  border-right-color: transparent;
+}
+
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group] :--oc-friends-handle {
+  align-items: baseline;
+  gap: var(--oc-space-2);
+  padding-left: 48px;
+}
+
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group] .oc-friend__picture {
+  position: absolute;
+  top: 10px;
+  left: var(--oc-space-3);
+}
+
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group='none'] .oc-friend__picture {
+  left: var(--oc-space-4);
+}
+
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group] :--oc-friends-friend > .oc-friend__name {
+  gap: 6px;
+  padding-left: 48px;
+  line-height: 18px;
+}
+
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group] :--oc-friends-friend > .oc-friend__fact,
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group='institute']
+  :--oc-friends-friend:not([data-oc-friend-mixed])
+  .oc-friend__name
+  > .oc-org-tile,
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group='country'] .oc-friend__picture > .oc-friend__flag {
+  display: none;
+}
+
+/* ---- The star: Codeforces' own, over the end of the cell in Grid, in its own column in List ---- */
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-star {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--oc-size-md);
+  height: var(--oc-size-md);
+  opacity: 0;
+  transition: opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-star-shown {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  :--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-star {
+    opacity: 0.6;
+  }
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-star .oc-ico {
+  margin: 0;
+}
+
+:--oc-root[data-oc-friends-view][data-oc-friends-group] :--oc-friends-star > .oc-ico[data-oc-icon='star-filled'] {
+  color: var(--oc-friend);
+}
+
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group] :--oc-friends-star {
+  position: absolute;
+  top: 14px;
+  right: 4px;
+}
+
+:--oc-root[data-oc-friends-view='grid'][data-oc-friends-group] :--oc-friends-star-shown {
+  background: linear-gradient(90deg, transparent, var(--oc-friend-cell) 16px);
+  padding-left: 16px;
+}
+
+/* After a remove the friend stays in place, dimmed, with only the grey star that adds the person again */
+:--oc-friends-friend[data-oc-friend-removed] > td:not(:last-child) {
+  opacity: 0.45;
+}
+
+:--oc-friends-friend[data-oc-friend-removed] .oc-ico[data-oc-icon='star-filled'],
+:--oc-friends-friend:not([data-oc-friend-removed]) .oc-ico[data-oc-icon='star'] {
+  display: none;
+}
+
+/* ---- List: rows of 40 px with a column for each fact ---- */
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group] {
+  --oc-friends-facts: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr) 132px 88px 28px;
+}
+
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group='institute'] {
+  --oc-friends-facts: minmax(0, 1.3fr) minmax(0, 1.7fr) 132px 88px 28px;
+}
+
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group='country'] {
+  --oc-friends-facts: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr) 88px 28px;
+}
+
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group] :--oc-friends-friend {
+  grid-template-columns: var(--oc-friends-facts);
+  align-items: center;
+  column-gap: var(--oc-space-4);
+  padding-right: 4px;
+}
+
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group] :--oc-friends-cell {
+  gap: var(--oc-space-2);
+}
+
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group] .oc-friend__picture {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+}
+
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group] :--oc-friends-link {
+  font-size: 13px;
+}
+
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group] :--oc-friends-friend > td.oc-friend__seen {
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-root[data-oc-friends-view='list'] .oc-friend__picture > .oc-friend__flag,
+:--oc-root[data-oc-friends-view='list'] .oc-friend__name > .oc-org-tile,
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group='institute']
+  :--oc-friends-friend
+  > td.oc-friend__institute,
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group='country'] :--oc-friends-friend > td.oc-friend__country,
+:--oc-root[data-oc-friends-group='institute'] .oc-friends-columns > [data-fact='institute'],
+:--oc-root[data-oc-friends-group='country'] .oc-friends-columns > [data-fact='country'] {
+  display: none;
+}
+
+:--oc-root[data-oc-friends-view='list'][data-oc-friends-group='institute']
+  :--oc-friends-friend[data-oc-friend-mixed]
+  .oc-friend__also {
+  display: flex;
+}
+
+@media (width < 900px) {
+  :--oc-root[data-oc-friends-view='list'][data-oc-friends-group] {
+    --oc-friends-facts: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr) 132px 28px;
+  }
+
+  :--oc-root[data-oc-friends-view='list'][data-oc-friends-group='institute'] {
+    --oc-friends-facts: minmax(0, 1.3fr) minmax(0, 1.5fr) 132px 28px;
+  }
+
+  :--oc-root[data-oc-friends-view='list'][data-oc-friends-group='country'] {
+    --oc-friends-facts: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr) 28px;
+  }
+
+  :--oc-root[data-oc-friends-view='list'][data-oc-friends-group] :--oc-friends-friend > td.oc-friend__seen,
+  .oc-friends-columns > [data-fact='seen'] {
+    display: none;
+  }
+}
+
+/* ---- The toolbar over the list and the line under it ---- */
+.oc-friends-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-md);
+  margin-bottom: var(--oc-space-3);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-friends-find {
+  position: relative;
+  display: flex;
+  flex: 0 1 240px;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 120px;
+  height: var(--oc-size-md);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+}
+
+.oc-friends-find:focus-within {
+  outline: var(--oc-focus-ring);
+  outline-offset: -1px;
+}
+
+.oc-friends-find > svg {
+  position: absolute;
+  left: var(--oc-space-2);
+  color: var(--site-text-3);
+  pointer-events: none;
+}
+
+.oc-friends-find__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 32px 0 30px;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-friends-find__input::placeholder {
+  color: var(--site-text-3);
+}
+
+.oc-friends-find > .oc-kbd {
+  position: absolute;
+  right: 4px;
+  pointer-events: none;
+}
+
+.oc-friends-find:focus-within > .oc-kbd,
+.oc-friends-find > input:not(:placeholder-shown) ~ .oc-kbd,
+:--oc-root[data-oc-single-keys='off'] .oc-friends-find > .oc-kbd {
+  display: none;
+}
+
+.oc-friends-count {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+
+  /* The height of a button that joins it later: in a narrow window this is a row of its own over the list */
+  min-height: var(--oc-size-md);
+  margin-left: var(--oc-space-1);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-friends-bar__extra {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+.oc-friends-bar__extra > .oc-button {
+  height: var(--oc-size-md);
+}
+
+.oc-friends-bar__extra:empty {
+  display: none;
+}
+
+.oc-friends-bar__choices {
+  display: flex;
+  gap: var(--oc-space-2);
+  margin-left: auto;
+}
+
+.oc-friends-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: var(--oc-size-md);
+  margin: 0;
+  padding: 0 10px 0 8px;
+  border: var(--oc-border) solid var(--site-line-strong);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.oc-friends-choice:hover,
+.oc-friends-choice[aria-expanded='true'] {
+  background: var(--site-surface-2);
+}
+
+.oc-friends-choice:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-friends-choice > svg {
+  color: var(--site-text-2);
+}
+
+.oc-friends-choice > svg,
+.oc-friends-choice__way {
+  flex: none;
+}
+
+.oc-friends-choice__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oc-friends-choice__name {
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+}
+
+.oc-friends-choice > .oc-friends-choice__chevron {
+  margin-left: 2px;
+  color: var(--site-text-3);
+}
+
+.oc-friends-choice__way {
+  display: grid;
+  color: var(--site-text-2);
+}
+
+.oc-friends-menu {
+  width: 208px;
+}
+
+.oc-friends-menu > .oc-barmenu__item[aria-current='true'] > svg:first-child {
+  color: var(--site-text);
+}
+
+.oc-friends-menu__tick {
+  margin-left: auto;
+  color: var(--site-accent-text);
+}
+
+.oc-friends-foot,
+.oc-friends-none {
+  margin: var(--oc-space-3) 0 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-friends-foot__link {
+  color: var(--site-accent-text);
+  font-weight: var(--oc-weight-medium);
+}
+
+@media (width < 640px) {
+  :--oc-root[data-oc-friends-view][data-oc-friends-group]:not([data-oc-friends-group='none']) :--oc-table-frame {
+    --oc-friends-title: 60px;
+  }
+
+  .oc-friends-title {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 0;
+  }
+
+  .oc-friends-title__name {
+    flex: 1 1 0;
+  }
+
+  .oc-friends-title__meta {
+    flex-basis: 100%;
+    order: 3;
+    box-sizing: border-box;
+    min-width: 0;
+    margin-top: -4px;
+    padding-left: 36px;
+  }
+
+  .oc-friends-find {
+    flex: 1 1 100%;
+  }
+
+  .oc-friends-find > .oc-kbd {
+    display: none;
+  }
+
+  .oc-friends-count {
+    margin-left: 0;
+  }
+
+  .oc-friends-bar__choices {
+    flex: 1 1 0;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .oc-friends-views {
+    flex: none;
+  }
+
+  .oc-friends-choice {
+    min-width: 0;
+  }
+
+  /* The longest name of a sort gives way, never the short name of a group */
+  .oc-friends-choice:first-child {
+    flex: none;
+  }
+
+  .oc-friends-choice__name {
+    display: none;
+  }
+
+  :--oc-root[data-oc-friends-view='list'][data-oc-friends-group],
+  :--oc-root[data-oc-friends-view='list'][data-oc-friends-group='institute'],
+  :--oc-root[data-oc-friends-view='list'][data-oc-friends-group='country'] {
+    --oc-friends-facts: minmax(0, 1fr) 28px;
+  }
+
+  :--oc-root[data-oc-friends-view='list'][data-oc-friends-group] :--oc-friends-friend > td.oc-friend__name,
+  :--oc-root[data-oc-friends-view='list'][data-oc-friends-group] :--oc-friends-friend > td.oc-friend__fact,
+  .oc-friends-columns > [data-fact='name'],
+  .oc-friends-columns > [data-fact='institute'],
+  .oc-friends-columns > [data-fact='country'] {
+    display: none;
+  }
+}
+
+/* The two choices take a row of their own, wide enough for the longest of each; the views stand beside Find */
+@media (width < 480px) {
+  .oc-friends-bar__choices {
+    display: contents;
+  }
+
+  .oc-friends-find {
+    flex: 1 1 0;
+  }
+
+  .oc-friends-views {
+    order: 1;
+  }
+
+  .oc-friends-count {
+    flex: 1 0 100%;
+    order: 2;
+  }
+
+  .oc-friends-find[hidden] ~ .oc-friends-count {
+    flex-basis: 0;
+    order: 0;
+  }
+
+  .oc-friends-choice {
+    order: 3;
+  }
+}

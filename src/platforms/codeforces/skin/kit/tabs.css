@@ -1,0 +1,186 @@
+/*
+ * The head row (the mock's oc-head): the one row under the bar with the section title, the scope choice and the
+ * page tabs. The site header feature builds it from Codeforces' second level menu, which is hidden here.
+ * Section tabs are navigation, so they carry no box: the current one is the text color at the strong weight, the
+ * others are the second text level.
+ */
+
+:--oc-tabs {
+  display: none;
+}
+
+/*
+ * A title too long to share the row with the tabs keeps its line, and the tabs wrap to a second line. The separator is
+ * painted in the start padding of the tabs, outside their left edge: on a second line it falls outside the row and is
+ * clipped, and the first tab's text starts on the title's edge. The row reaches 12 px past the column on both sides so
+ * the clip never cuts a hover fill or a focus ring.
+ */
+.oc-head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-3);
+  min-width: 0;
+  min-height: var(--oc-size-lg);
+  margin-inline: calc(-1 * var(--oc-space-3));
+  padding-inline: var(--oc-space-3);
+  overflow-x: clip;
+}
+
+.oc-head__title {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--site-text);
+  font: var(--oc-head-title-font);
+  letter-spacing: var(--oc-tracking-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Only the room of the separator; the tabs paint its line */
+.oc-head__sep {
+  flex: none;
+  width: 15px;
+}
+
+/* The scope choice (the problemset archive): the mock's small ghost button with a chevron. */
+.oc-head__scope {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-1);
+  box-sizing: border-box;
+  height: var(--oc-button-height-sm);
+  padding: var(--oc-button-padding-sm);
+  border: 0;
+  border-radius: var(--oc-button-radius);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-button-font);
+  font-weight: var(--oc-button-weight);
+  letter-spacing: var(--oc-tracking-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-head__scope:hover,
+.oc-head__scope[aria-expanded='true'] {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-head__scope:active {
+  background: var(--site-pressed);
+}
+
+.oc-head__scope:focus-visible,
+.oc-tab:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-head__scope svg,
+.oc-tab svg {
+  flex: none;
+  grid-row: 1;
+  color: var(--site-text-3);
+  stroke-width: var(--oc-icon-stroke);
+}
+
+.oc-head__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin-left: auto;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+}
+
+/* When even their own line is too narrow the tabs scroll sideways. */
+.oc-tabs {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--oc-tabs-gap);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.oc-head__sep + .oc-tabs {
+  margin-left: calc(-1 * (var(--oc-space-6) + 6px));
+  padding-left: var(--oc-space-6);
+  background: linear-gradient(var(--site-line-strong), var(--site-line-strong)) 7px center / var(--oc-border)
+    var(--oc-head-sep-height) no-repeat;
+}
+
+.oc-tab {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  grid-auto-flow: column;
+  place-content: center;
+  place-items: center;
+  gap: 0 6px;
+  box-sizing: border-box;
+  height: var(--oc-tab-height);
+  padding: var(--oc-tab-padding);
+  border: 0;
+  border-radius: var(--oc-tab-radius);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-tab-font);
+  font-weight: var(--oc-tab-weight);
+  letter-spacing: var(--oc-tracking-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+/* Reserves the strong width, so the row never shifts when the current tab changes. */
+.oc-tab::after {
+  content: attr(data-label);
+  grid-row: 2;
+  grid-column: 1;
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--oc-tab-weight-current);
+  visibility: hidden;
+}
+
+.oc-tab:hover,
+.oc-tab[aria-expanded='true'] {
+  background: var(--oc-tab-hover-background);
+  color: var(--site-text);
+}
+
+.oc-tab:active {
+  color: var(--site-text);
+}
+
+.oc-tab[aria-current='page'],
+.oc-tab[data-current] {
+  background: var(--oc-tab-current-background);
+  box-shadow: var(--oc-tab-current-shadow);
+  color: var(--site-text);
+  font-weight: var(--oc-tab-weight-current);
+}
+
+/* Page tools that do not fit beside the tabs move to a second line, at the right edge. */
+@media (width < 1180px) {
+  .oc-head {
+    flex-wrap: wrap;
+    row-gap: var(--oc-space-2);
+  }
+}

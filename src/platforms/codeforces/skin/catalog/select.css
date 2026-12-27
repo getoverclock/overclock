@@ -1,0 +1,60 @@
+/*
+ * Selects: native drop-down lists and SumoSelect, the scripted select on the contest and gym filters.
+ * Parts: multiple (a list box), custom, caption, placeholder, list, option, option check, controls.
+ * States: :hover, :focus-visible, :disabled, open (SumoSelect).
+ */
+@custom-selector :--oc-select
+  #body select:not([class^='oc-']):not(.SumoUnder),
+  #facebox select:not([class^='oc-']):not(.SumoUnder);
+
+/* From the press or the focus until the focus leaves (adapters/select-list.ts). */
+@custom-selector :--oc-select-in-use
+  #body select[data-oc-select-in-use]:not([class^='oc-']):not(.SumoUnder),
+  #facebox select[data-oc-select-in-use]:not([class^='oc-']):not(.SumoUnder);
+
+/* The year list of the activity on a profile, whose rows have a bar and a number of days (adapters/activity-years.ts). */
+@custom-selector :--oc-select-activity-years-in-use
+  select[name='yearSelect'][data-oc-select-in-use]:not([class^='oc-']):not(.SumoUnder);
+@custom-selector :--oc-select-multiple #body select[multiple]:not(.SumoUnder), #body select[size]:not(.SumoUnder);
+@custom-selector :--oc-select-custom div.SumoSelect;
+
+/* The native select SumoSelect hides and keeps for the form value. Not drawn. */
+@custom-selector :--oc-select-custom-native select.SumoUnder;
+@custom-selector :--oc-select-custom-open div.SumoSelect.open;
+@custom-selector :--oc-select-custom-caption div.SumoSelect > p.CaptionCont;
+@custom-selector :--oc-select-custom-caption-icon div.SumoSelect > p.CaptionCont > label;
+@custom-selector :--oc-select-custom-placeholder .CaptionCont span.placeholder;
+@custom-selector :--oc-select-custom-list div.optWrapper;
+@custom-selector :--oc-select-custom-options div.optWrapper > ul.options;
+@custom-selector :--oc-select-custom-option div.optWrapper li.opt;
+@custom-selector :--oc-select-custom-option-selected div.optWrapper li.opt.selected;
+@custom-selector :--oc-select-custom-option-chosen div.optWrapper:not(.multiple) li.opt.selected;
+@custom-selector :--oc-select-custom-option-check div.optWrapper li.opt > span;
+@custom-selector :--oc-select-custom-controls div.MultiControls;
+
+/* A select in a label and field table, whose inline width is narrower than the mock's field column. */
+@custom-selector :--oc-select-in-form td.field-name + td > select;
+
+/* The status filter's test comparison (=, <, >): its inline 29 % width leaves only the chevron in the aside. */
+@custom-selector :--oc-select-status-test-comparison div.status-filter-form-part select[name='comparisonType'];
+
+/* The field of an inline filter bar control: the control draws the frame, the select only the value and chevron. */
+@custom-selector :--oc-select-in-filter-bar span.oc-filter-bar__control--inline > select;
+@custom-selector :--oc-select-control-in-filter-bar span.oc-filter-bar__control--inline;
+@custom-selector :--oc-select-control-with-keys-in-list span.oc-filter-bar__control--inline:has(option:focus-visible);
+@custom-selector :--oc-select-custom-in-filter-bar span.oc-filter-bar__control--inline > div.SumoSelect > p.CaptionCont;
+@custom-selector :--oc-select-custom-box-in-filter-bar span.oc-filter-bar__control--inline > div.SumoSelect;
+@custom-selector :--oc-select-custom-list-in-filter-bar
+  span.oc-filter-bar__control--inline > div.SumoSelect > div.optWrapper;
+
+/*
+ * Suggestions under a field while the person types: jquery.autocomplete (organization, city, contest, blog, handle)
+ * and jquery.textcomplete (handles in a text field). Both hang on the body.
+ * Parts: suggestions, list, suggestion, suggestion chosen (by the pointer or the arrow keys), suggestion link, match.
+ */
+@custom-selector :--oc-suggestions div.ac_results, ul.dropdown-menu;
+@custom-selector :--oc-suggestions-list div.ac_results > ul;
+@custom-selector :--oc-suggestion div.ac_results li, ul.dropdown-menu > li.textcomplete-item;
+@custom-selector :--oc-suggestion-chosen div.ac_results li.ac_over, ul.dropdown-menu > li.textcomplete-item.active;
+@custom-selector :--oc-suggestion-link ul.dropdown-menu > li.textcomplete-item > a;
+@custom-selector :--oc-suggestion-match div.ac_results li strong;

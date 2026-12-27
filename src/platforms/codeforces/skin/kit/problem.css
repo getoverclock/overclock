@@ -1,0 +1,347 @@
+/*
+ * Problem statement (the mock's oc-problem-head, oc-statement and oc-samples). The head is a left aligned title
+ * with the limits as one quiet line of values under it. Sections take the prose heading. Each example is one container
+ * with input and output side by side, and its input head carries the example number.
+ */
+
+:--oc-problem-holder {
+  padding: 0;
+  font: var(--oc-text-body);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+/* All problems of a contest on one page: the same gap as above a section title */
+:--oc-problem-holder-next {
+  margin-top: var(--oc-space-8);
+}
+
+/* The statement starts on the top line of the aside, on a whole pixel */
+:--oc-problem-typography {
+  margin: 0;
+}
+
+:--oc-problem-statement {
+  --oc-prose-text-measure: var(--oc-statement-text-measure);
+  --oc-prose-measure: var(--oc-statement-measure);
+
+  max-width: var(--oc-prose-measure);
+  margin: 0;
+  padding: 0;
+}
+
+:--oc-problem-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-statement-facts-gap);
+  margin: 0 0 var(--oc-space-6);
+  padding: 0;
+  font: var(--oc-text-small);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-2);
+  text-align: left;
+}
+
+:--oc-problem-title {
+  flex: 0 0 100%;
+  margin: 0 0 calc(var(--oc-statement-head-gap) - var(--oc-space-1));
+  padding: 0;
+  font: var(--oc-problem-title-font);
+  letter-spacing: var(--oc-tracking-display);
+  color: var(--site-text);
+  text-align: left;
+  text-wrap: balance;
+}
+
+/* On a phone Overclock's tools have the line under the title (features/problem-page/problem-page.css) */
+@container oc-main (width < 480px) {
+  :--oc-problem-title-with-tools {
+    position: relative;
+    padding-bottom: calc(var(--oc-size-md) + var(--oc-space-2));
+  }
+}
+
+:--oc-problem-limit {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--oc-size-sm);
+  margin: 0;
+  margin-inline-end: var(--oc-limit-room-after, 0);
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: var(--site-text-2);
+}
+
+:--oc-problem-limit-time::before,
+:--oc-problem-limit-memory::before,
+:--oc-problem-limit-input::before {
+  content: '';
+  flex: none;
+  width: var(--oc-icon-size-sm);
+  height: var(--oc-icon-size-sm);
+  margin-inline-end: var(--oc-facts-icon-gap);
+  background: var(--site-text-3);
+  mask: var(--oc-icon-clock) center / contain no-repeat;
+}
+
+:--oc-problem-limit-memory::before {
+  mask-image: var(--oc-icon-memory);
+}
+
+:--oc-problem-limit-input::before {
+  mask-image: var(--oc-icon-terminal);
+}
+
+:--oc-problem-limit-label {
+  display: inline;
+  margin: 0 0.3em 0 0;
+  padding: 0;
+  font: inherit;
+  color: var(--site-text-3);
+}
+
+:--oc-problem-limit-label-implied,
+:--oc-problem-limit-output-folded {
+  display: none;
+}
+
+/* Codeforces writes "standard input" or "stdin"; the line names both streams in one wording */
+:--oc-problem-limit-input-both {
+  font-size: 0;
+}
+
+:--oc-problem-limit-input-both::after {
+  content: 'standard input and output';
+  font: var(--oc-text-small);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+:--oc-problem-section {
+  margin: 0;
+  padding: 0;
+}
+
+:--oc-problem-footnote {
+  font: var(--oc-text-body);
+  color: var(--site-text-2);
+}
+
+:--oc-problem-section-title {
+  margin: var(--oc-space-8) 0 var(--oc-space-3);
+  padding: 0;
+  font: var(--oc-prose-heading-font);
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+}
+
+:--oc-problem-samples {
+  margin: 0 0 var(--oc-prose-gap);
+  padding: 0;
+  font: inherit;
+  counter-reset: oc-example;
+}
+
+:--oc-problem-sample {
+  display: grid;
+  grid-template-columns: var(--oc-samples-columns);
+  row-gap: var(--oc-space-4);
+  margin: var(--oc-samples-label-gap) 0 var(--oc-prose-gap);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+:--oc-problem-sample-input,
+:--oc-problem-sample-output {
+  position: relative;
+  top: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  background: var(--oc-card-background);
+  font: inherit;
+}
+
+:--oc-problem-sample-input {
+  border-right: 0;
+  border-radius: var(--oc-code-radius) 0 0 var(--oc-code-radius);
+  counter-increment: oc-example;
+}
+
+:--oc-problem-sample-output {
+  border-radius: 0 var(--oc-code-radius) var(--oc-code-radius) 0;
+}
+
+:--oc-problem-sample-head {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  height: var(--oc-code-head-height);
+  margin: 0;
+  padding: var(--oc-code-head-padding);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+  font: var(--oc-label-font);
+  letter-spacing: var(--oc-tracking-ui);
+  text-transform: none;
+  color: var(--site-text-3);
+}
+
+:--oc-problem-sample-input-head::before {
+  content: 'Example ' counter(oc-example);
+  color: var(--site-text-2);
+  white-space: nowrap;
+}
+
+:--oc-problem-sample-data {
+  margin: 0;
+  padding: var(--oc-samples-data-padding);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font: var(--oc-code-font);
+  font-variant-ligatures: none;
+  color: var(--site-text);
+  overflow-x: auto;
+  tab-size: 4;
+}
+
+:--oc-problem-sample-line {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+/*
+ * A sample with several tests: the test number at the right end of its first line, a faint band on every other test, and one clear band
+ * with an accent edge on the test under the pointer or focus, on both sides. Lines run edge to edge of the box.
+ */
+:--oc-problem-sample-data-per-test {
+  padding-left: var(--oc-sample-gutter);
+}
+
+:--oc-problem-sample-test-line {
+  position: relative;
+  margin: 0 calc(-1 * var(--oc-sample-edge)) 0 calc(-1 * var(--oc-sample-gutter));
+  padding: 0 var(--oc-sample-edge) 0 var(--oc-sample-gutter);
+}
+
+:--oc-problem-sample-line-odd {
+  background: var(--oc-sample-band-rest);
+}
+
+:--oc-problem-sample-line-active {
+  background: var(--oc-sample-band-active);
+  box-shadow: inset var(--oc-sample-bar) 0 0 var(--site-accent);
+  outline: none;
+}
+
+:--oc-problem-sample-line-lead::before {
+  content: attr(data-oc-sample-lead);
+  position: absolute;
+  top: calc((var(--oc-sample-line) - var(--oc-sample-chip)) / 2);
+  right: var(--oc-space-2);
+  box-sizing: border-box;
+  min-width: var(--oc-sample-chip);
+  height: var(--oc-sample-chip);
+  padding: 0 3px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font: var(--oc-sample-chip-font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+:--oc-problem-sample-marker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+}
+
+:--oc-problem-sample-copy {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  box-sizing: border-box;
+  height: var(--oc-button-height-xs);
+  margin: 0 0 0 auto;
+  padding: var(--oc-button-padding-xs);
+  border: 0;
+  border-radius: var(--oc-button-radius-xs);
+  background: transparent;
+  box-shadow: none;
+  color: var(--site-text-2);
+  font: var(--oc-button-font);
+  font-size: var(--oc-button-font-size-xs);
+  font-weight: var(--oc-button-weight);
+  letter-spacing: var(--oc-tracking-ui);
+  text-transform: none;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-problem-sample-copy:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-problem-sample-copy:active {
+  background: var(--site-pressed);
+}
+
+:--oc-problem-sample-copy-done {
+  color: transparent;
+}
+
+:--oc-problem-sample-copy-done::after {
+  content: 'Copied';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--site-ok);
+}
+
+/* "The problem statement has recently been changed": an info callout in the theme's roles, never the native cyan. */
+:--oc-problem-diff-text {
+  font: var(--oc-text-ui);
+  color: var(--site-text);
+  text-align: left;
+}
+
+:--oc-problem-diff-box {
+  margin: 0 0 var(--oc-space-6);
+  padding: var(--oc-space-3) calc(var(--oc-size-lg) + 2 * var(--oc-space-2)) var(--oc-space-3) var(--oc-space-4);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface-2);
+  box-shadow: none;
+  font: var(--oc-text-ui);
+  color: var(--site-text);
+  text-shadow: none;
+  text-align: left;
+}
+
+:--oc-problem-diff-link {
+  color: var(--site-accent-text);
+  text-decoration: none;
+}
+
+:--oc-problem-diff-link:hover {
+  text-decoration: underline;
+}

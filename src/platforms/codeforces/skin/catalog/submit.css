@@ -1,0 +1,71 @@
+/*
+ * Submit and custom test pages: the layout the submit-form-layout adapter marks on Codeforces' forms. The fields
+ * sit above one editor card (an Overclock element, styled by its own stylesheet), the file chooser, input and
+ * output under it.
+ * Parts: form table, table body, problem field row, language field row, message row and its empty label cell,
+ * source row and its label cell, file row and its label cell, emptied submit row, editor and plain source field
+ * inside the card, editor switch labels, tab size, custom test row and cells, custom test blocks (source, run,
+ * language, input, output), their labels, fields and the file chooser and hints under them, source error row.
+ */
+
+@custom-selector :--oc-submit-table form[data-oc-submit-layout] table[data-oc-submit-part='table'];
+@custom-selector :--oc-submit-table-body form[data-oc-submit-layout] table[data-oc-submit-part='table'] > tbody;
+
+/* The form of a problem that takes a file, where no card of ours stands. */
+@custom-selector :--oc-submit-file-table-body
+  form.output-only[data-oc-submit-layout] table[data-oc-submit-part='table'] > tbody;
+@custom-selector :--oc-submit-problem-row form[data-oc-submit-layout] tr[data-oc-submit-part='problem-row'];
+@custom-selector :--oc-submit-problem-field tr[data-oc-submit-part='problem-row'] > td:last-child;
+
+/* The contest page's problem choice, a list where the problemset page has a code field. */
+@custom-selector :--oc-submit-problem-choice tr[data-oc-submit-part='problem-row'] select[name='submittedProblemIndex'];
+@custom-selector :--oc-submit-language-row form[data-oc-submit-layout] tr[data-oc-submit-part='language-row'];
+@custom-selector :--oc-submit-message-row form[data-oc-submit-layout] tr[data-oc-submit-part='message-row'];
+@custom-selector :--oc-submit-message-spacer tr[data-oc-submit-part='message-row'] > td:first-child;
+@custom-selector :--oc-submit-message tr[data-oc-submit-part='message-row'] > td:last-child > div;
+@custom-selector :--oc-submit-message-blank-note tr[data-oc-submit-part='message-row'] span.notice;
+@custom-selector :--oc-submit-source-row form[data-oc-submit-layout] tr[data-oc-submit-part='source-row'];
+@custom-selector :--oc-submit-source-label tr[data-oc-submit-part='source-row'] > td.field-name;
+@custom-selector :--oc-submit-file-row form[data-oc-submit-layout] tr[data-oc-submit-part='file-row'];
+@custom-selector :--oc-submit-file-label tr[data-oc-submit-part='file-row'] > td.field-name;
+@custom-selector :--oc-submit-submit-row form[data-oc-submit-layout] tr[data-oc-submit-part='submit-row'];
+
+/* Every row and cell the layout places: Codeforces gives them a fixed 2em height, a minimum only inside a table. */
+@custom-selector :--oc-submit-row form[data-oc-submit-layout] tr[data-oc-submit-part];
+@custom-selector :--oc-submit-row-cell form[data-oc-submit-layout] tr[data-oc-submit-part] > td;
+
+/* Inside the editor card: the Ace box and the plain field Codeforces shows when the editor is switched off. */
+@custom-selector :--oc-submit-editor div.oc-editor-card__body > div.ace_editor;
+@custom-selector :--oc-submit-source-field div.oc-editor-card__body > textarea;
+@custom-selector :--oc-submit-tab-size div.oc-editor-card__tools > div.tabSizeDiv;
+
+/* Custom test: one row of two cells becomes one grid; each block of the cells is a grid item. */
+@custom-selector :--oc-submit-customtest-row form[data-oc-submit-layout] tr[data-oc-submit-part='customtest-row'];
+@custom-selector :--oc-submit-customtest-cell tr[data-oc-submit-part='customtest-row'] > td;
+@custom-selector :--oc-submit-customtest-source div[data-oc-submit-part='source'];
+@custom-selector :--oc-submit-customtest-source-label div[data-oc-submit-part='source'] > div:first-child;
+@custom-selector :--oc-submit-customtest-error tr[data-oc-submit-part='customtest-row'] > td > div.shiftUp;
+
+/* The blank note Codeforces keeps in the error rows of the source and of the input file, and the second of them. */
+@custom-selector :--oc-submit-customtest-blank-note
+  tr[data-oc-submit-part='customtest-row'] div.error__sourceCode > .notice,
+  tr[data-oc-submit-part='customtest-row'] div.error__inputFile > .notice;
+@custom-selector :--oc-submit-customtest-file-error div[data-oc-submit-part='input'] > div.error__inputFile;
+@custom-selector :--oc-submit-customtest-run div[data-oc-submit-part='run'];
+@custom-selector :--oc-submit-customtest-language div[data-oc-submit-part='language'];
+@custom-selector :--oc-submit-customtest-io div[data-oc-submit-part='input'], div[data-oc-submit-part='output'];
+@custom-selector :--oc-submit-customtest-input div[data-oc-submit-part='input'];
+@custom-selector :--oc-submit-customtest-output div[data-oc-submit-part='output'];
+@custom-selector :--oc-submit-customtest-io-label
+  div[data-oc-submit-part='input'] > div:first-child,
+  div[data-oc-submit-part='output'] > div:first-child;
+@custom-selector :--oc-submit-customtest-io-field
+  div[data-oc-submit-part='input'] > textarea,
+  div[data-oc-submit-part='output'] > textarea;
+@custom-selector :--oc-submit-customtest-io-note
+  div[data-oc-submit-part='input'] > div.error__input,
+  div[data-oc-submit-part='output'] > div.error__output;
+@custom-selector :--oc-submit-customtest-io-foot
+  div[data-oc-submit-part='input'] > input[type='file'],
+  div[data-oc-submit-part='input'] > div.shiftUp,
+  div[data-oc-submit-part='output'] > div.shiftUp;

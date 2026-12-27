@@ -1,0 +1,136 @@
+/*
+ * Icons (D7r): line icons 16 px with a 1.5 px stroke, text-3 at rest, text on hover. A filled icon only for an on
+ * state, in the accent. Codeforces' dark bitmap glyphs that remain take one neutral tone that stays visible on a dark page.
+ */
+
+:--oc-icon-glyph,
+:--oc-icon-favourite,
+:--oc-icon-friend {
+  border: 0;
+  filter: var(--oc-bitmap-filter);
+}
+
+:--oc-icon-font,
+:--oc-icon-line {
+  color: var(--site-text-3);
+}
+
+:--oc-icon-flag {
+  border: 0;
+  width: 16px;
+  height: 11px;
+  margin-right: calc(var(--oc-flag-slot) - 16px);
+  border-radius: 2px;
+  object-fit: cover;
+  vertical-align: -1px;
+}
+
+/* A person without a country has a mark in the size of a flag, so the column has no hole and every handle starts at one
+   x. Flag and mark float, because Codeforces writes a space after the flag in some tables only, and a space after a
+   float collapses */
+:--oc-icon-no-country {
+  float: left;
+  width: 16px;
+  height: 11px;
+  margin-top: calc((1lh - 11px) / 2);
+  margin-right: calc(var(--oc-flag-slot) - 16px);
+  border-radius: 2px;
+  background: var(--oc-no-country-ground);
+}
+
+:--oc-icon-no-country::before,
+.oc-loc-flag--none::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--oc-no-country-ink);
+  mask: var(--oc-no-country-art) center / auto 100% no-repeat;
+}
+
+td > :--oc-icon-flag:first-child {
+  float: left;
+  top: 0;
+  margin-top: calc((1lh - 11px) / 2);
+}
+
+:--oc-icon-replaced {
+  display: none;
+}
+
+:--oc-icon-drawn {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--site-text-3);
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+a:hover > :--oc-icon-drawn,
+button:hover > :--oc-icon-drawn {
+  color: var(--site-text);
+}
+
+/* An icon button: a 24 px click box around the 16 px icon, without moving the icon or its neighbours */
+:--oc-icon-drawn-action {
+  box-sizing: content-box;
+  margin: calc((var(--oc-icon-size) - var(--oc-icon-hit)) / 2);
+  padding: calc((var(--oc-icon-hit) - var(--oc-icon-size)) / 2);
+  border-radius: var(--oc-radius-sm);
+  cursor: pointer;
+}
+
+/* The star ends on the aside's edge with no click box past it, so the page never overflows sideways by its padding;
+   the box takes its whole width at the left instead */
+:--oc-contest-box-star-action {
+  margin-right: 0;
+  margin-left: calc(var(--oc-icon-size) - var(--oc-icon-hit));
+  padding-right: 0;
+  padding-left: calc(var(--oc-icon-hit) - var(--oc-icon-size));
+}
+
+:--oc-icon-drawn-action:hover {
+  color: var(--site-text);
+}
+
+:--oc-icon-drawn-action:focus-visible {
+  color: var(--site-text);
+  outline: var(--oc-focus-ring);
+  outline-offset: 0;
+}
+
+:--oc-icon-drawn-on,
+:--oc-icon-drawn-on:hover {
+  color: var(--site-accent);
+}
+
+/* A difficulty star is data, not a control: small and quiet, never the heaviest mark of its row */
+:--oc-icon-rating {
+  color: var(--site-text-3);
+  margin-right: 2px;
+}
+
+/* A contest material is a document that opens in a new tab: document icon before, external arrow after */
+:--oc-icon-material-link::before,
+:--oc-icon-material-link::after {
+  content: '';
+  display: inline-block;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  vertical-align: -3px;
+  background: var(--site-text-3);
+  mask: var(--oc-icon-document) center / var(--oc-icon-size) no-repeat;
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-icon-material-link::before {
+  margin-right: var(--oc-space-2);
+}
+
+:--oc-icon-material-link::after {
+  margin-left: var(--oc-space-1);
+  mask-image: var(--oc-icon-external);
+}
+
+:--oc-icon-material-link:hover::before,
+:--oc-icon-material-link:hover::after {
+  background: var(--site-text);
+}

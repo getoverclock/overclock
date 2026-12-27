@@ -1,0 +1,9 @@
+/* Row icon links: the icon stays 16 px, the link around it is a 24 px click box */
+:--oc-table-row-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--oc-size-sm);
+  min-height: var(--oc-size-sm);
+  vertical-align: middle;
+}

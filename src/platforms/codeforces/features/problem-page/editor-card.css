@@ -1,0 +1,612 @@
+/*
+ * Editor card: the source editor with a head and a foot. The inline submit panel on the problem page and the
+ * submit pages draw this one card.
+ */
+.oc-editor-card {
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--oc-card-border-width) solid var(--site-line-soft);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  box-shadow: var(--oc-card-shadow);
+  color: var(--site-text);
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+/* The editor inside has no ring of its own, so the card shows that the caret is in it */
+.oc-editor-card:has(.oc-editor-card__body:focus-within) {
+  border-color: var(--site-accent-line);
+}
+
+.oc-editor-card.is-invalid {
+  box-shadow:
+    0 0 0 var(--oc-border) var(--site-bad),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-invalid-ring);
+}
+
+.oc-editor-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  min-height: var(--oc-card-head-height);
+  padding: 0 var(--oc-space-2) 0 var(--oc-card-padding);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+}
+
+.oc-editor-card__title {
+  margin: 0;
+  padding: 0;
+  font: var(--oc-card-title-font);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text);
+}
+
+.oc-editor-card__sub {
+  font: var(--oc-text-mono-small);
+  color: var(--site-text-3);
+}
+
+.oc-editor-card__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  min-width: 0;
+  margin-left: auto;
+}
+
+/* A- 13 A+, the text size of the code */
+.oc-code-size {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.oc-code-size > .oc-button {
+  min-width: var(--oc-button-height-sm);
+  padding-inline: var(--oc-space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-code-size__spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Under the open editor of Zen the size takes its room from the count of bytes and from a long compiler name */
+@container oc-zen-strip (width < 860px) {
+  .oc-submit--problem[data-oc-sheet] .oc-zen-paste__bytes {
+    display: none;
+  }
+
+  .oc-submit--problem[data-oc-sheet] .oc-editor-card__tools .oc-lang-trigger {
+    max-width: 124px;
+  }
+
+  .oc-submit--problem[data-oc-sheet] .oc-zen-paste {
+    padding-inline: var(--oc-space-2);
+  }
+}
+
+/* The closed strip of Zen shows no code */
+html[data-oc-zen~='strip'] .oc-submit--problem:not([data-oc-sheet]) .oc-code-size {
+  display: none;
+}
+
+/* The title and the tools do not fit in one line here, so the tools take the next one */
+@media (width < 480px) {
+  .oc-editor-card__head {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: var(--oc-space-1);
+  }
+
+  .oc-editor-card__title {
+    white-space: nowrap;
+  }
+
+  .oc-editor-card__tools {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    margin-left: calc(-1 * var(--oc-space-2));
+  }
+}
+
+.oc-editor-card__body {
+  min-width: 0;
+  overflow: clip;
+}
+
+.oc-editor-card__body:last-child {
+  border-radius: 0 0 var(--oc-card-radius) var(--oc-card-radius);
+}
+
+.oc-editor-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding: var(--oc-editor-card-foot-padding);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+.oc-editor-card__status {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The foot's secondary action is a quiet fill, so the primary action is the only drawn button */
+.oc-editor-card__foot .oc-button:not(.oc-button--primary, .oc-button--ghost) {
+  --oc-button-ink: var(--site-text-2);
+  --oc-button-fill: var(--site-hover);
+
+  box-shadow: none;
+}
+
+.oc-editor-card__foot .oc-button:not(.oc-button--primary, .oc-button--ghost):hover {
+  --oc-button-ink: var(--site-text);
+
+  background: var(--site-pressed);
+}
+
+/* A key hint inside a button takes the button's own color */
+.oc-editor-card__foot .oc-button .oc-kbd {
+  margin-right: -4px;
+  background: color-mix(in oklab, currentcolor 14%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+/* The faint ink of a disabled primary button is too weak for 11 px text; the button's opacity already dims the key */
+.oc-editor-card__foot .oc-button:is(:disabled, [aria-disabled='true']) .oc-kbd {
+  color: var(--site-text-2);
+}
+
+/* One height with Open file beside it, in every look */
+.oc-editor-card__tools .oc-lang-trigger {
+  max-width: min(280px, 100%);
+  height: var(--oc-size-md);
+}
+
+/* A narrow card shortens the name of the compiler, never its title or a button */
+.oc-editor-card__title,
+.oc-editor-card__sub,
+.oc-editor-card__tools > .oc-button {
+  flex: none;
+}
+
+/* In Classic the language picker takes the native select's measured box, so the native form around it does not move */
+.oc-lang-picker--native-box {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: var(--oc-native-box-width);
+  height: var(--oc-native-box-height);
+}
+
+.oc-lang-picker.oc-lang-picker--native-box > select[hidden] {
+  display: block !important;
+  box-sizing: border-box;
+  float: none !important;
+  width: 100% !important;
+  height: 100%;
+  margin: 0;
+  visibility: hidden;
+}
+
+.oc-lang-picker--native-box > .oc-lang-trigger {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding: 0 var(--site-space-2) 0 var(--site-space-3);
+  border: 1px solid var(--site-line-strong);
+  background: var(--site-surface);
+  color: var(--site-text);
+  vertical-align: top;
+}
+
+.oc-lang-picker--native-box > .oc-lang-trigger:hover,
+.oc-lang-picker--native-box > .oc-lang-trigger[aria-expanded='true'] {
+  background: var(--site-hover);
+}
+
+.oc-lang-picker--native-box > .oc-lang-trigger[aria-expanded='true'] {
+  border-color: var(--site-accent);
+}
+
+/* The site's own check against bots, between the code and the foot. It takes no room while the site asks for none. */
+.oc-check {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2) var(--oc-space-4);
+  padding: var(--oc-space-3) var(--oc-card-padding);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+}
+
+.oc-check[hidden] {
+  display: none;
+}
+
+.oc-check[data-oc-waiting] {
+  background: color-mix(in oklab, var(--site-accent) 8%, transparent);
+  color: var(--site-text);
+}
+
+.oc-check__words {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.oc-check__place:empty,
+.oc-check__actions:empty {
+  display: none;
+}
+
+.oc-check__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--oc-space-2);
+}
+
+/* The whole form of the site is here so that the answer stays in it. Only its check shows. */
+.oc-check__place > form > table:not([data-oc-check]),
+.oc-check__place > form > div:not([data-oc-check]),
+.oc-check__place > form > p:not([data-oc-check]),
+.oc-check__place > form > span:not([data-oc-check]),
+.oc-check__place > form > label:not([data-oc-check]),
+.oc-check__place > form > fieldset:not([data-oc-check]),
+.oc-check__place > form > input:not([data-oc-check]),
+.oc-check__place > form > select:not([data-oc-check]),
+.oc-check__place > form > textarea:not([data-oc-check]),
+.oc-check__place > form > button:not([data-oc-check]),
+.oc-check__place > form > a:not([data-oc-check]) {
+  display: none !important;
+}
+
+.oc-check__place .turnstile-container {
+  padding: 0;
+}
+
+/*
+ * The slim card of a palette look: a head and a foot of 34 px with controls of 26 px. Classic keeps the card it has,
+ * and Zen has a strip of its own.
+ */
+html[data-oc-ds]:not([data-oc-zen~='strip']) {
+  & .oc-submit,
+  & .oc-editor-card {
+    --oc-editor-bar: 34px;
+    --oc-editor-control: 26px;
+  }
+
+  /* The form of a submit page is a table: without a width the container would have none */
+  & .oc-submit {
+    container: oc-code / inline-size;
+    width: 100%;
+  }
+
+  & .oc-editor-card__head {
+    min-height: var(--oc-editor-bar);
+    padding: 0 var(--oc-space-1) 0 var(--oc-card-padding);
+  }
+
+  & .oc-editor-card__foot {
+    gap: var(--oc-space-1);
+    box-sizing: border-box;
+    min-height: var(--oc-editor-bar);
+    padding: 0 var(--oc-space-1) 0 var(--oc-card-padding);
+  }
+
+  & :is(.oc-editor-card__head, .oc-editor-card__foot) .oc-button {
+    --oc-button-h: var(--oc-editor-control);
+
+    padding: 0 var(--oc-space-2);
+    font-size: 12px;
+  }
+
+  & .oc-editor-card__foot > .oc-button--primary {
+    padding-inline: var(--oc-space-3);
+  }
+
+  & .oc-code-size > .oc-button {
+    min-width: var(--oc-editor-control);
+    padding-inline: 0;
+  }
+
+  /* As a block it would set the button on a line of text, up to 1 px off the centre of the bar */
+  & .oc-editor-card__tools > .oc-lang-picker {
+    display: flex;
+  }
+
+  & .oc-editor-card__tools .oc-lang-trigger {
+    height: var(--oc-editor-control);
+    font-size: 12px;
+  }
+
+  /* The page names the problem already, so the card names it for a screen reader only */
+  & .oc-submit > .oc-editor-card:has(> .oc-editor) .oc-editor-card__title,
+  & .oc-submit > .oc-editor-card:has(> .oc-editor) .oc-editor-card__sub {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  & .oc-submit .oc-editor-card__tools {
+    flex: 1;
+    margin-left: calc(-1 * var(--oc-space-2));
+  }
+
+  & .oc-submit .oc-editor-card__tools > .oc-button {
+    margin-left: auto;
+  }
+
+  & .oc-submit .oc-lang-picker.is-end .oc-lang-pop {
+    right: auto;
+    left: 0;
+  }
+}
+
+/* A note that does not fit gives its place to its short form; the tooltip has it whole */
+@container oc-code (width < 860px) {
+  html[data-oc-ds]:not([data-oc-zen~='strip']) {
+    & .oc-code-note {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0;
+      letter-spacing: 0;
+    }
+
+    & .oc-code-note::after {
+      font-size: 12px;
+      content: attr(data-oc-short) / '';
+    }
+
+    & .oc-quick-hint > .oc-bar-words,
+    & .oc-editor-card__foot .oc-kbd {
+      display: none;
+    }
+
+    /* One of the two has room. A note with a button stays, because the tooltip of Submit has the words of the hint. */
+    & .oc-editor-card__status:not(:has(button)):has(~ .oc-quick-hint:not([hidden])),
+    & .oc-editor-card__status:has(button) ~ .oc-quick-hint {
+      display: none;
+    }
+  }
+}
+
+/* The name of a language and a button together are wider than the bar of the submit page */
+@container oc-code (width < 1100px) {
+  html[data-oc-ds]:not([data-oc-zen~='strip']) .oc-draft-note.is-long > .oc-code-note {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0;
+    letter-spacing: 0;
+
+    &::after {
+      font-size: 12px;
+      content: attr(data-oc-short) / '';
+    }
+  }
+}
+
+/*
+ * One bar under the code: the tools, the note, the buttons. The note alone grows and shrinks, so nothing else moves.
+ * The three rows over the bar are for the check of the site, its note about the language and other words of it. In a
+ * column of the bar such a line would push the buttons out of the card.
+ */
+@container oc-code (width >= 560px) {
+  html[data-oc-ds]:not([data-oc-zen~='strip'], #_#_#_#_#_) .oc.oc-submit {
+    & > .oc-editor-card:has(> .oc-editor) {
+      display: grid;
+      grid-template: minmax(0, 1fr) repeat(3, auto) var(--oc-editor-bar) / auto minmax(0, 1fr);
+    }
+
+    & .oc-editor {
+      grid-area: 1 / 1 / 2 / -1;
+      border-radius: var(--oc-card-radius) var(--oc-card-radius) 0 0;
+    }
+
+    & .oc-check,
+    & .oc-submit-language-note,
+    & .oc-submit-site-words {
+      grid-column: 1 / -1;
+    }
+
+    & .oc-editor-card:has(> .oc-editor) > .oc-editor-card__head {
+      grid-area: -2 / 1;
+      height: auto;
+      padding: 0 0 0 calc(var(--oc-card-padding) - 6px);
+      box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+    }
+
+    & .oc-editor-card__foot {
+      grid-area: -2 / 2;
+      flex-wrap: nowrap;
+      height: auto;
+      padding-left: var(--oc-space-3);
+    }
+
+    & .oc-editor-card__foot > .oc-button {
+      flex: none;
+    }
+
+    & .oc-editor-card:has(> .oc-editor) .oc-editor-card__tools {
+      flex: none;
+      margin: 0;
+    }
+
+    & .oc-lang-trigger {
+      gap: var(--oc-space-1);
+      max-width: 124px;
+      padding-inline: 6px;
+    }
+
+    /* The version gives way before the name */
+    & .oc-lang-trigger-version {
+      flex: 0 1000 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    & .oc-editor-card__tools > .oc-button {
+      width: var(--oc-editor-control);
+      margin: 0;
+      padding: 0;
+    }
+
+    & .oc-editor-card__tools > .oc-button > .oc-bar-words {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+@container oc-code (width >= 680px) {
+  html[data-oc-ds]:not([data-oc-zen~='strip']) .oc-submit .oc-lang-trigger {
+    max-width: 172px;
+  }
+}
+
+/* "Run", with its whole name for a screen reader, where the note needs the room */
+@container oc-code (width < 620px) {
+  html[data-oc-ds]:not([data-oc-zen~='strip']) .oc-editor-card__foot > .oc-button .oc-bar-words {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* A finger needs 44 px */
+@media (width < 480px), (pointer: coarse) {
+  html[data-oc-ds]:not([data-oc-zen~='strip']) {
+    & .oc-submit,
+    & .oc-editor-card {
+      --oc-editor-bar: 48px;
+      --oc-editor-control: 44px;
+    }
+
+    & .oc-editor-card__head {
+      padding-block: 0;
+    }
+
+    & .oc-editor-card__tools > .oc-button {
+      justify-content: center;
+      min-width: var(--oc-editor-control);
+    }
+  }
+}
+
+/* A phone has no room for words and a button beside Submit, so the two have their own line */
+@container oc-code (width < 400px) {
+  html[data-oc-ds]:not([data-oc-zen~='strip'])
+    .oc-editor-card__foot:has(.oc-draft-note > .oc-code-note:not([data-oc-short=''])) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    height: auto;
+    padding-block: var(--oc-space-2) 2px;
+
+    & > .oc-editor-card__status {
+      flex: 1 0 100%;
+    }
+  }
+
+  /* A finger gets no tooltip, so the button has its whole words here */
+  html[data-oc-ds]:not([data-oc-zen~='strip']) .oc-draft-note > .oc-button > .oc-code-note {
+    font-size: inherit;
+    letter-spacing: inherit;
+
+    &::after {
+      content: none;
+    }
+  }
+}
+
+@container oc-code (width < 400px) {
+  html[data-oc-ds]:not([data-oc-zen~='strip']) .oc-editor-card__tools > .oc-button > .oc-bar-words {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Scrolled code fades out under the upper edge. At the top there is nothing to fade, and no script reads the scroll. */
+html[data-oc-ds] .oc-editor {
+  position: relative;
+  timeline-scope: --oc-code-scroll;
+}
+
+html[data-oc-ds] .oc-editor__text {
+  scroll-timeline: --oc-code-scroll block;
+}
+
+html[data-oc-ds] .oc-editor::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 18px;
+  background: linear-gradient(var(--oc-card-background) 5px, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: oc-code-scrolled linear both;
+  animation-timeline: --oc-code-scroll;
+  animation-range: 0 12px;
+}
+
+@keyframes oc-code-scrolled {
+  to {
+    opacity: 1;
+  }
+}
+
+/* The strip of Zen is the same bar */
+@media (width >= 480px) and (pointer: fine) {
+  html[data-oc-ds][data-oc-zen~='strip'] {
+    --oc-zen-strip-height: 36px;
+
+    & .oc-submit--problem .oc-editor-card__head .oc-button,
+    & .oc-submit--problem .oc-editor-card__foot > .oc-button {
+      --oc-button-h: 26px;
+
+      font-size: 12px;
+    }
+
+    & .oc-submit--problem .oc-lang-trigger {
+      height: 26px;
+      font-size: 12px;
+    }
+
+    & .oc-zen-paste {
+      --oc-zen-paste-line: calc(26px - 2 * var(--oc-border));
+
+      height: 26px;
+      font-size: 12px;
+    }
+  }
+}

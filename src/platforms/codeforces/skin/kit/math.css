@@ -1,0 +1,82 @@
+/*
+ * Math (the mock's oc-math). MathJax keeps drawing every formula; the kit styles the containers only, so the
+ * formula takes the text color by inheritance and a wide display formula scrolls inside its own line instead of
+ * pushing the page wider. Problems written without MathJax use the plain TeX spans, drawn the way the mock draws
+ * a formula.
+ */
+
+:--oc-math {
+  color: inherit;
+}
+
+:--oc-math:focus {
+  outline: 0;
+}
+
+:--oc-math:focus-visible {
+  border-radius: var(--oc-radius-xs);
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-math-block {
+  max-width: 100%;
+  margin: var(--oc-prose-gap) 0;
+  padding: var(--oc-space-1) 0;
+  color: inherit;
+  overflow: auto hidden;
+}
+
+/* A formula of a text line that is wider than the column (wide-formula adapter). Its bar says that it scrolls. */
+:--oc-math-wide {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-bottom: 4px;
+  overflow: auto hidden;
+  vertical-align: middle;
+}
+
+:--oc-math-wide::-webkit-scrollbar {
+  height: 3px;
+}
+
+:--oc-math-wide::-webkit-scrollbar-thumb {
+  border-radius: var(--oc-radius-full);
+  background: var(--site-line-strong);
+}
+
+:--oc-math-preview {
+  color: var(--site-text-3);
+}
+
+:--oc-math-message {
+  padding: var(--oc-space-1) var(--oc-space-2);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-raised);
+  box-shadow: var(--oc-shadow-pop);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+:--oc-math-tex {
+  font-family: var(--oc-font-math);
+  font-size: var(--oc-math-tex-size);
+  line-height: 1;
+  color: inherit;
+}
+
+:--oc-math-tex-script {
+  font-size: var(--oc-math-script-size);
+  line-height: 0;
+}
+
+:--oc-math-tex-small {
+  font-size: round(0.85em, 1px);
+}
+
+:--oc-math-tex-mono {
+  font: var(--oc-prose-code-font);
+  color: inherit;
+}

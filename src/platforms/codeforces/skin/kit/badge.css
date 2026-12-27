@@ -1,0 +1,51 @@
+/* Badge: a short read-only fact; challenge counts take the status roles. */
+
+:--oc-badge-challenge,
+:--oc-badge-challenge-ok,
+:--oc-badge-challenge-bad {
+  font-weight: var(--oc-weight-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:--oc-badge-challenge-ok {
+  color: var(--site-ok);
+}
+
+:--oc-badge-challenge-bad {
+  color: var(--site-bad);
+}
+
+:--oc-badge-challenge-neutral {
+  color: var(--site-text-3);
+}
+
+/* The word mixes its role toward the text color, so small text on the soft fill is readable in every theme */
+:--oc-badge-label {
+  --oc-badge-label-role: var(--site-text-2);
+
+  display: inline-block;
+  padding: var(--oc-badge-padding);
+  border-radius: var(--oc-badge-radius);
+  background: color-mix(in oklab, var(--oc-badge-label-role) 14%, transparent);
+  color: color-mix(in oklab, var(--oc-badge-label-role) 50%, var(--site-text));
+  font: var(--oc-badge-font);
+  line-height: var(--oc-badge-height);
+  white-space: nowrap;
+}
+
+:--oc-badge-label-info {
+  --oc-badge-label-role: var(--site-accent);
+}
+
+:--oc-badge-label-ok {
+  --oc-badge-label-role: var(--site-ok);
+}
+
+:--oc-badge-label-warn {
+  --oc-badge-label-role: var(--site-warn);
+}
+
+:--oc-badge-label-bad {
+  --oc-badge-label-role: var(--site-bad);
+}

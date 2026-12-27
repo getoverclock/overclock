@@ -1,0 +1,192 @@
+/*
+ * Text input (the mock's oc-input): 32 px, the well surface, a hairline drawn as an inset shadow, the accent border
+ * plus a soft ring on focus, the bad color on an invalid value. Number, date and file inputs share the anatomy.
+ */
+
+:--oc-input {
+  box-sizing: border-box;
+  height: var(--oc-input-height);
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: var(--oc-input-padding);
+  border: 0;
+  border-radius: var(--oc-input-radius);
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  color: var(--site-text);
+  font: var(--oc-input-font);
+  letter-spacing: normal;
+  outline: 0;
+  vertical-align: middle;
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-input::placeholder {
+  color: var(--site-text-3);
+  font-style: normal;
+  opacity: 1;
+}
+
+:--oc-input:hover {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-hover-border);
+}
+
+:--oc-input:focus,
+:--oc-input:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-accent),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-focus-ring);
+  outline: 0;
+}
+
+:--oc-input:user-invalid,
+:--oc-input[aria-invalid='true'] {
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-bad),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-invalid-ring);
+}
+
+:--oc-input:read-only {
+  color: var(--site-text-2);
+  cursor: default;
+}
+
+:--oc-input:read-only:hover {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+}
+
+:--oc-input:disabled {
+  opacity: var(--oc-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Browser autofill: our surface and text with a soft accent wash, never Chrome's yellow. */
+:--oc-input:autofill {
+  -webkit-text-fill-color: var(--site-text);
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-accent-line),
+    inset 0 0 0 100px var(--oc-autofill-wash);
+  caret-color: var(--site-text);
+  transition: background-color calc(9999s * var(--oc-motion));
+}
+
+:--oc-input-number {
+  min-width: var(--oc-input-number-min-width);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-input-number::-webkit-inner-spin-button {
+  opacity: 0.6;
+}
+
+:--oc-input::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* A field in a label and field table fills the field column instead of its inline 15em. */
+:--oc-input-in-form {
+  min-width: var(--oc-form-table-field-width);
+}
+
+/* File input (the mock's oc-file): the browser's button drawn as a secondary button, then the file name. */
+:--oc-input-file {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  vertical-align: middle;
+}
+
+:--oc-input-file::file-selector-button {
+  box-sizing: border-box;
+  height: var(--oc-button-height);
+  margin: 0 var(--oc-space-3) 0 0;
+  padding: var(--oc-button-padding);
+  border: 0;
+  border-radius: var(--oc-button-radius);
+  background: var(--oc-button-background);
+  box-shadow:
+    inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color),
+    var(--oc-button-shadow);
+  color: var(--site-text);
+  font: var(--oc-button-font);
+  font-weight: var(--oc-button-weight);
+  cursor: pointer;
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-input-file:hover::file-selector-button {
+  background: color-mix(in oklab, var(--site-text) 5%, var(--oc-button-background));
+}
+
+:--oc-input-file:active::file-selector-button {
+  background: color-mix(in oklab, var(--site-text) 9%, var(--oc-button-background));
+}
+
+:--oc-input-file:focus-visible {
+  border-radius: var(--oc-button-radius);
+  outline: var(--oc-input-ring-width) solid var(--oc-input-focus-ring);
+  outline-offset: 0;
+}
+
+/* The ring is an outline of the whole control: a shadow on the button is clipped by the input box. */
+:--oc-input-file:focus-visible::file-selector-button {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-accent);
+}
+
+:--oc-input-file:disabled {
+  opacity: var(--oc-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:--oc-input-range-part {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  margin: 0;
+}
+
+:--oc-input-range-end {
+  order: 2;
+}
+
+:--oc-input-status-test-count {
+  min-width: 100%;
+  margin: 0;
+}
+
+:--oc-input-problem-code {
+  min-width: var(--oc-submit-problem-field-width);
+  max-width: var(--oc-submit-problem-field-width);
+}
+
+:--oc-input-in-filter-bar,
+:--oc-input-in-filter-bar:hover,
+:--oc-input-in-filter-bar:focus,
+:--oc-input-in-filter-bar:focus-visible {
+  width: var(--oc-filter-bar-field-width);
+  min-width: 0;
+  max-width: var(--oc-filter-bar-field-width);
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--oc-filter-bar-inset) 0 var(--oc-space-2);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+}
+
+/* A site script sets the width in the element, so the least width holds the room of the hint */
+:--oc-input-with-hint-in-filter-bar,
+:--oc-input-with-hint-in-filter-bar:hover,
+:--oc-input-with-hint-in-filter-bar:focus,
+:--oc-input-with-hint-in-filter-bar:focus-visible {
+  min-width: var(--oc-filter-bar-hint-field-width);
+  max-width: var(--oc-filter-bar-hint-field-width);
+}

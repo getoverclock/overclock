@@ -1,0 +1,274 @@
+/*
+ * Filter bar: the filters of a table as one row of system controls above it, in the problemset toolbar's rhythm.
+ * A filter with one plain field is an inline control with its name inside; a filter with several fields is a button
+ * that names its value and opens the native fields in a popover. Controls never break; the row wraps whole controls.
+ */
+
+.oc-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  min-height: var(--oc-button-height-sm);
+  width: min(100%, max(var(--oc-filter-bar-table-width, 100%), var(--oc-filter-bar-min-width)));
+  margin: 0 0 var(--oc-space-3);
+  container-type: inline-size;
+}
+
+:--oc-filter-bar-form {
+  display: contents;
+}
+
+:--oc-filter-bar-source-box {
+  display: none;
+}
+
+.oc-filter-bar__stash {
+  display: none;
+}
+
+.oc-filter-bar__tools,
+.oc-filter-bar__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-filter-bar__tools {
+  margin-inline-start: auto;
+}
+
+/* A filter with no Apply button: the empty box would add a second gap of the row */
+.oc-filter-bar__actions:empty {
+  display: none;
+}
+
+/* Two filters that are one checkbox each: more space between them than between a box and its label */
+.oc-filter-bar > form + :--oc-filter-bar-option {
+  margin-inline-start: var(--oc-space-2);
+}
+
+.oc-filter-bar__control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.oc-filter-bar__control[hidden] {
+  display: none;
+}
+
+.oc-filter-bar__control--inline {
+  box-sizing: border-box;
+  height: var(--oc-button-height-sm);
+  padding-left: var(--oc-filter-bar-inset);
+  border-radius: var(--oc-button-radius);
+  background: var(--oc-button-background);
+  box-shadow:
+    inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color),
+    var(--oc-button-shadow);
+  font: var(--oc-button-font);
+  font-size: var(--oc-button-font-size-sm);
+  letter-spacing: var(--oc-tracking-ui);
+  cursor: pointer;
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-filter-bar__control--inline:hover {
+  background: linear-gradient(var(--site-hover), var(--site-hover)), var(--oc-button-background);
+}
+
+.oc-filter-bar__control--inline:has(> :focus-visible) {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-filter-bar__name {
+  color: var(--site-text-2);
+  white-space: nowrap;
+}
+
+/* Its icon font loads after the first paint and is wider than the fallback, which would send the next control to a new line */
+:--oc-filter-bar-help-icon {
+  display: inline-block;
+  width: 12px;
+}
+
+.oc-filter-bar__name::after {
+  content: ':';
+}
+
+.oc-filter-bar__value {
+  overflow: hidden;
+  max-width: var(--oc-filter-bar-value-max-width);
+  color: var(--site-text);
+  text-overflow: ellipsis;
+}
+
+.oc-filter-bar__trigger[aria-expanded='true'] {
+  background: linear-gradient(var(--site-pressed), var(--site-pressed)), var(--oc-button-background);
+}
+
+.oc-filter-bar__panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + var(--oc-space-1));
+  left: 0;
+  display: grid;
+  gap: var(--oc-space-2);
+  width: max-content;
+  min-width: var(--oc-filter-bar-panel-min-width);
+  max-width: var(--oc-filter-bar-panel-max-width);
+}
+
+.oc-filter-bar__panel[data-align-end] {
+  right: 0;
+  left: auto;
+}
+
+.oc-filter-bar__panel[hidden] {
+  display: none;
+}
+
+/* The place of a status page's sort order until the page is parsed */
+.oc-filter-bar__control[data-oc-sort-order-room] {
+  visibility: hidden;
+}
+
+/*
+ * The place of the problemset toolbar until its parts join: the chips lead the bar and take the rating control in, so
+ * the filter next to them stands where it stays, and the bar has all its rows from the first paint.
+ */
+:--oc-root[data-oc-problemset-bar-waits] .oc-filter-bar::before,
+:--oc-root[data-oc-problemset-bar-waits] .oc-filter-bar::after {
+  content: '';
+  flex: none;
+  width: var(--oc-filter-bar-chips-room);
+  height: var(--oc-button-height-sm);
+}
+
+:--oc-root[data-oc-problemset-bar-waits] .oc-filter-bar::after {
+  width: var(--oc-filter-bar-extras-room);
+}
+
+:--oc-root[data-oc-problemset-bar-waits] .oc-filter-bar__tools {
+  order: 1;
+}
+
+:--oc-root[data-oc-problemset-bar-waits] .oc-filter-bar__control[data-oc-filter-bar-rating] {
+  display: none;
+}
+
+@container (width >= 1000px) {
+  :--oc-root[data-oc-problemset-bar-waits] .oc-filter-bar::before {
+    width: var(--oc-filter-bar-chips-room-wide);
+  }
+}
+
+/* Problemset: the toolbar's rating chips lead the bar, Random unsolved and Hide solved sit before the tools slot. */
+.oc-psbar[data-oc-filter-bar-joined] {
+  display: none;
+}
+
+/* The extras follow the filters at the gap of the row; the free width is before the tools, as on every other bar */
+.oc-filter-bar__extras {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+.oc-segmented > .oc-filter-bar__control {
+  align-items: stretch;
+}
+
+.oc-segmented--sm .oc-filter-bar__trigger {
+  font-size: var(--oc-button-font-size-sm);
+}
+
+.oc-segmented .oc-filter-bar__name {
+  display: none;
+}
+
+.oc-segmented .oc-filter-bar__value {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-segmented .oc-filter-bar__trigger[data-oc-on] {
+  background: var(--oc-segmented-thumb);
+  box-shadow: var(--oc-segmented-thumb-shadow);
+  color: var(--site-text);
+}
+
+.oc-filter-bar__panel > .oc-filter-bar__apply {
+  justify-self: start;
+}
+
+/* In the bar, Random unsolved is an icon button; its name stays for screen readers and in its title. */
+.oc-filter-bar__extras .oc-psbar-label {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.oc-filter-bar .oc-segmented--sm > button,
+.oc-segmented--sm .oc-filter-bar__trigger {
+  padding: 0 6px;
+}
+
+/* The bar stays one row: first the practice chip drops its range, then the preset chips fold into the Rating menu. */
+.oc-filter-bar[data-oc-filter-bar-fit] .oc-segmented > [data-oc-rating-practice] > .oc-psbar-range {
+  display: none;
+}
+
+.oc-filter-bar[data-oc-filter-bar-fit='menu'] .oc-segmented > [data-oc-rating-preset] {
+  display: none;
+}
+
+.oc-filter-bar[data-oc-filter-bar-fit='menu'] .oc-segmented > .oc-psbar-menu-button {
+  display: inline-flex;
+}
+
+.oc-filter-bar > [data-oc-filter-bar-action],
+.oc-filter-bar > [data-oc-filter-bar-action] > div {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-filter-bar > [data-oc-filter-bar-action] {
+  margin-inline-start: auto;
+}
+
+/* The icon Codeforces puts before its action link stands outside the button the link becomes */
+.oc-filter-bar > [data-oc-filter-bar-action] :--oc-icon-drawn {
+  display: none;
+}
+
+.oc-filter-bar > [data-oc-filter-bar-action] + .oc-filter-bar__tools {
+  margin-inline-start: 0;
+}
+
+.oc-table-search {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-table-search__field {
+  width: var(--oc-filter-bar-panel-min-width);
+  height: var(--oc-button-height-sm);
+}
+
+.oc-table-search:not([data-oc-open]) > .oc-table-search__field,
+.oc-table-search:not([data-oc-open]) > .oc-table-search__close,
+.oc-table-search[data-oc-open] > .oc-table-search__toggle {
+  display: none;
+}

@@ -1,0 +1,94 @@
+/* Notice: a short hint under a field or a table, in quiet text. */
+
+:--oc-notice-pair {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+:--oc-notice-text {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-notice-topic-link {
+  color: var(--site-text-2);
+}
+
+:--oc-notice-topic-link:hover {
+  color: var(--site-text);
+}
+
+/* A line of the site over the page. The room at the right keeps a long text out from under the cross. */
+:--oc-notice-site {
+  margin-inline: 0;
+  padding: var(--oc-space-3) calc(var(--oc-size-lg) + 2 * var(--oc-space-2)) var(--oc-space-3) var(--oc-space-4);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface-2);
+  box-shadow: none;
+  font: var(--oc-text-ui);
+  text-shadow: none;
+  color: var(--site-text);
+  text-align: left;
+}
+
+:--oc-notice-site-link {
+  color: var(--site-accent-text);
+  text-decoration: none;
+}
+
+:--oc-notice-site-link:hover {
+  text-decoration: underline;
+}
+
+/*
+ * Codeforces places the cross with inline top and right in em, which font-size 0 turns into 0. So the margins place it:
+ * in the middle of a box of any height, a little in from the edge.
+ */
+:--oc-notice-close {
+  bottom: 0;
+  box-sizing: border-box;
+  width: var(--oc-size-lg);
+  height: var(--oc-size-lg);
+  margin: auto var(--oc-space-2) auto 0;
+  padding: 0;
+  border-radius: var(--oc-radius-full);
+  background: transparent;
+  color: var(--site-text-2);
+  font-size: 0;
+  line-height: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-notice-close::before {
+  content: '';
+  display: block;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  margin: calc((var(--oc-size-lg) - var(--oc-icon-size)) / 2);
+  background: currentcolor;
+  mask: var(--oc-icon-x) center / contain no-repeat;
+}
+
+:--oc-notice-close:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-notice-close:active {
+  background: var(--site-pressed);
+  color: var(--site-text);
+}
+
+:--oc-notice-close:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: calc(-1 * var(--oc-focus-width));
+}
+
+/* Codeforces sets everything inside its small print to 10 px, so a link was smaller than its sentence */
+:--oc-notice-small-part {
+  font-size: inherit;
+}

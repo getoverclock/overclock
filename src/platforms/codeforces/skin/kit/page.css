@@ -1,0 +1,399 @@
+/*
+ * Page base, for palette themes only: the kit never loads in Classic. The canvas, the base type, the shell that
+ * sets the page width, and the columns that hold the head row, the main column and the aside.
+ * color-scheme is theme data, set per theme in palette-themes.generated.css, because a kit file cannot branch on
+ * the mode. It also colors native form controls, and the scrollbars of browsers without scrollbar-color (Safari
+ * before 26.2 keeps its own overlay scrollbars in the theme's scheme).
+ */
+
+/* No font size here: Codeforces sizes its own parts in rem against the root. */
+:--oc-root {
+  background: var(--site-bg);
+  accent-color: var(--site-accent);
+  scrollbar-color: var(--site-line-strong) transparent;
+  scroll-padding-top: var(--oc-aside-top);
+}
+
+/*
+ * A page without a scrollbar keeps the room of one, so the centered bar and columns stand at one place on every page
+ * and while a dialog stops the page from scrolling. Not under 500 px, the smallest window of Chrome on a computer: a
+ * narrower page is on a phone, whose scrollbars take no room, and the bar needs all of its width.
+ */
+@media (width >= 500px) {
+  :--oc-root {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* My practice scrolls in a layer of its own, which keeps that room instead */
+:--oc-root.oc-view-open {
+  scrollbar-gutter: auto;
+}
+
+/* No layer paints into that room, only the root's color does, so under a scrim it takes the color of the page there */
+:--oc-root.oc-noscroll,
+:--oc-root[data-oc-palette-open],
+:--oc-root[data-oc-page-dimmed] {
+  background: var(--site-scrim-page);
+}
+
+/* A layer that took that room paints there itself: with the color too, the strip would be dimmed twice */
+:--oc-root.oc-scrollbar-room-taken {
+  background: var(--site-bg);
+}
+
+:--oc-page-body {
+  display: var(--oc-app-display);
+  grid-template-columns: var(--oc-app-columns);
+  grid-template-areas: var(--oc-app-areas);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--site-bg);
+  color: var(--site-text);
+  font: var(--oc-text-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+}
+
+/*
+ * Text keeps its color under the selection, so rank and verdict colors stay readable. On the root only: every
+ * element inherits the highlight from it, and a descendant selector here is tried against every element.
+ */
+:--oc-root::selection {
+  background: color-mix(in oklab, var(--site-accent) 30%, transparent);
+}
+
+:--oc-root a:focus-visible,
+:--oc-root [tabindex]:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* A set width: the main column must not take its width from its content. */
+:--oc-page-shell {
+  grid-area: shell;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--oc-page-max);
+  margin: 0 auto;
+  padding: 0 var(--oc-page-pad);
+  background: none;
+}
+
+:--oc-page-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--oc-aside-width);
+  grid-template-areas: var(--oc-shell-areas);
+  gap: var(--oc-head-gap) var(--oc-column-gap);
+  align-items: start;
+  margin: var(--oc-head-margin) 0 0;
+  padding: 0 0 var(--oc-page-bottom);
+}
+
+/*
+ * Keeps the line of the head row, which lies in the same cell. On a slow computer the page paints before that row is
+ * mounted, and the aside then moved down by its height.
+ */
+:--oc-page-columns::before {
+  content: '';
+  grid-area: head;
+  min-height: var(--oc-size-lg);
+}
+
+:--oc-page-columns-headless::before {
+  display: none;
+}
+
+/* A size container: the table components drop columns by the width of the main column, not of the window. */
+:--oc-page-content {
+  grid-area: main;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  container: oc-main / inline-size;
+}
+
+:--oc-page-content-full {
+  grid-column: 1 / -1;
+}
+
+:--oc-page-break {
+  display: none;
+}
+
+/* A page of submissions gives its table the whole width; the aside (the status filter) sits under it. */
+:--oc-page-columns-full {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'main' 'aside';
+}
+
+/* The page has no aside column, or the Focused aside hid every box: the main column takes the whole width, a reading page keeps its measure. */
+:--oc-root:not(.oc-aside-all) :--oc-page-columns-aside-empty {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'main' 'aside';
+}
+
+/* Taken out of the grid, so the empty aside adds no second gap under the main column. */
+:--oc-root:not(.oc-aside-all) :--oc-page-aside-empty {
+  display: none;
+}
+
+:--oc-page-table-wrapper {
+  margin-top: 0;
+}
+
+/*
+ * A reading page: the main column starts on the bar's left edge and the aside sits on the bar's right edge, at both
+ * reading widths. Every page shares the bar's edges, so the head row never moves.
+ */
+:--oc-page-columns-read {
+  grid-template-columns: var(--oc-read-columns);
+  grid-template-areas: var(--oc-shell-areas-read);
+  column-gap: var(--oc-read-column-gap);
+}
+
+/*
+ * The narrow reading width: the content of the main column is one block of the narrow measure (the statement's on a
+ * problem page), centered between the page's left edge and the aside like a reading site. Inside the block every row
+ * keeps one left edge. The padding resolves against the main column, so the block is placed before the first paint.
+ */
+:--oc-root[data-oc-reading='narrow'] :--oc-page-content-read {
+  padding-inline: max(0px, calc((100% - var(--oc-prose-measure)) / 2));
+}
+
+:--oc-root[data-oc-reading='narrow'] :--oc-page-content-read-statement {
+  padding-inline: max(0px, calc((100% - var(--oc-statement-measure)) / 2));
+}
+
+/* No aside on a reading page: the main column takes the whole width, and no empty slot is drawn. */
+:--oc-root:not(.oc-aside-all) :--oc-page-columns-read-aside-empty {
+  grid-template-columns: minmax(0, var(--oc-read-column));
+}
+
+/* All problems on one page: the reading column of the shell, and the contest name as the head row title. */
+:--oc-page-compact {
+  width: auto;
+  margin: 0 auto;
+}
+
+:--oc-page-compact-title {
+  margin: var(--oc-head-margin) 0 var(--oc-space-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--oc-head-title-font);
+  letter-spacing: var(--oc-tracking-title);
+  text-align: left;
+  color: var(--site-text);
+}
+
+:--oc-page-compact-title-link {
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+:--oc-page-compact-title-link:hover {
+  color: var(--site-text);
+  text-decoration: underline;
+}
+
+:--oc-page-compact-rule {
+  display: none;
+}
+
+:--oc-page-heading-repeat {
+  display: none;
+}
+
+:--oc-page-heading-label {
+  margin: 0 0 var(--oc-space-2);
+  padding: 0;
+  font: var(--oc-label-font);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  color: var(--site-text-2);
+}
+
+:--oc-page-loose-image {
+  border: 0;
+}
+
+/* The aside moves under the main column. */
+@media (width < 1180px) {
+  :--oc-page-columns-outside-reading {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'main' 'aside';
+  }
+}
+
+/* A reading page keeps the aside beside the prose down to 1000 px (prose 648 px at 1024), then keeps its measure. */
+@media (width < 1000px) {
+  :--oc-page-columns-read {
+    grid-template-columns: minmax(0, var(--oc-read-column));
+    grid-template-areas: 'head' 'main' 'aside';
+  }
+}
+
+/* Codeforces' own message on a page that shows a page state instead. */
+:--oc-page-replaced-message {
+  display: none;
+}
+
+/*
+ * A page state (the mock's oc-pagestate): what a page with no content shows, such as the server's 404 page.
+ * Text on the page, no card: title, one sentence, the path in mono, then the buttons. It starts on the bar's left
+ * edge.
+ */
+.oc-pagestate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  max-width: var(--oc-page-max);
+  margin: var(--oc-pagestate-offset) auto;
+  padding: 0 var(--oc-page-pad);
+}
+
+.oc-pagestate__title {
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title);
+  letter-spacing: var(--oc-tracking-title);
+}
+
+.oc-pagestate__text {
+  max-width: var(--oc-pagestate-max);
+  margin: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-body);
+  text-wrap: pretty;
+}
+
+.oc-pagestate__meta {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--site-text-3);
+  font: var(--oc-text-mono);
+}
+
+.oc-pagestate__actions {
+  display: flex;
+  gap: var(--oc-space-2);
+  margin-top: var(--oc-space-3);
+}
+
+.oc-not-found {
+  display: none;
+}
+
+/*
+ * Scroll to top. Codeforces draws a strip down the whole left edge and sizes and places it with inline styles,
+ * which only size limits and margins can beat: they turn it into one small button in the lower right corner.
+ */
+:--oc-page-scroll-top {
+  /* The positioned content after it in the page would lie over it and take the press */
+  z-index: 3;
+  box-sizing: border-box;
+  min-width: var(--oc-scroll-top-size);
+  max-width: var(--oc-scroll-top-size);
+  min-height: var(--oc-scroll-top-size);
+  max-height: var(--oc-scroll-top-size);
+  margin: calc(100vh - var(--oc-scroll-top-size) - var(--oc-scroll-top-edge)) 0 0
+    calc(100% - var(--oc-scroll-top-size) - var(--oc-scroll-top-edge));
+  border-radius: var(--oc-radius-md);
+  background: var(--site-raised);
+  box-shadow: var(--oc-shadow-pop);
+  color: var(--site-text-2);
+  font-size: 0;
+  line-height: 0;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-page-scroll-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 14-6-6-6 6'/%3E%3C/svg%3E")
+    center / 16px no-repeat;
+}
+
+/* The bell scrolls away with the bar, so its count also stands on the button that leads back to it */
+:--oc-page-scroll-top[data-oc-unread] {
+  /* Codeforces fades the button inline, which makes the count hard to read. Only an animation beats that: 0 s long. */
+  animation: oc-scroll-top-solid 0s forwards;
+}
+
+@keyframes oc-scroll-top-solid {
+  to {
+    opacity: 1;
+  }
+}
+
+:--oc-page-scroll-top[data-oc-unread]::after {
+  content: attr(data-oc-unread);
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font: var(--oc-bell-count-font);
+  line-height: 16px;
+  text-align: center;
+}
+
+/*
+ * Codeforces offers the button only in a page that opens at 1200 px or more. A window made narrower later would keep it,
+ * over the text, because there is no free margin. Codeforces shows it with an inline style, which an animation beats.
+ */
+@media (width < 1200px) {
+  :--oc-page-scroll-top,
+  :--oc-page-scroll-top[data-oc-unread] {
+    animation: oc-scroll-top-away 0s forwards;
+  }
+}
+
+@keyframes oc-scroll-top-away {
+  to {
+    visibility: hidden;
+  }
+}
+
+:--oc-page-scroll-top:hover {
+  color: var(--site-text);
+}
+
+:--oc-page-scroll-top:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-page-scroll-top-icon {
+  display: none;
+}
+
+/* Every duration token is multiplied by --oc-motion, so this one line stops all motion in every design system. */
+@media (prefers-reduced-motion: reduce) {
+  :--oc-root {
+    --oc-motion: 0;
+  }
+}
+
+/* A new look is drawn at once, not faded in, so nothing measures a color that is half way (themes/look-change.ts). */
+:--oc-root[data-oc-look-changing] {
+  --oc-motion: 0;
+}
+
+/* A caption no page rule owns keeps Codeforces' blue without this. */
+:--oc-page-caption {
+  color: var(--site-text);
+}

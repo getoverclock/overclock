@@ -1,0 +1,12 @@
+/*
+ * Rest: what a native box holds beyond the parts Overclock shows in another place. The native-rest adapter marks it.
+ * Parts: covered (a part that Overclock shows elsewhere, in a box that stays because of its rest), the header and the
+ * main menu that stay, loose (words or an element on a line whose separators have size 0).
+ */
+@custom-selector :--oc-rest-covered
+  [data-oc-rest] > [data-oc-covered]:not(.datatable [data-oc-covered]),
+  .datatable:is([data-oc-filter-bar-table], [data-oc-table-tools='bar']) [data-oc-covered];
+@custom-selector :--oc-rest-header #header[data-oc-rest];
+@custom-selector :--oc-rest-nav .roundbox.menu-box[data-oc-rest];
+@custom-selector :--oc-rest-tabs .second-level-menu[data-oc-rest];
+@custom-selector :--oc-rest-loose [data-oc-rest-loose];

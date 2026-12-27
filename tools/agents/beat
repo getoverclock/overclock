@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# beat <agent-name> <what the agent does now>: records a heartbeat. Send "DONE <result>" as the text at the end.
+set -u
+. "$(dirname "$0")/lib.sh"
+name=${1:?usage: beat <agent-name> <text>}
+shift
+mkdir -p "$OC_AGENTS_DIR/beats" "$OC_AGENTS_DIR/logs"
+now=$(date -u +%FT%TZ)
+printf '%s\t%s\n' "$now" "$*" >"$OC_AGENTS_DIR/beats/$name"
+printf '%s\t%s\t%s\n' "$now" "$name" "$*" >>"$OC_AGENTS_DIR/logs/beats-history.tsv"

@@ -1,0 +1,123 @@
+/* Verdict: colored text with a dot; a spinner while the submission runs. */
+
+:--oc-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--site-text-2);
+  font: var(--oc-verdict-font);
+  white-space: nowrap;
+
+  /* As high as a cell's line: on the baseline the dot, which has no text, would set the line half a pixel lower */
+  vertical-align: top;
+}
+
+/* With a long handle and a long date the longest verdict takes a second line, or the last column leaves the frame */
+@container oc-main (width < 1180px) {
+  :--oc-verdict-in-table {
+    white-space: normal;
+  }
+}
+
+:--oc-verdict::before {
+  content: '';
+  flex: none;
+  width: var(--oc-verdict-dot);
+  height: var(--oc-verdict-dot);
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+:--oc-verdict-text {
+  color: inherit;
+  font: inherit;
+}
+
+:--oc-verdict > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:--oc-verdict-ok {
+  color: var(--site-ok);
+}
+
+:--oc-verdict-bad {
+  color: var(--site-bad);
+}
+
+:--oc-verdict-warn {
+  color: var(--site-warn);
+}
+
+:--oc-verdict-running::before {
+  box-sizing: border-box;
+  width: var(--oc-verdict-spinner-size);
+  height: var(--oc-verdict-spinner-size);
+  border: var(--oc-verdict-spinner-stroke) solid color-mix(in oklab, currentcolor 30%, transparent);
+  border-top-color: currentcolor;
+  background: none;
+  animation: oc-verdict-spin var(--oc-verdict-spinner-turn) linear infinite;
+}
+
+:--oc-verdict-queued {
+  color: var(--site-text-2);
+  font: var(--oc-verdict-font);
+}
+
+/* The dot floats, so the space before the cell's text collapses and the gap is the same 6 px as in every verdict */
+:--oc-verdict-queued::before {
+  content: '';
+  float: left;
+  width: var(--oc-verdict-dot);
+  height: var(--oc-verdict-dot);
+  margin: calc((1lh - var(--oc-verdict-dot)) / 2) 6px 0 0;
+  border-radius: 50%;
+  background: var(--site-text-3);
+}
+
+@keyframes oc-verdict-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+:--oc-verdict-tests {
+  font: var(--oc-text-ui);
+  color: var(--site-text);
+}
+
+:--oc-verdict-test-number {
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-verdict-test-line,
+:--oc-verdict-test-name {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+:--oc-verdict-test-figure {
+  color: var(--site-text);
+  font-weight: var(--oc-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:--oc-verdict-test-data {
+  padding: var(--oc-space-2) var(--oc-space-3);
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+:--oc-verdict-test-data-text {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--site-text);
+  font: var(--oc-text-mono-small);
+}

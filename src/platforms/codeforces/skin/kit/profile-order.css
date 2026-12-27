@@ -1,0 +1,88 @@
+/*
+ * The profile page in the user's own order of sections. The page column becomes a flex column and every block takes
+ * its place from the custom property profile-layout.ts writes on the root before the first paint, so Codeforces'
+ * rating graph and activity stay where their scripts look for them. Nothing here matches a page in the default order.
+ */
+
+/* The panel gives up its box, so the page column answers the panel's container queries */
+:--oc-root[data-oc-po] :--oc-page-content {
+  container: oc-pi / inline-size;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--oc-space-6);
+  reading-flow: flex-visual;
+}
+
+/* An element without a box still answers container queries, with no size, unless it stops being a container */
+:--oc-root[data-oc-po] .oc-pi {
+  container: none;
+}
+
+:--oc-root[data-oc-po] .oc-pi,
+:--oc-root[data-oc-po] .oc-pi .oc-pi-sections {
+  display: contents;
+}
+
+:--oc-root[data-oc-po] .oc-pi .oc-pi-sections > .oc-part,
+:--oc-root[data-oc-po] .oc-pi .oc-pi-pair,
+:--oc-root[data-oc-po] .oc-pi .oc-pi-bar {
+  margin-top: var(--oc-profile-part-gap);
+}
+
+:--oc-root[data-oc-po] :--oc-profile-rating-box {
+  order: var(--oc-po-rating);
+}
+
+/* The default page leaves 32 px under the activity, not 40, because its last row is only the small level key */
+:--oc-root[data-oc-po] :--oc-profile-activity-frame {
+  order: var(--oc-po-activity);
+  margin-bottom: calc(-1 * var(--oc-space-2));
+}
+
+/* The upsolve queue has no place of its own: it follows the tracker, beside it or alone */
+:--oc-root[data-oc-po] .oc-pi .oc-pi-pair,
+:--oc-root[data-oc-po] .oc-part[data-sec='contests'],
+:--oc-root[data-oc-po] .oc-part[data-sec='upsolve'] {
+  order: var(--oc-po-contests);
+}
+
+:--oc-root[data-oc-po] .oc-part[data-sec='solved'] {
+  order: var(--oc-po-solved);
+}
+
+:--oc-root[data-oc-po] .oc-part[data-sec='topics'] {
+  order: var(--oc-po-topics);
+}
+
+:--oc-root[data-oc-po] .oc-part[data-sec='compare'] {
+  order: var(--oc-po-compare);
+}
+
+:--oc-root[data-oc-po] .oc-part[data-sec='practice'] {
+  order: var(--oc-po-practice);
+}
+
+:--oc-root[data-oc-po] .oc-part[data-sec='strengths'] {
+  order: var(--oc-po-strengths);
+}
+
+/* The room under the bar stays when More insights is closed; the first section of an open list starts after it */
+:--oc-root[data-oc-po] .oc-pi .oc-pi-bar {
+  order: 900;
+  margin-bottom: var(--oc-profile-part-gap);
+}
+
+:--oc-root[data-oc-po] #oc-pi-more-list > .oc-part,
+:--oc-root[data-oc-po] #oc-pi-more-list > .oc-pi-pair {
+  order: 910;
+}
+
+:--oc-root[data-oc-po] .oc-pi #oc-pi-more-list > .oc-part:first-child {
+  margin-top: 0;
+}
+
+/* Rating graph and activity switched off, from the first paint */
+:--oc-root[data-oc-off~='rating'] :--oc-profile-rating-box,
+:--oc-root[data-oc-off~='activity'] :--oc-profile-activity-frame {
+  display: none;
+}

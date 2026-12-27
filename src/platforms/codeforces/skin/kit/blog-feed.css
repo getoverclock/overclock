@@ -1,0 +1,308 @@
+/*
+ * The frame of a blog post, in a feed (home, a blog list, Top) and on its own page: the title is the largest text, the
+ * text fills the main column, and the head and the foot are the same parts in both places. On a post's own page the comments
+ * and the name of the blog stand on the edges of that line too, so opening a post moves nothing.
+ */
+
+:--oc-blog-post {
+  --oc-prose-measure: var(--oc-post-measure);
+
+  position: relative;
+}
+
+/*
+ * Codeforces sends the aside before the posts, and the head row comes with the posts. Both rows keep their room while
+ * they are empty, so a paint in between shows the aside where it stays: beside the posts, or below the first screen.
+ */
+:--oc-blog-columns {
+  grid-template-rows: minmax(var(--oc-size-lg), auto);
+}
+
+/* One column: the head row, the posts and the aside share the edges of a post. */
+@media (width < 1000px) {
+  :--oc-blog-columns {
+    grid-template-rows: minmax(var(--oc-size-lg), auto) minmax(100svh, auto);
+  }
+
+  :--oc-page-body :--oc-blog-columns {
+    max-width: var(--oc-post-measure);
+    margin-inline: auto;
+  }
+}
+
+/*
+ * Codeforces sends the aside before the posts. The box it is still sending may be one that the Focused aside leaves out,
+ * so it keeps its place unseen until its text names it, or until the posts start and the aside is read. :last-child
+ * cannot tell the box: Chrome matches it only once the parent is parsed.
+ */
+:--oc-root:not(.oc-aside-all) :--oc-home-shell :--oc-sidebar-box-unread,
+:--oc-root:not(.oc-aside-all) :--oc-blog-columns :--oc-sidebar-box-unread {
+  visibility: hidden;
+}
+
+/* Home has no head row above its first post. */
+:--oc-blog-feed-under-head {
+  margin-top: var(--oc-space-6);
+}
+
+/* No aside beside the feed: a frame at the left edge would leave a dead strip on its right. The head joins the frame. */
+:--oc-root:not(.oc-aside-all) :--oc-blog-columns-alone {
+  max-width: var(--oc-post-measure);
+  margin-inline: auto;
+}
+
+:--oc-root:not(.oc-aside-all) :--oc-blog-feed-alone {
+  margin-inline: auto;
+}
+
+/* The narrow reading width centers a post on Top too, which is no reading page: with its whole aside it has a main column. */
+:--oc-root[data-oc-reading='narrow'] :--oc-blog-post {
+  margin-inline: auto;
+}
+
+/* The fill, because Codeforces writes the link's color inline with !important. */
+:--oc-blog-owner,
+:--oc-blog-owner > a {
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-2);
+  -webkit-text-fill-color: var(--site-text-2);
+}
+
+:--oc-blog-post :--oc-blog-topic-title {
+  margin: 0;
+}
+
+/* As wide as its words, so the empty space beside a short title is not a link. */
+:--oc-blog-post :--oc-blog-topic-title-link,
+:--oc-blog-post :--oc-blog-topic-title-text {
+  display: block;
+  width: fit-content;
+}
+
+:--oc-blog-post :--oc-blog-topic-title-text {
+  font: var(--oc-post-feed-title-font);
+  letter-spacing: var(--oc-post-feed-title-tracking);
+}
+
+:--oc-blog-post :--oc-blog-topic-title-text:hover {
+  color: var(--site-link);
+}
+
+/* No font size and no line height: the loose words of the byline ("By", commas) take no room. */
+:--oc-blog-post :--oc-blog-topic-info {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 6px 0 0;
+  line-height: 0;
+}
+
+/* First in the row, so the byline's baseline is the handle's and not that of a loose word. */
+:--oc-blog-post :--oc-blog-topic-info-handle {
+  order: -1;
+  margin: 0;
+}
+
+:--oc-blog-post :--oc-blog-topic-info-time {
+  margin: 0 0 0 var(--oc-space-3);
+  font-variant-numeric: normal;
+  color: var(--site-text-2);
+}
+
+/*
+ * The exact time with its zone, for screen readers; the pointer reads the same from the title. It starts at the left
+ * end of the byline: beside the shown time its box would pass the edge of a phone and the page would scroll sideways.
+ */
+.oc-post-time-exact {
+  position: absolute;
+  top: 0;
+  left: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.oc-post-language {
+  margin: 0 0 0 var(--oc-space-3);
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+}
+
+:--oc-blog-post :--oc-blog-topic-content {
+  margin: var(--oc-space-4) 0 0;
+}
+
+:--oc-blog-post :--oc-blog-attached {
+  margin: var(--oc-space-4) 0 0;
+}
+
+:--oc-blog-post :--oc-blog-attached-next {
+  margin: var(--oc-space-1) 0 0;
+}
+
+/* The two lines below come with the foot of the post: until then its text is not painted, so it never moves. */
+:--oc-blog-topic-unfinished {
+  visibility: hidden;
+}
+
+/* What the post is and the state of its contest: two quiet lines under the head. */
+:--oc-blog-post :--oc-blog-attached-kind,
+:--oc-blog-post .oc-post-state {
+  margin: var(--oc-space-1) 0 0;
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-2);
+}
+
+:--oc-blog-post :--oc-blog-attached-kind + .oc-post-state {
+  margin-top: 0;
+}
+
+:--oc-blog-post .oc-post-state > a::before {
+  content: '·';
+  display: inline-block;
+  margin: 0 var(--oc-space-2);
+  color: var(--site-text-3);
+}
+
+:--oc-blog-post .oc-post-state > a {
+  color: var(--site-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--site-link) 45%, transparent);
+  text-decoration-thickness: var(--oc-border);
+  text-underline-offset: 3px;
+}
+
+:--oc-blog-post .oc-post-state > a:hover {
+  text-decoration-color: currentcolor;
+}
+
+:--oc-blog-post .oc-post-state > a:focus-visible {
+  border-radius: var(--oc-radius-xs);
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-blog-post :--oc-blog-attached > .oc-ico {
+  display: none;
+}
+
+:--oc-blog-post :--oc-blog-attached-link {
+  color: var(--site-text-2);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--site-text-2) 40%, transparent);
+  text-decoration-thickness: var(--oc-border);
+  text-underline-offset: 3px;
+}
+
+:--oc-blog-post :--oc-blog-attached-link:hover,
+:--oc-blog-post :--oc-blog-attached-link:focus-visible {
+  color: var(--site-text);
+  text-decoration-color: currentcolor;
+}
+
+/* Post tags read as one line of links with Codeforces' own commas, so the dots of other tag lists go. */
+:--oc-blog-post :--oc-tag-post-item {
+  font: var(--oc-text-ui);
+}
+
+:--oc-blog-post :--oc-tag-post-item + :--oc-tag-post-item > :--oc-tag-post {
+  margin-left: 0;
+}
+
+:--oc-blog-post :--oc-tag-post-item + :--oc-tag-post-item > :--oc-tag-post::before {
+  content: none;
+}
+
+:--oc-blog-post :--oc-blog-meta {
+  flex-wrap: nowrap;
+  gap: var(--oc-space-2);
+  height: var(--oc-size-lg);
+  margin: var(--oc-space-2) 0 0;
+}
+
+:--oc-blog-post :--oc-blog-meta-list {
+  gap: var(--oc-space-0);
+}
+
+:--oc-blog-post :--oc-blog-vote {
+  color: var(--site-text-2);
+}
+
+:--oc-blog-post :--oc-blog-vote:hover {
+  color: var(--site-text);
+}
+
+/* The ink of the arrow, 4 px inside its icon, starts on the text edge, as in the comments. */
+:--oc-blog-post :--oc-blog-vote-up {
+  margin-left: calc((var(--oc-vote-icon-size) - var(--oc-vote-size)) / 2 - var(--oc-space-1));
+}
+
+/* Codeforces lifts the score 1 px with an inline style, which would leave it off the line of its row. */
+:--oc-blog-post :--oc-blog-rating {
+  min-width: 28px;
+  padding: 0 var(--oc-space-0);
+  font: 500 13px/20px var(--oc-font-sans);
+  translate: 0 1px;
+}
+
+:--oc-blog-post :--oc-blog-meta-comments {
+  gap: 6px;
+}
+
+:--oc-blog-feed-post :--oc-blog-read-more {
+  display: flex;
+  align-items: center;
+  height: var(--oc-size-lg);
+}
+
+:--oc-blog-feed-post :--oc-blog-options-link {
+  font-weight: var(--oc-weight-medium);
+  text-decoration-color: color-mix(in oklab, var(--site-link) 45%, transparent);
+}
+
+:--oc-blog-feed-post :--oc-blog-options-link:hover {
+  text-decoration-color: currentcolor;
+}
+
+/*
+ * "Here on your last visit" lies on the hairline over the post, in the space that is there anyway, so it moves nothing
+ * whenever it comes. It starts the line at every width, so the hairline is never cut in its middle. The first post of
+ * home has no hairline: the label stands in the space above it.
+ */
+.oc-seen-line {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  display: block;
+  padding-right: var(--oc-space-3);
+  background: var(--site-bg);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-2);
+}
+
+:--oc-blog-feed-first > .oc-seen-line {
+  top: -20px;
+}
+
+/* A finger needs 32 px. */
+@media (width < 600px) {
+  :--oc-blog-post :--oc-blog-meta {
+    --oc-vote-size: var(--oc-size-lg);
+  }
+
+  :--oc-blog-feed-post :--oc-blog-options-link {
+    line-height: var(--oc-size-lg);
+  }
+}
+
+@media (width < 1000px) {
+  :--oc-blog-feed-post {
+    margin-inline: auto;
+  }
+}

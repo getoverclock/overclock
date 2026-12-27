@@ -1,0 +1,170 @@
+/*
+ * The top bar contract: every token a top bar style can set, each with a plain default (a flat bar as wide as the
+ * window, text tabs, a filled current tab). A style is one file next to this one that sets only what differs, and one
+ * row in src/themes/bar-styles.ts. How to add one: docs/skin-engine.md, "Add a top bar style".
+ *
+ * The defaults also stand on every preview of a style ([data-oc-bar-preview]), so a preview never takes a value from
+ * the style the page itself uses. A design system beats a style: rail.css sets some of these for its own layout.
+ */
+
+:--oc-root,
+[data-oc-bar-preview] {
+  /* The id of the style, read by the style queries around a style's own rules. Every style sets it. */
+  --oc-bar-style: none;
+
+  /* ---------- Modes: words that kit/topbar-modes.css and the bar's script (ui/bar-row.ts) act on ---------- */
+
+  /* The home mark that the user picked: `logo` its full form, `text` the full form on one line (the logo without its
+     sponsor line), `mark` its short form (the Home tab leaves the row), `none` no slot because the Home tab is the home
+     link. Under 640 px every style draws the short form. */
+  --oc-bar-home: text;
+
+  /* The same slot while the user's Labels option puts icons on the tabs. */
+  --oc-bar-home-with-icons: none;
+
+  /* A tab shows its `text`, `icons` alone with a tooltip, `both` in a line, or `stacked`, the icon above the text. */
+  --oc-nav-labels: text;
+
+  /* Where the tabs sit: `start` after the name, `center` on the bar, or `hug` in a bar as wide as its content. */
+  --oc-nav-place: start;
+
+  /* What happens to tabs without room: `measure` moves them into More by priority, `menu` lists every tab in More,
+     `none` never moves one. */
+  --oc-nav-fit: measure;
+
+  /* Jump to: a `field`, the `key` beside the icon, the `icon` alone, or a `wide` field with the long hint. Under 1100
+     and 960 px of bar width a field turns into the key, then into the icon. */
+  --oc-jump-mode: field;
+
+  /* ---------- The body ---------- */
+  --oc-bar-display: flex;
+  --oc-bar-direction: row;
+  --oc-bar-align: center;
+  --oc-bar-position: sticky;
+  --oc-bar-height: 48px;
+  --oc-bar-offset: 0px;
+  --oc-bar-max-width: none;
+  --oc-bar-padding: 0 max(var(--oc-page-pad), calc((100% - var(--oc-page-max)) / 2 + var(--oc-page-pad)));
+  --oc-bar-gap: var(--oc-space-3);
+  --oc-bar-radius: 0px;
+  --oc-bar-background: var(--site-bg);
+  --oc-bar-blur: none;
+  --oc-bar-border-width: 0px;
+  --oc-bar-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line);
+  --oc-bar-wrap-height: auto;
+  --oc-bar-wrap-padding: var(--oc-bar-offset) 0 0;
+
+  /* Codeforces' hidden header keeps this height and the bar lies over it, so nothing shifts when the bar mounts. */
+  --oc-bar-reserve: calc(var(--oc-bar-offset) + var(--oc-bar-height));
+
+  /* What the stuck bar covers of the window, from its top edge. A sticky aside and an anchor clear it by one gap. */
+  --oc-bar-stuck-height: calc(var(--oc-bar-offset) + var(--oc-bar-height));
+
+  /* The two of a short page, where the bar scrolls away with the page (kit/topbar-modes.css) */
+  --oc-bar-short-position: relative;
+  --oc-bar-short-stuck-height: 0px;
+
+  /* The colour of the current tab's mark, as a line or fill, a soft fill and the text on it. The user's Current tab
+     colour option sets the three. */
+  --oc-bar-accent: var(--site-accent);
+  --oc-bar-accent-soft: var(--site-accent-soft);
+  --oc-bar-accent-text: var(--site-accent-text);
+
+  /* The focus ring of every control of the bar and every row of its layers: inside the control, so it is whole. */
+  --oc-bar-focus-offset: calc(-1 * var(--oc-focus-width));
+
+  /* ---------- The home mark: its drawing has its own size and stands on the baseline of 12, 13 or 14 px labels ---------- */
+  --oc-home-padding: 0;
+  --oc-home-margin: 0;
+
+  /* ---------- The tabs ---------- */
+  --oc-nav-direction: row;
+  --oc-nav-align: center;
+  --oc-nav-self: stretch;
+  --oc-nav-gap: 2px;
+
+  /* A body around the tabs: the track of a segmented control, a capsule */
+  --oc-nav-track-padding: 0px;
+  --oc-nav-track-radius: 0px;
+  --oc-nav-track-background: none;
+  --oc-nav-track-shadow: 0 0 transparent;
+  --oc-nav-track-blur: none;
+  --oc-nav-item-height: 32px;
+  --oc-nav-item-padding: 0 10px;
+  --oc-nav-item-gap: 8px;
+  --oc-nav-item-radius: var(--oc-radius-md);
+  --oc-nav-item-font: var(--oc-text-ui);
+  --oc-nav-item-weight: 500;
+  --oc-nav-item-weight-current: 600;
+  --oc-nav-item-color: var(--site-text-2);
+  --oc-nav-item-color-hover: color-mix(in oklab, var(--site-text) 45%, var(--site-text-2));
+  --oc-nav-item-color-current: var(--site-text);
+  --oc-nav-item-justify: center;
+  --oc-nav-item-hover-background: var(--site-hover);
+  --oc-nav-icon-size: 16px;
+  --oc-nav-icon-color-current: currentcolor;
+  --oc-nav-press-scale: 1;
+
+  /* A style that takes the user's tab light (no `light` in its `refuses`) leaves the tokens of the mark, its line and
+     the pointer light to kit/topbar-lights.css. */
+
+  /* The mark of the current tab: a box over the tab that glides between pages. As wide as the tab and as high as the
+     tabs' own box, so the inset says where the shape sits: here a pill of the tab's size. Its colour is never the
+     page's: a mark that matches the page reads as a hole in the bar. The parts of a mask with several images cut each
+     other. */
+  --oc-nav-marker-inset: calc((100% - var(--oc-nav-item-height)) / 2) 0;
+  --oc-nav-marker-radius: var(--oc-nav-item-radius);
+  --oc-nav-marker-fill: var(--site-selected);
+  --oc-nav-marker-blur: 0px;
+  --oc-nav-marker-mask: none;
+  --oc-nav-marker-shadow: 0 0 transparent;
+
+  /* A line on the mark, off while its height is 0 */
+  --oc-nav-edge-width: 100%;
+  --oc-nav-edge-height: 0px;
+  --oc-nav-edge-bottom: 0;
+  --oc-nav-edge-left: 50%;
+  --oc-nav-edge-shift: -50% 0;
+  --oc-nav-edge-color: var(--oc-bar-accent);
+  --oc-nav-edge-glow: none;
+  --oc-nav-edge-mask: none;
+
+  /* The light that follows the pointer. At opacity 0 the script does not follow the pointer at all. */
+  --oc-nav-glow-opacity: 0;
+  --oc-nav-glow-size: 62px 400px;
+  --oc-nav-glow-y: 50%;
+  --oc-nav-glow-color: var(--site-glow);
+  --oc-nav-glow-size-pressed: 46px 400px;
+  --oc-nav-glow-color-pressed: var(--site-lit);
+
+  /* ---------- The tools: Jump to, Customize, the bell, the account ---------- */
+  --oc-tools-direction: row;
+  --oc-tools-align: center;
+  --oc-tools-margin: 0 0 0 auto;
+  --oc-tools-gap: var(--oc-space-1);
+  --oc-tool-size: var(--oc-button-height);
+  --oc-tool-radius: var(--oc-button-radius);
+  --oc-tool-icon-size: var(--oc-icon-size);
+  --oc-jump-width: 164px;
+  --oc-jump-background: var(--site-hover);
+  --oc-jump-shadow: 0 0 transparent;
+
+  /* ---------- Menus that open from the bar ---------- */
+  --oc-barmenu-radius: var(--oc-menu-radius);
+  --oc-barmenu-item-radius: var(--oc-menu-item-radius);
+  --oc-barmenu-item-height: var(--oc-menu-item-height);
+  --oc-barmenu-font: var(--oc-menu-font);
+
+  /* ---------- The row under the bar: the section title and the page tabs ---------- */
+  --oc-head-title-font: var(--oc-text-title);
+  --oc-tabs-gap: var(--oc-space-2);
+  --oc-tab-height: var(--oc-size-md);
+  --oc-tab-padding: 0 6px;
+  --oc-tab-radius: var(--oc-radius-md);
+  --oc-tab-font: var(--oc-text-ui);
+  --oc-tab-weight: 500;
+  --oc-tab-weight-current: 600;
+  --oc-tab-current-background: transparent;
+  --oc-tab-hover-background: transparent;
+  --oc-tab-current-shadow: 0 0 transparent;
+}

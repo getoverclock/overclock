@@ -1,0 +1,358 @@
+/*
+ * Settings rows that the toolbar popup and the Customize Overclock panel on Codeforces both draw
+ * (settings-sections.ts). Classic gives them its native tokens, palette themes their own.
+ */
+
+.oc-settings__section {
+  padding: var(--oc-space-3) var(--oc-space-4);
+
+  & + .oc-settings__section {
+    box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+  }
+
+  /* Under a hidden section the first one shown has no line of its own */
+  &[hidden] + .oc-settings__section {
+    box-shadow: none;
+  }
+}
+
+.oc-settings__label {
+  margin: 0 0 var(--oc-space-1);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+}
+
+.oc-settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  min-height: var(--oc-size-lg);
+  cursor: pointer;
+
+  &:has(small) {
+    padding: var(--oc-space-2) 0;
+  }
+
+  & small {
+    display: block;
+    margin-top: var(--oc-space-0);
+    font: var(--oc-text-small);
+    color: var(--site-text-2);
+    text-wrap: pretty;
+  }
+
+  & .oc-switch {
+    min-height: 0;
+  }
+
+  &:has(input:disabled) {
+    cursor: default;
+  }
+}
+
+/* ---------- Sound profiles, preview and volume ---------- */
+.oc-packs {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: var(--oc-space-1) calc(-1 * var(--oc-space-2));
+}
+
+.oc-pack {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  padding-right: var(--oc-space-1);
+  border-radius: var(--oc-menu-item-radius);
+
+  &:hover {
+    background: var(--site-hover);
+  }
+}
+
+.oc-pack__pick {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--oc-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--oc-space-1) var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-menu-item-radius);
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  cursor: pointer;
+
+  & > span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  & small {
+    display: block;
+    font: var(--oc-text-small);
+    color: var(--site-text-3);
+  }
+
+  &[aria-checked='true'] > span > b {
+    font-weight: var(--oc-weight-medium);
+  }
+
+  & > .oc-pack__check {
+    order: 1;
+    color: var(--site-accent-text);
+    visibility: hidden;
+  }
+
+  &[aria-checked='true'] > .oc-pack__check {
+    visibility: visible;
+  }
+}
+
+.oc-pack b {
+  font-weight: inherit;
+}
+
+.oc-sound-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1);
+  margin: 0 calc(-1 * var(--oc-space-1)) var(--oc-space-2);
+
+  & > .oc-button {
+    gap: var(--oc-space-1);
+  }
+}
+
+.oc-volume {
+  width: 140px;
+  accent-color: var(--site-accent);
+}
+
+/* ---------- Your data ---------- */
+.oc-settings__actions {
+  display: flex;
+  flex: none;
+  gap: var(--oc-space-2);
+}
+
+.oc-settings__row--data {
+  cursor: default;
+}
+
+/* On a narrow panel the choices go under the text instead of squeezing it to a word per line */
+@media (width <= 480px) {
+  .oc-settings__row:has(small):has(.oc-segmented) {
+    flex-wrap: wrap;
+  }
+}
+
+.oc-settings__question[hidden],
+.oc-settings__row[hidden],
+.oc-settings__actions > [hidden] {
+  display: none;
+}
+
+.oc-settings__answers {
+  display: flex;
+  flex: none;
+  gap: var(--oc-space-2);
+}
+
+/* ---------- Pictures to download ---------- */
+.oc-picture-packs__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.oc-picture-packs__title {
+  display: block;
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-picture-packs small {
+  display: block;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-picture-packs progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-line);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &::-webkit-progress-bar {
+    background: var(--site-line);
+  }
+
+  &::-webkit-progress-value {
+    border-radius: var(--oc-radius-full);
+    background: var(--site-accent);
+    transition: width calc(var(--oc-motion, 1) * 300ms) linear;
+  }
+}
+
+.oc-picture-packs [hidden],
+.oc-picture-packs[hidden] {
+  display: none;
+}
+
+/* ---------- Usage counts: the exact data that leaves the browser ---------- */
+.oc-usage-link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-xs);
+  background: none;
+  color: var(--site-accent-text) !important;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  letter-spacing: var(--oc-tracking-ui);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: var(--oc-focus-ring);
+    outline-offset: var(--oc-focus-offset);
+  }
+}
+
+.oc-usage-text {
+  margin: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-wrap: pretty;
+}
+
+/* Two columns of one width, whatever the labels: no answer is drawn as the expected one. */
+.oc-usage-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--oc-space-2);
+}
+
+/* The yes to the handle names the act, so it is too long for half of a phone sized window. */
+@media (width < 480px) {
+  .oc-usage-answers--long {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The question the switch asks before it turns on */
+.oc-usage-question {
+  display: grid;
+  gap: var(--oc-space-2);
+  justify-items: start;
+  margin: var(--oc-space-2) 0 var(--oc-space-4);
+  scroll-margin: var(--oc-space-4);
+  outline: none;
+
+  & > .oc-usage-answers,
+  & > .oc-usage-preview {
+    justify-self: stretch;
+    min-width: 0;
+  }
+}
+
+.oc-usage-status {
+  margin: var(--oc-space-1) 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-wrap: pretty;
+}
+
+.oc-usage-view {
+  padding: var(--oc-space-2) 0 var(--oc-space-1);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+
+  & dl,
+  & dd,
+  & p {
+    margin: 0;
+  }
+
+  & p {
+    color: var(--site-text-2);
+    text-wrap: pretty;
+  }
+}
+
+.oc-usage-view__row {
+  margin-bottom: var(--oc-space-4);
+
+  & > dt {
+    margin-bottom: var(--oc-space-1);
+    color: var(--site-text-3);
+    font: var(--oc-text-small);
+  }
+}
+
+.oc-usage-view .oc-usage-view__intro {
+  margin-bottom: var(--oc-space-2);
+
+  & + dl {
+    margin-top: var(--oc-space-4);
+  }
+}
+
+.oc-usage-view .oc-usage-view__names {
+  margin-top: var(--oc-space-2);
+  font: var(--oc-text-small);
+}
+
+.oc-usage-view__body {
+  box-sizing: border-box;
+  margin: var(--oc-space-2) 0 0;
+  padding: var(--oc-code-padding);
+  border: 0;
+  border-radius: var(--oc-code-radius);
+  background: var(--site-surface-2);
+  color: var(--site-text);
+  font: var(--oc-text-mono-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Report a problem and Privacy: the foot of the popup and of Customize ---------- */
+.oc-support-links {
+  display: flex;
+  gap: var(--oc-space-3);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.oc-support-link {
+  color: var(--site-text-2) !important;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--site-text) !important;
+    text-decoration: underline;
+  }
+}

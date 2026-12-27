@@ -1,0 +1,535 @@
+/*
+ * The share window of a new rank. Rules for places and sizes only: every colour, radius and type size comes from the
+ * tokens and the shared components.
+ */
+
+.oc-share.oc-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(var(--oc-dialog-wide-width, 960px), calc(100vw - 2 * var(--oc-space-6)));
+  max-width: none;
+  height: min(688px, calc(100dvh - 2 * var(--oc-space-4)));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: clip;
+
+  & [hidden] {
+    display: none;
+  }
+}
+
+.oc-share__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 304px;
+  min-height: 0;
+}
+
+/* ---------- the card ---------- */
+.oc-share__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--oc-space-4);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--oc-space-5) var(--oc-space-5) var(--oc-space-4);
+}
+
+.oc-share__card {
+  --view: min(100cqw, 100cqh * var(--ratio));
+
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  container-type: size;
+}
+
+.oc-share__view {
+  display: block;
+  width: min(100cqw, 100cqh * var(--ratio));
+  height: auto;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--oc-radius-md);
+  box-shadow:
+    0 0 0 var(--oc-border) var(--site-line),
+    var(--oc-shadow-pop);
+
+  &.can-move {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  &.can-move:active {
+    cursor: grabbing;
+  }
+}
+
+.oc-share__beside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--oc-space-3);
+  width: 100%;
+}
+
+.oc-share .oc-share__photo {
+  border-radius: var(--oc-radius-full);
+}
+
+.oc-share__photo-row {
+  display: flex;
+  gap: var(--oc-space-1);
+
+  /* The row stays under a poster without a photo, so the card keeps its size when another poster is chosen. */
+  min-height: var(--oc-button-height-sm);
+}
+
+.oc-share__small-note {
+  max-width: 192px;
+  margin: 0;
+  font: var(--oc-text-small);
+  color: var(--site-text-2);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.oc-share__posters {
+  display: grid;
+  grid-auto-columns: minmax(0, 92px);
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: var(--oc-space-2);
+  width: 100%;
+
+  & > .oc-theme-card {
+    gap: var(--oc-space-1);
+    padding: var(--oc-space-1);
+    transition: opacity 0.2s;
+
+    /* The rating history has not come yet, or it did not come. The room stays, so nothing beside it moves. */
+    &.is-coming {
+      cursor: default;
+      opacity: 0.55;
+
+      & .oc-share__mini {
+        background: var(--site-line);
+      }
+    }
+
+    &.is-gone {
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity 0.2s,
+        visibility 0s 0.2s;
+    }
+  }
+
+  & .oc-theme-card__name {
+    font: var(--oc-text-small);
+  }
+}
+
+.oc-share__mini {
+  display: block;
+  overflow: clip;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--oc-radius-xs);
+
+  & > canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* An upright card needs the height, so the posters stand beside it. A wide one needs the width. */
+@media (width > 720px) {
+  .oc-share__stage:not(.is-wide) {
+    display: grid;
+    grid-template-columns: minmax(0, calc((min(688px, 100dvh - 2 * var(--oc-space-4)) - 96px) * var(--ratio))) auto;
+    place-content: center center;
+    align-items: start;
+    gap: var(--oc-space-5);
+    padding-block: var(--oc-space-4);
+
+    & > .oc-share__card {
+      aspect-ratio: var(--ratio);
+    }
+
+    & > .oc-share__beside {
+      align-items: flex-start;
+      width: auto;
+    }
+
+    & .oc-share__small-note {
+      text-align: start;
+    }
+
+    & .oc-share__posters {
+      grid-template-columns: repeat(2, 92px);
+      grid-auto-flow: row;
+      width: auto;
+    }
+  }
+}
+
+@media (width > 720px) and (height < 580px) {
+  .oc-share__stage:not(.is-wide) .oc-share__posters {
+    grid-template-columns: repeat(2, 72px);
+  }
+}
+
+/* ---------- where to post it and what is on it ---------- */
+.oc-share__side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--oc-space-4) var(--oc-space-5) var(--oc-space-5);
+  box-shadow: inset var(--oc-border) 0 0 var(--site-line);
+}
+
+.oc-share__page {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+  min-height: 0;
+  padding-inline: var(--oc-space-3);
+  margin-inline: calc(-1 * var(--oc-space-3));
+  overflow: auto;
+  scrollbar-width: thin;
+
+  & > div,
+  & > button,
+  & > h3,
+  & > textarea {
+    flex: none;
+  }
+
+  & .oc-settings__label {
+    display: flex;
+    align-items: center;
+    min-height: var(--oc-size-md);
+    margin: 0;
+  }
+
+  & > .oc-share__places + .oc-settings__label {
+    margin-top: var(--oc-space-2);
+  }
+}
+
+.oc-share__places {
+  margin-block: 0;
+
+  & .oc-pack {
+    padding: 0;
+  }
+
+  & .oc-pack__pick {
+    min-height: 28px;
+    padding-block: 0;
+  }
+
+  & .oc-pack__pick:focus-visible {
+    outline: var(--oc-focus-ring);
+    outline-offset: -2px;
+  }
+
+  & .oc-pack__pick > .oc-share__logo,
+  & .oc-pack__pick > .oc-pack__check {
+    display: inline-flex;
+    flex: none;
+  }
+
+  & .oc-pack__pick > svg {
+    flex: none;
+    order: 1;
+    color: var(--site-text-2);
+  }
+
+  & [data-oc-chosen] > .oc-pack__check {
+    visibility: visible;
+  }
+}
+
+.oc-share__logo {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+
+  & > img {
+    position: absolute;
+  }
+}
+
+.oc-share__menu {
+  position: fixed;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.oc-share__shapes {
+  display: flex;
+}
+
+.oc-share .oc-share__opener {
+  width: calc(100% + 2 * var(--oc-space-2));
+  padding: var(--oc-space-1) var(--oc-space-2);
+  border: 0;
+  margin: 0 calc(-1 * var(--oc-space-2));
+  border-radius: var(--oc-menu-item-radius);
+  background: none;
+  color: var(--site-text);
+  text-align: left;
+
+  &:hover {
+    background: var(--site-hover);
+  }
+
+  &:active {
+    background: var(--site-pressed);
+  }
+
+  &:focus-visible {
+    outline: var(--oc-focus-ring);
+    outline-offset: -2px;
+  }
+
+  & > span {
+    min-width: 0;
+  }
+
+  & small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .oc-settings__text {
+    font: var(--oc-text-title-s);
+    letter-spacing: var(--oc-tracking-title);
+  }
+
+  & > svg {
+    flex: none;
+    color: var(--site-text-3);
+  }
+}
+
+.oc-share__texthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.oc-share textarea.oc-input {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding-block: var(--oc-space-1);
+  resize: none;
+}
+
+.oc-share__pagehead {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  margin-left: -6px;
+}
+
+.oc-share__fixed {
+  display: none;
+  align-items: center;
+  gap: var(--oc-space-1);
+  font: var(--oc-text-small);
+  color: var(--site-text-2);
+
+  .is-fixed > & {
+    display: inline-flex;
+  }
+
+  .is-fixed > .oc-switch:has(+ &) {
+    display: none;
+  }
+}
+
+.oc-share__size {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+
+  & > output {
+    font: var(--oc-text-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--site-text-2);
+  }
+
+  & > .oc-volume {
+    margin: 0;
+  }
+}
+
+/* ---------- the buttons ---------- */
+.oc-share__do {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-3) var(--oc-space-5) 0;
+  margin: auto calc(-1 * var(--oc-space-5)) 0;
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line);
+}
+
+.oc-share__told {
+  margin: 0;
+  font: var(--oc-text-small);
+  color: var(--site-text-2);
+  text-wrap: pretty;
+
+  &.is-done {
+    color: var(--site-text);
+  }
+}
+
+/* The one loud control, in the size of our large button. */
+.oc-share .oc-share__main {
+  min-width: 0;
+  min-height: 0;
+  height: var(--oc-size-xl);
+  padding: 0 var(--oc-space-5);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  color: var(--tx);
+}
+
+@media (height <= 680px) and (width > 720px) {
+  .oc-share .oc-sheet__head {
+    min-height: var(--oc-size-xl);
+  }
+
+  .oc-share__side {
+    padding-top: var(--oc-space-3);
+  }
+
+  .oc-share__page {
+    gap: var(--oc-space-1);
+
+    & .oc-settings__label {
+      min-height: 24px;
+    }
+  }
+
+  .oc-share__places .oc-pack__pick {
+    min-height: 26px;
+  }
+
+  .oc-share__do {
+    flex-flow: row wrap;
+
+    & > .oc-button {
+      height: var(--oc-size-xl);
+    }
+
+    & > .oc-share__main {
+      flex: 1;
+    }
+  }
+
+  .oc-share__told {
+    width: 100%;
+  }
+}
+
+@media (width <= 720px) {
+  .oc-share.oc-dialog {
+    width: calc(100vw - 2 * var(--oc-space-2));
+    height: calc(100dvh - 2 * var(--oc-space-2));
+  }
+
+  .oc-share__body {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .oc-share__stage {
+    flex: none;
+    gap: var(--oc-space-3);
+    padding: var(--oc-space-4) var(--oc-space-5) 0;
+  }
+
+  .oc-share__card {
+    flex: none;
+    height: min(38dvh, 340px);
+  }
+
+  .oc-share__posters {
+    grid-auto-columns: minmax(0, 72px);
+  }
+
+  .oc-share__side {
+    flex: none;
+    padding-bottom: 0;
+    box-shadow: none;
+  }
+
+  .oc-share__page {
+    overflow: visible;
+  }
+
+  .oc-share__places .oc-pack__pick {
+    min-height: 40px;
+  }
+
+  .oc-share .oc-share__shapes {
+    height: auto;
+
+    & > button {
+      height: 36px;
+    }
+  }
+
+  /* The card and the buttons stay in view while the person scrolls. */
+  .oc-share__do {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    flex-flow: row wrap;
+    padding-block: var(--oc-space-3);
+    margin-top: var(--oc-space-3);
+    background: var(--oc-menu-background);
+
+    & > .oc-button {
+      height: var(--oc-size-xl);
+    }
+
+    & > .oc-share__main {
+      flex: 1;
+    }
+  }
+
+  .oc-share__told {
+    width: 100%;
+  }
+
+  .oc-share.is-open .oc-share__stage {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-bottom: var(--oc-space-3);
+    background: var(--oc-menu-background);
+    box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line);
+  }
+
+  .oc-share.is-open .oc-share__posters {
+    display: none;
+  }
+}

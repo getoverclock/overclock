@@ -1,0 +1,344 @@
+/*
+ * Data tables: problem lists, status, standings, ratings and the small sidebar tables. In the mock a table sits in
+ * a panel (oc-panel > oc-table).
+ * Parts: frame (the panel), holder (the div that holds the table), title (the caption row above the table),
+ * corner (bitmap corners), table, head cell, sort link (a head cell link that sorts) and its meaning icon (the bolt or
+ * check before the label), row, cell, id cell, name cell,
+ * name link, problem id, problem name (the left block of a problem cell), problem limits row, problem name before
+ * limits, problem limits ("2 s, 256 MB" after the name on a contest's problem list) and its input and output line, row tools (submit and favourite icons), zone (the "UTC+5.5" mark after a submission time), sup (a mark after a handle), sup link (the
+ * virtual participant time after a handle), count cell, count link (solved count) and its icon, low priority
+ * column (language on status, hidden first when the main column narrows), frame under filter (the ratings table,
+ * which the floated location filter would squeeze), text column (any cell of a table whose columns are sorted by
+ * kind), number column and short column (cells of
+ * a column of numbers, or of short text such as handles and dates: both take their content width), caption (the
+ * caption text) and its repeat state (it names what the head row names), caption tools (row count and filter), head
+ * icon (a head drawn as an icon), rating cell (the problem rating column), name column (the text column that takes the
+ * spare width), list marker (Codeforces' "highlight a user list" glyph in the caption), page controls (the page's
+ * "my only" or "Only rated" form, moved into the tool row), tools in head (the caption row when no label is shown: it
+ * sits over the right end of the table's head row), last column under tools (every cell of the last
+ * column, which reserves the tools' width so head and values stay aligned), note and its text (a table's note,
+ * moved under the table), head text
+ * (the head of a left aligned name column), head end (the right aligned Registered head of the contest lists).
+ * States: content width (a table of under 5 columns: it takes its content width, not its column's) and its cells, dense name cell
+ * (the name column of a table that fills its column: one line), dense cell (status rows, 34 px), number cell (right aligned), one-line cell (problem, status and submission rows never wrap), striped cell, solved and tried problem id (the solve glyph), solved name link, shown row tools (row hover,
+ * focus or a favourite).
+ */
+@custom-selector :--oc-table-frame .datatable;
+@custom-selector :--oc-table-frame-under-filter .datatable.ratingsDatatable;
+@custom-selector :--oc-table-text-col .datatable[data-oc-cols] td, .datatable[data-oc-cols] th;
+@custom-selector :--oc-table-num-col
+  .datatable[data-oc-cols] td[data-oc-col-kind='number'],
+  .datatable[data-oc-cols] th[data-oc-col-kind='number'];
+@custom-selector :--oc-table-short-col
+  .datatable[data-oc-cols] td[data-oc-col-kind='short'],
+  .datatable[data-oc-cols] th[data-oc-col-kind='short'];
+@custom-selector :--oc-table-caption .datatable > div > span[data-oc-table-caption];
+@custom-selector :--oc-table-caption-repeat .datatable > div > span[data-oc-table-caption='repeat'];
+@custom-selector :--oc-table-caption-tools
+  .datatable > div:not([class], [data-oc-table-holder]) > div:not([data-oc-table-page-controls]);
+@custom-selector :--oc-table-page-controls .datatable > div > div[data-oc-table-page-controls];
+@custom-selector :--oc-table-list-marker .datatable > div > i.userListMarker;
+@custom-selector :--oc-table-native-tools-behind-filter-bar
+  .datatable[data-oc-table-tools='bar']
+    > div:not([class], [data-oc-table-holder])
+    > div:not([data-oc-table-page-controls], [data-oc-rest]),
+  .datatable[data-oc-table-tools='bar'] > div > i.userListMarker;
+@custom-selector :--oc-table-tools-in-head
+  .datatable[data-oc-table-tools='head'] > div:not([class], [data-oc-table-holder]);
+
+/* The same row over a problem list (Favourite problems): it stands before the head of the solver counts. */
+@custom-selector :--oc-table-tools-in-problem-head
+  .datatable[data-oc-table-tools='head'][data-oc-problem-list] > div:not([class], [data-oc-table-holder]);
+@custom-selector :--oc-table-tools-in-changed-problem-head
+  .datatable[data-oc-problem-list][data-oc-cols-changed] > div:not([class], [data-oc-table-holder]);
+@custom-selector :--oc-table-tools-over-problem-columns
+  .datatable[data-oc-problem-columns-frame] > div:not([class], [data-oc-table-holder], [data-oc-rest]);
+@custom-selector :--oc-table-last-column-under-tools
+  .datatable[data-oc-table-tools='head'] table:not(.problems) tr > th:last-child,
+  .datatable[data-oc-table-tools='head'] table:not(.problems) tr > td:last-child,
+  .datatable[data-oc-table-tools='head']:not([data-oc-problem-columns-frame]) th[data-oc-col-edge~='end'],
+  .datatable[data-oc-table-tools='head']:not([data-oc-problem-columns-frame]) td[data-oc-col-edge~='end'];
+@custom-selector :--oc-table-note #pageContent > div[data-oc-table-note];
+
+/* The same note where Codeforces puts it, above the table, until a script moves it under the table. */
+@custom-selector :--oc-table-note-above-table #pageContent > div[data-oc-table-note-above];
+@custom-selector :--oc-table-note-text #pageContent > div[data-oc-table-note] > div.notice;
+@custom-selector :--oc-table-content-width .datatable[data-oc-table-fit];
+
+/* The Lists page (it has the "Create new list" action): its two sections and their tables. */
+@custom-selector :--oc-table-lists-section #pageContent[data-oc-lists-page] > .action-link ~ div;
+@custom-selector :--oc-table-lists-frame #pageContent[data-oc-lists-page] > .action-link ~ div > .datatable;
+@custom-selector :--oc-table-content-width-cell .datatable[data-oc-table-fit] td, .datatable[data-oc-table-fit] th;
+@custom-selector :--oc-table-name-col
+  .datatable[data-oc-cols] td[data-oc-col-kind='name'],
+  .datatable[data-oc-cols] th[data-oc-col-kind='name'];
+@custom-selector :--oc-table-name-cell-dense
+  .datatable[data-oc-cols]:not([data-oc-table-fit]) td[data-oc-col-kind='name'];
+@custom-selector :--oc-table-head-icon .datatable th[data-oc-head-icon];
+@custom-selector :--oc-table-holder .datatable > div[data-oc-table-holder];
+@custom-selector :--oc-table-title .datatable > div:not([class], [data-oc-table-holder]);
+@custom-selector :--oc-table-title-emptied-by-filter-bar
+  .datatable:is([data-oc-filter-bar-table], [data-oc-table-tools='bar'])
+    > div:not([class], [data-oc-table-holder], [data-oc-rest]):not(:has(> span[data-oc-table-caption='label']));
+@custom-selector :--oc-table-corner
+  .datatable .lt,
+  .datatable .rt,
+  .datatable .lb,
+  .datatable .rb,
+  .datatable .ilt,
+  .datatable .irt;
+@custom-selector :--oc-table .datatable table, table.rtable:not([data-oc-contest-box]);
+@custom-selector :--oc-table-head-text
+  table.problems th[data-oc-col='name'],
+  .contestList .datatable th[data-oc-col='name'],
+  .contests-table .datatable th[data-oc-col='name'];
+@custom-selector :--oc-table-head-end .contestList .datatable th[data-oc-col='action'];
+@custom-selector :--oc-table-head-cell .datatable th, table.rtable:not([data-oc-contest-box]) th;
+@custom-selector :--oc-table-head-movable .datatable th[draggable='true'];
+@custom-selector :--oc-table-head-dragged .datatable th[data-oc-col-dragged];
+@custom-selector :--oc-table-head-landing .datatable th[data-oc-col-landing];
+@custom-selector :--oc-table-head-with-button .datatable th[data-oc-columns-head];
+@custom-selector :--oc-table-head-landing-after .datatable th[data-oc-col-landing='after'];
+@custom-selector :--oc-table-row-focus-start
+  .datatable tr.oc-row-focus > td:first-child,
+  .datatable tr.oc-row-focus > td[data-oc-col-edge~='start'],
+  table.rtable:not([data-oc-contest-box]) tr.oc-row-focus > td:first-child;
+@custom-selector :--oc-table-sort-link table.problems th a.non-decorated;
+@custom-selector :--oc-table-sort-icon .problems th a.non-decorated img;
+@custom-selector :--oc-table-sort-meaning-icon .problems th a.non-decorated > span.oc-ico;
+@custom-selector :--oc-table-row .datatable tr, table.rtable:not([data-oc-contest-box]) tr;
+@custom-selector :--oc-table-cell .datatable td, table.rtable:not([data-oc-contest-box]) td;
+@custom-selector :--oc-table-cell-oneline
+  table.problems td,
+  .status-frame-datatable td,
+  .datatable[data-oc-table-oneline] td;
+@custom-selector :--oc-table-cell-dense .status-frame-datatable td, .status-frame-datatable th;
+@custom-selector :--oc-table-cell-num
+  .status-frame-datatable td.time-consumed-cell,
+  .status-frame-datatable td.memory-consumed-cell,
+  .status-frame-datatable th[data-oc-col='time'],
+  .status-frame-datatable th[data-oc-col='memory'];
+@custom-selector :--oc-table-sup .datatable td sup;
+@custom-selector :--oc-table-sup-link .datatable td sup > a;
+@custom-selector :--oc-table-zone .status-frame-datatable sup.tz-superscript;
+@custom-selector :--oc-table-cell-striped
+  .datatable td.dark,
+  table.rtable:not([data-oc-contest-box]) td.dark,
+  .datatable tr.dark > td;
+@custom-selector :--oc-table-id .datatable td.id, .datatable td.id-cell;
+@custom-selector :--oc-table-id-link .datatable td.id > a, .datatable td.id-cell > a;
+@custom-selector :--oc-table-name-cell .problems td[data-oc-col='name'];
+@custom-selector :--oc-table-name-cell-without-tags
+  .problems[data-oc-col-count='4']:not([data-oc-problem-columns]) td[data-oc-col='name'];
+@custom-selector :--oc-table-problem-name .problems td[data-oc-col='name'] > div[style*='float: left']:first-child;
+@custom-selector :--oc-table-name-cell-with-limits .problems td[data-oc-col='name'][data-oc-problem-limits-cell];
+@custom-selector :--oc-table-problem-limits-row .problems td[data-oc-col='name'] > div[data-oc-limits-row];
+@custom-selector :--oc-table-problem-name-before-limits
+  .problems td[data-oc-col='name'] > div[data-oc-limits-row] > div[style*='float: left'];
+@custom-selector :--oc-table-problem-limits .problems div.notice[data-oc-problem-limits];
+@custom-selector :--oc-table-problem-limits-io .problems div.notice[data-oc-problem-limits] > div;
+@custom-selector :--oc-table-problem-limits-file-io .problems div.notice[data-oc-problem-file-io] > div;
+@custom-selector :--oc-table-name-link
+  .problems td[data-oc-col='name'] > div:first-child a,
+  .status-frame-datatable td[data-problemId] a;
+@custom-selector :--oc-table-rowtools .problems td.act > span;
+@custom-selector :--oc-table-rowtools-shown
+  .problems tr:hover > td.act > span,
+  .problems tr:focus-within > td.act > span,
+  .problems td.act > span:has(> * > img.remove-favourite);
+@custom-selector :--oc-table-problem-id table.problems td.id;
+@custom-selector :--oc-table-problem-id-head table.problems th[data-oc-col='id'];
+
+/*
+ * The letter tiles of problem IDs (the problem-id-tiles adapter), in every table but one with an ID without a letter:
+ * the ID cells with their head, the ID cells alone, and in a contest's problems the ID cells with their head and the rows.
+ */
+@custom-selector :--oc-table-tile-id
+  table.problems:not([data-oc-plain-ids]) td.id,
+  table.problems:not([data-oc-plain-ids]) th[data-oc-col='id'];
+@custom-selector :--oc-table-tile-id-body table.problems:not([data-oc-plain-ids]) td.id;
+@custom-selector :--oc-table-tile-id-link table.problems:not([data-oc-plain-ids]) td.id > a;
+@custom-selector :--oc-table-tile-id-of-contest
+  table.problems[data-oc-letter-ids]:not([data-oc-plain-ids]) td.id,
+  table.problems[data-oc-letter-ids]:not([data-oc-plain-ids]) th[data-oc-col='id'];
+@custom-selector :--oc-table-tile-row-in-columns
+  table.problems[data-oc-problem-columns]:not([data-oc-plain-ids]) > tbody > tr;
+@custom-selector :--oc-table-count-cell table.problems td[data-oc-col='count'], table.problems th[data-oc-col='count'];
+@custom-selector :--oc-table-count-link .problems a.oc-solvers, .problems a[title='Participants solved the problem'];
+@custom-selector :--oc-table-count-link-in-list
+  .problems:not([data-oc-problem-columns]) a[title='Participants solved the problem'];
+@custom-selector :--oc-table-count-head-in-list table.problems:not([data-oc-problem-columns]) th[data-oc-col='count'];
+@custom-selector :--oc-table-count-icon-in-columns
+  .problems[data-oc-problem-columns] a[title='Participants solved the problem'] > .oc-ico;
+@custom-selector :--oc-table-count-icon
+  .problems a.oc-solvers > img,
+  .problems a[title='Participants solved the problem'] > img;
+@custom-selector :--oc-table-verdict-cell .status-frame-datatable td.status-verdict-cell;
+@custom-selector :--oc-table-status-problem .status-frame-datatable td[data-problemId];
+@custom-selector :--oc-table-short-language .status-frame-datatable td[data-oc-short-language];
+@custom-selector :--oc-table-repeated-handle
+  .status-frame-datatable[data-oc-one-person] td.status-party-cell > a.rated-user;
+@custom-selector :--oc-table-problem-id-solved table.problems tr.accepted-problem > td.id;
+@custom-selector :--oc-table-problem-id-tried table.problems tr.rejected-problem > td.id;
+
+/*
+ * The fill of solved and tried rows (D250): the rows of each state, the rows of both, and Codeforces' own rating in
+ * such a row.
+ */
+@custom-selector :--oc-table-row-solved table.problems tr.accepted-problem;
+@custom-selector :--oc-table-row-tried table.problems tr.rejected-problem;
+@custom-selector :--oc-table-row-judged table.problems tr.accepted-problem, table.problems tr.rejected-problem;
+@custom-selector :--oc-table-row-judged-rating
+  table.problems tr.accepted-problem span.ProblemRating,
+  table.problems tr.rejected-problem span.ProblemRating;
+@custom-selector :--oc-table-name-link-solved .problems tr.accepted-problem > td[data-oc-col='name'] > :first-child a;
+
+/*
+ * The ratings leaderboard (the adapters in adapters/ratings): its frame, the holder, the table with its body, every row,
+ * the table and the rows of an organization's page, which has a Since column, and of a page with two places, a row the page's search hides, the row of the
+ * heads, the row of a person, the user's own row, every cell, the head cells, the place cells, the Who body cells, the
+ * added Name, Since, Organization and Peak columns, the Contests and Rating columns, the handle, the star after it, the room of a missing
+ * flag, a row's flag, its place among everyone, that place when the cell only has it as a tooltip, and the head over the two places.
+ */
+@custom-selector :--oc-table-ratings-frame .ratingsDatatable;
+@custom-selector :--oc-table-ratings-holder .ratingsDatatable > div[data-oc-table-holder];
+@custom-selector :--oc-table-ratings-list .ratingsDatatable table, .ratingsDatatable tbody;
+@custom-selector :--oc-table-ratings-list-with-two-places
+  .ratingsDatatable[data-oc-ratings-two-places] table,
+  .ratingsDatatable[data-oc-ratings-two-places] tbody;
+@custom-selector :--oc-table-ratings-list-without-name
+  .ratingsDatatable[data-oc-hidden-cols~='name'] table,
+  .ratingsDatatable[data-oc-hidden-cols~='name'] tbody;
+@custom-selector :--oc-table-ratings-row .ratingsDatatable tr;
+@custom-selector :--oc-table-ratings-list-of-organization
+  :where(#body[data-oc-ratings-page='organization']) .ratingsDatatable table,
+  :where(#body[data-oc-ratings-page='organization']) .ratingsDatatable tbody;
+@custom-selector :--oc-table-ratings-row-of-organization
+  :where(#body[data-oc-ratings-page='organization']) .ratingsDatatable tr;
+@custom-selector :--oc-table-ratings-row-hidden .ratingsDatatable tr[hidden];
+@custom-selector :--oc-table-ratings-head-row .ratingsDatatable tr:first-child;
+@custom-selector :--oc-table-ratings-person .ratingsDatatable tr:not(:first-child);
+@custom-selector :--oc-table-ratings-own .ratingsDatatable tr[data-oc-ratings-you];
+@custom-selector :--oc-table-ratings-cell .ratingsDatatable td, .ratingsDatatable th;
+@custom-selector :--oc-table-ratings-head-cell .ratingsDatatable th;
+@custom-selector :--oc-table-ratings-place-cell
+  .ratingsDatatable td[data-oc-col='place'],
+  .ratingsDatatable th[data-oc-col='place'];
+@custom-selector :--oc-table-ratings-who-cell
+  .ratingsDatatable td[data-oc-col='who'],
+  .ratingsDatatable th[data-oc-col='who'];
+@custom-selector :--oc-table-ratings-who-body-cell .ratingsDatatable td[data-oc-col='who'];
+@custom-selector :--oc-table-ratings-name-cell
+  .ratingsDatatable td[data-oc-ratings-name],
+  .ratingsDatatable th[data-oc-ratings-name];
+@custom-selector :--oc-table-ratings-name-body-cell .ratingsDatatable td[data-oc-ratings-name];
+@custom-selector :--oc-table-ratings-since-cell
+  .ratingsDatatable td[data-oc-ratings-since],
+  .ratingsDatatable th[data-oc-ratings-since];
+@custom-selector :--oc-table-ratings-organization-cell
+  .ratingsDatatable td[data-oc-ratings-organization],
+  .ratingsDatatable th[data-oc-ratings-organization];
+@custom-selector :--oc-table-ratings-peak-cell
+  .ratingsDatatable td[data-oc-ratings-peak],
+  .ratingsDatatable th[data-oc-ratings-peak];
+@custom-selector :--oc-table-ratings-contests-cell
+  .ratingsDatatable td[data-oc-col='contests'],
+  .ratingsDatatable th[data-oc-col='contests'];
+@custom-selector :--oc-table-ratings-rating-cell
+  .ratingsDatatable td[data-oc-col='rating'],
+  .ratingsDatatable th[data-oc-col='rating'];
+@custom-selector :--oc-table-ratings-rating-body-cell .ratingsDatatable td[data-oc-col='rating'];
+@custom-selector :--oc-table-ratings-own-rating .ratingsDatatable tr[data-oc-ratings-you] > td[data-oc-col='rating'];
+@custom-selector :--oc-table-ratings-all-rank .ratingsDatatable span[data-oc-ratings-all-rank];
+@custom-selector :--oc-table-ratings-all-rank-hidden .ratingsDatatable span[data-oc-ratings-all-rank][hidden];
+@custom-selector :--oc-table-ratings-two-ranks-head .ratingsDatatable tr > th[data-oc-ratings-two-ranks];
+@custom-selector :--oc-table-ratings-flag .ratingsDatatable td > img[data-oc-ratings-flag];
+@custom-selector :--oc-table-ratings-no-country .ratingsDatatable td > span[data-oc-no-country];
+@custom-selector :--oc-table-ratings-handle .ratingsDatatable td[data-oc-col='who'] > a.rated-user;
+@custom-selector :--oc-table-ratings-star .ratingsDatatable td > oc-friend-mark;
+
+/*
+ * A contest's problem list in columns (the contest-problem-columns adapter): every added cell and head, the rating and
+ * chance cells, the limits cell and each of its two lines, a limit unlike the contest's usual one, the debrief's result
+ * column and that column once no debrief shows, the name cell and the name in it, every cell of
+ * such a table and every body cell, the table and its body as one frame, its rows, the heads of its facts, its id cell, its solver count cell, its row tools at rest, the second tool, a tool icon of a hovered or focused
+ * row, the row tools column when no row has a tool, the limits line the columns replace, and the rating and
+ * chance columns of a contest that has no ratings yet.
+ */
+@custom-selector :--oc-table-problem-columns-waiting
+  .datatable[data-oc-problem-columns-frame] table.problems:not([data-oc-problem-columns]);
+@custom-selector :--oc-table-problem-columns-waiting-cell
+  .datatable[data-oc-problem-columns-frame] table.problems:not([data-oc-problem-columns]) td;
+@custom-selector :--oc-table-problem-columns-frame
+  table.problems[data-oc-problem-columns],
+  table.problems[data-oc-problem-columns] > tbody;
+@custom-selector :--oc-table-problem-columns-row table.problems[data-oc-problem-columns] > tbody > tr;
+@custom-selector :--oc-table-problem-columns-row-without-status
+  table.problems[data-oc-problem-columns][data-oc-no-row-status] > tbody > tr;
+@custom-selector :--oc-table-problem-columns-fact-head
+  table.problems[data-oc-problem-columns] tr:first-child > th:not([data-oc-col='id'], [data-oc-col='name']);
+@custom-selector :--oc-table-problem-columns-count table.problems[data-oc-problem-columns] td[data-oc-col='count'];
+@custom-selector :--oc-table-problem-columns-count-link
+  table.problems[data-oc-problem-columns] td[data-oc-col='count'] > a;
+@custom-selector :--oc-table-problem-columns-count-in-round table.problems[data-oc-round-runs] td[data-oc-col='count'];
+@custom-selector :--oc-table-problem-columns-rowtools table.problems[data-oc-problem-columns] td.act;
+@custom-selector :--oc-table-problem-columns-id
+  table.problems[data-oc-problem-columns] td.id,
+  table.problems[data-oc-problem-columns] th[data-oc-col='id'];
+@custom-selector :--oc-table-problem-col table.problems td[data-oc-problem-col], table.problems th[data-oc-problem-col];
+@custom-selector :--oc-table-problem-col-rating table.problems [data-oc-problem-col='rating'];
+@custom-selector :--oc-table-problem-col-chance table.problems [data-oc-problem-col='chance'];
+@custom-selector :--oc-table-problem-col-limits table.problems td[data-oc-problem-col='limits'];
+@custom-selector :--oc-table-problem-limit table.problems td[data-oc-problem-col='limits'] > span[data-oc-limit];
+@custom-selector :--oc-table-problem-limit-memory
+  table.problems td[data-oc-problem-col='limits'] > span[data-oc-limit='memory'];
+@custom-selector :--oc-table-problem-limit-unusual
+  table.problems td[data-oc-problem-col='limits'] > span[data-oc-limit-unusual];
+@custom-selector :--oc-table-problem-col-result table.problems [data-oc-problem-col='result'];
+@custom-selector :--oc-table-problem-col-result-absent
+  table.problems[data-oc-no-debrief] [data-oc-problem-col='result'];
+@custom-selector :--oc-table-problem-col-unrated
+  table.problems[data-oc-no-ratings][data-oc-no-debrief] [data-oc-problem-col='rating'],
+  table.problems[data-oc-no-ratings][data-oc-no-debrief] [data-oc-problem-col='chance'];
+@custom-selector :--oc-table-name-cell-in-columns
+  table.problems[data-oc-problem-columns] td[data-oc-col='name'],
+  table.problems[data-oc-problem-columns] th[data-oc-col='name'];
+@custom-selector :--oc-table-problem-name-in-columns
+  .problems[data-oc-problem-columns] td[data-oc-col='name'] > div > div:first-child;
+@custom-selector :--oc-table-problem-columns-cell
+  table.problems[data-oc-problem-columns] td,
+  table.problems[data-oc-problem-columns] th;
+@custom-selector :--oc-table-problem-id-in-columns .problems[data-oc-problem-columns] td.id;
+@custom-selector :--oc-table-problem-columns-body-cell table.problems[data-oc-problem-columns] td;
+@custom-selector :--oc-table-rowtools-in-columns .problems[data-oc-problem-columns] td.act > span;
+@custom-selector :--oc-table-rowtools-in-columns-next .problems[data-oc-problem-columns] td.act > span + span;
+@custom-selector :--oc-table-rowtools-icon-lit
+  [data-oc-problem-columns] tr:hover > td.act [data-oc-icon],
+  [data-oc-problem-columns] tr:focus-within > td.act [data-oc-icon],
+  [data-oc-problem-columns] tr.oc-row-focus > td.act [data-oc-icon];
+@custom-selector :--oc-table-count-cell-in-columns
+  table.problems[data-oc-problem-columns] td[data-oc-col='count'],
+  table.problems[data-oc-problem-columns] th[data-oc-col='count'];
+@custom-selector :--oc-table-problem-columns-row-without-id
+  .datatable[data-oc-hidden-cols~='id'] table.problems[data-oc-problem-columns] > tbody > tr;
+@custom-selector :--oc-table-problem-columns-moved-start
+  table.problems[data-oc-problem-columns] th[data-oc-col-edge~='start'],
+  table.problems[data-oc-problem-columns] td[data-oc-col-edge~='start'];
+@custom-selector :--oc-table-problem-columns-moved-end
+  table.problems[data-oc-problem-columns] th[data-oc-col-edge~='end'],
+  table.problems[data-oc-problem-columns] td[data-oc-col-edge~='end'];
+@custom-selector :--oc-table-problem-id-without-status
+  table.problems[data-oc-no-row-status] td.id,
+  table.problems[data-oc-no-row-status] th[data-oc-col='id'];
+@custom-selector :--oc-table-problem-name-one-line
+  .problems:not([data-oc-problem-columns]) td[data-oc-col='name'] > div:first-child > a;
+@custom-selector :--oc-table-problem-name-link .problems td[data-oc-col='name'] > div:first-child a;
+@custom-selector :--oc-table-problem-columns-head-cell table.problems[data-oc-problem-columns] tr:first-child > th;
+@custom-selector :--oc-table-rowtools-empty-column
+  table.problems[data-oc-no-row-tools] td.act,
+  table.problems[data-oc-no-row-tools] th[data-oc-col='act'];
+@custom-selector :--oc-table-problem-limits-in-columns
+  table.problems[data-oc-problem-columns] div.notice[data-oc-limits-read];
+@custom-selector :--oc-table-solved-rating-cell
+  table.problems[data-oc-with-lightning][data-oc-with-solved-rating] td[data-oc-col='rating'],
+  table.problems[data-oc-with-lightning][data-oc-with-solved-rating] th[data-oc-col='rating'];

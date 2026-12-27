@@ -1,0 +1,40 @@
+{
+  "$schema": "./theme.schema.json",
+  "$description": "Catppuccin Latte by Catppuccin, MIT: https://github.com/catppuccin/palette",
+  "$extensions": {
+    "io.github.dipankar-kumar-singh.overclock": {
+      "id": "catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "kind": "light",
+      "author": "Catppuccin",
+      "source": "https://github.com/catppuccin/palette",
+      "license": "MIT"
+    }
+  },
+  "base": {
+    "$type": "color",
+    "bg": { "$value": { "colorSpace": "srgb", "components": [0.902, 0.9137, 0.9373], "hex": "#e6e9ef" } },
+    "surface": { "$value": { "colorSpace": "srgb", "components": [0.9373, 0.9451, 0.9608], "hex": "#eff1f5" } },
+    "text": { "$value": { "colorSpace": "srgb", "components": [0.298, 0.3098, 0.4118], "hex": "#4c4f69" } },
+    "text2": { "$value": { "colorSpace": "srgb", "components": [0.3137, 0.3294, 0.4275], "hex": "#50546d" } },
+    "text3": { "$value": { "colorSpace": "srgb", "components": [0.3333, 0.3451, 0.4431], "hex": "#555871" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.7373, 0.7529, 0.8], "hex": "#bcc0cc" } },
+    "accent": { "$value": { "colorSpace": "srgb", "components": [0.5333, 0.2235, 0.9373], "hex": "#8839ef" } },
+    "onAccent": { "$value": { "colorSpace": "srgb", "components": [0.9373, 0.9451, 0.9608], "hex": "#eff1f5" } },
+    "link": { "$value": { "colorSpace": "srgb", "components": [0.1176, 0.4, 0.9608], "hex": "#1e66f5" } },
+    "ok": { "$value": { "colorSpace": "srgb", "components": [0.251, 0.6275, 0.1686], "hex": "#40a02b" } },
+    "bad": { "$value": { "colorSpace": "srgb", "components": [0.8235, 0.0588, 0.2235], "hex": "#d20f39" } },
+    "warn": { "$value": { "colorSpace": "srgb", "components": [0.8745, 0.5569, 0.1137], "hex": "#df8e1d" } },
+    "comment": { "$value": { "colorSpace": "srgb", "components": [0.4863, 0.498, 0.5765], "hex": "#7c7f93" } },
+    "keyword": { "$value": { "colorSpace": "srgb", "components": [0.5333, 0.2235, 0.9373], "hex": "#8839ef" } },
+    "string": { "$value": { "colorSpace": "srgb", "components": [0.251, 0.6275, 0.1686], "hex": "#40a02b" } },
+    "number": { "$value": { "colorSpace": "srgb", "components": [0.9961, 0.3922, 0.0431], "hex": "#fe640b" } },
+    "function": { "$value": { "colorSpace": "srgb", "components": [0.1176, 0.4, 0.9608], "hex": "#1e66f5" } },
+    "type": { "$value": { "colorSpace": "srgb", "components": [0.8745, 0.5569, 0.1137], "hex": "#df8e1d" } }
+  },
+  "override": {
+    "$type": "color",
+    "surface2": { "$value": { "colorSpace": "srgb", "components": [0.8, 0.8157, 0.8549], "hex": "#ccd0da" } },
+    "lineStrong": { "$value": { "colorSpace": "srgb", "components": [0.6745, 0.6902, 0.7451], "hex": "#acb0be" } }
+  }
+}

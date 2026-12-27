@@ -1,0 +1,47 @@
+/*
+ * Organization tile (`ui/organization-tile.ts`): the logo of a university, school or company, or two letters (one at
+ * 16 px) when no logo ships. One neutral plate for all letters: a hue per name reads as a meaning it does not have. A
+ * logo is drawn for white paper, so it sits on a light plate in every theme.
+ */
+
+.oc-org-tile {
+  --oc-org-tile-size: 24px;
+
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: var(--oc-org-tile-size);
+  height: var(--oc-org-tile-size);
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--site-text) 10%, transparent);
+  color: var(--site-text-2);
+  font: var(--oc-text-caption);
+  font-weight: var(--oc-weight-strong);
+  letter-spacing: 0;
+}
+
+.oc-org-tile--sm {
+  --oc-org-tile-size: 16px;
+}
+
+.oc-org-tile--lg {
+  --oc-org-tile-size: 28px;
+}
+
+.oc-org-tile--logo {
+  padding: 2px;
+  background: var(--site-knob);
+}
+
+.oc-org-tile--sm.oc-org-tile--logo {
+  padding: 1px;
+}
+
+.oc-org-tile > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

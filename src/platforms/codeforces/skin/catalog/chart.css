@@ -1,0 +1,22 @@
+/*
+ * Charts: rating graph and activity map.
+ * Parts: tick label, canvas.
+ */
+@custom-selector :--oc-chart-tick-label .flot-tick-label, .tickLabel, [class*='flot-'];
+@custom-selector :--oc-chart-canvas #pageContent canvas;
+
+/* Chart extras: the rating graph legend and the activity calendar's tooltip. */
+@custom-selector :--oc-chart-legend #usersRatingGraphPlaceholder div.legend;
+@custom-selector :--oc-chart-legend-swatch td.legendColorBox;
+@custom-selector :--oc-chart-legend-label td.legendLabel;
+@custom-selector :--oc-chart-tip div.svg-tip;
+
+/* Rating graph: the placeholder flot draws into, the old "Only rated" form and the zoom tip, both replaced by the title row. */
+@custom-selector :--oc-chart-rating #usersRatingGraphPlaceholder;
+@custom-selector :--oc-chart-rating-time-label #usersRatingGraphPlaceholder .flot-x-axis .flot-tick-label;
+@custom-selector :--oc-chart-rating-form div.roundbox > div:not([data-oc-rest]):has(> #typeSelectForm);
+@custom-selector :--oc-chart-zoom-tip div.zoomTip;
+@custom-selector :--oc-chart-activity-host div#userActivityGraph;
+
+/* Codeforces' calendar host while Overclock's heatmap, drawn from the same data, stands beside it. */
+@custom-selector :--oc-chart-activity-replaced div.userActivityRoundBox[data-oc-heat] > div#userActivityGraph;

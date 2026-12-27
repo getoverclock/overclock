@@ -1,0 +1,35 @@
+/*
+ * Overclock hides a native box only while it shows everything in it. Here is the look of a box that holds more: only
+ * the rest is seen, as quiet text of the page.
+ */
+
+:--oc-rest-covered {
+  display: none;
+}
+
+/* The bar lies over the room at its top, so what the header still says stands under the bar. */
+:--oc-rest-header {
+  height: auto;
+  padding: calc(var(--oc-bar-reserve) + var(--oc-space-2)) 0 var(--oc-space-2);
+  visibility: visible;
+}
+
+:--oc-rest-header,
+:--oc-rest-nav,
+:--oc-rest-tabs {
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-align: left;
+}
+
+:--oc-rest-nav,
+:--oc-rest-tabs {
+  display: block;
+  margin: 0 0 var(--oc-space-3);
+}
+
+:--oc-rest-loose {
+  margin-left: var(--oc-space-3);
+  font: var(--oc-text-small);
+  letter-spacing: var(--oc-tracking-ui);
+}

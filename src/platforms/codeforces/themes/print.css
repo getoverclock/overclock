@@ -1,0 +1,181 @@
+/*
+ * Paper, for every look but Classic: black text on white, one column, and no part of Overclock over it. Themes are
+ * made for a screen, so this sheet takes back what they change that paper cannot show. Every rule stays inside
+ * @media print, so the screen never changes (print.test.ts).
+ *
+ * `:not(#o#o#o#o#o#o#o#o)` gives each rule the weight of eight ids. The build raises the rules of the skin to six, and a rule of paper
+ * must beat every one of them (print.test.ts).
+ */
+/* stylelint-disable color-named, overclock/cheap-selectors, overclock/has-on-container -- a screen never tests these rules */
+@media print {
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) {
+    color-scheme: light !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) body {
+    display: block !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) body *,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) body *::before,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) body *::after {
+    border-color: gray !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: black !important;
+    -webkit-text-fill-color: currentcolor !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Parts of Overclock: the bar, the code box, boxes in the side column, floating parts, the skip link, the tools in the statement */
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .oc,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .oc-skip-link,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .oc-head,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) oc-friend-mark,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .oc-aside-action__icon,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .oc-aside-action__mark,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) [data-oc-head-slot],
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) body > [class^='oc-'] {
+    display: none !important;
+  }
+
+  /* The side column goes under the page content, so no text is cut at the edge of the paper */
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) :has(> #pageContent) {
+    display: flex !important;
+    flex-direction: column !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) :has(> #pageContent)::before {
+    display: none !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) #pageContent {
+    container-type: normal !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) #sidebar {
+    display: block !important;
+    order: 1 !important;
+    position: static !important;
+    width: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* The headings that a theme leaves out because the bar or the head row of Overclock names the page */
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) #pageContent > div[data-oc-heading='repeat'],
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) #pageContent > div[style^='margin: 0 auto; text-align: center'],
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) #pageContent .contest-name {
+    display: block !important;
+  }
+
+  /* The limits, which a theme shortens to one line of values */
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .problem-statement,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .ttypography {
+    max-width: none !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .problem-statement > .header {
+    display: block !important;
+    text-align: center !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .problem-statement > .header > .title {
+    text-align: center !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o)
+    .problem-statement
+    > .header
+    > :is(.time-limit, .memory-limit, .input-file, .output-file) {
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .problem-statement > .header > div::before {
+    display: none !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .problem-statement > .header .property-title {
+    display: inline !important;
+    padding-right: 4px !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .problem-statement > .header > :is(.input-standard, .output-standard),
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .problem-statement .input-output-copier {
+    display: none !important;
+  }
+
+  /* Paper does not scroll: what has a scroll box on the screen shows all of its text */
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) pre {
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    white-space: pre-wrap !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) :is(.problem-statement, .ttypography) :is(p, div, table, .tex-span, .MathJax) {
+    overflow: visible !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) :is(.problem-statement, .ttypography) :is(img, table) {
+    max-width: 100% !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .datatable,
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .datatable * {
+    position: static !important;
+    overflow: visible !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) :has(> table.standings) {
+    container-type: normal !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) table.standings {
+    table-layout: auto !important;
+    min-width: 0 !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) table.standings :is(th, td) {
+    width: auto !important;
+    padding-inline: 2px !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) table.standings td.contestant-cell a {
+    max-width: none !important;
+  }
+
+  /* The hacks in their own column again, not under the score */
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) table.standings [data-oc-col='hacks']:not([style*='display: none']) {
+    display: table-cell !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) table.standings .oc-hacks {
+    display: none !important;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) :is(tr, img, .sample-test, .section-title) {
+    break-inside: avoid;
+  }
+
+  html[data-oc-ds]:not(#o#o#o#o#o#o#o#o) .section-title {
+    break-after: avoid;
+  }
+}

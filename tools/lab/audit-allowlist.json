@@ -1,0 +1,42 @@
+[
+  {
+    "rule": "contrast",
+    "signature": "rated-user|user-(gray|green|cyan|blue|violet|orange|red|legendary|black|admin)",
+    "reason": "Rank colors are the Codeforces rating identity; their contrast is the rank role's job, not each place that shows a handle."
+  },
+  {
+    "rule": "*",
+    "signature": "oc-brand|oc-home-mark",
+    "reason": "Each home mark is drawn to its own spec."
+  },
+  {
+    "rule": "*",
+    "signature": "oc-rating-hidden",
+    "reason": "The user chose to hide ratings; the number is masked on purpose behind the eye icon."
+  },
+  {
+    "rule": "radius-off-scale",
+    "signature": "oc-heat-scale",
+    "reason": "The legend swatches copy the 2 px corner of the activity calendar cells they explain, which the SVG draws."
+  },
+  {
+    "rule": "gap-off-scale",
+    "signature": "oc-tools button\\.oc-account",
+    "reason": "On a page without Codeforces' bell the empty bell slot keeps its width, so Jump to and the account sit where they sit on every other page."
+  },
+  {
+    "rule": "table-cell-crowded",
+    "signature": "table\\.standings|standingsStatisticsRow",
+    "reason": "Standings is a dense grid: every problem cell holds two short lines (points over time) in a 40 px row on purpose, so 200 rows stay scannable."
+  },
+  {
+    "rule": "table-cell-crowded",
+    "signature": "table\\.rtable",
+    "reason": "The sidebar's compact tables use 30 px rows with 4 px padding, a separate density from the data table kit."
+  },
+  {
+    "rule": "family-off-token",
+    "signature": "cm-md-math",
+    "reason": "Maths in a note is set in a maths face on purpose (D97), as Codeforces sets the maths of its statements."
+  }
+]

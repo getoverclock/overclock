@@ -1,0 +1,28 @@
+/*
+ * Tokens of the problem page tools and the submit pages that the design system lacks. Classic has its own values
+ * for the ones Overclock's own elements read, in src/styles/tokens.css.
+ */
+
+:--oc-root {
+  /* Problem head: Overclock's row above the statement. In a palette look it is the crumb row of the mock's head. */
+  --oc-problem-head-row-height: var(--oc-size-sm);
+  --oc-problem-head-gap: var(--oc-statement-head-gap);
+  --oc-problem-head-padding: 0;
+  --oc-problem-head-radius: 0;
+  --oc-problem-head-background: transparent;
+  --oc-problem-head-border-color: transparent;
+  --oc-problem-head-crumb-display: flex;
+  --oc-problem-head-note-line-display: flex;
+  --oc-problem-head-tools-height: 1lh;
+
+  /* Submission head: drawn above the source in place of Codeforces' one row General table. */
+  --oc-subhead-display: flex;
+  --oc-subhead-replaced-display: none;
+
+  /* Editor card: the source editor with a head and a foot, on the problem page and on the submit pages. */
+  --oc-editor-card-foot-padding: var(--oc-space-3) var(--oc-card-padding);
+  --oc-editor-card-margin: var(--oc-space-6) 0 0;
+  --oc-editor-card-max-width: var(--oc-prose-measure);
+  --oc-editor-min-height: 216px;
+  --oc-editor-gutter-padding: var(--oc-space-3) var(--oc-space-3) var(--oc-space-3) var(--oc-card-padding);
+}

@@ -1,0 +1,461 @@
+/* The rank up moment. It lives in a shadow root, so neither Codeforces nor a theme reaches it, and it reaches neither. */
+.oc-moment {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: 'Overclock Geist', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  contain: strict;
+  cursor: default;
+  outline: 0;
+}
+
+.oc-moment * {
+  box-sizing: border-box;
+
+  /* Lights and finished words lie over the buttons, unseen, and must not take a press. */
+  pointer-events: none;
+}
+
+.oc-moment.dark {
+  --ink: #fff;
+  --soft: rgb(255 255 255/62%);
+  --ground: #050506;
+}
+
+.oc-moment.light {
+  --ink: #0b0b0d;
+  --soft: rgb(11 11 13/62%);
+  --ground: #fff;
+}
+
+.oc-moment .fill {
+  position: absolute;
+  inset: 0;
+}
+
+.oc-moment .veil {
+  backdrop-filter: blur(28px) saturate(1.3);
+}
+
+.oc-moment.dark .veil {
+  background: rgb(4 4 6/72%);
+}
+
+.oc-moment.light .veil {
+  background: rgb(255 255 255/70%);
+}
+
+.oc-moment .ground {
+  background: var(--ground);
+}
+
+.oc-moment .stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+
+  /* The square of a symbol may be wider than the room for the words. It then stands out on both sides alike. */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+.oc-moment .move {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.oc-moment .art {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  flex: none;
+}
+
+.oc-moment .art > * {
+  position: absolute;
+}
+
+.oc-moment .sym {
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.oc-moment .sym svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.oc-moment .sym [data-part] {
+  will-change: transform, opacity;
+}
+
+/* light from behind */
+.oc-moment .back,
+.oc-moment .rays,
+.oc-moment .core,
+.oc-moment .eclipse,
+.oc-moment .wave,
+.oc-moment .heart {
+  left: 50%;
+  top: 47%;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.oc-moment .back {
+  width: calc(var(--s) * var(--reach));
+  aspect-ratio: 1;
+}
+
+.oc-moment .core {
+  width: calc(var(--s) * 0.95);
+  aspect-ratio: 1;
+}
+
+.oc-moment .eclipse {
+  width: calc(var(--s) * 2.6);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    closest-side,
+    #000 38%,
+    color-mix(in srgb, var(--h) 45%, #fff) 39.5%,
+    color-mix(in srgb, var(--h) 75%, transparent) 44%,
+    color-mix(in srgb, var(--h) 34%, transparent) 56%,
+    color-mix(in srgb, var(--h) 10%, transparent) 76%,
+    transparent
+  );
+  opacity: 0;
+}
+
+.oc-moment .heart {
+  top: 43%;
+  width: calc(var(--s) * 0.42);
+  aspect-ratio: 1;
+}
+
+.oc-moment .rays {
+  width: calc(var(--s) * 3);
+  aspect-ratio: 1;
+  mask: radial-gradient(closest-side, #000 20%, rgb(0 0 0/50%) 55%, transparent);
+}
+
+.oc-moment .line {
+  left: 50%;
+  top: 47%;
+  width: min(150vw, calc(var(--s) * 4.4));
+  height: 2px;
+  translate: -50% 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--h) 80%, #fff) 30%,
+    #fff 50%,
+    color-mix(in oklab, var(--h) 80%, #fff) 70%,
+    transparent
+  );
+}
+
+.oc-moment .line::after {
+  content: '';
+  position: absolute;
+  inset: -28px 12%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--h) 70%, transparent), transparent);
+}
+
+.oc-moment.light .line {
+  display: none;
+}
+
+.oc-moment .wave {
+  width: 100px;
+  aspect-ratio: 1;
+  background: var(--h);
+}
+
+.oc-moment.dark .wave {
+  display: none;
+}
+
+/* On paper the light lies on the words, and the symbol on the light. */
+.oc-moment.light :is(.wave, .floor, .sym, .heart, .sheen, .acts) {
+  z-index: 1;
+}
+
+.oc-moment .floor {
+  left: 50%;
+  top: 97%;
+  width: calc(var(--s) * 1.15);
+  height: calc(var(--s) * 0.12);
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+
+.oc-moment .sheen {
+  inset: 0;
+  overflow: visible;
+}
+
+.oc-moment .sheen .band {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  height: 120%;
+  width: calc(var(--s) * 0.8184);
+  overflow: hidden;
+  mask: linear-gradient(105deg, transparent 12%, #000 50%, transparent 88%);
+}
+
+.oc-moment .sheen .edges {
+  position: absolute;
+  left: calc(var(--s) * -0.0625);
+  top: calc(var(--s) * 0.0375);
+  width: calc(var(--s) * 1.125);
+  height: calc(var(--s) * 1.125);
+}
+
+.oc-moment .sheen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* words */
+.oc-moment .words {
+  position: relative;
+  text-align: center;
+  color: var(--ink);
+  margin-top: var(--gap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.oc-moment .words.in-light {
+  --ink: #fff;
+  --soft: rgb(255 255 255/84%);
+  --type: #fff;
+
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+}
+
+.oc-moment .eyebrow {
+  font-weight: 560;
+  font-size: var(--t2);
+  color: var(--soft);
+  letter-spacing: -0.01em;
+}
+
+.oc-moment .name {
+  position: relative;
+  left: -0.035em;
+  font-weight: 800;
+  font-size: var(--name);
+  line-height: 0.98;
+  letter-spacing: -0.052em;
+  color: var(--type);
+  margin: 0.06em 0 0.12em;
+  white-space: nowrap;
+}
+
+.oc-moment .name .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.oc-moment .name.two .w {
+  display: block;
+}
+
+.oc-moment .name i {
+  font-style: normal;
+  display: inline-block;
+  padding-inline: 0.07em;
+  margin-inline: -0.07em;
+}
+
+.oc-moment .name i:not(.l1) {
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+  background: linear-gradient(
+    color-mix(in srgb, var(--type) 76%, #fff) 8%,
+    var(--type) 45%,
+    color-mix(in srgb, var(--type) 84%, #000) 82%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.oc-moment .name .l1 {
+  color: var(--ink);
+}
+
+.oc-moment .score {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  font-weight: 640;
+  font-size: var(--t1);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.oc-moment .score .was {
+  color: var(--soft);
+}
+
+.oc-moment .score > svg {
+  width: 0.9em;
+  height: 0.9em;
+  color: var(--soft);
+}
+
+.oc-moment .score .plus {
+  font-size: 0.72em;
+  padding: 0.18em 0.55em;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--h) var(--chip), transparent);
+  color: var(--ink);
+  margin-left: 0.15em;
+}
+
+.oc-moment .say {
+  font-size: var(--t2);
+  color: var(--soft);
+  margin-top: 0.7em;
+  font-weight: 480;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.oc-moment .say b {
+  color: var(--ink);
+  font-weight: 620;
+}
+
+.oc-moment .count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  font-weight: 800;
+  font-size: var(--count);
+  line-height: 1;
+  letter-spacing: -0.028em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  transform-origin: 50% 50%;
+}
+
+.oc-moment .was-rank {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-size: var(--t2);
+  font-weight: 560;
+  color: var(--soft);
+}
+
+.oc-moment .acts {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(12px * var(--big, 1));
+  margin-top: max(20px, calc(var(--gap2) * 1.2));
+}
+
+.oc-moment .oc-gem {
+  zoom: var(--big, 1);
+  pointer-events: auto;
+}
+
+.oc-moment.quiet .acts,
+.oc-moment.quiet .corner {
+  visibility: hidden;
+}
+
+.oc-moment .corner {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+}
+
+.oc-moment.quiet {
+  cursor: none;
+}
+
+@media (forced-colors: active) {
+  .oc-moment .ground {
+    background: Canvas;
+  }
+
+  .oc-moment .name,
+  .oc-moment .count {
+    color: CanvasText;
+  }
+
+  .oc-moment .name i:not(.l1) {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .oc-moment .back,
+  .oc-moment .core,
+  .oc-moment .rays,
+  .oc-moment .line,
+  .oc-moment .eclipse,
+  .oc-moment .wave,
+  .oc-moment .in-light,
+  .oc-moment .heart {
+    display: none;
+  }
+}
+
+.oc-moment:not(.keys) .oc-gem::after {
+  opacity: 0;
+}
+
+.oc-moment.low .say {
+  display: none;
+}
+
+.oc-moment.low .acts {
+  margin-top: 10px;
+}
+
+.oc-moment.low .oc-gem {
+  min-height: 44px;
+}
+
+@media (forced-colors: active) {
+  .oc-moment .name,
+  .oc-moment .name i,
+  .oc-moment .eyebrow {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+
+  .oc-moment .score,
+  .oc-moment .score * {
+    forced-color-adjust: none;
+    color: CanvasText !important;
+  }
+
+  .oc-moment .score .plus {
+    background: none;
+    border: 1px solid CanvasText;
+  }
+
+  .oc-moment:not(.keys) .oc-gem:focus-visible {
+    outline: 0;
+  }
+}

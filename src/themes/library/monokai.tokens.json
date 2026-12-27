@@ -1,0 +1,40 @@
+{
+  "$schema": "./theme.schema.json",
+  "$description": "Monokai by Wimer Hazenberg, MIT: https://github.com/microsoft/vscode/blob/main/extensions/theme-monokai/themes/monokai-color-theme.json",
+  "$extensions": {
+    "io.github.dipankar-kumar-singh.overclock": {
+      "id": "monokai",
+      "name": "Monokai",
+      "kind": "dark",
+      "author": "Wimer Hazenberg",
+      "source": "https://github.com/microsoft/vscode/blob/main/extensions/theme-monokai/themes/monokai-color-theme.json",
+      "license": "MIT"
+    }
+  },
+  "base": {
+    "$type": "color",
+    "bg": { "$value": { "colorSpace": "srgb", "components": [0.1176, 0.1216, 0.1098], "hex": "#1e1f1c" } },
+    "surface": { "$value": { "colorSpace": "srgb", "components": [0.1529, 0.1569, 0.1333], "hex": "#272822" } },
+    "text": { "$value": { "colorSpace": "srgb", "components": [0.9725, 0.9725, 0.949], "hex": "#f8f8f2" } },
+    "text2": { "$value": { "colorSpace": "srgb", "components": [0.7608, 0.7608, 0.749], "hex": "#c2c2bf" } },
+    "text3": { "$value": { "colorSpace": "srgb", "components": [0.6196, 0.6196, 0.5961], "hex": "#9e9e98" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.2549, 0.2627, 0.2235], "hex": "#414339" } },
+    "accent": { "$value": { "colorSpace": "srgb", "components": [0.651, 0.8863, 0.1804], "hex": "#a6e22e" } },
+    "onAccent": { "$value": { "colorSpace": "srgb", "components": [0.1529, 0.1569, 0.1333], "hex": "#272822" } },
+    "link": { "$value": { "colorSpace": "srgb", "components": [0.4, 0.851, 0.9373], "hex": "#66d9ef" } },
+    "ok": { "$value": { "colorSpace": "srgb", "components": [0.651, 0.8863, 0.1804], "hex": "#a6e22e" } },
+    "bad": { "$value": { "colorSpace": "srgb", "components": [0.9765, 0.149, 0.4471], "hex": "#f92672" } },
+    "warn": { "$value": { "colorSpace": "srgb", "components": [0.9922, 0.5922, 0.1216], "hex": "#fd971f" } },
+    "comment": { "$value": { "colorSpace": "srgb", "components": [0.5333, 0.5176, 0.4353], "hex": "#88846f" } },
+    "keyword": { "$value": { "colorSpace": "srgb", "components": [0.9765, 0.149, 0.4471], "hex": "#f92672" } },
+    "string": { "$value": { "colorSpace": "srgb", "components": [0.902, 0.8588, 0.4549], "hex": "#e6db74" } },
+    "number": { "$value": { "colorSpace": "srgb", "components": [0.6824, 0.5059, 1], "hex": "#ae81ff" } },
+    "function": { "$value": { "colorSpace": "srgb", "components": [0.651, 0.8863, 0.1804], "hex": "#a6e22e" } },
+    "type": { "$value": { "colorSpace": "srgb", "components": [0.4, 0.851, 0.9373], "hex": "#66d9ef" } }
+  },
+  "override": {
+    "$type": "color",
+    "surface2": { "$value": { "colorSpace": "srgb", "components": [0.2039, 0.2078, 0.1843], "hex": "#34352f" } },
+    "lineStrong": { "$value": { "colorSpace": "srgb", "components": [0.4588, 0.4431, 0.3686], "hex": "#75715e" } }
+  }
+}

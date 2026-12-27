@@ -1,0 +1,882 @@
+@import url('./editor-card.css');
+@import url('./code-layer.css');
+@import url('./solutions.css');
+
+/*
+ * Problem head: Overclock's row above the statement. In a palette look it is the crumb row, and the skin adapter
+ * moves the tools onto the title's row and the state line under the limits. In Classic the same parts form one bar.
+ * The row and the state line keep their height from the first paint, so late content never moves the statement.
+ */
+.oc-problem-head {
+  text-align: left;
+}
+
+.oc-problem-head__row {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--oc-problem-head-row-height);
+  margin: 0 0 var(--oc-problem-head-gap);
+  padding: var(--oc-problem-head-padding);
+  border-radius: var(--oc-problem-head-radius);
+  background: var(--oc-problem-head-background);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--oc-problem-head-border-color);
+}
+
+/* With the status bar off a palette look moves the tools out and nothing is left; in Classic they stand at the end */
+.oc-problem-head__row:empty {
+  display: none;
+}
+
+.oc-problem-head__row > .oc-problem-head__tools:first-child {
+  margin-left: auto;
+}
+
+.oc-problem-head__crumb {
+  display: var(--oc-problem-head-crumb-display);
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: var(--oc-text-ui);
+  color: var(--site-text-3);
+  white-space: nowrap;
+}
+
+.oc-problem-head__link {
+  --oc-problem-head-ink: var(--site-text-3);
+
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--oc-radius-xs);
+
+  /* Above the link colors Codeforces sets on a:link and a:visited, and the red fill of its statement links on hover */
+  background: none !important;
+  color: var(--oc-problem-head-ink) !important;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-problem-head__link:hover {
+  --oc-problem-head-ink: var(--site-text);
+}
+
+.oc-problem-head__chevron {
+  display: inline-flex;
+  flex: none;
+}
+
+.oc-problem-head__chevron svg {
+  width: 14px;
+  height: 14px;
+}
+
+.oc-problem-head__here {
+  flex: none;
+}
+
+.oc-problem-head__nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin-left: auto;
+}
+
+/* Inside the title the slot floats, so the title's text wraps around the tools and never runs under them */
+.oc-problem-head__tools {
+  display: flex;
+  float: right;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  height: var(--oc-problem-head-tools-height);
+  margin-left: var(--oc-space-3);
+  user-select: none;
+}
+
+/* The last tool is a ghost button: its label ends on the column edge, only its hover fill passes it */
+html[data-oc-ds] .oc-problem-head__tools {
+  margin-right: -10px;
+}
+
+.oc-problem-head__toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+/* A small window shows each tool as its icon; the button keeps its name for a screen reader and in its title */
+@media (width < 1000px) {
+  html[data-oc-ds] .oc-problem-head__tools .oc-button--sm {
+    gap: 0;
+    width: var(--oc-size-md);
+    padding: 0;
+    font-size: 0;
+  }
+
+  .oc-problem-head__tools .oc-favourite__words {
+    display: none;
+  }
+
+  .oc-problem-head__toolbar > .oc-button > .oc-button__dot {
+    left: 18px;
+  }
+}
+
+/*
+ * On a phone the title has the whole line, and the tools have the line under it, for which kit/problem.css keeps room
+ * in the title: the icons from its left edge, the timer at the right end, where its empty room on a solved problem is
+ * not seen.
+ */
+@container oc-main (width < 480px) {
+  html[data-oc-ds] .oc-problem-head__tools[data-oc-head-slot] {
+    position: absolute;
+    inset: auto -6px 0;
+    float: none;
+    height: var(--oc-size-md);
+    margin: 0;
+  }
+
+  html[data-oc-ds] .oc-problem-head__tools > .oc-problem-head__toolbar {
+    display: contents;
+  }
+
+  html[data-oc-ds] .oc-problem-head__tools .oc-timer-slot {
+    order: 1;
+    margin: 0 6px 0 auto;
+  }
+}
+
+/* Both words stand in one cell, so the button is as wide as the longer one and the row never moves */
+.oc-favourite__words {
+  display: inline-grid;
+  text-align: start;
+}
+
+.oc-favourite__words > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.oc-favourite:not([data-oc-confirmed]) .oc-favourite__save,
+.oc-favourite[data-oc-confirmed] .oc-favourite__saved {
+  visibility: visible;
+}
+
+.oc-favourite[aria-busy='true'] > svg {
+  opacity: 0.6;
+}
+
+/* The saved star takes the look and the color fade of the skin's own favourite star */
+.oc-favourite > svg {
+  transition:
+    color var(--oc-dur-2) var(--oc-ease-out),
+    opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-favourite[data-oc-saved] > svg {
+  color: var(--site-accent);
+}
+
+/* View controls of a reading page (reading width; a zen toggle joins them later), after the timer and the note */
+.oc-problem-head__view {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+/* Classic keeps Codeforces' own layout, so the reading width has nothing to change there */
+html:not([data-oc-ds]) .oc-problem-head__view,
+html:not([data-oc-ds]) .oc-reading-toggle {
+  display: none;
+}
+
+/*
+ * A part inside the statement carries Codeforces' class text-hidden, so Codeforces leaves it out of the text it
+ * compares between two visits (statement-text.ts). Codeforces draws that class as invisible with important
+ * declarations, so the part's own look is stated again, important too.
+ */
+html[data-oc-ds] .text-hidden[data-oc-head-slot] {
+  font-size: inherit !important;
+  opacity: 1 !important;
+  user-select: auto !important;
+}
+
+html[data-oc-ds] .oc-problem-head__tools.text-hidden[data-oc-head-slot] {
+  user-select: none !important;
+}
+
+/* The base type of every Overclock part (.oc in tokens.css) */
+html[data-oc-ds] .oc.text-hidden[data-oc-head-slot] {
+  font: var(--oc-text-ui) !important;
+  line-height: 1.45 !important;
+}
+
+html[data-oc-ds] .oc-facts.text-hidden[data-oc-head-slot] {
+  font: var(--oc-text-small) !important;
+}
+
+html[data-oc-ds] .oc-note-line.text-hidden[data-oc-head-slot] {
+  font: var(--oc-text-ui) !important;
+}
+
+/* State line: your status, the rating and the tags. Every item is one box on one baseline */
+.oc-facts {
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  order: 1;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-3);
+  min-width: 0;
+  min-height: var(--oc-size-sm);
+  font: var(--oc-text-small);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-2);
+  text-align: left;
+}
+
+.oc-facts .oc-rating-hidden {
+  font: inherit;
+  font-weight: 500;
+}
+
+.oc-problem-head__row > .oc-facts {
+  flex: 1 1 0;
+  order: 0;
+}
+
+/* Under the title the items join the limits line after a hairline, and each one wraps on its own when it does not fit */
+.problem-statement > .header > .oc-facts {
+  display: contents;
+}
+
+.problem-statement > .header > .oc-facts > * {
+  order: 1;
+}
+
+/*
+ * The hairline belongs to the first item after it and hangs in the room that the last limit leaves on its right. When
+ * that item starts a line, the hairline is left of the header, where it is cut off, so no line ends or starts with it.
+ * The cut leaves room for the focus ring of a control at the start of a line.
+ */
+html.oc-skin .problem-statement > .header:has(> .oc-facts:not(:empty)) {
+  --oc-facts-line-room: calc(var(--oc-space-3) + var(--oc-border));
+
+  clip-path: inset(-100vmax -100vmax -100vmax calc(-1 * var(--oc-space-3)));
+}
+
+html.oc-skin .problem-statement > .header:has(> .oc-facts:not(:empty)) > .output-file,
+html.oc-skin .problem-statement > .header:has(> .oc-facts:not(:empty)):has(> .output-standard) > .input-standard {
+  --oc-limit-room-after: var(--oc-facts-line-room);
+}
+
+.problem-statement > .header > .oc-facts > .oc-facts__item:first-child {
+  position: relative;
+}
+
+.problem-statement > .header > .oc-facts > .oc-facts__item:first-child::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 7px);
+  left: calc(-1 * var(--oc-facts-line-room));
+  width: var(--oc-border);
+  height: 14px;
+  background: var(--site-line-strong);
+}
+
+/* The state comes after the first paint and would wrap onto a new line here, so the facts have a line of their own */
+@container oc-main (width < 640px) {
+  html.oc-skin .problem-statement > .header:has(> .oc-facts:not(:empty)) {
+    --oc-facts-line-room: 0;
+  }
+
+  .problem-statement > .header > .oc-facts {
+    display: flex;
+  }
+
+  .problem-statement > .header > .oc-facts > .oc-facts__item:first-child::before {
+    display: none;
+  }
+}
+
+/* A saved note keeps its own line under the facts; "Add a note" stays on the facts line */
+.problem-statement > .header:has(> .oc-note-line:not(.is-empty), > .oc-note) > .oc-facts::after {
+  content: '';
+  flex: 0 0 100%;
+  order: 1;
+  height: 0;
+}
+
+/*
+ * The mock's limits line: values only, and one "standard input and output" item when both are standard.
+ * Important: the statement kit's display rules carry a selector boost that a feature rule cannot reach.
+ */
+html[data-oc-ds] .problem-statement > .header:has(> .oc-facts) > :is(.time-limit, .memory-limit) > .property-title,
+html[data-oc-ds]
+  .problem-statement
+  > .header:has(> .oc-facts):has(> .output-standard)
+  > .input-standard
+  > .property-title,
+html[data-oc-ds] .problem-statement > .header:has(> .oc-facts):has(> .input-standard) > .output-standard {
+  display: none !important;
+}
+
+.oc-facts__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--oc-size-sm);
+  white-space: nowrap;
+}
+
+/* The solve state takes the same 14 px line icon as the limits beside it: not tried, tried, solved */
+.oc-facts__state {
+  --oc-facts-state-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6' stroke-dasharray='2.4 2.3'/%3E%3C/svg%3E");
+  --oc-facts-state-ink: var(--site-text-3);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: var(--oc-weight-medium);
+  color: var(--site-text-2);
+}
+
+.oc-facts__state::before {
+  content: '';
+  flex: none;
+  width: var(--oc-icon-size-sm, 14px);
+  height: var(--oc-icon-size-sm, 14px);
+  background: var(--oc-facts-state-ink);
+  mask: var(--oc-facts-state-icon) center / contain no-repeat;
+}
+
+.oc-facts__state--ok {
+  --oc-facts-state-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m5.5 8.25 1.75 1.75 3.25-3.5'/%3E%3C/svg%3E");
+  --oc-facts-state-ink: currentcolor;
+
+  color: var(--site-ok);
+}
+
+.oc-facts__state--warn {
+  --oc-facts-state-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M8 4.5a3.5 3.5 0 0 1 0 7z' fill='black' stroke='none'/%3E%3C/svg%3E");
+  --oc-facts-state-ink: currentcolor;
+
+  color: var(--site-warn);
+}
+
+.oc-facts__rating {
+  font-weight: var(--oc-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--oc-facts-rank, var(--site-text));
+}
+
+.oc-facts__tags {
+  margin: 0 calc(-1 * var(--oc-space-2));
+}
+
+/*
+ * Veil: a tag list the user chose to hide. Hidden tags keep one dot each, without hue and without text, so the count
+ * stays visible. A click reveals.
+ */
+.oc-veil {
+  --oc-veil-ink: var(--oc-veil-color);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  box-sizing: border-box;
+  min-width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  margin: 0 calc(-1 * var(--oc-space-1));
+  padding: 0 var(--oc-space-1);
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: transparent;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  cursor: pointer;
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-veil:hover,
+.oc-veil:focus-visible {
+  --oc-veil-ink: var(--site-text-2);
+
+  background: var(--site-hover);
+}
+
+.oc-veil:active {
+  background: var(--site-pressed);
+}
+
+.oc-veil:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-veil--tags {
+  gap: var(--oc-veil-tag-gap);
+}
+
+.oc-veil i {
+  width: var(--oc-tag-dot-size);
+  height: var(--oc-tag-dot-size);
+  border-radius: var(--oc-tag-dot-radius);
+  background: var(--oc-veil-ink);
+}
+
+/* Tag list behind the tags button: hidden tags reveal one by one */
+.oc-tagpop {
+  width: max-content;
+  max-width: min(320px, calc(100vw - 2 * var(--oc-layer-edge)));
+}
+
+.oc-tagpop:popover-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--oc-space-2);
+}
+
+.oc-tagpop__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oc-tagpop__all {
+  margin: 0 calc(-1 * var(--oc-space-2)) calc(-1 * var(--oc-space-1));
+}
+
+/* Inline submit: the editor card, then the result line and the sample results */
+.oc-submit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-3);
+  max-width: var(--oc-editor-card-max-width);
+  margin: var(--oc-editor-card-margin);
+}
+
+/* On the submit and custom test pages the card fills the main column */
+.oc-submit--submit,
+.oc-submit--customtest {
+  max-width: none;
+  margin: 0;
+}
+
+/* The card shows the focus of the box on its own edge: a ring around the edge makes two lines. The ids of :not() match nothing: without them the kit's ring for every
+   [tabindex] wins, and two rings of different roundness lie over each other. */
+.oc-submit:focus:not(#_#_#_#_#_) {
+  outline: none !important;
+}
+
+.oc-submit:focus-visible > .oc-editor-card {
+  border-color: var(--oc-focus-color);
+}
+
+.oc-submit__closed {
+  margin-left: auto;
+  padding-right: var(--oc-space-2);
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+.oc-submit__login {
+  --oc-submit-login-ink: var(--site-link);
+
+  border-radius: var(--oc-radius-xs);
+  color: var(--oc-submit-login-ink) !important;
+  text-decoration: none;
+}
+
+.oc-submit__login:hover {
+  text-decoration: underline;
+}
+
+/* The editor: a line number gutter and a plain text area. The script writes both sizes (code-text-size.ts). */
+.oc-editor {
+  --oc-editor-text-size: 13px;
+  --oc-editor-line-height: 20px;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.oc-editor__gutter {
+  display: flex;
+  flex-direction: column;
+  max-height: 664px;
+  padding: var(--oc-editor-gutter-padding);
+  overflow: hidden;
+  color: var(--site-text-3);
+  font: var(--oc-code-font);
+  font-size: var(--oc-editor-text-size);
+  line-height: var(--oc-editor-line-height);
+  text-align: right;
+  user-select: none;
+}
+
+/* A horizontal scrollbar makes the text area scroll further than the numbers. The text area has this empty line too. */
+.oc-editor__gutter::after {
+  content: '';
+  flex: none;
+  height: var(--oc-editor-line-height);
+}
+
+/*
+ * A glyph of the code font is 0.6em wide. A width from the text would change when the font arrives after the first frame,
+ * and move the code box with it. The 1/64 px is how the browser rounds the width of a text up.
+ */
+.oc-editor__gutter > span {
+  width: calc(var(--oc-editor-digits, 1) * (0.6em + var(--oc-tracking-ui)) + 1px / 64);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+.oc-editor__text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--oc-editor-min-height);
+  max-height: 664px;
+  margin: 0;
+  padding: var(--oc-space-3) var(--oc-space-4) var(--oc-space-3) 0;
+  border: 0;
+  background: transparent;
+  color: var(--site-text);
+  caret-color: var(--site-accent);
+  font: var(--oc-code-font);
+  font-size: var(--oc-editor-text-size);
+  font-variant-ligatures: none;
+  line-height: var(--oc-editor-line-height);
+  white-space: pre;
+  overflow: auto;
+  resize: none;
+  outline: none;
+  tab-size: 4;
+}
+
+/* The card border shows the focus, so the kit's focus ring must not draw a line between gutter and code */
+.oc .oc-editor__text:focus-visible {
+  outline: none;
+}
+
+/* The hint names keys. The code font has no key signs, so in it the return sign alone loaded a second code font of 71 kB. */
+.oc-editor__text::placeholder {
+  font-family: var(--oc-font-sans);
+  color: var(--site-text-3);
+}
+
+.oc-editor__text::selection {
+  background: color-mix(in oklab, var(--site-accent) 30%, transparent);
+}
+
+/* The inline "Cleared. Undo" note in the card foot */
+.oc-draft-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-quick-hint {
+  font: var(--oc-text-small);
+  color: var(--site-warn);
+}
+
+.oc-quick-hint[hidden] {
+  display: none;
+}
+
+/*
+ * Result line under the card: what happened to the last submit. Empty, it leaves the layout but stays rendered,
+ * because a screen reader announces only changes of a live region it already knows.
+ */
+.oc-result:empty {
+  position: absolute;
+}
+
+.oc-result.is-pending,
+.oc-result.is-ok,
+.oc-result.is-bad,
+.oc-result.is-error,
+.oc-result.is-checking,
+.oc-result.is-unknown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  color: var(--site-text-2);
+}
+
+.oc-result.is-ok {
+  color: var(--site-ok);
+}
+
+.oc-result.is-bad,
+.oc-result.is-error {
+  color: var(--site-bad);
+}
+
+.oc-result.is-unknown {
+  color: var(--site-warn);
+}
+
+/* An error can take several lines: the icon stays on the first one, and an action starts under the text */
+.oc-result.is-error,
+.oc-result.is-checking,
+.oc-result.is-unknown {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.oc-result.is-error > .oc-button {
+  grid-column: 2;
+  justify-self: start;
+}
+
+/* While a submit waits for the samples, the first row of the sample box says so; this line is for screen readers */
+.oc-submit:has(> .oc-runs > .oc-runs__wait) > .oc-result {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.oc-result__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 1lh;
+}
+
+.oc-result__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.oc-result__meta {
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+}
+
+.oc-result__link {
+  --oc-result-ink: var(--site-link);
+
+  /* 24px to press, and the line keeps its height */
+  margin-block: calc(-1 * var(--oc-space-1));
+  margin-left: auto;
+  padding-block: var(--oc-space-1);
+  border-radius: var(--oc-radius-xs);
+  color: var(--oc-result-ink) !important;
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.oc-result__link:hover {
+  text-decoration: underline !important;
+}
+
+/* A link inside the result sentence keeps the sentence's color; the underline marks it */
+.oc-result__page {
+  --oc-result-ink: currentcolor;
+
+  color: var(--oc-result-ink) !important;
+  text-decoration: underline !important;
+}
+
+/* Sample runner: one row per sample, a failed row opens to expected and got */
+.oc-runs {
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  box-shadow: var(--oc-card-shadow);
+  overflow: clip;
+}
+
+.oc-runs:empty {
+  display: none;
+}
+
+.oc-runs__note {
+  padding: var(--oc-space-3) var(--oc-card-padding);
+  font: var(--oc-text-ui);
+  color: var(--site-text-3);
+}
+
+.oc-runs__note > .oc-button {
+  display: flex;
+  width: fit-content;
+  margin-top: var(--oc-space-2);
+}
+
+/* The row above the samples of a run that a submit waits for */
+.oc-runs__wait {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-2) var(--oc-card-padding);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+}
+
+.oc-runs__wait-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.oc-run {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  grid-auto-rows: minmax(var(--oc-table-row-height-dense), auto);
+  align-items: center;
+  column-gap: var(--oc-space-3);
+  padding: 0 var(--oc-card-padding);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+  font: var(--oc-text-ui);
+  color: var(--site-text);
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-run:last-child {
+  box-shadow: none;
+}
+
+.oc-run:hover {
+  background: var(--site-hover);
+}
+
+.oc-run__name {
+  overflow: hidden;
+  font-weight: var(--oc-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-run__main {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-width: 0;
+}
+
+.oc-run__main > .oc-button {
+  margin-left: auto;
+}
+
+.oc-run__verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--oc-verdict-font);
+  color: var(--site-text-2);
+  white-space: nowrap;
+}
+
+.oc-run__verdict::before {
+  content: '';
+  flex: none;
+  width: var(--oc-verdict-dot);
+  height: var(--oc-verdict-dot);
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+}
+
+.oc-run__verdict--ok {
+  color: var(--site-ok);
+}
+
+.oc-run__verdict--bad {
+  color: var(--site-bad);
+}
+
+.oc-run__verdict--maybe {
+  color: var(--site-warn);
+}
+
+.oc-run__verdict--run::before {
+  display: none;
+}
+
+.oc-run__stat {
+  overflow: hidden;
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-run__time {
+  font: var(--oc-text-mono-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+}
+
+/* Expected and got, side by side */
+.oc-diff {
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-bottom: var(--oc-space-3);
+  border-radius: var(--oc-radius-md);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  overflow: clip;
+}
+
+.oc-diff__col + .oc-diff__col {
+  box-shadow: inset var(--oc-border) 0 0 var(--site-line);
+}
+
+.oc-diff__head {
+  padding: 6px var(--oc-space-3) 0;
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+.oc-diff pre {
+  max-height: 240px;
+  margin: 0;
+  padding: 6px var(--oc-space-3) var(--oc-space-2);
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-mono);
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.oc-diff__col.is-bad pre {
+  color: var(--site-bad);
+}
+
+.oc-diff__miss {
+  background: var(--site-bad-soft);
+}
+
+.oc-diff__col.is-maybe .oc-diff__miss {
+  background: var(--site-warn-soft);
+}
+
+.oc-diff__note {
+  grid-column: 1 / -1;
+  padding: 6px var(--oc-space-3);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line);
+  font: var(--oc-text-small);
+  color: var(--site-text-2);
+}
+
+/* The inline panel and the head replace these Codeforces sidebar boxes, so the clean page option hides them in a palette look */
+html[data-oc-ds].oc-clean {
+  --oc-clean-replaced-display: none;
+}

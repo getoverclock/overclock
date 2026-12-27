@@ -1,0 +1,199 @@
+/*
+ * Layout of the main menu that holds the tab editor and Jump to, in every look, and of the profile photo column in
+ * palette looks. Classic leaves every Codeforces block as Codeforces draws it, so a rule here that styles a Codeforces
+ * element starts at html[data-oc-ds] (themes/classic-native.test.ts checks it). The rating column rule applies only
+ * when the user hides ratings. These rules lay out nodes that features mark and force widths the skin compiler never
+ * forces, so they stay outside the skin engine: themes/skin-only-restyling.test.ts lists this file as an exemption.
+ */
+
+html[data-oc-ds] .menu-list-container[data-oc-menu-enhanced] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-oc-ds] .menu-list-container[data-oc-menu-enhanced] > ul.main-menu-list {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+}
+
+html[data-oc-ds] .menu-list-container[data-oc-menu-enhanced] > form {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+html[data-oc-ds] .menu-list-container[data-oc-menu-enhanced] > br {
+  display: none;
+}
+
+html[data-oc-ds] .menu-list-container .oc-k-btn {
+  top: 0 !important;
+  height: 32px;
+  margin: 0;
+}
+
+html[data-oc-ds] .userbox[data-oc-userbox-framed] {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+html[data-oc-ds] .userbox[data-oc-userbox-framed] > .info {
+  flex: 1;
+  min-width: 0;
+}
+
+html[data-oc-ds] .userbox > .right-frame {
+  float: none !important;
+  flex: none;
+  width: 184px !important;
+}
+
+html[data-oc-ds] .userbox > .right-frame .title-photo > div {
+  float: none !important;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+html[data-oc-ds] .userbox > .right-frame .title-photo > div > div:first-child {
+  width: auto !important;
+  height: auto !important;
+}
+
+/* As tall as the tallest picture may be, so nothing under the box moves when the picture arrives. The ground frames a lower one */
+html[data-oc-ds] .userbox > .right-frame .title-photo > div > div:first-child > div {
+  display: grid;
+  align-content: center;
+  height: 240px;
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface-2);
+}
+
+html[data-oc-ds] .userbox > .right-frame .title-photo img {
+  display: block;
+  width: 184px;
+  height: auto;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+html[data-oc-ds] .userbox > .right-frame .title-photo .smaller {
+  width: auto !important;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/*
+ * Classic: the tab editor and Jump to sit over the menu's free space, so Codeforces' menu keeps its own layout. Both
+ * are centred by their height and not with `translate`, which would make a stacking context: the page would then cover
+ * the popover of the tab editor.
+ */
+html:not([data-oc-ds]) ul.main-menu-list > li.oc-tab-edit {
+  position: absolute;
+  top: calc(50% - 16px) !important;
+}
+
+html:not([data-oc-ds]) .menu-list-container .oc-k-btn {
+  position: absolute;
+  top: calc(50% - 16px) !important;
+  height: 32px;
+  margin: 0;
+}
+
+/*
+ * Classic: what Overclock adds inside a Codeforces line or cell takes no room, so rows, cells, links and line breaks
+ * stay as Codeforces lays them out. In the flow, the tools would also keep the space at the end of a problem link, and
+ * its underline would run past the name.
+ */
+html:not([data-oc-ds]) .oc-row-tools {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  margin: -3px 0 0 6px;
+  white-space: nowrap;
+}
+
+/*
+ * A contest row has a native limits block over the right end of its name cell. The tools are a float after the float
+ * that holds the name: beside it while the name, the tools and the room of the limits (the hidden copy of their widest
+ * line) fit the cell, else on a line of their own under the name. There their margin box takes only the 9 px that a row
+ * with the submit icons has free under a name, so the row keeps its native height either way.
+ */
+html:not([data-oc-ds]) .oc-row-tools[data-oc-native-limits] {
+  position: static;
+  display: flex;
+  float: left;
+  height: 18px;
+  margin: -1px 0 -8px 6px;
+}
+
+html:not([data-oc-ds]) .oc-row-tools[data-oc-native-limits]::after {
+  order: 2;
+  height: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  visibility: hidden;
+  content: attr(data-oc-native-limits);
+}
+
+html:not([data-oc-ds]) .oc-row-tools[data-oc-native-limits] > .oc-peek-btn,
+html:not([data-oc-ds]) .oc-row-tools[data-oc-native-limits] > .oc-crow .oc-crating,
+html:not([data-oc-ds]) .oc-row-tools[data-oc-native-limits] > .oc-crow .oc-rating-level {
+  height: 18px;
+}
+
+html:not([data-oc-ds]) .oc-row-tools > .oc-crow {
+  margin: 0;
+}
+
+html:not([data-oc-ds]) .oc-row-tools > .oc-peek-btn {
+  order: 1;
+  margin: 0;
+}
+
+html:not([data-oc-ds]) .oc-show-test {
+  position: absolute;
+  margin: -4px 0 0 var(--oc-space-1);
+  opacity: 0;
+}
+
+html:not([data-oc-ds]) tr:hover .oc-show-test,
+html:not([data-oc-ds]) .oc-show-test:focus-visible {
+  opacity: 1;
+}
+
+html:not([data-oc-ds]) a:not(.oc-user) + oc-friend-mark.oc-friend-mark {
+  position: relative;
+  margin: 0;
+}
+
+html:not([data-oc-ds]) a:not(.oc-user) + oc-friend-mark.oc-friend-mark::before {
+  content: none;
+}
+
+html:not([data-oc-ds]) a:not(.oc-user) + oc-friend-mark.oc-friend-mark > svg {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+}
+
+html.oc-hide-rating #body table.problems[data-oc-with-lightning] td[data-oc-col='rating'],
+html.oc-hide-rating #body table.problems[data-oc-with-lightning] th[data-oc-col='rating'] {
+  display: none;
+}

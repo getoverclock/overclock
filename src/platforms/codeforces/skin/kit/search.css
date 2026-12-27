@@ -1,0 +1,95 @@
+/*
+ * Search fields: the search page's large field (32 px, with the text of the button beside it) and the old menu
+ * search box, which the shell's bar replaces but which still shows where the bar is not built.
+ */
+
+:--oc-search-input,
+:--oc-search-page-input {
+  box-sizing: border-box;
+  height: var(--oc-input-height);
+  min-width: 0;
+  margin: 0;
+  padding: var(--oc-input-padding);
+  border: 0;
+  border-radius: var(--oc-input-radius);
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  color: var(--site-text);
+  font: var(--oc-input-font);
+  outline: 0;
+  vertical-align: middle;
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-search-page-form-table {
+  max-width: var(--oc-read-measure);
+}
+
+:--oc-search-page-input {
+  height: var(--oc-size-lg);
+  padding: 0 var(--oc-space-3);
+}
+
+:--oc-search-input::placeholder,
+:--oc-search-page-input::placeholder {
+  color: var(--site-text-3);
+  opacity: 1;
+}
+
+:--oc-search-input:hover,
+:--oc-search-page-input:hover {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-hover-border);
+}
+
+:--oc-search-input:focus,
+:--oc-search-page-input:focus {
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-accent),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-focus-ring);
+  outline: 0;
+}
+
+/* The syntax help sits inside the search card as plain small text. The site draws it inline, so a fill would paint
+ * only its first and last line fragments. Display is not forced over the site, so a float gives it a box that can
+ * keep the reading measure, and the card clears it. */
+:--oc-search-help {
+  float: left;
+  clear: both;
+  max-width: var(--oc-read-measure);
+  margin: var(--oc-space-3) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+/* The card has no title row and no table, so it keeps the card padding on all sides */
+:--oc-search-help-card {
+  margin: 0 0 var(--oc-space-6);
+  padding: var(--oc-card-padding);
+}
+
+:--oc-search-help-card::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+/* Example queries in the code role of prose (the mock's inline code), so they never keep the site's light chip. */
+:--oc-search-help-code {
+  padding: var(--oc-prose-code-padding);
+  border: 0;
+  border-radius: var(--oc-prose-code-radius);
+  background: var(--site-hover);
+  color: var(--site-text);
+  font: var(--oc-text-mono-small);
+  letter-spacing: 0;
+}
+
+/* The sort row takes its own line on a phone, and the results stood beside it. */
+:--oc-search-results-head {
+  display: flow-root;
+}

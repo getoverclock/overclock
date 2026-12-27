@@ -1,0 +1,88 @@
+/*
+ * Base text outside prose regions: headings, small print, rules, times. These are generic names. A component that
+ * draws one of these elements differently inside its own container puts its container name in front of the tag.
+ */
+
+:--oc-text-heading {
+  margin: var(--oc-space-6) 0 var(--oc-space-2);
+  padding: 0;
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+  text-wrap: balance;
+}
+
+:--oc-text-heading:first-child {
+  margin-top: 0;
+}
+
+:--oc-text-heading-1 {
+  font: var(--oc-text-title);
+}
+
+:--oc-text-heading-2,
+:--oc-text-heading-3 {
+  font: var(--oc-text-title-s);
+}
+
+:--oc-text-heading-4 {
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+:--oc-text-loose-heading {
+  font: var(--oc-text-title);
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+}
+
+:--oc-text-bold,
+:--oc-text-strong {
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-text-small {
+  font: var(--oc-text-small);
+}
+
+:--oc-text-code {
+  font-family: var(--oc-font-mono);
+  font-size: 0.94em;
+}
+
+:--oc-text-time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* No line height of its own, so a time with a zone mark keeps the height of its line. */
+:--oc-text-timezone {
+  font-size: max(11px, 0.75em);
+  font-weight: var(--oc-weight-medium);
+  line-height: 0;
+  color: var(--site-text-2);
+}
+
+:--oc-text-rule,
+:--oc-text-content-rule {
+  height: 0;
+  margin: var(--oc-space-4) 0;
+  border: 0;
+  border-top: var(--oc-border) solid var(--site-line);
+  background: none;
+}
+
+:--oc-text-plain-link {
+  color: var(--site-text);
+  text-decoration: none;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-text-plain-link:hover,
+:--oc-text-plain-link:active {
+  color: var(--site-accent-text);
+}
+
+:--oc-text-plain-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}

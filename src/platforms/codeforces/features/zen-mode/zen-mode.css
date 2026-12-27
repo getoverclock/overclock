@@ -1,0 +1,684 @@
+/*
+ * Zen mode on problem pages, in every look. The root carries data-oc-zen ("on" and one word per item that is on)
+ * only while the user has Zen on, so Classic stays as Codeforces draws it otherwise. Codeforces' surroundings are
+ * hidden with CSS and never moved; the bar and the strip are fixed layers over the page.
+ */
+
+html[data-oc-zen] #header,
+html[data-oc-zen] #body > .menu-box,
+html[data-oc-zen] #body > br,
+html[data-oc-zen] .second-level-menu,
+html[data-oc-zen] #footer,
+html[data-oc-zen] .button-up,
+html[data-oc-zen] #sidebar,
+html[data-oc-zen] .oc-bar-wrap,
+html[data-oc-zen] .oc-head,
+html[data-oc-zen] #body > div:not([class], [id])::before,
+html[data-oc-zen] .oc-skip-link,
+html[data-oc-zen] .oc-problem-head__crumb,
+html[data-oc-zen] .oc-problem-head__nav,
+html[data-oc-zen] .oc-problem-head__tools,
+html[data-oc-zen] .oc-note-line,
+html[data-oc-zen] .oc-note--glance,
+html[data-oc-zen]:not([data-oc-zen~='facts']) .oc-problem-head__row,
+html[data-oc-zen]:not([data-oc-zen~='facts']) .oc-facts,
+html[data-oc-zen]:not([data-oc-zen~='strip']) .oc-submit--problem {
+  display: none !important;
+}
+
+/* Classic: the column keeps Codeforces' width (the 23em of margins split in two) and sits in the middle. */
+html[data-oc-zen]:not([data-oc-ds]) #body {
+  padding-top: calc(var(--oc-zen-top-space) - 40px);
+}
+
+html[data-oc-zen]:not([data-oc-ds]) #pageContent {
+  margin-right: 11.5em !important;
+  margin-left: 11.5em !important;
+}
+
+/*
+ * Palette looks: the page grid keeps its tracks, so the main column keeps its width and no line wraps differently;
+ * the column moves to the middle by the shift the Zen feature measures. Three ids beat the skin engine's two.
+ */
+html[data-oc-zen][data-oc-ds]:not(#_#_#_) #body > div:not([class], [id]) {
+  margin-top: 0 !important;
+  padding-top: var(--oc-zen-top-space) !important;
+}
+
+html[data-oc-zen][data-oc-ds]:not(#_#_#_) #pageContent {
+  margin-right: calc(-1 * var(--oc-zen-shift)) !important;
+  margin-left: var(--oc-zen-shift) !important;
+}
+
+html[data-oc-zen] {
+  --oc-zen-shift: 0px;
+  --oc-zen-top-space: calc(var(--oc-contest-line-height, 0px) + 64px);
+  --oc-zen-strip-height: 48px;
+  --oc-zen-strip-gap: var(--oc-space-4);
+
+  /* From the bottom of the window to the real top of the strip, which has two rows in a narrow window and grows with the code */
+  --oc-zen-strip-top: anchor(--oc-zen-strip top, calc(var(--oc-zen-strip-height) + var(--oc-zen-strip-gap)));
+}
+
+html[data-oc-zen~='strip'] #pageContent {
+  padding-bottom: calc(var(--oc-zen-strip-height) + 2 * var(--oc-zen-strip-gap) + 40px) !important;
+}
+
+/* The glide: the statement moves to its new place while the rest cross-fades. */
+html[data-oc-zen-moving] .problemindexholder {
+  view-transition-name: oc-zen-column;
+}
+
+html[data-oc-zen-moving]::view-transition-group(oc-zen-column) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-oc-zen-moving]::view-transition-old(root),
+html[data-oc-zen-moving]::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+
+/* ---------- The bar ---------- */
+.oc-zen-bar {
+  position: fixed;
+  z-index: 950;
+  top: var(--oc-contest-line-height, 0);
+  right: var(--oc-scrollbar-room, 0);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-4);
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0
+    max(var(--oc-space-4), calc((100% - var(--oc-scrollbar-room, 0px) - var(--oc-zen-column-width, 720px)) / 2));
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+  transition: opacity calc(160ms * var(--oc-motion, 1)) cubic-bezier(0.2, 0, 0, 1);
+}
+
+.oc-zen-bar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: color-mix(in oklab, var(--site-bg) 86%, transparent);
+  box-shadow: inset 0 calc(-1 * var(--oc-border, 1px)) 0 var(--site-line-soft);
+  backdrop-filter: blur(12px) saturate(1.2);
+  transition: opacity calc(160ms * var(--oc-motion, 1)) cubic-bezier(0.2, 0, 0, 1);
+}
+
+.oc-zen-bar[data-oc-shown='false'] {
+  pointer-events: none;
+}
+
+.oc-zen-bar[data-oc-shown='false'] > .oc-zen-bar__letters,
+.oc-zen-bar[data-oc-shown='false'] > .oc-zen-bar__end,
+.oc-zen-bar[data-oc-shown='false'] > .oc-zen-items,
+.oc-zen-bar[data-oc-shown='false']::before,
+.oc-zen-bar[data-oc-shown='false'] .oc-zen-bar__end > .oc-zen-bar__timer,
+.oc-zen-bar[data-oc-shown='false'] .oc-zen-bar__end > .oc-zen-bar__links,
+.oc-zen-bar[data-oc-shown='false'] .oc-zen-bar__end > .oc-zen-bar__actions {
+  opacity: 0;
+}
+
+.oc-zen-bar > .oc-zen-bar__letters,
+.oc-zen-bar > .oc-zen-bar__end,
+.oc-zen-bar > .oc-zen-items,
+.oc-zen-bar__end > .oc-zen-bar__timer,
+.oc-zen-bar__end > .oc-zen-bar__links,
+.oc-zen-bar__end > .oc-zen-bar__actions {
+  transition: opacity calc(160ms * var(--oc-motion, 1)) cubic-bezier(0.2, 0, 0, 1);
+}
+
+.oc-zen-bar[data-oc-shown='false'] > .oc-zen-bar__end {
+  opacity: 1;
+}
+
+html[data-oc-zen~='timer-reading'] .oc-zen-bar[data-oc-shown='false'] .oc-zen-bar__timer {
+  opacity: 0.55;
+}
+
+html[data-oc-zen~='timer-reading']
+  .oc-zen-bar[data-oc-shown='false']
+  .oc-zen-bar__timer
+  .oc-problem-head__toolbar
+  > .oc-button {
+  visibility: hidden;
+}
+
+/* A narrow window has no margins to give away: the bar takes the full width instead of the column's */
+@media (width < 1300px) {
+  .oc-zen-bar {
+    padding: 0 var(--oc-space-4);
+  }
+}
+
+/* ---------- The way out until the user has used it once: in the bar's row, in the margin beside the column ---------- */
+.oc-zen-leave {
+  position: fixed;
+  z-index: 950;
+  top: calc(var(--oc-contest-line-height, 0px) + 6px);
+  right: calc(var(--oc-space-4) + var(--oc-scrollbar-room, 0px));
+}
+
+/* The button is about 182 px wide; the bar ends before it and gives up its own Exit Zen */
+.oc-zen-bar[data-oc-way-out] {
+  padding-right: max(214px, calc((100% - var(--oc-scrollbar-room, 0px) - var(--oc-zen-column-width, 720px)) / 2));
+}
+
+.oc-zen-bar[data-oc-way-out] .oc-zen-bar__exit {
+  display: none;
+}
+
+.oc-zen-leave__text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+/* Without single-key shortcuts the Z does nothing, so no hint names it */
+.oc-zen-leave__plain,
+html[data-oc-single-keys='off'] .oc-zen-key {
+  display: none;
+}
+
+html[data-oc-single-keys='off'] .oc-zen-leave__plain {
+  display: inline;
+}
+
+/* The contest clock reads as a figure of the bar, in the tones of the contest time line */
+.oc-zen-bar__clock {
+  margin-right: var(--oc-space-2);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text);
+  white-space: nowrap;
+}
+
+.oc-zen-bar__clock[hidden] {
+  display: none;
+}
+
+.oc-zen-bar__clock[data-oc-tone='warn'] {
+  color: var(--site-warn);
+}
+
+.oc-zen-bar__clock[data-oc-tone='bad'] {
+  color: var(--site-bad);
+}
+
+.oc-zen-bar[data-oc-shown='false'] .oc-zen-bar__end > .oc-zen-bar__clock {
+  opacity: 0;
+}
+
+.oc-zen-bar__letters {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.oc-zen-bar__letters[hidden],
+html[data-oc-zen]:not([data-oc-zen~='letters']) .oc-zen-bar__letters {
+  display: none;
+}
+
+.oc-zen-letter {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  padding: 0 var(--oc-space-1);
+  border-radius: var(--oc-radius-sm);
+  font: var(--oc-text-mono-small);
+  font-weight: 600;
+  color: var(--site-text-3) !important;
+  text-decoration: none !important;
+}
+
+.oc-zen-letter:hover {
+  background: var(--site-hover);
+  color: var(--site-text) !important;
+}
+
+.oc-zen-letter.is-solved {
+  color: var(--site-ok) !important;
+}
+
+.oc-zen-letter.is-tried {
+  color: var(--site-warn) !important;
+}
+
+.oc-zen-letter[aria-current='page'] {
+  background: var(--site-selected);
+  color: var(--site-text) !important;
+}
+
+.oc-zen-letter[aria-current='page'].is-solved {
+  color: var(--site-ok) !important;
+}
+
+.oc-zen-letter:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 1px;
+}
+
+.oc-zen-bar__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-1);
+  margin-left: auto;
+}
+
+.oc-zen-bar__timer > .oc-problem-head__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+html[data-oc-zen]:not([data-oc-zen~='timer']) .oc-zen-bar .oc-timer-slot {
+  display: none;
+}
+
+.oc-zen-bar .oc-timer-slot {
+  min-width: 0;
+}
+
+.oc-zen-bar__links,
+.oc-zen-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-zen-bar__links::before,
+.oc-zen-bar__actions::before {
+  content: '';
+  width: var(--oc-border, 1px);
+  height: 16px;
+  margin: 0 var(--oc-space-2);
+  background: var(--site-line);
+}
+
+.oc-zen-bar .oc-button--ghost {
+  --oc-button-ink: var(--site-text-2);
+}
+
+.oc-zen-bar .oc-button--ghost:hover {
+  --oc-button-ink: var(--site-text);
+}
+
+.oc-zen-bar .oc-kbd {
+  margin-left: var(--oc-space-1);
+}
+
+/* ---------- The Zen items popover ---------- */
+.oc-zen-items {
+  position: fixed;
+  inset: auto;
+  width: 300px;
+  margin: 0;
+  padding: var(--oc-space-2) 0;
+}
+
+.oc-zen-items__title {
+  padding: var(--oc-space-1) var(--oc-space-3) var(--oc-space-2);
+  font: var(--oc-text-small);
+  font-weight: 600;
+  color: var(--site-text-2);
+}
+
+.oc-zen-items__row + .oc-zen-items__title {
+  margin-top: var(--oc-space-2);
+  padding-top: var(--oc-space-3);
+  border-top: var(--oc-border, 1px) solid var(--site-line-soft);
+}
+
+.oc-zen-items__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  padding: var(--oc-space-2) var(--oc-space-3);
+  font: var(--oc-text-ui);
+  color: var(--site-text);
+  cursor: pointer;
+}
+
+.oc-zen-items__row:hover {
+  background: var(--site-hover);
+}
+
+.oc-zen-items__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.oc-zen-items__hint {
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+/* ---------- The submit strip: the inline editor, drawn in one row ---------- */
+.oc-submit__strip-only {
+  display: none;
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem {
+  position: fixed;
+  z-index: 940;
+  bottom: var(--oc-zen-strip-gap);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+
+  /* As wide as the text, but never narrower than one row of its controls needs while the window has the room */
+  width: min(max(var(--oc-zen-column-width, 720px), 720px), calc(100% - 2 * var(--oc-space-4)));
+  max-width: none;
+  margin: 0;
+  container: oc-zen-strip / inline-size;
+  anchor-name: --oc-zen-strip;
+  translate: -50% 0;
+}
+
+/* The statement fades out before it reaches the strip, so no cut line of text shows above or under it */
+html[data-oc-zen~='strip'] .oc-submit--problem::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: calc(-1 * var(--oc-zen-strip-gap));
+  left: 50%;
+  width: 100vw;
+  height: calc(var(--oc-zen-strip-height) + 2 * var(--oc-zen-strip-gap) + var(--oc-space-6));
+  background: linear-gradient(
+    to top,
+    var(--site-bg) calc(var(--oc-zen-strip-height) + var(--oc-zen-strip-gap)),
+    transparent
+  );
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* Toasts and the notice after an update share the bottom edge with the strip, so they stand above it */
+html[data-oc-zen~='strip'] .oc-toasts,
+html[data-oc-zen~='strip'] .oc-reload-notice {
+  bottom: calc(var(--oc-zen-strip-top) + var(--oc-space-3));
+}
+
+/* Codeforces' own notices, such as "copied into the clipboard", bring their own margin */
+html[data-oc-zen~='strip'] #jGrowl {
+  bottom: var(--oc-zen-strip-top) !important;
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem > .oc-editor-card {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background: color-mix(in oklab, var(--site-bg) 90%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: var(--oc-shadow-pop);
+  transition:
+    border-color calc(160ms * var(--oc-motion, 1)) cubic-bezier(0.2, 0, 0, 1),
+    box-shadow calc(160ms * var(--oc-motion, 1)) cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__head,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__tools,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__foot {
+  display: contents;
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__title,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__sub,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__status,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__foot > .oc-button--ghost,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-quick-hint,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-result.is-pending,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-result.is-ok,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-result.is-bad {
+  display: none;
+}
+
+/* A note with a button holds code that a paste replaced, so it has its own line over the tools */
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__status:has(> .oc-draft-note) {
+  display: block;
+  order: -1;
+  flex: 1 0 100%;
+  padding-top: var(--oc-space-2);
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-submit__strip-only {
+  display: inline-flex;
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__body {
+  display: none;
+  order: -1;
+  flex: 1 0 100%;
+  border-bottom: var(--oc-border, 1px) solid var(--site-line-soft);
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card:has(> .oc-check:not([hidden]), .oc-draft-note) {
+  padding-bottom: var(--oc-space-2);
+}
+
+/* The check of the site stands on its own line over the tools */
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-check {
+  order: -1;
+  flex: 1 0 100%;
+  margin: 0 calc(-1 * var(--oc-space-2));
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem[data-oc-sheet] .oc-editor-card__body {
+  display: flex;
+  margin: 0 calc(-1 * var(--oc-space-2));
+}
+
+/* Only the text area scrolls. A box that scrolls around it makes two scrollbars, and the line numbers leave their lines. */
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__body > .oc-editor__gutter,
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__body > .oc-editor__text {
+  min-height: 0;
+  max-height: min(664px, 60vh - var(--oc-zen-strip-height));
+}
+
+/* The strip is a toolbar: its foot buttons take the 28 px height of the head tools beside them */
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card__foot > .oc-button {
+  --oc-button-h: var(--oc-button-height-sm);
+
+  padding: var(--oc-button-padding-sm);
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem .oc-editor-card {
+  gap: var(--oc-space-2);
+  min-height: var(--oc-zen-strip-height);
+  padding: 0 var(--oc-space-2);
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem[data-oc-sheet] .oc-editor-card {
+  padding-bottom: var(--oc-space-2);
+}
+
+/* One line of its full height: a key hint that does not fit wraps under it, out of sight, and is never cut in two */
+.oc-zen-paste {
+  --oc-zen-paste-line: calc(var(--oc-size-md) - 2 * var(--oc-border, 1px));
+
+  overflow: hidden;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--oc-size-md);
+  margin: 0;
+  padding: 0 var(--oc-space-3);
+  border: var(--oc-border, 1px) dashed var(--site-line);
+  border-radius: var(--oc-radius-md);
+  background: none;
+  font: var(--oc-text-ui);
+  line-height: var(--oc-zen-paste-line);
+  color: var(--site-text-3);
+  white-space: nowrap;
+  cursor: text;
+  transition:
+    border-color calc(160ms * var(--oc-motion, 1)) cubic-bezier(0.2, 0, 0, 1),
+    color calc(160ms * var(--oc-motion, 1)) cubic-bezier(0.2, 0, 0, 1);
+}
+
+.oc-zen-paste:hover {
+  border-color: var(--site-line-strong);
+  color: var(--site-text-2);
+}
+
+.oc-zen-paste:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 1px;
+}
+
+.oc-zen-paste .oc-kbd {
+  margin-left: auto;
+}
+
+.oc-submit--problem[data-oc-has-code] .oc-zen-paste {
+  border-style: solid;
+  border-color: transparent;
+  background: var(--site-hover);
+  font: var(--oc-text-mono-small);
+  line-height: var(--oc-zen-paste-line);
+  color: var(--site-text);
+}
+
+.oc-zen-paste__size {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A small window: shortcut hints, the byte count and the Run samples icon give their room to the words. */
+@container oc-zen-strip (width < 720px) {
+  .oc-zen-paste .oc-kbd,
+  .oc-zen-paste__bytes,
+  .oc-submit--problem .oc-button:not(.oc-button--primary) > .oc-kbd,
+  .oc-submit--problem .oc-button:not(.oc-button--primary, .oc-button--ghost) > svg {
+    display: none;
+  }
+}
+
+/* Quiet at rest: the strip comes forward on hover, on focus and once it holds code. */
+html[data-oc-zen~='strip'] .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within) .oc-editor-card {
+  border-color: var(--site-line-soft);
+  box-shadow: none;
+}
+
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__head
+  > .oc-editor-card__title,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__head
+  > .oc-editor-card__sub,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__head
+  > .oc-editor-card__tools,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__tools
+  > .oc-lang-picker,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__tools
+  > .oc-zen-paste,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__tools
+  > .oc-button,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__tools
+  > input,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__body
+  > .oc-editor__gutter,
+html[data-oc-zen~='strip'] .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within) .oc-editor__gutter > span,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__body
+  > .oc-editor__text,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__foot
+  > .oc-editor-card__status,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__foot
+  > .oc-quick-hint,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__foot
+  > .oc-button,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__foot
+  > .oc-button
+  > svg,
+html[data-oc-zen~='strip']
+  .oc-submit--problem:not([data-oc-has-code], :hover, :focus-within)
+  .oc-editor-card__foot
+  > .oc-button
+  > .oc-kbd {
+  opacity: 0.7;
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem > .oc-result {
+  order: 2;
+  align-self: flex-start;
+  margin: 0;
+  padding: var(--oc-space-2) var(--oc-space-3);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-raised);
+  box-shadow: var(--oc-shadow-pop);
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem > .oc-result:empty {
+  display: none;
+}
+
+html[data-oc-zen~='strip'] .oc-submit--problem > .oc-runs {
+  order: 1;
+  max-height: 40vh;
+  overflow: auto;
+  border-radius: var(--oc-radius-md);
+  background: var(--site-raised);
+  box-shadow: var(--oc-shadow-pop);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-zen-bar,
+  .oc-zen-bar::before,
+  .oc-zen-bar > .oc-zen-bar__letters,
+  .oc-zen-bar > .oc-zen-bar__end,
+  .oc-zen-bar > .oc-zen-items,
+  .oc-zen-bar__end > .oc-zen-bar__timer,
+  .oc-zen-bar__end > .oc-zen-bar__links,
+  .oc-zen-bar__end > .oc-zen-bar__actions,
+  .oc-zen-paste,
+  html[data-oc-zen~='strip'] .oc-submit--problem > .oc-editor-card {
+    transition: none;
+  }
+}

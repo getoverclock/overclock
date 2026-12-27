@@ -1,0 +1,13 @@
+/*
+ * Pagination: page number links under long lists, and the page ranges of the standings.
+ * Parts: ranges (the box of the standings), list, item, link, arrow, gap (the "..." item), inactive arrow. States: active (the current page).
+ */
+@custom-selector :--oc-pagination div.pagination, .custom-links-pagination, .custom-links-pagination nobr;
+@custom-selector :--oc-pagination-ranges .custom-links-pagination;
+@custom-selector :--oc-pagination-list div.pagination > ul;
+@custom-selector :--oc-pagination-item div.pagination li, span.page-index;
+@custom-selector :--oc-pagination-item-active span.page-index.active, div.pagination li.active;
+@custom-selector :--oc-pagination-link div.pagination a, span.page-index a, .custom-links-pagination a;
+@custom-selector :--oc-pagination-link-active span.page-index.active a, div.pagination li.active a;
+@custom-selector :--oc-pagination-arrow div.pagination a.arrow, div.pagination span:not([class]);
+@custom-selector :--oc-pagination-inactive span.inactive;

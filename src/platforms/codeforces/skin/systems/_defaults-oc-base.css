@@ -1,0 +1,9 @@
+/*
+ * Tokens of Overclock's own components that the design system lacks. Classic has its own values for them in
+ * src/styles/tokens.css.
+ */
+
+:--oc-root {
+  /* Stacking of Overclock's fixed layers outside the browser's top layer (toast stack, side sheet): above Codeforces' own popups. */
+  --oc-overlay-z: 99980;
+}

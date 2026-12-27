@@ -1,0 +1,27 @@
+/*
+ * Cards: the boxes that group page content (Codeforces "roundbox"). Sidebar boxes are sections of the sidebar,
+ * the foot of a blog post (roundbox meta) belongs to the blog component, and the rating box and the activity box
+ * of a profile belong to the profile component. The text box of an edu course page belongs to the edu component.
+ * Parts: title, title links, footer, inline (a small box inside a sidebar section, such as one tag), corner.
+ * The corner divs are decoration from the bitmap-corner era; the kit hides them.
+ */
+@custom-selector :--oc-card
+  .roundbox:not(
+      .menu-box,
+      .sidebox,
+      .meta,
+      .userActivityRoundBox,
+      ._EduCourseLandingPage_description,
+      [data-oc-settings-box]
+    ):not(:has(> #usersRatingGraphPlaceholder));
+@custom-selector :--oc-card-inline #sidebar .roundbox:not(.sidebox);
+@custom-selector :--oc-card-title .roundbox:not(.sidebox, .meta) .caption.titled;
+@custom-selector :--oc-card-title-links .roundbox:not(.sidebox, .meta) .caption .top-links;
+@custom-selector :--oc-card-footer .roundbox:not(.sidebox, .meta) .bottom-links;
+@custom-selector :--oc-card-corner
+  .roundbox .lt,
+  .roundbox .rt,
+  .roundbox .lb,
+  .roundbox .rb,
+  .roundbox .ilt,
+  .roundbox .irt;

@@ -1,0 +1,1275 @@
+/*
+ * The Grid of the Contests page: a row per past contest, a cell per problem. A cell is one element: .oc-mark
+ * (styles/components.css) draws the state, ::before the rating or the mark, ::after the level bar.
+ */
+html:not([data-oc-contests-layout='grid']) .oc-contest-grid,
+html:not([data-oc-contests-layout='grid']) .oc-contest-next__more,
+html[data-oc-contests-layout='grid'] .oc-contest-next__total,
+html[data-oc-contests-layout='lineup'] .oc-contest-next,
+html[data-oc-contests-layout='board'] .oc-contest-next {
+  display: none;
+}
+
+/* ---------- The line of the next contest ---------- */
+.oc-contest-next {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0 0 var(--oc-space-3);
+  padding: 0 calc(var(--oc-space-4) - var(--oc-card-border-width));
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-contest-next > .oc-contest-emblem,
+.oc-contest-grid__row > .oc-contest-emblem {
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  border-radius: var(--oc-radius-sm);
+}
+
+/* Table hides the emblems of its rows, not this one */
+html[data-oc-contests-layout] .oc-contest-next > .oc-contest-emblem {
+  display: block;
+}
+
+.oc-contest-next__name {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+  text-overflow: ellipsis;
+}
+
+/* The count is what changes, so it is the strongest number of the page, as in the contest card of home */
+.oc-contest-next__time {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--site-text-2);
+}
+
+.oc-contest-next__time > i {
+  color: var(--site-text-3);
+  font-style: normal;
+}
+
+.oc-contest-next__count {
+  color: var(--site-text);
+  font: 600 15px/22px var(--oc-font-mono);
+  letter-spacing: -0.03em;
+}
+
+.oc-contest-next__live {
+  color: var(--site-ok);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-contest-next__action {
+  display: flex;
+  align-items: center;
+}
+
+.oc-contest-next__more {
+  height: var(--oc-size-md);
+  margin: 0 calc(-1 * var(--oc-space-2)) 0 auto;
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  cursor: pointer;
+}
+
+.oc-contest-next__more::after {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: var(--oc-space-2);
+  border-right: 1.5px solid currentcolor;
+  border-bottom: 1.5px solid currentcolor;
+  rotate: 45deg;
+  translate: 0 -2px;
+  content: '';
+}
+
+.oc-contest-next__more[aria-expanded='true']::after {
+  rotate: 225deg;
+  translate: 0 1px;
+}
+
+.oc-contest-next__more:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-contest-next__total {
+  margin-inline-start: auto;
+  color: var(--site-text-3);
+}
+
+/* ---------- Frame ---------- */
+.oc-contest-grid {
+  --oc-mark-cut: 8px;
+  --oc-contest-grid-track: 44px;
+  --oc-contest-grid-cell: var(--oc-size-sm);
+  --oc-contest-grid-date: 48px;
+  --oc-contest-grid-row: var(--oc-card-background);
+  --oc-contest-grid-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+  --oc-contest-grid-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E");
+
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-contest-grid[data-years] {
+  --oc-contest-grid-date: 80px;
+}
+
+.oc-contest-grid [hidden] {
+  display: none;
+}
+
+.oc-contest-grid__bar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--oc-space-2);
+  margin-bottom: var(--oc-space-3);
+}
+
+.oc-contest-grid__kinds {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1);
+  min-width: 0;
+}
+
+.oc-contest-grid__filters {
+  flex: none;
+  height: var(--oc-size-md);
+}
+
+/* Codeforces' own filters leave contests out: the list is not the full one */
+.oc-contest-grid__active {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--site-text);
+  font-style: normal;
+}
+
+.oc-contest-grid__active::before {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-accent);
+  content: '';
+}
+
+.oc-contest-grid__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--oc-size-md);
+  margin: 0;
+  padding: 0 var(--oc-space-2) 0 var(--oc-space-1);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--site-line);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.oc-contest-grid__kind:not([data-kind]) {
+  padding-inline: var(--oc-space-2);
+}
+
+.oc-contest-grid__kind > .oc-contest-emblem {
+  width: var(--oc-size-xs);
+  height: var(--oc-size-xs);
+  border-radius: var(--oc-radius-sm);
+}
+
+.oc-contest-grid__kind > i {
+  color: var(--site-text-3);
+  font-style: normal;
+}
+
+.oc-contest-grid__kind:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-contest-grid__kind[aria-pressed='true'] {
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+  color: var(--site-text);
+}
+
+/* Clipped, not hidden: a hidden overflow would make the head stick to the card and not to the window */
+.oc-contest-grid__card {
+  overflow: clip;
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+}
+
+.oc-contest-grid__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--oc-space-2) var(--oc-space-4);
+  padding: var(--oc-space-3) var(--oc-space-4);
+  border-bottom: 1px solid var(--site-line-soft);
+}
+
+/* The two lines of the totals stand level with the filter of this page and the link under it */
+.oc-contest-grid__lead,
+.oc-contest-grid__own {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-md);
+}
+
+/* One line from the first paint on: a second one would push the rows down when the numbers arrive */
+.oc-contest-grid__lead {
+  color: var(--site-text);
+  white-space: nowrap;
+}
+
+.oc-contest-grid__lead > span {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.oc-contest-grid__brief {
+  display: none;
+}
+
+.oc-contest-grid__lead b {
+  font: var(--oc-text-title-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-contest-grid__quiet {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.oc-contest-grid__range {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+.oc-contest-grid__show-all {
+  flex: none;
+}
+
+.oc-contest-grid__complete,
+.oc-contest-grid__scope {
+  color: var(--site-text-3);
+}
+
+.oc-contest-grid__scope {
+  font: var(--oc-text-small);
+}
+
+.oc-contest-grid__beside {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.oc-contest-grid__filters[aria-expanded='true'] {
+  background: var(--site-selected);
+}
+
+/* As high as its line, with a target of 28 px */
+.oc-contest-grid__hint-act {
+  flex: none;
+  margin: -4px 0;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.oc-contest-grid__hint-act,
+.oc-contest-grid__beside a {
+  border-radius: var(--oc-radius-xs);
+  color: var(--site-text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oc-contest-grid__hint-act:hover,
+.oc-contest-grid__beside a:hover {
+  color: var(--site-text);
+}
+
+.oc-contest-grid__legend {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-4);
+  min-height: var(--oc-size-sm);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-contest-grid__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* One sentence in two parts, not a sample with its name */
+.oc-contest-grid__legend > .oc-contest-grid__numbers {
+  gap: 0;
+  white-space: pre;
+}
+
+/* Open until the user closes it once; a Key button at the end of the line above then opens it */
+.oc-contest-grid[data-key-closed] .oc-contest-grid__legend,
+.oc-contest-grid:not([data-key-closed]) .oc-contest-grid__key {
+  display: none;
+}
+
+.oc-contest-grid__legend .oc-contest-grid__cell {
+  width: var(--oc-contest-grid-track);
+}
+
+.oc-contest-grid__close {
+  position: relative;
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text-3);
+  cursor: pointer;
+}
+
+.oc-contest-grid__close::before {
+  position: absolute;
+  inset: 5px;
+  background: currentcolor;
+  mask: var(--oc-contest-grid-cross) center / contain no-repeat;
+  content: '';
+}
+
+.oc-contest-grid__key {
+  flex: none;
+  height: var(--oc-size-sm);
+  margin: -2px 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+  cursor: pointer;
+}
+
+.oc-contest-grid__close:hover,
+.oc-contest-grid__key:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+/* The marks of components.css give their ink to links only, and a sample is no link */
+.oc-contest-grid__legend .oc-contest-grid__cell[data-state='in'] {
+  color: var(--site-on-status);
+}
+
+.oc-contest-grid__legend .oc-contest-grid__cell[data-state='later'] {
+  color: var(--site-ok);
+}
+
+.oc-contest-grid__legend .oc-contest-grid__cell[data-state='failed'] {
+  color: var(--site-bad);
+}
+
+.oc-contest-grid__empty {
+  padding: var(--oc-space-8) var(--oc-space-4);
+  color: var(--site-text-3);
+  text-align: center;
+}
+
+/* ---------- Rows: the head and every row share these columns ---------- */
+.oc-contest-grid__columns,
+.oc-contest-grid__row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) var(--oc-contest-grid-date) auto 52px;
+  align-items: center;
+  column-gap: var(--oc-space-3);
+  box-sizing: border-box;
+  padding: 0 var(--oc-space-4);
+}
+
+.oc-contest-grid__columns {
+  position: sticky;
+  z-index: 2;
+
+  /* The end of the site bar, from skin/kit/contest-grid.css */
+  top: var(--oc-contest-grid-top, 0);
+  height: 30px;
+  border-bottom: 1px solid var(--site-line-soft);
+  background: var(--oc-card-background);
+  color: var(--oc-table-head-color);
+  font: var(--oc-table-head-font);
+}
+
+.oc-contest-grid__name-head {
+  grid-column: 2;
+}
+
+.oc-contest-grid__name-head,
+.oc-contest-grid__date-head,
+.oc-contest-grid__sum-head {
+  grid-row: 1;
+}
+
+.oc-contest-grid__date-head,
+.oc-contest-grid__date {
+  grid-column: 3;
+}
+
+.oc-contest-grid__sum-head {
+  grid-column: 5;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.oc-contest-grid__letters > span {
+  text-align: center;
+}
+
+.oc-contest-grid__row {
+  height: 34px;
+  border-top: 1px solid var(--oc-table-divider-color);
+  background: var(--oc-contest-grid-row);
+}
+
+/* The rows wait unseen for the stored submissions when a stored filter will hide some of them */
+.oc-contest-grid[data-pending] .oc-contest-grid__row {
+  visibility: hidden;
+}
+
+.oc-contest-grid__columns + .oc-contest-grid__row {
+  border-top-color: transparent;
+}
+
+.oc-contest-grid__row:hover,
+.oc-contest-grid__row:focus-within {
+  --oc-contest-grid-row: color-mix(in oklab, var(--site-text) 3%, var(--oc-card-background));
+}
+
+.oc-contest-grid__row > .oc-contest-emblem {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.oc-contest-grid__name {
+  overflow: hidden;
+  grid-row: 1;
+  grid-column: 2;
+  border-radius: var(--oc-radius-xs);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--oc-weight-medium);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-contest-grid__name:hover {
+  color: var(--site-accent-text);
+}
+
+.oc-contest-grid__date {
+  grid-row: 1;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Over the date and, when it must, the end of the title; never over a cell */
+.oc-contest-grid__acts {
+  z-index: 1;
+  display: flex;
+  grid-row: 1;
+  grid-column: 3;
+  gap: var(--oc-space-3);
+  align-items: center;
+  justify-self: end;
+  height: var(--oc-size-md);
+  padding-inline-start: 28px;
+  background: linear-gradient(90deg, transparent, var(--oc-contest-grid-row) 16px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.oc-contest-grid__row:hover > .oc-contest-grid__acts,
+.oc-contest-grid__row:focus-within > .oc-contest-grid__acts {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.oc-contest-grid__acts > a {
+  border-radius: var(--oc-radius-xs);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--oc-weight-strong);
+  text-decoration: none;
+}
+
+.oc-contest-grid__open {
+  display: none;
+}
+
+.oc-contest-grid__acts > a:hover {
+  color: var(--site-accent-text);
+}
+
+/* ---------- Tracks: a letter keeps its track in every row ---------- */
+.oc-contest-grid__letters,
+.oc-contest-grid__tracks {
+  display: grid;
+  grid-template-columns: repeat(10, var(--oc-contest-grid-track));
+  grid-row: 1;
+  grid-column: 4;
+  column-gap: var(--oc-space-1);
+}
+
+.oc-contest-grid__tracks {
+  height: var(--oc-contest-grid-cell);
+}
+
+/* A dot in every track; a cell covers its own, so what stays is a problem the contest does not have */
+.oc-contest-grid__tracks[data-list='complete'] {
+  background: radial-gradient(circle, var(--site-line-strong) 1.5px, transparent 2px) calc(var(--oc-space-1) / -2) 0 /
+    calc(var(--oc-contest-grid-track) + var(--oc-space-1)) 100% repeat-x;
+}
+
+.oc-contest-grid [data-track] {
+  grid-row: 1;
+}
+
+.oc-contest-grid [data-track='1'] {
+  grid-column: 1;
+}
+
+.oc-contest-grid [data-track='2'] {
+  grid-column: 2;
+}
+
+.oc-contest-grid [data-track='3'] {
+  grid-column: 3;
+}
+
+.oc-contest-grid [data-track='4'] {
+  grid-column: 4;
+}
+
+.oc-contest-grid [data-track='5'] {
+  grid-column: 5;
+}
+
+.oc-contest-grid [data-track='6'] {
+  grid-column: 6;
+}
+
+.oc-contest-grid [data-track='7'] {
+  grid-column: 7;
+}
+
+.oc-contest-grid [data-track='8'] {
+  grid-column: 8;
+}
+
+.oc-contest-grid [data-track='9'] {
+  grid-column: 9;
+}
+
+.oc-contest-grid [data-track='10'] {
+  grid-column: 10;
+}
+
+/* The letter over the cell under the pointer or the focus */
+.oc-contest-grid[data-track='1'] .oc-contest-grid__letters > [data-track='1'],
+.oc-contest-grid[data-track='2'] .oc-contest-grid__letters > [data-track='2'],
+.oc-contest-grid[data-track='3'] .oc-contest-grid__letters > [data-track='3'],
+.oc-contest-grid[data-track='4'] .oc-contest-grid__letters > [data-track='4'],
+.oc-contest-grid[data-track='5'] .oc-contest-grid__letters > [data-track='5'],
+.oc-contest-grid[data-track='6'] .oc-contest-grid__letters > [data-track='6'],
+.oc-contest-grid[data-track='7'] .oc-contest-grid__letters > [data-track='7'],
+.oc-contest-grid[data-track='8'] .oc-contest-grid__letters > [data-track='8'],
+.oc-contest-grid[data-track='9'] .oc-contest-grid__letters > [data-track='9'],
+.oc-contest-grid[data-track='10'] .oc-contest-grid__letters > [data-track='10'] {
+  color: var(--site-text);
+  font-weight: 700;
+}
+
+.oc-contest-grid__split {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  column-gap: 3px;
+  background: var(--oc-contest-grid-row);
+}
+
+.oc-contest-grid__no-list {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  align-self: center;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-contest-grid__wait {
+  border-radius: var(--oc-radius-sm);
+  background: color-mix(in oklab, var(--site-text) 4%, var(--oc-card-background));
+}
+
+/* ---------- Cells ---------- */
+.oc-mark.oc-contest-grid__cell {
+  position: relative;
+  min-width: 0;
+  height: var(--oc-contest-grid-cell);
+  padding: 0;
+  font: 600 11px/16px var(--oc-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A split reads as one cell cut in parts: the outer corners of a cell, small ones at the cuts */
+.oc-contest-grid__split > .oc-mark.oc-contest-grid__cell {
+  border-radius: var(--oc-radius-xs);
+}
+
+.oc-contest-grid__split > .oc-mark.oc-contest-grid__cell:first-child {
+  border-radius: var(--oc-radius-sm) var(--oc-radius-xs) var(--oc-radius-xs) var(--oc-radius-sm);
+}
+
+.oc-contest-grid__split > .oc-mark.oc-contest-grid__cell:nth-last-child(2) {
+  border-radius: var(--oc-radius-xs) var(--oc-radius-sm) var(--oc-radius-sm) var(--oc-radius-xs);
+}
+
+.oc-contest-grid__split > .oc-mark.oc-contest-grid__joined {
+  display: none;
+  border-radius: var(--oc-radius-sm);
+}
+
+a.oc-mark.oc-contest-grid__cell:hover {
+  outline: 2px solid var(--site-text);
+  outline-offset: 1px;
+  filter: none;
+}
+
+.oc-contest-grid__name:focus-visible,
+.oc-contest-grid__hint-act:focus-visible,
+.oc-contest-grid__beside a:focus-visible,
+.oc-contest-grid__close:focus-visible,
+.oc-contest-grid__key:focus-visible,
+.oc-contest-grid__open:focus-visible,
+.oc-contest-grid__acts > a:focus-visible,
+.oc-contest-grid__kind:focus-visible,
+.oc-contest-next__more:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 1px;
+}
+
+/*
+ * An edge, so an empty cell without a number is still a cell on a dark card. On a light card the usual plain fill is
+ * as strong as the tried one, and there are more plain cells than any other.
+ */
+.oc-contest-grid__cell[data-state='untried'] {
+  background: light-dark(
+    color-mix(in oklab, var(--site-text) 4%, var(--site-surface)),
+    color-mix(in oklab, var(--site-text) 7%, var(--site-surface))
+  );
+  box-shadow: inset 0 0 0 1px var(--site-line);
+}
+
+/* An edge of its own: under a number the corner alone would tell a try from nothing */
+.oc-contest-grid__cell[data-state='failed'] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--site-bad) 45%, transparent);
+}
+
+/* The submissions are not known: a quieter cell than "not tried", without edge or mark */
+.oc-contest-grid__cell:not([data-state]) {
+  background: color-mix(in oklab, var(--site-text) 4%, var(--oc-card-background));
+}
+
+/* The mark: a check or a cross, wherever no number stands */
+.oc-contest-grid__cell::before {
+  width: 12px;
+  height: 12px;
+  background: currentcolor;
+  mask: var(--oc-contest-grid-check) center / contain no-repeat;
+  content: '';
+}
+
+.oc-contest-grid__cell[data-state='failed']::before {
+  mask-image: var(--oc-contest-grid-cross);
+}
+
+.oc-contest-grid__cell[data-state='untried']::before,
+.oc-contest-grid__cell:not([data-state])::before,
+.oc-contest-grid__more::before {
+  content: none;
+}
+
+.oc-contest-grid__cell[data-n]::before {
+  width: auto;
+  height: auto;
+  background: none;
+  mask: none;
+  content: attr(data-n);
+}
+
+/* The number is the difficulty, not a verdict, so it is neutral on every fill but the solid one */
+.oc-contest-grid__cell[data-n]:not([data-state='in'])::before {
+  color: var(--site-text-2);
+}
+
+/* What is left to do leads while the rows are filtered for it, so the solved cells give up their solid fill */
+.oc-contest-grid:is([data-rows='took'], [data-rows='failed']) .oc-contest-grid__cell[data-state='in'] {
+  background: var(--site-ok-soft);
+  color: var(--site-ok);
+}
+
+.oc-contest-grid:is([data-rows='took'], [data-rows='failed']) .oc-contest-grid__cell[data-state='in'][data-n]::before {
+  color: var(--site-text-2);
+}
+
+/* Most cells of the page: quiet, so the ones with a state lead */
+.oc-contest-grid__cell[data-n][data-state='untried']::before,
+.oc-contest-grid__cell[data-n]:not([data-state])::before {
+  color: var(--site-text-3);
+  font-weight: 500;
+}
+
+.oc-contest-grid__split[data-parts='3'] > .oc-contest-grid__cell:not(.oc-contest-grid__joined)::before {
+  width: 9px;
+  height: 9px;
+}
+
+/* Five and more parts, as in the Q# contests: the fill alone tells the state */
+.oc-contest-grid__split:not([data-parts='2'], [data-parts='3']) {
+  column-gap: 1px;
+}
+
+.oc-contest-grid__split:not([data-parts='2'], [data-parts='3'])
+  > .oc-contest-grid__cell:not(.oc-contest-grid__joined)::before {
+  content: none;
+}
+
+/* Some parts of a split are solved and some are not: a count in place of the mark, so it never looks finished */
+.oc-contest-grid__joined[data-share]::before {
+  content: none;
+}
+
+.oc-contest-grid__share {
+  color: var(--site-ok);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Ten and more parts: "10/14" is wider than a cell of a phone at the usual size */
+.oc-contest-grid__split[data-parts^='1'] .oc-contest-grid__share {
+  font-size: 8px;
+}
+
+.oc-mark.oc-contest-grid__more,
+a.oc-mark.oc-contest-grid__more:not([data-state]) {
+  color: var(--site-text-2);
+}
+
+.oc-mark.oc-contest-grid__more[data-state='untried'] {
+  background: var(--oc-card-background);
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+}
+
+/* The level: a bar in the colour of the rank, only in the colour mode */
+.oc-contest-grid [data-level='0'],
+.oc-contest-grid-tip [data-level='0'] {
+  --oc-contest-grid-level: var(--rank-gray);
+}
+
+.oc-contest-grid [data-level='1'],
+.oc-contest-grid-tip [data-level='1'] {
+  --oc-contest-grid-level: var(--rank-green);
+}
+
+.oc-contest-grid [data-level='2'],
+.oc-contest-grid-tip [data-level='2'] {
+  --oc-contest-grid-level: var(--rank-cyan);
+}
+
+.oc-contest-grid [data-level='3'],
+.oc-contest-grid-tip [data-level='3'] {
+  --oc-contest-grid-level: var(--rank-blue);
+}
+
+.oc-contest-grid [data-level='4'],
+.oc-contest-grid-tip [data-level='4'] {
+  --oc-contest-grid-level: var(--rank-violet);
+}
+
+.oc-contest-grid [data-level='5'],
+.oc-contest-grid-tip [data-level='5'] {
+  --oc-contest-grid-level: var(--rank-orange);
+}
+
+.oc-contest-grid [data-level='6'],
+.oc-contest-grid-tip [data-level='6'] {
+  --oc-contest-grid-level: var(--rank-red);
+}
+
+.oc-contest-grid [data-level='7'],
+.oc-contest-grid-tip [data-level='7'] {
+  --oc-contest-grid-level: var(--rank-first, var(--rank-red));
+}
+
+.oc-contest-grid__cell[data-level]::before {
+  translate: 0 -2px;
+}
+
+.oc-contest-grid__cell[data-level]::after {
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  left: 6px;
+  height: 3px;
+  border-radius: var(--oc-radius-full);
+  background: var(--oc-contest-grid-level);
+  content: '';
+}
+
+.oc-contest-grid__cell[data-level][data-state='in']::after {
+  box-shadow: 0 0 0 1px var(--site-on-status);
+}
+
+.oc-contest-grid:is([data-rows='took'], [data-rows='failed'])
+  .oc-contest-grid__cell[data-level][data-state='in']::after {
+  box-shadow: none;
+}
+
+.oc-contest-grid__split > .oc-contest-grid__cell[data-level]::after {
+  right: 4px;
+  left: 4px;
+}
+
+/* ---------- The count of a row ---------- */
+
+/* The count centres on the row, and the bar stands on the bottom edge of the cells */
+.oc-contest-grid__sum {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-row: 1;
+  grid-column: 5;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--oc-contest-grid-cell);
+  color: var(--site-text-3);
+  font: 500 12px/14px var(--oc-font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-contest-grid__sum[data-count='some'],
+.oc-contest-grid__sum[data-count='all'] {
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-contest-grid__sum[data-count='all'] {
+  color: var(--site-ok);
+}
+
+.oc-contest-grid__sum > i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  overflow: hidden;
+  width: 40px;
+  height: 3px;
+  border-radius: var(--oc-radius-full);
+  background: color-mix(in oklab, var(--site-text) 10%, transparent);
+}
+
+.oc-contest-grid__sum > i > u {
+  background: var(--site-ok);
+}
+
+.oc-contest-grid__sum > i > u + u {
+  opacity: 0.45;
+}
+
+/* ---------- Tooltip ---------- */
+.oc-contest-grid-tip.oc-tooltip {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  height: auto;
+  max-width: 320px;
+  padding-block: var(--oc-space-1);
+  white-space: normal;
+}
+
+.oc-contest-grid-tip.oc-tooltip:not(:popover-open) {
+  display: none;
+}
+
+.oc-contest-grid-tip__facts {
+  opacity: 0.78;
+}
+
+.oc-contest-grid-tip__level {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: var(--oc-space-1);
+  border-radius: var(--oc-radius-full);
+  background: var(--oc-contest-grid-level);
+}
+
+/* ---------- Widths ---------- */
+@container oc-main (width < 920px) {
+  .oc-contest-grid {
+    --oc-contest-grid-track: 40px;
+  }
+
+  /* The own contests and the filter of the page do not fit one line */
+  .oc-contest-grid__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oc-contest-grid__beside {
+    justify-content: flex-start;
+  }
+
+  .oc-contest-grid__blank {
+    display: none;
+  }
+}
+
+@container oc-main (width < 820px) {
+  .oc-contest-grid {
+    --oc-contest-grid-track: 34px;
+  }
+
+  .oc-contest-grid__columns,
+  .oc-contest-grid__row {
+    grid-template-columns: 24px minmax(0, 1fr) auto 44px;
+  }
+
+  .oc-contest-grid__date-head,
+  .oc-contest-grid__date {
+    display: none;
+  }
+
+  .oc-contest-grid__acts {
+    grid-column: 2;
+  }
+
+  .oc-contest-grid__letters,
+  .oc-contest-grid__tracks {
+    grid-column: 3;
+  }
+
+  .oc-contest-grid__sum-head,
+  .oc-contest-grid__sum {
+    grid-column: 4;
+  }
+}
+
+/* Two lines a row: the contest, then its problems over the whole width. A number does not fit a track here */
+@container oc-main (width < 700px) {
+  .oc-contest-grid {
+    --oc-contest-grid-cell: 28px;
+  }
+
+  .oc-contest-grid__kinds {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-inline-end: 24px;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, currentcolor calc(100% - 24px), transparent);
+  }
+
+  .oc-contest-grid__head {
+    padding-inline: var(--oc-space-3);
+  }
+
+  .oc-contest-grid__lead {
+    min-height: 22px;
+    font: var(--oc-text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .oc-contest-grid__range > .oc-contest-grid__key {
+    margin-inline-start: auto;
+  }
+
+  /* A 28 px button uses the space around the line, so the line keeps its height */
+  .oc-contest-grid__show-all,
+  .oc-contest-grid__retry {
+    margin-block: -3px;
+  }
+
+  /* Each head line fits one line of a 360 px screen */
+  .oc-contest-grid__lead b {
+    font: inherit;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* These lines lose their first words there */
+  .oc-contest-grid__hint,
+  .oc-contest-grid__old {
+    display: inline-block;
+  }
+
+  .oc-contest-grid__hint::first-letter,
+  .oc-contest-grid__old::first-letter {
+    text-transform: uppercase;
+  }
+
+  .oc-contest-grid__roomy,
+  .oc-contest-grid__complete {
+    display: none;
+  }
+
+  .oc-contest-grid__brief {
+    display: inline;
+  }
+
+  /* The line right above it says "This page" already */
+  .oc-contest-grid__scope {
+    display: none;
+  }
+
+  .oc-contest-grid__rows > button {
+    padding-inline: 6px;
+  }
+
+  /* The rows start on the first screen, so the link comes with the choice it belongs to */
+  .oc-contest-grid:not([data-rows='took']) .oc-contest-grid__beside {
+    display: none;
+  }
+
+  .oc-contest-grid__beside {
+    justify-content: flex-start;
+    line-height: var(--oc-size-md);
+  }
+
+  /* No room for the legend at every visit */
+  .oc-contest-grid:not([data-key-open]) .oc-contest-grid__legend {
+    display: none;
+  }
+
+  .oc-contest-grid:not([data-key-open]) .oc-contest-grid__key {
+    display: block;
+    height: var(--oc-size-md);
+    margin-block: 0;
+    margin-inline-end: -6px;
+  }
+
+  /* No cell shows a number at this width */
+  .oc-contest-grid__legend > .oc-contest-grid__numbers {
+    display: none;
+  }
+
+  /* A part of a split would be 12 px wide */
+  .oc-contest-grid__split > .oc-mark.oc-contest-grid__cell:not(.oc-contest-grid__joined) {
+    display: none;
+  }
+
+  .oc-contest-grid__split > .oc-mark.oc-contest-grid__joined {
+    display: inline-grid;
+  }
+
+  .oc-contest-grid__open {
+    position: relative;
+    display: block;
+    grid-row: 1;
+    grid-column: 4;
+    width: 28px;
+    height: 28px;
+    margin: 0 -6px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--oc-radius-md);
+    background: none;
+    color: var(--site-text-3);
+    cursor: pointer;
+  }
+
+  .oc-contest-grid__open::before {
+    position: absolute;
+    top: 12px;
+    left: 6px;
+    width: 16px;
+    height: 4px;
+    background: radial-gradient(circle, currentcolor 1.5px, transparent 2px) 0 0 / 5.33px 4px;
+    content: '';
+  }
+
+  /* In a finger's size, over the name and the count */
+  .oc-contest-grid__acts {
+    grid-column: 2 / 4;
+    gap: 0;
+    height: 28px;
+  }
+
+  .oc-contest-grid__acts > a {
+    padding: 0 var(--oc-space-2);
+    line-height: 28px;
+  }
+
+  .oc-contest-grid__columns,
+  .oc-contest-grid__row {
+    grid-template-columns: 24px minmax(0, 1fr) auto 28px;
+    column-gap: var(--oc-space-2);
+    padding-inline: var(--oc-space-3);
+  }
+
+  .oc-contest-grid__row {
+    grid-template-rows: 28px 28px;
+    row-gap: 4px;
+    align-content: center;
+    height: 75px;
+  }
+
+  .oc-contest-grid__name-head,
+  .oc-contest-grid__sum-head {
+    display: none;
+  }
+
+  .oc-contest-grid__letters,
+  .oc-contest-grid__tracks {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    column-gap: 2px;
+  }
+
+  .oc-contest-grid__tracks {
+    grid-row: 2;
+  }
+
+  .oc-contest-grid__tracks[data-list='complete'] {
+    background-position: -1px 0;
+    background-size: calc((100% + 2px) / 10) 100%;
+  }
+
+  .oc-contest-grid__sum {
+    flex-direction: row;
+    grid-column: 3;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .oc-contest-grid__sum > i {
+    position: static;
+  }
+
+  .oc-contest-grid__cell[data-n]::before {
+    width: 12px;
+    height: 12px;
+    background: currentcolor;
+    mask: var(--oc-contest-grid-check) center / contain no-repeat;
+    content: '';
+  }
+
+  .oc-contest-grid__cell[data-n][data-state='failed']::before {
+    background: var(--site-bad);
+    mask-image: var(--oc-contest-grid-cross);
+  }
+
+  .oc-contest-grid__cell[data-n][data-state='later']::before {
+    background: var(--site-ok);
+  }
+
+  .oc-contest-grid__cell[data-n][data-state='untried']::before,
+  .oc-contest-grid__cell[data-n]:not([data-state])::before {
+    content: none;
+  }
+
+  .oc-contest-grid__kind {
+    flex: none;
+    padding-inline: var(--oc-space-2);
+  }
+
+  .oc-contest-grid__kind > .oc-contest-emblem {
+    display: none;
+  }
+}
+
+@container oc-main (width < 560px) {
+  .oc-contest-next {
+    flex-wrap: wrap;
+    gap: 0 var(--oc-space-2);
+    align-content: center;
+    height: 76px;
+    padding-inline: var(--oc-space-3);
+  }
+
+  /* The name fills the first line; the time, the action and the fold share the second */
+  .oc-contest-next__name {
+    flex: 1 1 calc(100% - 40px);
+  }
+
+  .oc-contest-next__time {
+    line-height: var(--oc-size-md);
+  }
+
+  .oc-contest-next__time > i {
+    display: none;
+  }
+
+  .oc-contest-next__count {
+    font-size: 13px;
+  }
+
+  /* A dot has room beside the button and the fold; the word stays for screen readers */
+  .oc-contest-next__live {
+    align-self: center;
+    overflow: hidden;
+    width: 6px;
+    height: 6px;
+    border-radius: var(--oc-radius-full);
+    background: currentcolor;
+    font-size: 0;
+  }
+}

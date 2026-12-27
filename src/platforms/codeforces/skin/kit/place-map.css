@@ -1,0 +1,291 @@
+/*
+ * The map of the Ratings page: the coast as one soft fill, and a dot for each city. It stands in the sidebar, over the
+ * list of cities on the page of a country and as a small card with one city elsewhere. No line of it is a border: see
+ * D222.
+ */
+.oc-place-map {
+  --oc-map-ground: var(--site-surface);
+  --oc-map-land: color-mix(in oklab, var(--site-text) 9%, var(--oc-map-ground));
+  --oc-map-city: var(--oc-rank-blue);
+
+  container: oc-place-map / inline-size;
+}
+
+/* The drawing */
+.oc-place-map__pane {
+  position: relative;
+}
+
+.oc-place-map__pane > svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.oc-place-map__pane path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.oc-place-map__pane .oc-map-land {
+  fill: var(--oc-map-land);
+  fill-rule: evenodd;
+}
+
+.oc-map-gap {
+  stroke: var(--oc-map-land);
+}
+
+.oc-map-dot {
+  stroke: var(--oc-map-city);
+}
+
+.oc-map-dot--dim {
+  stroke: color-mix(in oklab, var(--oc-map-city) 42%, var(--oc-map-ground));
+}
+
+.oc-map-dot--quiet {
+  stroke: color-mix(in oklab, var(--site-text) 26%, var(--oc-map-ground));
+}
+
+.oc-map-mark {
+  fill: var(--site-accent);
+  stroke: var(--site-on-accent);
+  stroke-width: 1.5;
+}
+
+.oc-map-pointed {
+  fill: none;
+  stroke: var(--site-text);
+  stroke-width: 1.5;
+}
+
+.oc-map-line {
+  stroke: var(--site-text-3);
+  stroke-width: 1;
+}
+
+/* The halo has the colour of the ground, so a label never runs into a coast line or a dot */
+.oc-map-label {
+  fill: var(--site-text-2);
+  stroke: var(--oc-map-ground);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: var(--oc-weight-medium) 11px/1 var(--oc-font-sans);
+}
+
+.oc-map-label--land {
+  stroke: var(--oc-map-land);
+}
+
+.oc-map-label--marked {
+  fill: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-map-dots {
+  animation: oc-map-in var(--oc-dur-3) var(--oc-ease-out) backwards;
+}
+
+@keyframes oc-map-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.oc-place-map__ring {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--site-accent) 26%, transparent);
+  pointer-events: none;
+}
+
+.oc-place-map__tip {
+  display: grid;
+  position: absolute;
+  z-index: 2;
+  padding: 7px 10px 8px;
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-raised);
+  box-shadow:
+    0 0 0 1px var(--site-line-strong),
+    var(--oc-shadow-pop);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.oc-place-map__tip > b {
+  color: var(--site-text);
+  font: var(--oc-weight-strong) 13px/18px var(--oc-font-sans);
+}
+
+/* The band of a country */
+.oc-place-map__band {
+  --oc-map-height: calc(312px + (var(--oc-map-rows, 8) - 8) * var(--oc-size-md));
+
+  display: grid;
+  grid-template-columns: var(--oc-map-width) minmax(0, 1fr);
+  height: var(--oc-map-height);
+  margin: 0 0 var(--oc-space-5);
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-map-ground);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+.oc-place-map__band > .oc-place-map__pane {
+  border-radius: var(--oc-radius-lg) 0 0 var(--oc-radius-lg);
+}
+
+.oc-place-map__pane[data-oc-pointed] {
+  cursor: pointer;
+}
+
+.oc-place-map__list {
+  position: relative;
+  min-width: 0;
+  padding: var(--oc-space-4) var(--oc-space-5) 0;
+  border-inline-start: var(--oc-border) solid var(--site-line);
+}
+
+.oc-place-map__list .oc-place-box {
+  margin: 0;
+}
+
+/* The head keeps the same room for a scrollbar as the rows, so its word stands over the counts */
+.oc-place-map__list .oc-place-box__head {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  margin-bottom: var(--oc-space-1);
+}
+
+/* The rows and the button. An open city scrolls here, so the boxes under the map stay */
+.oc-place-map__list .oc-place-box__body {
+  overflow: hidden auto;
+  height: calc(var(--oc-map-height) - 48px);
+  margin: 0 calc(-1 * var(--oc-space-2));
+  padding: 0 var(--oc-space-2);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-line-strong) transparent;
+}
+
+.oc-place-map__list .oc-place-row[data-oc-city] {
+  grid-template-columns: calc(3ch + var(--oc-space-3)) minmax(0, 132px) minmax(24px, 1fr) 52px;
+  min-height: var(--oc-size-md);
+}
+
+.oc-place-map__list .oc-place-row__count {
+  text-align: right;
+}
+
+.oc-place-map__list .oc-place-row[data-oc-pointed]::before {
+  background: var(--site-hover);
+}
+
+.oc-place-map__list .oc-place-row[aria-expanded='true']::before {
+  background: var(--site-selected);
+}
+
+.oc-place-row__share {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(var(--oc-map-city), var(--oc-map-city)) no-repeat 0 0 / var(--oc-part) 100%
+    var(--site-hover);
+}
+
+.oc-place-map__list .oc-place-box__more {
+  display: flex;
+  position: sticky;
+  z-index: 1;
+  bottom: -1px;
+  width: 100%;
+  margin: 0;
+  padding: 6px 0 14px;
+  background: var(--oc-map-ground);
+}
+
+/* The card with one city */
+.oc-place-map__box:any-link {
+  display: block;
+  margin: 0 0 var(--oc-aside-gap);
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-map-ground);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-decoration: none;
+}
+
+.oc-place-map__box:any-link:hover {
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+}
+
+.oc-place-map__box:any-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 2px;
+}
+
+.oc-place-map__box > .oc-place-map__pane {
+  height: 216px;
+  border-radius: var(--oc-radius-lg) var(--oc-radius-lg) 0 0;
+}
+
+.oc-place-map__words {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  padding: var(--oc-space-3) var(--oc-space-4);
+  border-top: var(--oc-border) solid var(--site-line);
+}
+
+.oc-place-map__words > b {
+  overflow: hidden;
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-place-map__words > span {
+  flex: none;
+  max-width: 70%;
+  color: var(--site-text-2);
+}
+
+.oc-place-map__box:hover .oc-place-map__words > span {
+  color: var(--site-text);
+}
+
+/* The map over the list. The script says the same width in STACKED_BELOW and the same height in stackedSize */
+@container oc-place-map (width < 640px) {
+  .oc-place-map__band {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .oc-place-map__band > .oc-place-map__pane {
+    height: clamp(176px, calc((100cqw - 72px) / var(--oc-map-aspect) + 56px), 312px);
+    border-radius: var(--oc-radius-lg) var(--oc-radius-lg) 0 0;
+  }
+
+  .oc-place-map__list {
+    height: var(--oc-map-height);
+    box-sizing: border-box;
+    padding-inline: var(--oc-space-4);
+    border-block-start: var(--oc-border) solid var(--site-line);
+    border-inline-start: 0;
+  }
+}

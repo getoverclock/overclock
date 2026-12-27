@@ -1,0 +1,84 @@
+/* Rank scale: a handle, a rank title or a rating number in its rank color. */
+
+:--oc-rating-user-gray,
+:--oc-rating-number-gray {
+  --rank: var(--rank-gray);
+}
+
+:--oc-rating-user-green,
+:--oc-rating-number-green {
+  --rank: var(--rank-green);
+}
+
+:--oc-rating-user-cyan,
+:--oc-rating-number-cyan {
+  --rank: var(--rank-cyan);
+}
+
+:--oc-rating-user-blue,
+:--oc-rating-number-blue {
+  --rank: var(--rank-blue);
+}
+
+:--oc-rating-user-violet,
+:--oc-rating-number-violet {
+  --rank: var(--rank-violet);
+}
+
+:--oc-rating-user-orange,
+:--oc-rating-number-orange {
+  --rank: var(--rank-orange);
+}
+
+:--oc-rating-user-red,
+:--oc-rating-user-legendary,
+:--oc-rating-number-red {
+  --rank: var(--rank-red);
+}
+
+:--oc-rating-user-black,
+:--oc-rating-user-admin {
+  --rank: var(--rank-black);
+}
+
+:--oc-rating-user,
+:--oc-rating-handle {
+  color: var(--rank, var(--site-text));
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-rating-user {
+  background: none;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+/* One type size per list: a long handle is cut by its cell with an ellipsis, never set smaller */
+:--oc-rating-user-cut {
+  font-size: inherit;
+}
+
+:--oc-rating-user:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: var(--oc-border);
+}
+
+:--oc-rating-user:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+  border-radius: var(--oc-radius-xs);
+}
+
+:--oc-rating-user-legendary::first-letter,
+:--oc-rating-legendary-first-letter {
+  color: var(--rank-first);
+  font-family: inherit;
+}
+
+:--oc-rating-problem {
+  color: var(--site-text-2);
+  font: var(--oc-rating-font);
+  font-weight: var(--oc-weight-medium);
+  font-variant-numeric: tabular-nums;
+}

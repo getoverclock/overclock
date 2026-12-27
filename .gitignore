@@ -1,0 +1,8 @@
+.local/
+/private/
+node_modules/
+.output/
+.wxt/
+coverage/
+.DS_Store
+*.zip

@@ -1,0 +1,9 @@
+/*
+ * Table filter: the row count and quick filter box in a data table title, and the title corners.
+ * Parts: count, filter, toggle image, input, corner.
+ */
+@custom-selector :--oc-table-filter span.filter;
+@custom-selector :--oc-table-filter-count span.rowCount;
+@custom-selector :--oc-table-filter-toggle img.closed, img.opened;
+@custom-selector :--oc-table-filter-input .filter input;
+@custom-selector :--oc-table-filter-corner div.ilt, div.irt;

@@ -1,0 +1,1347 @@
+/*
+ * The two split layouts of the problem page, Desk and Bench. Both are CSS on the containers Codeforces already draws
+ * plus Overclock's own nodes beside them: no native node moves. Every rule asks for a palette look, a window of
+ * 1120 px or more (problem-layout.ts holds the same number), a screen and no Zen, so everywhere else the page is Column.
+ * The ids of :not() match nothing: they put these rules above the kit, whose compiler adds up to
+ * four, and like the kit they are important on Codeforces' own containers.
+ */
+
+.oc-problem-layout {
+  gap: 0;
+}
+
+.oc-problem-layout > button {
+  flex: none;
+  width: 36px;
+  padding: 0;
+}
+
+.oc-problem-layout > button[aria-disabled='true'] {
+  opacity: var(--oc-disabled-opacity);
+  cursor: default;
+}
+
+html[data-oc-ds] .oc-layout-control {
+  display: inline-flex;
+}
+
+html[data-oc-ds] .oc-layout-menu-button,
+html:not([data-oc-ds]) .oc-layout-control {
+  display: none;
+}
+
+.oc-layout-menu__hint {
+  margin-left: auto;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-barmenu__item[aria-disabled='true'] {
+  opacity: var(--oc-disabled-opacity);
+  cursor: default;
+}
+
+/*
+ * The control takes only the room the tab row has left: a basis of 0 and a margin that gives back the row's gap, so it
+ * never makes the row wrap. With less room it is one button with a menu, and with none it leaves; D, the palette and
+ * Customize stay.
+ */
+@media (width >= 640px) {
+  html[data-oc-ds]:not(#_#_#_#_#_) .oc-head__tools[data-oc-layout-slot] {
+    flex: 1 0 0 !important;
+    justify-content: flex-end !important;
+    min-width: 0 !important;
+    margin-left: calc(-1 * var(--oc-space-3)) !important;
+    container: oc-layout-slot / inline-size !important;
+  }
+}
+
+@container oc-layout-slot (width < 136px) {
+  html[data-oc-ds] .oc-layout-control > .oc-problem-layout {
+    display: none;
+  }
+
+  html[data-oc-ds] .oc-layout-control > .oc-layout-menu-button {
+    display: inline-flex;
+    margin-right: -10px;
+  }
+}
+
+@container oc-layout-slot (width < 64px) {
+  html[data-oc-ds] .oc-layout-control {
+    display: none;
+  }
+}
+
+/* A phone never has room for two sides, so there the control could do nothing */
+@media (width < 640px) {
+  html[data-oc-ds] .oc-layout-control {
+    display: none;
+  }
+}
+
+.oc-side-label,
+.oc-side-samples,
+.oc-split-line,
+.oc-tests,
+.oc-tests-summary,
+.oc-sidebar-tools {
+  display: none;
+}
+
+/*
+ * The time left in a running contest while the tab row is out of view. It stands over the button back to the top, which
+ * is there at the same time, so it never covers the text of a problem. Without a free margin the time line at the upper
+ * edge of the window says it.
+ */
+.oc-reading-clock {
+  display: none;
+}
+
+@media screen and (width >= 1200px) {
+  html[data-oc-ds]:not([data-oc-zen]) .oc-reading-clock:not([hidden]) {
+    position: fixed;
+    right: var(--oc-scroll-top-edge);
+    bottom: calc(var(--oc-scroll-top-edge) + var(--oc-scroll-top-size) + var(--oc-space-1));
+    z-index: 3;
+    display: block;
+    margin: 0;
+    padding: 0 var(--oc-space-1);
+    border-radius: var(--oc-radius-sm);
+    background: var(--site-bg);
+    font: var(--oc-text-caption);
+
+    /* No motion of its own: it is there once the header has left, and away before the header is back */
+    visibility: hidden;
+    animation: oc-reading-clock-in linear both !important;
+    animation-timeline: scroll(root) !important;
+    animation-range: 0 200px !important;
+  }
+}
+
+@keyframes oc-reading-clock-in {
+  0%,
+  99% {
+    visibility: hidden;
+  }
+
+  100% {
+    visibility: visible;
+  }
+}
+
+/* In Column its parts stand in the page as if it were not there */
+.oc-work-side {
+  display: contents;
+}
+
+@media screen and (width >= 1120px) {
+  html[data-oc-ds][data-oc-problem-layout]:not([data-oc-zen], #_#_#_#_#_) {
+    --oc-page-max: min(100vw, calc(1680px + 2 * var(--oc-page-pad)));
+    --oc-split-gutter: 48px;
+    --oc-split-side-min: min(480px, calc((100% - var(--oc-split-gutter)) / 2));
+
+    /* The code itself; the card adds its bars. Bench keeps `--oc-split-code-min` free for a card with two bars. */
+    --oc-split-editor-min: 264px;
+    --oc-split-code-min: 334px;
+    --oc-split-end: var(--oc-space-2);
+    --oc-samples-bar: 14px;
+    --oc-split-foot: 24px;
+
+    /* What the two sides fill once everything over them has left; a bar that stays in view keeps its place */
+    --oc-split-height: calc(100dvh - var(--oc-split-foot));
+    --oc-split-top: calc(var(--oc-bar-stuck-height, 0px) + var(--oc-space-2));
+
+    /* The middle of the gutter from the left edge of the window, for what is fixed there */
+    --oc-split-width: (min(100%, var(--oc-page-max)) - 2 * var(--oc-page-pad) - var(--oc-split-gutter));
+    --oc-split-middle: calc(
+      (100% - min(100%, var(--oc-page-max))) / 2 + var(--oc-page-pad) + var(--oc-split-gutter) / 2 +
+        clamp(
+          min(480px, var(--oc-split-width) / 2),
+          var(--oc-split-width) * var(--oc-desk-ratio, 0.5),
+          var(--oc-split-width) - min(480px, var(--oc-split-width) / 2)
+        )
+    );
+
+    /*
+     * The footer sticks to the lower edge, with every part in full. It can be painted before all of it has arrived, so no place depends on a part that comes later. The left parts follow each other in the order of
+     * the page. The right parts have columns of a fixed width, counted from the right edge; there the server time can
+     * also grow when a Codeforces script adds the time zone. Places go by position, because the kit names some parts by
+     * what is in them.
+     */
+    & #footer {
+      --oc-foot-time: 260px;
+      --oc-foot-label: 76px;
+      --oc-foot-sponsor: 68px;
+
+      position: sticky !important;
+      bottom: 0 !important;
+      z-index: 3 !important;
+      display: grid !important;
+      box-sizing: border-box !important;
+      height: var(--oc-split-foot) !important;
+      padding: 0 !important;
+      background: var(--site-bg) !important;
+      grid-template-rows: var(--oc-split-foot) !important;
+      grid-template-columns:
+        auto auto auto auto minmax(0, 1fr) var(--oc-foot-time) var(--oc-foot-label)
+        var(--oc-foot-sponsor) !important;
+    }
+
+    & #footer > div {
+      grid-row: 1 !important;
+      margin: 0 !important;
+    }
+
+    & #footer > div:first-child {
+      grid-column: 1 !important;
+    }
+
+    & #footer > div:nth-child(3):not(.smaller) {
+      grid-column: -4 !important;
+    }
+
+    & #footer > div:nth-child(3):not(.smaller)::before {
+      content: none !important;
+    }
+
+    & #footer > div:nth-child(4):not(.smaller) {
+      grid-column: 2 !important;
+      font-size: 0 !important;
+    }
+
+    & #footer > .smaller > a {
+      grid-row: 1 !important;
+      grid-column: 3 !important;
+    }
+
+    & #footer > .smaller > a:not(:first-child) {
+      grid-column: 4 !important;
+    }
+
+    & #footer > .smaller + div {
+      grid-column: -3 !important;
+      justify-self: end !important;
+      margin-right: var(--oc-space-1) !important;
+    }
+
+    & #footer > .smaller + div + div {
+      grid-column: -2 !important;
+    }
+
+    /* The way back to the top stands at the end of the divider: at the right edge it would cover Submit */
+    & div.button-up {
+      margin: calc(100vh - var(--oc-split-foot) - var(--oc-split-end) - var(--oc-scroll-top-size)) 0 0
+        calc(var(--oc-split-middle) - var(--oc-scroll-top-size) / 2) !important;
+    }
+
+    & .oc-reading-clock:not([hidden]) {
+      right: auto;
+      bottom: calc(var(--oc-split-foot) + var(--oc-split-end) + var(--oc-scroll-top-size) + var(--oc-space-1));
+      left: var(--oc-split-middle);
+      padding: 0;
+      translate: -50% 0;
+    }
+
+    & #body > br,
+    & .oc-problem-head__view,
+    & .problem-statement .sample-tests,
+    & #sidebar:not([data-oc-sheet-open]) {
+      display: none !important;
+    }
+
+    & #body > div:not([class], [id]) {
+      grid-template: auto auto / minmax(0, 1fr) !important;
+      grid-template-areas: 'head' 'main' !important;
+      padding: 0 !important;
+    }
+
+    /* One line: Sidebar arrives after the first paint, and on a second line it would push both sides down */
+    & .oc-head {
+      flex-wrap: nowrap !important;
+    }
+
+    & .oc-head > .oc-tabs {
+      flex-shrink: 0 !important;
+    }
+
+    /* The room of the control and Sidebar, held until they arrive: a long title would give it up then and move the tabs */
+    & .oc-head__tools {
+      justify-content: flex-end !important;
+      min-width: 200px !important;
+    }
+
+    & .oc-head__tools[data-oc-layout-slot] {
+      flex: none !important;
+      margin-left: auto !important;
+      container-type: normal !important;
+    }
+
+    & #pageContent {
+      display: grid !important;
+      grid-template-columns:
+        clamp(
+          var(--oc-split-side-min),
+          calc((100% - var(--oc-split-gutter)) * var(--oc-desk-ratio, 0.5)),
+          calc(100% - var(--oc-split-gutter) - var(--oc-split-side-min))
+        )
+        var(--oc-split-gutter) minmax(0, 1fr) !important;
+      grid-template-rows: auto auto !important;
+      grid-column: 1 / -1 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Whatever else Codeforces puts here, such as a message, is one row over both sides */
+    & #pageContent > div,
+    & #pageContent > header {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    /*
+     * ---------- Left: the statement scrolls with the page ----------
+     * So everything over it leaves one to one with the text, and focus, Home and a search in the page bring it back
+     * without a script. The least height lets it leave on a short statement too, because the right side needs the room.
+     */
+    & #pageContent > .problemindexholder {
+      grid-column: 1 !important;
+      grid-row: 2 !important;
+      box-sizing: border-box !important;
+      min-height: var(--oc-split-height) !important;
+
+      /* Room for focus rings on both sides */
+      margin: 0 calc(-1 * var(--oc-space-4)) 0 calc(-1 * var(--oc-space-2)) !important;
+      padding: 0 var(--oc-space-4) 80px var(--oc-space-2) !important;
+      overflow: clip visible !important;
+      container: oc-read / inline-size !important;
+      outline: none !important;
+    }
+
+    & .problem-statement {
+      max-width: none !important;
+    }
+
+    /*
+     * ---------- The right side and the divider ----------
+     * Both lie over the whole window from the start and stay there. Their upper padding is the height of what stands
+     * over the statement, and the scroll of the page takes it away, one to one, so the lower edge with Submit never
+     * moves. The clip leaves the parts under that padding to the pointer.
+     */
+    & #pageContent > .oc-work-side,
+    & #pageContent > .oc-split-line--sides {
+      position: sticky;
+      top: 0;
+      grid-row: 2;
+      align-self: start;
+      box-sizing: border-box;
+      height: var(--oc-split-height);
+      margin-top: calc(-1 * var(--oc-over-split));
+      padding-top: var(--oc-over-split);
+      clip-path: inset(calc(var(--oc-over-split) - var(--oc-space-1)) -100vmax -100vmax);
+
+      /* It is the scroll itself and no motion, so it also runs where a person asks for less motion */
+      animation: oc-over-split-leaves linear both !important;
+      animation-timeline: scroll(root) !important;
+      animation-range: 0 calc(var(--oc-over-split) - var(--oc-split-top)) !important;
+    }
+
+    & #pageContent > .oc-split-line--sides {
+      display: block;
+      grid-column: 2;
+      justify-self: center;
+      width: 16px;
+    }
+
+    & #pageContent > .oc-work-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      /*
+       * Desk; Bench has its own rows below. The samples come first: a grid gives the code box its least height, then
+       * grows the samples up to their content or the saved share, and only what is left goes to the code box. Whatever
+       * else stands in the card or under it, such as the site's check, is part of that least height by itself.
+       */
+      grid-template-rows:
+        24px var(--oc-space-2) fit-content(calc(100% * var(--oc-samples-ratio, 1))) var(--oc-space-3)
+        minmax(min-content, 1fr) var(--oc-split-end);
+      grid-column: 3;
+
+      /* Room for focus rings on the left */
+      margin-left: calc(-1 * var(--oc-space-2));
+      padding-left: var(--oc-space-2);
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      container: oc-work / size;
+      scrollbar-width: none;
+    }
+
+    /*
+     * These stand closer to the upper edge of the window than the room a page keeps there for what it brings into view.
+     * They would count as cut, and each focus on them would move a scrolled page.
+     */
+    & .oc-side-label .oc-button,
+    & .oc-submit .oc-editor__text {
+      scroll-margin-top: calc(-1 * var(--oc-space-2));
+    }
+
+    /* ---------- Right: Desk ---------- */
+    & .oc-work-side > .oc-side-label,
+    & .oc-work-side > .oc-side-samples,
+    & .oc-work-side > .oc-tests,
+    & .oc-work-side > .oc-submit {
+      min-width: 0;
+    }
+
+    & .oc-work-side > .oc-side-label {
+      display: flex;
+      grid-row: 1;
+      gap: var(--oc-space-2);
+      align-items: center;
+    }
+
+    & .oc-work-side > .oc-side-samples {
+      display: flex;
+      grid-row: 3;
+    }
+
+    & .oc-work-side > .oc-submit {
+      grid-row: 5;
+    }
+
+    /* No sample and no kept test: the code box follows the label */
+    & #pageContent[data-oc-no-tests] > .oc-work-side {
+      grid-template-rows: 24px var(--oc-space-2) 0 0 minmax(min-content, 1fr) var(--oc-split-end);
+    }
+
+    /* Signed out or closed: one line stands for the code box, and the tests take the room */
+    & #pageContent[data-oc-no-code]:not([data-oc-no-tests]) > .oc-work-side {
+      grid-template-rows: 24px var(--oc-space-2) minmax(0, 1fr) var(--oc-space-6) auto var(--oc-split-end);
+    }
+
+    & #pageContent:not([data-oc-no-tests], [data-oc-no-code]) > .oc-work-side > .oc-split-line--samples {
+      display: block;
+      grid-row: 4;
+    }
+
+    /* ---------- The code box: today's card, stretched ---------- */
+    & .oc-submit {
+      display: grid;
+      grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+      gap: 0;
+      max-width: none;
+      min-height: 0;
+      margin: 0;
+      container: oc-code / inline-size;
+    }
+
+    & .oc-submit > .oc-editor-card {
+      display: flex;
+      flex-direction: column;
+      grid-row: 1;
+      grid-column: 1;
+    }
+
+    & .oc-submit > .oc-editor-card:has(> .oc-editor) {
+      --oc-editor-bars: 2;
+
+      min-height: calc(
+        var(--oc-split-editor-min) + var(--oc-editor-bars) * var(--oc-editor-bar) + 2 * var(--oc-border)
+      );
+    }
+
+    & .oc-submit .oc-editor-card__head {
+      flex: none;
+    }
+
+    /* Long code asks for no room of its own, or it would push the samples or the tests away */
+    & .oc-submit .oc-editor {
+      flex: 1 1 0;
+      grid-template-rows: minmax(0, 1fr);
+      contain: size;
+      min-height: var(--oc-split-editor-min);
+    }
+
+    & .oc-submit .oc-editor__gutter {
+      max-height: none;
+    }
+
+    & .oc-submit .oc-editor__text {
+      height: 100% !important;
+      min-height: 0;
+      max-height: none;
+    }
+
+    & .oc-submit .oc-editor-card__foot {
+      flex: none;
+      flex-wrap: nowrap;
+    }
+
+    & .oc-submit .oc-editor-card__foot > .oc-button {
+      flex: none;
+    }
+
+    /*
+     * What became of a submit stands on the upper edge of the bar and moves no button. It is there from the press on,
+     * so nothing changes its place when the verdict comes. The editor shares its place, and its positioned parts would
+     * take every click without the z-index.
+     */
+    & .oc-submit:not(:has(> .oc-runs > .oc-runs__wait)) > .oc-result:is(.is-pending, .is-ok, .is-bad) {
+      display: flex;
+      flex-wrap: nowrap;
+      grid-row: 1;
+      grid-column: 1;
+      align-self: end;
+      z-index: 1;
+      align-items: center;
+      gap: var(--oc-space-2);
+      box-sizing: border-box;
+      height: 32px;
+      margin: 0 var(--oc-border) calc(var(--oc-editor-bar) + var(--oc-border));
+      padding: 0 var(--oc-space-2) 0 var(--oc-card-padding);
+      background: color-mix(in oklab, currentcolor 8%, var(--site-surface));
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* The verdict is never cut: what stands beside it gives way */
+    & .oc-submit > .oc-result > .oc-result__text {
+      flex: none;
+    }
+
+    & .oc-submit > .oc-result > .oc-result__meta {
+      overflow: hidden;
+      min-width: 0;
+      text-overflow: ellipsis;
+    }
+
+    /* An error can take several lines and buttons */
+    & .oc-submit > .oc-result:is(.is-error, .is-checking, .is-unknown) {
+      grid-row: 1;
+      grid-column: 1;
+      align-self: end;
+      z-index: 1;
+      max-height: 50%;
+      margin: 0 var(--oc-border) calc(var(--oc-editor-bar) + var(--oc-border));
+      padding: var(--oc-space-2) var(--oc-card-padding);
+      background: color-mix(in oklab, var(--site-bad) 16%, var(--site-surface));
+      overflow: auto;
+    }
+
+    & .oc-submit > .oc-result:is(.is-checking, .is-unknown) {
+      background: color-mix(in oklab, var(--site-warn) 16%, var(--site-surface));
+    }
+
+    /* The last line of the code can still be scrolled over the strip */
+    &
+      .oc-submit:not([data-oc-tests-summary], :has(> .oc-runs > .oc-runs__wait))
+      > .oc-editor-card:has(~ .oc-result:not(:empty))
+      .oc-editor {
+      padding-bottom: 32px;
+    }
+
+    & .oc-submit[data-oc-tests-summary] .oc-tests-summary {
+      display: block;
+      flex: 1 1 0;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & .oc-submit > .oc-runs {
+      grid-row: 2;
+      grid-column: 1;
+      max-height: max(120px, 22cqh);
+      margin-top: var(--oc-space-3);
+      overflow: hidden auto;
+    }
+
+    /* ---------- The aside as a sheet over the right side ---------- */
+    & .oc-sidebar-tools {
+      display: inline-flex;
+      gap: var(--oc-space-2);
+      align-items: center;
+      margin-right: -10px;
+    }
+
+    & #sidebar[data-oc-sheet-open] {
+      position: fixed !important;
+      top: var(--oc-over-split) !important;
+      right: calc((100% - min(100%, var(--oc-page-max))) / 2 + var(--oc-page-pad)) !important;
+      bottom: calc(var(--oc-split-foot) + var(--oc-split-end)) !important;
+      animation: oc-sheet-follows linear both !important;
+      animation-timeline: scroll(root) !important;
+      animation-range: 0 calc(var(--oc-over-split) - var(--oc-split-top)) !important;
+      z-index: 5 !important;
+      display: block !important;
+      box-sizing: border-box !important;
+      width: 344px !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: var(--oc-space-6) !important;
+      border-radius: var(--oc-radius-lg) !important;
+      background: var(--site-bg) !important;
+      box-shadow: var(--oc-shadow-pop) !important;
+      overflow: hidden auto !important;
+      overscroll-behavior: contain !important;
+      scrollbar-width: thin !important;
+    }
+
+    /* The right side fades in after a switch; its text is laid out once and never moves */
+    &[data-oc-layout-switched] .oc-work-side > .oc-side-label,
+    &[data-oc-layout-switched] .oc-work-side > .oc-side-samples,
+    &[data-oc-layout-switched] .oc-work-side > .oc-tests,
+    &[data-oc-layout-switched] .oc-work-side > .oc-submit {
+      animation: oc-split-in calc(120ms * var(--oc-motion, 1)) var(--oc-ease-out);
+    }
+  }
+
+  html[data-oc-ds][data-oc-problem-layout='desk']:not([data-oc-zen], #_#_#_#_#_) {
+    /* 5 lines of code */
+    --oc-split-editor-min: 124px;
+
+    /* "More below" at the end of the label follows the scroll of the samples, without a script */
+    timeline-scope: --oc-samples-scroll;
+
+    /*
+     * The scrollbar of the samples stands in the page's margin, so the samples and the code box end on one edge. The
+     * container of the two sides reaches there too, or the right side would stand out of it.
+     */
+    & #pageContent {
+      margin-right: calc(-1 * var(--oc-samples-bar)) !important;
+      padding-right: var(--oc-samples-bar) !important;
+    }
+
+    & #pageContent > .oc-work-side {
+      margin-right: calc(-1 * var(--oc-samples-bar));
+      padding-right: var(--oc-samples-bar);
+    }
+
+    & .oc-work-side > .oc-side-samples {
+      margin-right: calc(-1 * var(--oc-samples-bar));
+      scroll-timeline: --oc-samples-scroll block;
+    }
+
+    /* The samples show the results; the list under the card keeps what they have no place for */
+    & #pageContent:not([data-oc-no-tests]) .oc-run,
+    & #pageContent:not([data-oc-no-tests]) .oc-runs:not(:has(> .oc-runs__wait, > .oc-runs__note)) {
+      display: none;
+    }
+  }
+
+  /* ---------- Right: Bench ---------- */
+  html[data-oc-ds][data-oc-problem-layout='bench']:not([data-oc-zen], #_#_#_#_#_) {
+    & #pageContent:not([data-oc-no-tests]) > .oc-work-side {
+      grid-template-rows:
+        minmax(min-content, 1fr) var(--oc-space-4)
+        clamp(
+          160px,
+          calc(100% * var(--oc-bench-ratio, 0.25)),
+          calc(100% - var(--oc-split-code-min) - var(--oc-space-4) - var(--oc-split-end))
+        )
+        var(--oc-split-end);
+
+      & > .oc-side-label,
+      & > .oc-side-samples,
+      & > .oc-split-line--samples {
+        display: none;
+      }
+
+      & > .oc-submit {
+        grid-row: 1;
+      }
+
+      & > .oc-split-line--tests {
+        display: block;
+        grid-row: 2;
+      }
+
+      & > .oc-tests {
+        display: flex;
+        grid-row: 3;
+      }
+    }
+
+    & #pageContent[data-oc-no-code]:not([data-oc-no-tests]) > .oc-work-side {
+      grid-template-rows: auto var(--oc-space-4) minmax(160px, 1fr) var(--oc-split-end);
+
+      & > .oc-split-line--tests {
+        display: none;
+      }
+    }
+
+    /* The tests panel shows the results; the list under the card keeps what the panel has no place for */
+    & #pageContent:not([data-oc-no-tests]) .oc-run,
+    & #pageContent:not([data-oc-no-tests]) .oc-runs:not(:has(> .oc-runs__wait, > .oc-runs__note)) {
+      display: none;
+    }
+  }
+
+  html[data-oc-ds][data-oc-problem-layout]:not([data-oc-zen], #_#_#_#_#_) .oc-submit[data-oc-tests-summary] {
+    & > .oc-result {
+      display: none;
+    }
+
+    & .oc-editor-card__status,
+    & .oc-quick-hint {
+      display: none;
+    }
+  }
+}
+
+@keyframes oc-split-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes oc-sheet-follows {
+  to {
+    top: var(--oc-split-top);
+  }
+}
+
+@keyframes oc-over-split-leaves {
+  from {
+    padding-top: var(--oc-over-split);
+    clip-path: inset(calc(var(--oc-over-split) - var(--oc-space-1)) -100vmax -100vmax);
+  }
+
+  to {
+    padding-top: var(--oc-split-top);
+    clip-path: inset(calc(var(--oc-split-top) - var(--oc-space-1)) -100vmax -100vmax);
+  }
+}
+
+/* ---------- The label and the samples of Desk ---------- */
+.oc-side-label {
+  position: relative;
+  margin: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-side-label__name {
+  display: flex;
+  gap: var(--oc-space-2);
+  min-width: 92px;
+}
+
+.oc-side-label__tools > .oc-button[hidden] {
+  display: none;
+}
+
+/* Slim samples have no captions of their own, so the row over them names the two columns */
+.oc-side-label__column {
+  display: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-side-label[data-oc-columns] > .oc-side-label__column {
+  display: block;
+}
+
+.oc-side-label__column + .oc-side-label__column {
+  position: absolute;
+  left: calc(50% + var(--oc-space-4));
+}
+
+.oc-side-label__tools {
+  display: flex;
+  margin-left: auto;
+}
+
+html:not([data-oc-samples-dragged]) .oc-side-label__fit {
+  display: none;
+}
+
+/*
+ * Seen while there are samples under the edge of the area. The timeline of the scroll drives it, so nothing runs while
+ * a person scrolls. With nothing to scroll the timeline is not active, and the button stays away.
+ */
+.oc-side-label__more {
+  visibility: hidden;
+}
+
+@supports (animation-timeline: --a) {
+  .oc-side-label__more {
+    animation: oc-more-below linear both;
+    animation-timeline: --oc-samples-scroll;
+  }
+}
+
+@keyframes oc-more-below {
+  0%,
+  98% {
+    visibility: visible;
+  }
+
+  100% {
+    visibility: hidden;
+  }
+}
+
+.oc-side-label__count {
+  color: var(--site-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-side-samples {
+  flex-direction: column;
+  container: oc-samples / inline-size;
+  gap: var(--oc-space-2);
+  min-height: 38px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+
+  /*
+   * A Mac hides a scrollbar until something scrolls, also one with scrollbar-width or scrollbar-color. Only a bar drawn
+   * with ::-webkit-scrollbar stays, and it needs both of those at auto. Its room is there for short samples too, so
+   * the samples keep one width.
+   */
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+  scrollbar-gutter: stable;
+}
+
+.oc-side-samples::-webkit-scrollbar {
+  width: var(--oc-samples-bar);
+}
+
+.oc-side-samples::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 6 px wide; the clear border keeps it off the samples */
+.oc-side-samples::-webkit-scrollbar-thumb {
+  border-left: 8px solid transparent;
+  border-radius: 11px 3px 3px 11px / 3px;
+  background: var(--site-line-strong) padding-box;
+}
+
+.oc-side-samples::-webkit-scrollbar-thumb:hover {
+  background-color: var(--site-text-3);
+}
+
+.oc-side-samples[data-oc-tall] {
+  min-height: 96px;
+}
+
+.oc-side-samples:empty {
+  min-height: 0;
+}
+
+/*
+ * Closes the frame of a sample that the scrolled area cuts: a line that sticks to the end of the area. On a sample seen
+ * whole it lies on the sample's own border, where the sample clips it.
+ */
+.oc-side-sample__cut {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.oc-side-sample__cut::before,
+.oc-side-sample__cut::after {
+  position: sticky;
+  flex: none;
+  height: var(--oc-card-border-width);
+  background: var(--oc-card-border-color);
+  content: '';
+}
+
+.oc-side-sample__cut::before {
+  top: 0;
+  margin-top: calc(-1 * var(--oc-card-border-width));
+}
+
+.oc-side-sample__cut::after {
+  bottom: 0;
+  margin-bottom: calc(-1 * var(--oc-card-border-width));
+}
+
+.oc-side-sample {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-card-background);
+  overflow: clip;
+}
+
+.oc-side-sample__all {
+  grid-column: 1 / -1;
+  height: var(--oc-size-md);
+  border: 0;
+  border-top: var(--oc-border) solid var(--site-line-soft);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  cursor: pointer;
+}
+
+.oc-side-sample__all:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-side-sample__all:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- One text of a test: its name, Copy, then the text ---------- */
+.oc-test-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.oc-test-field + .oc-test-field {
+  border-left: var(--oc-border) solid var(--site-line-soft);
+}
+
+.oc-test-field__head {
+  display: flex;
+  flex: none;
+  gap: var(--oc-space-2);
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--oc-space-2) 0 var(--oc-space-4);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+}
+
+.oc-side-sample .oc-test-field__head {
+  height: 28px;
+  border-bottom: var(--oc-border) solid var(--site-line-soft);
+}
+
+/* The output of a failed sample stands beside the one it should have */
+.oc-side-sample[data-oc-failed] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-color: color-mix(in oklab, var(--site-bad) 45%, var(--oc-card-border-color));
+}
+
+/*
+ * ---------- A slim sample: the name, the text and Copy in one row ----------
+ * The text has the whole width and keeps off the name and Copy with its padding, so the bands of numbered tests reach
+ * both edges. The mark of a run has its place beside the name from the start.
+ */
+.oc-side-sample[data-oc-slim] {
+  --oc-slim-name: 100px;
+}
+
+.oc-side-sample[data-oc-slim] .oc-test-field {
+  --oc-test-start: var(--oc-slim-name);
+  --oc-test-end: 56px;
+
+  position: relative;
+}
+
+.oc-side-sample[data-oc-slim] .oc-test-field + .oc-test-field {
+  --oc-test-start: var(--oc-space-4);
+}
+
+.oc-side-sample[data-oc-slim] .oc-test-field__head {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  box-sizing: border-box;
+  height: 36px;
+  border-bottom: 0;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.oc-side-sample[data-oc-slim] .oc-test-field__head > .oc-button {
+  pointer-events: auto;
+}
+
+.oc-side-sample[data-oc-slim] .oc-tests__mark,
+.oc-side-sample[data-oc-slim] .oc-spinner {
+  position: absolute;
+  left: calc(var(--oc-slim-name) - 24px);
+}
+
+.oc-side-sample[data-oc-slim] .oc-test-field__caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.oc-test-field__test {
+  overflow: hidden;
+  color: var(--site-text);
+  text-overflow: ellipsis;
+}
+
+.oc-test-field__head > .oc-button {
+  margin-left: auto;
+}
+
+.oc-test-field__text {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--oc-test-end, var(--oc-space-4)) var(--oc-space-3) var(--oc-test-start, var(--oc-space-4));
+  color: var(--site-text);
+  font: var(--oc-text-mono);
+  font-variant-ligatures: none;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+
+  /* Sideways only: Chrome also keeps the wheel in a box that cannot scroll, so the samples around it would stand still */
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.oc-side-sample .oc-test-field__text {
+  padding-block: var(--oc-space-2);
+  overflow-y: hidden;
+}
+
+/* As wide as the longest line, so a mark stays full width when the text scrolls sideways */
+.oc-test-field__lines {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
+.oc-test-line {
+  display: block;
+  margin: 0 calc(-1 * var(--oc-test-end, var(--oc-space-4))) 0 calc(-1 * var(--oc-test-start, var(--oc-space-4)));
+  padding: 0 var(--oc-test-end, var(--oc-space-4)) 0 var(--oc-test-start, var(--oc-space-4));
+}
+
+.oc-test-line:empty::before {
+  content: ' ';
+}
+
+.oc-test-line[data-oc-odd] {
+  background: var(--oc-sample-band-rest, transparent);
+}
+
+.oc-test-line[data-oc-on] {
+  background: var(--oc-sample-band-active, var(--site-hover));
+  box-shadow: inset var(--oc-sample-bar, 2px) 0 0 var(--site-accent);
+}
+
+.oc-test-line--bad {
+  background: color-mix(in oklab, var(--site-bad) 16%, transparent);
+}
+
+/* ---------- The tests panel of Bench ---------- */
+.oc-tests {
+  flex-direction: column;
+  box-sizing: border-box;
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-card-background);
+  overflow: clip;
+  container: oc-tests / inline-size;
+}
+
+.oc-tests__head {
+  display: flex;
+  flex: none;
+  gap: var(--oc-space-2);
+  align-items: center;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 6px;
+  border-bottom: var(--oc-border) solid var(--site-line-soft);
+}
+
+.oc-tests__head > .oc-button[hidden] {
+  display: none;
+}
+
+.oc-tests__tabs {
+  display: flex;
+  flex: 1;
+  gap: var(--oc-space-1);
+  align-items: flex-start;
+  align-self: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  padding-top: 4px;
+  overflow: auto hidden;
+
+  /* The bar under the tabs says that there are more; only a bar drawn with ::-webkit-scrollbar stays on a Mac */
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+.oc-tests__tabs::-webkit-scrollbar {
+  height: 3px;
+}
+
+.oc-tests__tabs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.oc-tests__tabs::-webkit-scrollbar-thumb {
+  border-radius: var(--oc-radius-full);
+  background: var(--site-line-strong);
+}
+
+.oc-tests__tabs::-webkit-scrollbar-thumb:hover {
+  background: var(--site-text-3);
+}
+
+.oc-tests__tab {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: transparent;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  cursor: pointer;
+}
+
+.oc-tests__tab:hover {
+  color: var(--site-text);
+}
+
+.oc-tests__tab[aria-selected='true'] {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-tests__tab:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: -2px;
+}
+
+.oc-tests__mark {
+  display: inline-flex;
+  transition: opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-tests__mark--ok {
+  color: var(--site-ok);
+}
+
+.oc-tests__mark--bad {
+  color: var(--site-bad);
+}
+
+.oc-tests__mark--maybe {
+  color: var(--site-warn);
+}
+
+/* The code changed after the run, so the marks tell about older code */
+:is(.oc-tests, .oc-side-samples)[data-oc-stale] .oc-tests__mark {
+  opacity: 0.45;
+}
+
+.oc-tests__fields {
+  display: grid;
+  flex: 1;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  min-height: 0;
+}
+
+.oc-tests-summary {
+  color: var(--site-bad);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-tests-summary[data-oc-passed] {
+  color: var(--site-ok);
+}
+
+/* ---------- The lines a person can drag ---------- */
+.oc-split-line {
+  position: relative;
+  z-index: 2;
+  outline: none;
+  touch-action: none;
+}
+
+.oc-split-line--sides {
+  cursor: col-resize;
+}
+
+.oc-split-line:is(.oc-split-line--tests, .oc-split-line--samples) {
+  cursor: row-resize;
+}
+
+.oc-split-line--sides::before {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--site-line);
+  content: '';
+}
+
+.oc-split-line::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 32px;
+  border-radius: var(--oc-radius-full);
+  background: color-mix(in oklab, var(--site-text-3) 85%, var(--site-bg));
+  content: '';
+  opacity: 0;
+  transition: opacity var(--oc-dur-1) var(--oc-ease-out);
+  translate: calc(-50% + 0.5px) -50%;
+}
+
+/* Nothing else shows where a line lies between two boxes, so its handle is there at rest */
+.oc-split-line:is(.oc-split-line--tests, .oc-split-line--samples)::after {
+  width: 32px;
+  height: 4px;
+  opacity: 1;
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+  translate: -50% -50%;
+}
+
+/* A pointer that only crosses the line on its way changes nothing */
+.oc-split-line:hover::after {
+  background: var(--site-text);
+  opacity: 1;
+  transition-delay: 150ms;
+}
+
+.oc-split-line:hover::before {
+  background: var(--site-line-strong);
+  transition: background-color 0s 150ms;
+}
+
+.oc-split-line:focus-visible::after {
+  background: var(--site-text);
+  outline: var(--oc-focus-ring);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.oc-split-line[data-oc-dragging]::before {
+  width: 2px;
+  background: var(--site-accent);
+  translate: -0.5px 0;
+}
+
+.oc-split-line[data-oc-dragging]::after {
+  background: var(--site-accent);
+  opacity: 1;
+}
+
+.oc-split-line__tag {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 10px);
+  z-index: 1;
+  padding: 2px 6px;
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font: var(--oc-text-caption);
+  font-variant-numeric: tabular-nums;
+  translate: 0 -50%;
+}
+
+.oc-split-line:is(.oc-split-line--tests, .oc-split-line--samples) .oc-split-line__tag {
+  left: calc(50% + 24px);
+}
+
+.oc-split-line__tag[hidden] {
+  display: none;
+}
+
+/* ---------- Narrow sides ---------- */
+@container oc-code (width < 520px) {
+  .oc-result__meta {
+    display: none;
+  }
+}
+
+/* The words of the tools go before the title has to wrap; each button keeps its name for a screen reader */
+@container oc-read (width < 560px) {
+  html[data-oc-ds] .oc-problem-head__tools .oc-button--sm {
+    gap: 0;
+    width: var(--oc-size-md);
+    padding: 0;
+    font-size: 0;
+  }
+
+  .oc-problem-head__tools .oc-favourite__words {
+    display: none;
+  }
+}
+
+@container oc-code (width >= 560px) {
+  html[data-oc-ds][data-oc-problem-layout]:not([data-oc-zen], #_#_#_#_#_)
+    .oc-submit
+    > .oc-editor-card:has(> .oc-editor) {
+    --oc-editor-bars: 1;
+  }
+}
+
+@container oc-samples (width < 600px) {
+  .oc-side-sample[data-oc-failed] .oc-test-field__word,
+  .oc-side-sample[data-oc-slim] .oc-test-field__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  .oc-side-sample[data-oc-slim] {
+    --oc-slim-name: 56px;
+  }
+}
+
+@container oc-main (width < 1168px) {
+  .oc-side-sample:not([data-oc-slim], [data-oc-failed]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oc-side-sample:not([data-oc-slim], [data-oc-failed]) .oc-test-field + .oc-test-field {
+    border-top: var(--oc-border) solid var(--site-line-soft);
+    border-left: 0;
+  }
+}
+
+@container oc-tests (width < 560px) {
+  .oc-tests__fields[data-oc-ran] {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: row;
+  }
+
+  .oc-tests__fields[data-oc-ran] > .oc-test-field:first-child {
+    grid-row: 1 / -1;
+  }
+
+  .oc-tests__fields[data-oc-ran] > .oc-test-field:last-child {
+    border-top: var(--oc-border) solid var(--site-line-soft);
+    grid-column: 2;
+  }
+}

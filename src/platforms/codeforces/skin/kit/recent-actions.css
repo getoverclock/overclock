@@ -1,0 +1,149 @@
+/*
+ * Recent actions as the mock's quiet list (oc-list, oc-act): rows split by hairlines, no boxes. A post entry takes
+ * the comment entry's anatomy: a small avatar column, then the line (handle, arrow, entry title, time).
+ */
+:--oc-recent-actions-row {
+  margin: 0;
+  padding: var(--oc-space-3) 0;
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+}
+
+/* The page is a list, so the page kit does not center it: at the narrow reading width its rows are the column. */
+:--oc-root[data-oc-reading='narrow'] :--oc-recent-actions-row {
+  max-width: var(--oc-prose-measure);
+  margin-inline: auto;
+}
+
+:--oc-recent-actions-comment-head {
+  margin: 0;
+  padding: 0;
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-3);
+}
+
+/* The separator before the star has no visible text, but its empty line box would push the head text 2 px up */
+:--oc-recent-actions-comment-separator {
+  display: none;
+}
+
+/* The star waits like the tools of a comment. A height of 0 keeps it from pushing the head text up. */
+:--oc-recent-actions-comment-star {
+  display: inline-flex;
+  position: static;
+  align-items: center;
+  height: 0;
+  margin-left: var(--oc-space-2);
+  overflow: visible;
+  opacity: 0;
+  transition: opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-recent-actions-comment-star-shown {
+  opacity: 1;
+}
+
+/* The site indents the text cell by an em; a post entry has no such indent, so both kinds start on one edge */
+:--oc-recent-actions-comment-cell {
+  width: auto;
+  min-width: 0;
+  padding: 0;
+}
+
+/* The text of a comment reads as in its thread, 10 px under the head line, and ends on its last line */
+:--oc-recent-actions-comment-body {
+  --oc-prose-text-measure: var(--oc-small-text-measure);
+
+  top: 0;
+  max-width: var(--oc-comment-body-measure);
+  margin: 10px 0 0;
+  font: var(--oc-comment-font);
+}
+
+:--oc-recent-actions-comment-body > p:last-child,
+:--oc-recent-actions-comment-body > ul:last-child,
+:--oc-recent-actions-comment-body > ol:last-child,
+:--oc-recent-actions-comment-body > pre:last-child {
+  margin-bottom: 0;
+}
+
+:--oc-recent-actions-post-table {
+  display: grid;
+  grid-template-columns: var(--oc-comment-avatar-size) minmax(0, 1fr);
+  column-gap: var(--oc-comment-gap);
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-spacing: 0;
+  background: none;
+}
+
+:--oc-recent-actions-post-body {
+  display: contents;
+}
+
+:--oc-recent-actions-post-cell {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  vertical-align: top;
+}
+
+:--oc-recent-actions-post-avatar {
+  width: var(--oc-comment-avatar-size);
+  margin: 0;
+  padding: 0;
+}
+
+:--oc-recent-actions-post-avatar-picture {
+  display: block;
+}
+
+:--oc-recent-actions-post-avatar-image {
+  width: var(--oc-comment-avatar-size);
+  height: var(--oc-comment-avatar-size);
+  border-radius: var(--oc-radius-full);
+  object-fit: cover;
+}
+
+:--oc-recent-actions-post-avatar-name {
+  display: none;
+}
+
+:--oc-recent-actions-post-line {
+  min-height: var(--oc-comment-avatar-size);
+  margin: 0;
+  padding: var(--oc-space-1) 0 0;
+  font: var(--oc-text-ui);
+  color: var(--site-text-3);
+}
+
+:--oc-recent-actions-entry-link {
+  font-weight: var(--oc-weight-medium);
+  color: var(--site-text);
+  text-decoration: none;
+  border-radius: var(--oc-radius-sm);
+  transition: color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-recent-actions-entry-link:hover {
+  color: var(--site-accent);
+}
+
+:--oc-recent-actions-entry-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-recent-actions-entry-link:active {
+  color: var(--site-text-2);
+}
+
+:--oc-recent-actions-post-notice {
+  display: block;
+  margin: var(--oc-space-1) 0 0;
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}

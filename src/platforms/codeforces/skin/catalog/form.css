@@ -1,0 +1,160 @@
+/*
+ * Forms: the label and field tables of the settings, submit and filter forms, and the filter settings of the
+ * contest and gym asides.
+ * Parts: form, table, label cell, field cell, label, plain field cell, message row, help text, error text,
+ * setting, notice, file row.
+ */
+@custom-selector :--oc-form #body form, #facebox form;
+@custom-selector :--oc-form-table table.table-form;
+@custom-selector :--oc-form-label-cell td.field-name;
+@custom-selector :--oc-form-field-cell td.field-value, td.field-name + td;
+@custom-selector :--oc-form-label #body label, #facebox label;
+
+/* The same tables in the page, for a narrow window. Popups and the settings pages have an order of their own. */
+@custom-selector :--oc-form-page-table #pageContent table.table-form:not(.commentReplyForm *);
+@custom-selector :--oc-form-page-body #pageContent table.table-form:not(.commentReplyForm *) > tbody;
+@custom-selector :--oc-form-page-row #pageContent table.table-form:not(.commentReplyForm *) > * > tr;
+@custom-selector :--oc-form-page-cell #pageContent table.table-form:not(.commentReplyForm *) > * > tr > td;
+@custom-selector :--oc-form-page-label-cell
+  #pageContent table.table-form:not(.commentReplyForm *) > * > tr > td.field-name;
+@custom-selector :--oc-form-page-empty-cell #pageContent table.table-form:not(.commentReplyForm *) > * > tr > td:empty;
+@custom-selector :--oc-form-page-field
+  #pageContent
+    table.table-form:not(.commentReplyForm *)
+    input:not([type='submit'], [type='button'], [type='hidden'], [type='checkbox'], [type='radio']),
+  #pageContent table.table-form:not(.commentReplyForm *) select,
+  #pageContent table.table-form:not(.commentReplyForm *) textarea;
+
+/* A field's label in its label cell. The checkboxes of the settings form sit in such cells too and keep the UI size. */
+@custom-selector :--oc-form-label-in-cell #body .field-name label:not(.subformContainer *), #facebox .field-name label;
+
+/* Editor options under the source field: Switch off editor and Tab size. */
+@custom-selector :--oc-form-label-quiet #body label.toggleEditorCheckboxLabel, #body div.tabSizeDiv label;
+@custom-selector :--oc-form-field-plain td.field;
+
+/* The row under a field that holds its help text and its error text. */
+@custom-selector :--oc-form-message-row div.shiftUp;
+@custom-selector :--oc-form-help div.shiftUp span.notice, table.table-form span.small.notice;
+@custom-selector :--oc-form-error span.error;
+@custom-selector :--oc-form-setting .status-filter-form-part, div.setting-name, div.setting-value;
+@custom-selector :--oc-form-notice div.outputOnlyProgramTypeIdNotice;
+
+/* Form extras: rows and helper blocks of the settings, filter and lock forms. */
+@custom-selector :--oc-form-name-input input.englishName;
+@custom-selector :--oc-form-name-row tr.ruName;
+@custom-selector :--oc-form-hint span.citycountry;
+@custom-selector :--oc-form-setting-value
+  div.setting-inner-value,
+  div.setting-last-value,
+  div.status-filter-box-content;
+
+/*
+ * The gym difficulty pickers: five 25 px star cells. The site script sets the width of the value bar to 25 px per
+ * chosen star; a hovered star grows to cover the stars before it.
+ * Parts: value (the filled bar), star (one link per star), reset (the Reset link after the row).
+ */
+@custom-selector :--oc-form-star-picker ul[id^='vote-list-'];
+@custom-selector :--oc-form-star-picker-value li[id^='vote-current-'];
+@custom-selector :--oc-form-star-picker-star ul[id^='vote-list-'] a.vote-item;
+@custom-selector :--oc-form-star-picker-reset a[id^='vote-reset-'];
+
+/*
+ * Aside filter forms, one pattern: label over field, fields as wide as the aside, a range as two equal fields with
+ * a quiet "to", the action row at the start. Problemset filter (hashed class names), status filter, gym filter.
+ * Parts: tag filter form, difficulty block, range label, range, tag boxes, extra (Add tag), text action (the Add
+ * tag link), actions (Apply row), range word (from and to), status actions row.
+ */
+@custom-selector :--oc-form-aside-tag-filter #sidebar form:has(> div[class^='_FilterByTagsFrame_difficulty']);
+@custom-selector :--oc-form-aside-difficulty div[class^='_FilterByTagsFrame_difficulty'];
+@custom-selector :--oc-form-aside-range-label div[class^='_FilterByTagsFrame_difficulty'] > label;
+@custom-selector :--oc-form-aside-range div[class^='_FilterByTagsFrame_difficulty'] > label > span;
+@custom-selector :--oc-form-aside-tags div[class^='_FilterByTagsFrame_tagBoxes'];
+@custom-selector :--oc-form-aside-extra div[class^='_FilterByTagsFrame_addTag'];
+@custom-selector :--oc-form-aside-text-action a[class^='_FilterByTagsFrame_addTagLink'];
+@custom-selector :--oc-form-aside-actions div[class^='_FilterByTagsFrame_button'];
+@custom-selector :--oc-form-aside-range-word div.setting-inner-value label > span, div.setting-value label > span;
+@custom-selector :--oc-form-aside-range-word-between div.setting-value label > span[style*='margin-left'];
+@custom-selector :--oc-form-status-test-count-label
+  div.status-filter-form-part label:has(> input[name='judgedTestCount']);
+@custom-selector :--oc-form-aside-label
+  #sidebar div.setting-name:not([data-oc-inline-setting]),
+  #sidebar form[class^='searchContestBy'] > label;
+@custom-selector :--oc-form-aside-check-row #gym-filter-form > div[data-oc-check-row];
+@custom-selector :--oc-form-aside-check-box #gym-filter-form > div[data-oc-check-row] > div[style*='float'];
+@custom-selector :--oc-form-status-test-row div.status-filter-form-part > div:has(> select[name='comparisonType']);
+@custom-selector :--oc-form-status-filter form.status-filter;
+
+/* The ratings location filter: Country, City and Organization selects, each in a label. */
+@custom-selector :--oc-form-location form#locationSelect;
+@custom-selector :--oc-form-location-label form#locationSelect label;
+
+/* A field that a page script focused at load, before any user input (the adapter field-focus-at-load marks it). */
+@custom-selector :--oc-form-field-focused-at-load
+  #body input[data-oc-focused-at-load],
+  #body select[data-oc-focused-at-load],
+  #body textarea[data-oc-focused-at-load];
+
+/* Rows of checkboxes or radios with their labels: status "my only", standings "show unofficial", calendar streams,
+   the status and search sort orders. Part: choice (one label that holds its box). */
+@custom-selector :--oc-form-choice-row
+  #body form.myEnabledSwitch,
+  #body form.friendsEnabledSwitch,
+  #body form.toggle-show-unofficial,
+  #body form.showMiscCalendarForm,
+  #body form.choose-order,
+  #body form.by-form;
+@custom-selector :--oc-form-toggle-row #body form.toggle-show-unofficial, #body form.showMiscCalendarForm;
+@custom-selector :--oc-form-choice
+  #body form.myEnabledSwitch label,
+  #body form.friendsEnabledSwitch label,
+  #body form.choose-order label,
+  #body form.by-form label;
+
+/*
+ * Settings pages: one field column with the label over the field (the adapter settings-form-sections marks the box,
+ * the save row and adds the section labels).
+ * Parts: box (the former card), waiting (the form while its fields arrive), heading (the handle the tab row already shows), photo frame, photo links, table,
+ * row, help row, cell, help spacer (the empty cell left of a help text), save row, save cell, field, date field,
+ * date trigger (the calendar icon that opens the date picker), two sections (a form with a second section label), check
+ * columns (the row that holds Codeforces' two check lists), social body, social row and social cell (the fields of the
+ * Social tab), social save (the Save row under the columns), social column start (the rows where columns two to four
+ * start) and social column start without help (such a row with no help text under it, the birth date).
+ */
+@custom-selector :--oc-form-settings-box div.roundbox[data-oc-settings-box];
+@custom-selector :--oc-form-settings-waiting #settings-form[data-oc-settings-form-waits];
+@custom-selector :--oc-form-settings-heading div.roundbox[data-oc-settings-box] div.info > h2;
+@custom-selector :--oc-form-settings-photo-frame div.roundbox[data-oc-settings-box] .title-photo > div;
+@custom-selector :--oc-form-settings-photo-links div.roundbox[data-oc-settings-box] .title-photo div.smaller;
+@custom-selector :--oc-form-settings-table
+  #settings-form > table,
+  #settings-form > table > tbody,
+  tr[data-oc-subform-row],
+  td[data-oc-subform-cell];
+@custom-selector :--oc-form-settings-row #settings-form > table.table-form > * > tr:not([data-oc-settings-save-row]);
+@custom-selector :--oc-form-settings-row-after-label
+  #settings-form > [role='heading'] + table.table-form > * > tr:first-child;
+@custom-selector :--oc-form-settings-help-row #settings-form > table.table-form > * > tr.subscription-row;
+@custom-selector :--oc-form-settings-cell #settings-form > table.table-form > * > tr > td;
+@custom-selector :--oc-form-settings-help-spacer
+  #settings-form > table.table-form > * > tr.subscription-row > td:first-child:not([data-oc-rest]);
+@custom-selector :--oc-form-settings-save-row #settings-form tr[data-oc-settings-save-row];
+@custom-selector :--oc-form-settings-save-cell #settings-form tr[data-oc-settings-save-row] > td > div;
+@custom-selector :--oc-form-settings-field
+  #settings-form > .table-form > * > tr > td > input:not([type='checkbox'], [type='hidden']);
+@custom-selector :--oc-form-settings-date-field #settings-form input.hasDatepick;
+@custom-selector :--oc-form-settings-date-trigger #settings-form img.datepick-trigger + span.oc-ico;
+@custom-selector :--oc-form-settings-two-sections #settings-form[data-oc-settings-two-sections];
+@custom-selector :--oc-form-settings-check-columns #settings-form tr[data-oc-subform-row];
+@custom-selector :--oc-form-settings-social-body #settings-form tbody[data-oc-settings-social];
+@custom-selector :--oc-form-settings-social-save
+  #settings-form tbody[data-oc-settings-social] > tr[data-oc-settings-save-row];
+@custom-selector :--oc-form-settings-social-row #settings-form > .table-form > tbody > tr.social-profile-row;
+@custom-selector :--oc-form-settings-social-cell
+  #settings-form tbody[data-oc-settings-social] > tr.social-profile-row > td;
+@custom-selector :--oc-form-settings-social-column-start #settings-form tr[data-oc-settings-column-start];
+@custom-selector :--oc-form-settings-social-column-start-without-help
+  #settings-form tr[data-oc-settings-column-start='no-help'];
+
+/* The box Codeforces floats the location filter in, and the line break after it; the ratings filter bar replaces both. */
+@custom-selector :--oc-form-location-box div[data-oc-location-box];
+@custom-selector :--oc-form-location-break div[data-oc-location-box] + br.clearfix;

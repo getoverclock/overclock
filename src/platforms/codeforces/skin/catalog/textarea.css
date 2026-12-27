@@ -1,0 +1,24 @@
+/*
+ * Text areas: multi line text fields. Parts: code (the source, input and output areas of the submit and custom
+ * test pages, set in the mono face).
+ */
+@custom-selector :--oc-textarea
+  #body
+    textarea:not([class^='oc-']):not([class^='ace_']):not(
+      [data-oc-editor-part],
+      [data-oc-talk-part],
+      [data-oc-rich-source]
+    ),
+  #facebox textarea:not([class^='oc-']):not([data-oc-editor-part], [data-oc-talk-part], [data-oc-rich-source]);
+@custom-selector :--oc-textarea-code
+  #body textarea[name='source'],
+  #body textarea[name='input'],
+  #body textarea[name='output'];
+
+/* A text area that Codeforces draws as one line: the handles of a contest made by example. */
+@custom-selector :--oc-textarea-one-line #facebox textarea[rows='1'];
+
+/* The field inside the card of Codeforces' Markdown editor (kit/comment.css): the card has the border and the ring. */
+@custom-selector :--oc-textarea-in-card
+  #body .markItUpContainer > textarea:not([data-oc-editor-part]),
+  #facebox .markItUpContainer > textarea:not([data-oc-editor-part]);

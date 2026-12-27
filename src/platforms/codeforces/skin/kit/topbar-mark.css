@@ -1,0 +1,67 @@
+/*
+ * The home mark: the user's own pick at the left end of the top bar. Its drawing brings its size, its place on the
+ * baseline of the tabs and its colours along as inline styles (home-marks/drawings), so the rules here only lay it out.
+ */
+
+.oc-home-mark,
+.oc-home-mark__full,
+.oc-home-mark__ink,
+.oc-home-mark__word {
+  display: block;
+  flex: none;
+}
+
+/* The kit wins over an inline colour, so the drawing gives the colour of a one-colour preset as a property. */
+.oc-home-mark {
+  color: var(--oc-home-mark-ink, var(--site-text));
+  fill: currentcolor;
+}
+
+/* Beside a narrower mark one more tab fits at 390 px once More takes a short name, and the light then moves twice. */
+.oc-home-mark__short {
+  display: none;
+  min-width: 16px;
+}
+
+.oc-home-mark__row {
+  display: flex;
+  align-items: center;
+}
+
+.oc-home-mark__lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.oc-home-mark__word {
+  white-space: nowrap;
+  font-kerning: normal;
+}
+
+.oc-home-mark svg {
+  display: block;
+  flex: none;
+  width: auto;
+  overflow: visible;
+}
+
+@container oc-bar style(--oc-bar-home: mark) {
+  .oc-home-mark__full {
+    display: none;
+  }
+
+  .oc-home-mark__short {
+    display: block;
+  }
+}
+
+/* A bar without room for a word. A preview in Customize is as narrow, but it stands for the bar of a wide window. */
+@container oc-bar (width < 640px) and style(--oc-nav-direction: row) {
+  .oc-bar-wrap:not([data-oc-bar-preview]) .oc-home-mark__full {
+    display: none;
+  }
+
+  .oc-bar-wrap:not([data-oc-bar-preview]) .oc-home-mark__short {
+    display: block;
+  }
+}

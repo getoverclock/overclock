@@ -1,0 +1,30 @@
+/*
+ * The date picker (jquery.datepick): a small calendar under a date field, in the settings and in popups.
+ * Parts: box, links (Prev, Today, Next, Clear, Close), head (month and year), head field, grid, weekday, cell, day.
+ * States of a cell: over (the pointer), today, current (the chosen day), other month, off (a day that cannot be
+ * chosen has no link).
+ */
+@custom-selector :--oc-date-picker #datepick-div;
+@custom-selector :--oc-date-picker-links #datepick-div .datepick-links, #datepick-div .datepick-control;
+@custom-selector :--oc-date-picker-link #datepick-div .datepick-links a, #datepick-div .datepick-control a;
+@custom-selector :--oc-date-picker-link-off #datepick-div .datepick-links label;
+@custom-selector :--oc-date-picker-month #datepick-div .datepick-one-month;
+@custom-selector :--oc-date-picker-head #datepick-div .datepick-header;
+@custom-selector :--oc-date-picker-field #datepick-div .datepick-header select;
+@custom-selector :--oc-date-picker-grid #datepick-div table.datepick;
+@custom-selector :--oc-date-picker-weekday #datepick-div .datepick-title-row th;
+@custom-selector :--oc-date-picker-weekday-link #datepick-div .datepick-title-row a;
+@custom-selector :--oc-date-picker-cell #datepick-div td.datepick-days-cell;
+@custom-selector :--oc-date-picker-cell-off #datepick-div td.datepick-unselectable;
+@custom-selector :--oc-date-picker-day #datepick-div td.datepick-days-cell > a;
+@custom-selector :--oc-date-picker-day-over #datepick-div td.datepick-days-cell-over > a;
+@custom-selector :--oc-date-picker-day-today #datepick-div td.datepick-today > a;
+@custom-selector :--oc-date-picker-day-current #datepick-div td.datepick-current-day > a;
+
+/* The embedded calendar: a Google Calendar iframe in a frame, under the page's own caption. */
+@custom-selector :--oc-calendar-frame div.CalendarPage_calendar;
+@custom-selector :--oc-calendar-embed .CalendarPage_calendar iframe;
+@custom-selector :--oc-calendar-title #pageContent > div[data-oc-calendar-title];
+
+/* The "Show streams" form under the embed. */
+@custom-selector :--oc-calendar-streams form.showMiscCalendarForm;

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="t d">
+  <title id="t">Overclock architecture</title>
+  <desc id="d">The extension has three places where code runs: the popup, the service worker and the Codeforces tab. In the tab, an isolated content script starts the theme, the skin engine, the contrast guard and the features, and two small scripts run in the page's own world. Settings live in storage.sync, notes, timers and caches in storage.local. Codeforces is read through one API queue without cookies.</desc>
+  <style>
+    svg { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --box: #f6f8fa; --tab: #eef4fd; --acc: #0969da; --main: #8250df; --store: #1a7f37; --cf: #bc4c00; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --box: #151b23; --tab: #0f1b2d; --acc: #4493f8; --main: #ab7df8; --store: #3fb950; --cf: #f0883e; }
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: var(--fg); font-size: 13px; }
+    .h { font-weight: 600; font-size: 14px; }
+    .s { fill: var(--muted); font-size: 12px; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: var(--muted); }
+    .frame { fill: var(--bg); stroke: var(--line); }
+    .box { fill: var(--box); stroke: var(--line); }
+    .tab { fill: var(--tab); stroke: var(--acc); }
+    .main { fill: var(--box); stroke: var(--main); }
+    .store { fill: var(--box); stroke: var(--store); }
+    .cf { fill: var(--box); stroke: var(--cf); }
+    .num { fill: var(--acc); font-weight: 600; }
+    .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#a); }
+    .label { fill: var(--muted); font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--muted)" />
+    </marker>
+  </defs>
+  <rect class="frame" x="0.5" y="0.5" width="959" height="599" rx="12" />
+
+  <!-- Extension pages -->
+  <text class="h" x="24" y="34">Extension</text>
+  <rect class="box" x="24" y="48" width="220" height="70" rx="8" />
+  <text class="h" x="38" y="72">Popup</text>
+  <text class="s" x="38" y="92">Settings screen, theme files</text>
+  <text class="m" x="38" y="108">entrypoints/popup/</text>
+
+  <rect class="box" x="24" y="134" width="220" height="134" rx="8" />
+  <text class="h" x="38" y="158">Service worker</text>
+  <text class="s" x="38" y="180">Registers the skin stylesheets</text>
+  <text class="s" x="38" y="198">Verdict badge and notifications</text>
+  <text class="s" x="38" y="216">Reloads Codeforces tabs after</text>
+  <text class="s" x="38" y="232">an unpacked build updates</text>
+  <text class="m" x="38" y="254">entrypoints/background.ts</text>
+
+  <!-- Tab -->
+  <rect class="tab" x="276" y="20" width="420" height="440" rx="12" />
+  <text class="h" x="296" y="46">codeforces.com tab</text>
+
+  <rect class="box" x="296" y="60" width="380" height="56" rx="8" />
+  <text class="h" x="310" y="82">Stylesheets at document_start</text>
+  <text class="s" x="310" y="102">Own UI, tokens, themes · skin kit and design system</text>
+
+  <rect class="box" x="296" y="128" width="380" height="226" rx="8" />
+  <text class="h" x="310" y="150">Content script, isolated world</text>
+  <text class="m" x="310" y="168">entrypoints/codeforces.content/index.ts</text>
+  <text class="num" x="312" y="194">1</text><text x="330" y="194">Watch the extension context</text>
+  <text class="num" x="312" y="218">2</text><text x="330" y="218">Theme controller: data-oc-theme, data-oc-mode</text>
+  <text class="num" x="312" y="242">3</text><text x="330" y="242">Design system controller: data-oc-ds</text>
+  <text class="num" x="312" y="266">4</text><text x="330" y="266">Skin adapters: one MutationObserver</text>
+  <text class="num" x="312" y="290">5</text><text x="330" y="290">Contrast guard (palette themes)</text>
+  <text class="num" x="312" y="314">6</text><text x="330" y="314">Features: start each one whose</text>
+  <text x="330" y="332">matches(url) is true, in registry order</text>
+
+  <rect class="main" x="296" y="366" width="380" height="78" rx="8" />
+  <text class="h" x="310" y="388">Page world (MAIN)</text>
+  <text class="s" x="310" y="408">MathJax typesetting of inserted statements</text>
+  <text class="s" x="310" y="426">Rating graph redrawn from the page's own data</text>
+
+  <!-- Storage -->
+  <text class="h" x="728" y="34">Browser storage</text>
+  <rect class="store" x="728" y="48" width="208" height="70" rx="8" />
+  <text class="h" x="742" y="72">storage.sync</text>
+  <text class="s" x="742" y="92">Settings, one key</text>
+  <text class="m" x="742" y="108">settings/settings.ts</text>
+  <rect class="store" x="728" y="134" width="208" height="98" rx="8" />
+  <text class="h" x="742" y="158">storage.local</text>
+  <text class="s" x="742" y="178">Notes, timers, drafts, themes</text>
+  <text class="s" x="742" y="196">API cache with a time to live</text>
+  <text class="m" x="742" y="218">core/storage/cache.ts</text>
+  <rect class="store" x="728" y="248" width="208" height="70" rx="8" />
+  <text class="h" x="742" y="272">Page localStorage</text>
+  <text class="s" x="742" y="292">Copy of the theme choice</text>
+  <text class="s" x="742" y="308">for a start without a flash</text>
+
+  <!-- Codeforces -->
+  <rect class="cf" x="276" y="500" width="660" height="80" rx="10" />
+  <text class="h" x="296" y="526">Codeforces</text>
+  <text class="s" x="296" y="548">/api/*: one queue per tab, one call per 2.1 s, no cookies, cached</text>
+  <text class="s" x="296" y="566">Pages: single reads for the page in view (standings, statement preview, submit)</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M244 62 H 260 V 10 H 900 V 46" />
+  <path class="arrow" d="M244 170 L 294 88" />
+  <text class="label" x="168" y="130">registers CSS</text>
+  <path class="arrow" d="M676 200 L 726 180" />
+  <path class="arrow" d="M676 220 L 726 276" />
+  <path class="arrow" d="M486 444 L 486 498" />
+  <text class="label" x="494" y="476">fetch</text>
+  <path class="arrow" d="M640 354 L 640 364" />
+  <text class="label" x="556" y="362">postMessage</text>
+</svg>

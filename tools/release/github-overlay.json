@@ -1,0 +1,117 @@
+[
+  {
+    "path": "public/share-logos/bilibili-icon.svg",
+    "sha256": "0b46cc2a37f5e04f2b880b757bcdceb7b0b2b6a64daa3cf9af3f29154a993691",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/discord-dark.svg",
+    "sha256": "199d33b0f1350efd303a6495da3ab39333147f91ace5fbcc2b1feba4c0137689",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/discord.svg",
+    "sha256": "fde93648c13d7beb60d0230f711a07ad12085fd86791f40932729171869524c2",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/facebook.svg",
+    "sha256": "d9fba3ad7a550c456acacc11d6b15ee321b87bf45e961053f4be9a07ce913f15",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/instagram-dark.svg",
+    "sha256": "14d059bcd3117173ff632506a97a0d4cc12976503efd190ecac18d0ae693701f",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/instagram.svg",
+    "sha256": "4d00888a7127830117f4538a9704f9fab9314cd6d2fce79444b293bed775503a",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/linkedin-dark.svg",
+    "sha256": "9fd451d5a93d24fddf9bf2ee4acc75c66588629638a48fa0b2c5981c27184051",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/linkedin.svg",
+    "sha256": "95d0f162faa415eb94bcfd0c7f65892491260e8a76632b61d41169a249e6c80e",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/qq.svg",
+    "sha256": "2fc9078bd03beb33e1a5d39a1c51f2e72f269af59a0a556cfdae846d35dd2f62",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/snapchat-dark.svg",
+    "sha256": "abd049e0d0a6fcf39118c2305073fbfa326daeffc1919634813dfcdbc38a9f19",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/snapchat.svg",
+    "sha256": "6206760a679a741e44aa9032ec2a7f1ec8047b3cda8bf974f88f4f9e1027c50e",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/telegram.svg",
+    "sha256": "c9edb61244d24e1b25c157bc256362bdd83b09d3308aa706fcb136a1ffc9abd1",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/tiktok-dark.svg",
+    "sha256": "0460348f56a75178ca8383985d50432e17da91e06cb3af0c43a6bf85207d978a",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/tiktok.svg",
+    "sha256": "2e4e2d37d46f5fce7238b89541a3c37867e7a1cbb9a34000b7f0bbc56cc03be2",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/vk.svg",
+    "sha256": "b66ab28a42c39876c9ae64b21c9f592b4aeb3f26a942b82e3a66ebed26f0edc4",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/wechat-dark.svg",
+    "sha256": "47d722ebacfaa7ed2dfb2eef9286047646fd90a45ca57e84af4d9ddd9504fa74",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/wechat.svg",
+    "sha256": "034e255c973f469031c4dcfecb9e402b8321473e21210ce0a7217814dea44273",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/weibo.svg",
+    "sha256": "880a3664b11f130267e01408b99d8e6a669679496f9b8d264d08c42ddfcdfebc",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/whatsapp-dark.svg",
+    "sha256": "9a836bd93ff1c807043add0a4ef829d897357b7ed1198ed7888312e1bd89c841",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/whatsapp.svg",
+    "sha256": "be8d052f123163be1a6cc09abc5347d71b0111852e95d755eec288bdde2782e7",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/x-dark.svg",
+    "sha256": "db7d5b635156eb46d29a7b449b3fa03227f328e22105a36667fb67fca9cf76bb",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/x.svg",
+    "sha256": "2ef55475b4f2b595701a5d1e6510d1dad213a28c12f9feb905e59942db81eed8",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  },
+  {
+    "path": "public/share-logos/xiaohongshu.svg",
+    "sha256": "dda42af69afa1cbb9fcc3cee9c49dbdac7d11342d5e02e4ba3a49380ba587d85",
+    "reason": "A logo of another company, shown only in the GitHub package"
+  }
+]

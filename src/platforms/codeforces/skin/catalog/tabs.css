@@ -1,0 +1,11 @@
+/*
+ * Tabs: the second-level page tabs above content.
+ * Parts: list, item, link, indicator (the lava lamp highlight and its decoration divs).
+ * States: selected.
+ */
+@custom-selector :--oc-tabs .second-level-menu:not([data-oc-rest]);
+@custom-selector :--oc-tabs-list ul.second-level-menu-list;
+@custom-selector :--oc-tabs-item .second-level-menu-list li;
+@custom-selector :--oc-tabs-item-selected .second-level-menu-list li.current, .second-level-menu-list li.selectedLava;
+@custom-selector :--oc-tabs-link .second-level-menu-list a, .second-level-menu-list span;
+@custom-selector :--oc-tabs-indicator li.backLava, .backLava div;

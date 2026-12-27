@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+# clean [<worktree>]: shows what commands of this project, or of one worktree, left behind.
+# clean --end [<worktree>]: ends and deletes the lines marked LEFT.
+#
+# LEFT is proven: the process that started it is gone, or its time is over.
+#   job      a command whose heavy or measure helper was killed
+#   server   a server whose tools/agents/serve was killed
+#   browser  a lab browser whose command is gone
+#   profile  the browser profile of a command that is gone (or, without a process id in its name, older than a day)
+#   temp     an oc-* folder in the temporary folder, older than a day
+#   build    a lab build older than a day in a worktree without changes whose branch is in main
+# LOOK needs a person or its owner: a process without a parent that works in a worktree. End it by its process id when
+# it is yours. The file `keep` in the state folder names ports to leave out, one per line, with a comment after it.
+# The last line is for the report of an agent: "left running: nothing", or how many.
+set -u
+. "$(dirname "$0")/lib.sh"
+end=
+[ "${1:-}" != --end ] || { end=1 && shift; }
+only=${1:-}
+only=${only%/}
+[ -z "$only" ] || [ -d "$only" ] || { echo 'usage: clean [--end] [<worktree>]' >&2; exit 2; }
+locks=$OC_AGENTS_DIR/locks
+roots=()
+while read -r key path; do [ "$key" = worktree ] && roots+=("$path"); done < <(git -C "$(dirname "$0")" worktree list --porcelain 2>/dev/null)
+main=${roots[0]:-$(cd "$(dirname "$0")/../.." && pwd)}
+[ ${#roots[@]} -gt 0 ] || roots=("$main")
+[ -z "$only" ] || roots=("$only")
+running=0 kilobytes=0
+
+in_project() {
+  local root
+  for root in "${roots[@]}"; do
+    case "$1" in *"$root"/* | *"$root") return 0 ;; esac
+  done
+  return 1
+}
+folder_of() {
+  lsof -a -p "$1" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p'
+}
+left_process() {
+  in_project "$(ps -ww -o command= -p "$2")" || in_project "$(folder_of "$2")" || return
+  echo "LEFT $1 $2 $(ps -o etime=,command= -p "$2" | cut -c1-150)"
+  if [ -n "$end" ]; then end_tree "$2"; else running=$((running + 1)); fi
+}
+left_folders() {
+  local kind=$1 size
+  shift
+  [ $# -gt 0 ] || return
+  size=$(du -sck "$@" 2>/dev/null | awk 'END {print $1}')
+  kilobytes=$((kilobytes + size))
+  echo "LEFT $kind $((size / 1024)) MB, $# in $(dirname "$1"): $(for folder in "$@"; do basename "$folder"; done | paste -s -d ' ' - | cut -c1-100)"
+  [ -z "$end" ] || rm -rf "$@"
+}
+older_than_a_day() {
+  [ $(($(date +%s) - $(modified_at "$1" 2>/dev/null || date +%s))) -gt 86400 ]
+}
+
+for lock in "$locks"/heavy/slot* "$locks"/measure[0-9]*; do
+  [ -d "$lock" ] && [ -z "$(live_owners "$lock")" ] && has_left_child "$lock/child" && left_process job "$left_child"
+done
+[ -z "$end" ] || clear_dead_heavy_slots
+for file in "$OC_AGENTS_DIR"/servers/*.child; do
+  [ -f "$file" ] || continue
+  owner=
+  { read -r owner _ <"${file%.child}"; } 2>/dev/null
+  is_alive "$owner" && continue
+  has_left_child "$file" && left_process server "$left_child"
+  [ -z "$end" ] || rm -f "$file" "${file%.child}"
+done
+
+commands=$(ps -Awwo pid=,ppid=,command= -U "$(id -u)")
+orphans=() orphan_commands=()
+while read -r pid parent command; do
+  [ "$parent" = 1 ] || continue
+  case "$command" in
+  *' --type='* | *crashpad*) ;;
+  *--user-data-dir=*/.local/lab/profiles/*) left_process browser "$pid" ;;
+  /Applications/* | /System/*) ;;
+  *) orphans+=("$pid") && orphan_commands+=("$pid $command") ;;
+  esac
+done <<<"$commands"
+
+ports=$(lsof -nP -a -u "$(id -u)" -iTCP -sTCP:LISTEN -Fpn 2>/dev/null | awk '/^p/ {p = substr($0, 2)} /^n/ {sub(/.*:/, ""); print p, $0}' | sort -u)
+# One question for the folders of all of them: a question for each took seconds on a Mac with a thousand processes.
+folders=$(lsof -a -p "$(IFS=, && echo "${orphans[*]-}")" -d cwd -Fpn 2>/dev/null | awk '/^p/ {p = substr($0, 2)} /^n/ {print p, substr($0, 2)}')
+while read -r pid command; do
+  [ -n "$pid" ] || continue
+  folder=
+  [[ $'\n'$folders =~ $'\n'$pid\ ([^$'\n']*) ]] && folder=${BASH_REMATCH[1]}
+  in_project "${command%% *}" || in_project " $command" || in_project "$folder" || continue
+  is_alive "$pid" || continue
+  port=$(awk -v p="$pid" '$1 == p {print $2}' <<<"$ports" | paste -s -d , -)
+  if [ -n "$port" ] && grep -qE "^(${port//,/|})([^0-9]|$)" "$OC_AGENTS_DIR/keep" 2>/dev/null; then continue; fi
+  echo "LOOK process $pid port=${port:-none} cpu=$(ps -o time= -p "$pid" | tr -d ' ') $(ps -o etime=,command= -p "$pid" | cut -c1-150)"
+  running=$((running + 1))
+done < <(printf '%s\n' ${orphan_commands[@]+"${orphan_commands[@]}"})
+
+for root in "${roots[@]}"; do
+  profiles=() builds=()
+  for profile in "$root"/.local/lab/profiles/*; do
+    [ -d "$profile" ] && [[ $profile != *-kept-* ]] || continue
+    if [[ $profile =~ -([0-9]+)-[0-9a-f]{8}$ ]]; then
+      is_alive "${BASH_REMATCH[1]}" && continue
+    else
+      older_than_a_day "$profile" || continue
+    fi
+    [[ $commands == *"--user-data-dir=$profile"* ]] || profiles+=("$profile")
+  done
+  left_folders profile ${profiles[@]+"${profiles[@]}"}
+  # Captures of gates lie beside the builds; only a folder with a build in it is one.
+  for build in "$root"/.output/lab/*/chrome-mv3-dev; do
+    build=${build%/*}
+    [ "$root" != "$main" ] && [ -d "$build" ] && older_than_a_day "$build" && builds+=("$build")
+  done
+  if [ ${#builds[@]} -gt 0 ] && [[ $commands != *"$root/"* ]] && [ -z "$(git -C "$root" status --porcelain)" ] &&
+    git -C "$root" merge-base --is-ancestor HEAD main 2>/dev/null; then
+    left_folders build "${builds[@]}"
+  fi
+done
+if [ -z "$only" ]; then
+  temporary=()
+  for folder in "${TMPDIR:-/tmp}"/oc-*; do
+    [ -d "$folder" ] && older_than_a_day "$folder" && temporary+=("$folder")
+  done
+  left_folders temp ${temporary[@]+"${temporary[@]}"}
+fi
+
+if [ -n "$end" ]; then echo "deleted: $((kilobytes / 1024)) MB"; else echo "can be deleted: $((kilobytes / 1024)) MB"; fi
+if [ "$running" -eq 0 ]; then echo 'left running: nothing'; else echo "left running: $running"; fi

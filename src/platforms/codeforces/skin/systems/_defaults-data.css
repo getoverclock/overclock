@@ -1,0 +1,54 @@
+/*
+ * Token defaults of the data package (tables, tags, ratings, verdicts, standings). Values are the design mock's
+ * (ds-overclock.css and TOKENS-CHANGED.txt, round 3). The orchestrator folds them into _defaults.css later.
+ */
+
+:--oc-root {
+  /* table and tags */
+  --oc-table-state-column: 40px;
+  --oc-table-name-share: 60%;
+  --oc-table-count-width: 68px;
+  --oc-table-star-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7Z'/%3E%3C/svg%3E");
+  --oc-table-search-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.6'/%3E%3Cpath d='M10.4 10.4 14 14'/%3E%3C/svg%3E");
+  --oc-table-solved-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 0 0 16A8 8 0 1 0 8 0ZM4.2 8.3l1.3-1.3 1.8 1.8 3.4-3.5 1.3 1.3-4.7 4.8Z'/%3E%3C/svg%3E");
+
+  /* The letter of a problem's ID as a tile, by solve state, and the contest number after it */
+  --oc-problem-tile-width: var(--oc-size-md);
+  --oc-problem-tile-height: var(--oc-badge-height);
+  --oc-problem-tile-padding: 0 var(--oc-space-1);
+  --oc-problem-tile-radius: var(--oc-badge-radius);
+  --oc-problem-tile-font: var(--oc-rating-font);
+  --oc-problem-tile-gap: var(--oc-space-2);
+  --oc-problem-tile-ring: 1.5px;
+  --oc-problem-tile-background: var(--site-hover);
+  --oc-problem-tile-color: var(--site-text);
+  --oc-problem-tile-tried: var(--site-warn);
+  --oc-problem-tile-unsent: var(--site-text-3);
+  --oc-problem-tile-solved: var(--site-ok);
+  --oc-problem-tile-on-solved: var(--site-surface);
+  --oc-problem-number-font: var(--oc-text-small);
+  --oc-problem-number-color: var(--site-text-3);
+  --oc-problem-number-width: 4ch;
+
+  /*
+   * An open list of people: how far the fill of a row reaches past its text on both sides, the fill of the own row and
+   * its line (the soft accent role gives a blue handle 4.34 to 1 in Light), and the width of the handles, wide on a
+   * list without the column Organization
+   */
+  --oc-list-bleed: var(--oc-space-3);
+  --oc-list-own: color-mix(in oklab, var(--site-accent) 8%, var(--site-surface));
+  --oc-list-own-line: color-mix(in oklab, var(--site-accent) 22%, transparent);
+  --oc-list-who-width: 200px;
+  --oc-list-who-width-wide: 248px;
+
+  /* standings */
+  --oc-standings-extra: 72px;
+  --oc-standings-flag-gap: var(--oc-space-2);
+
+  /* marks: ratings, verdicts, countdown, avatar, icon, notice, badge */
+  --oc-verdict-action-gap: 6px;
+  --oc-verdict-spinner-size: 10px;
+  --oc-verdict-spinner-stroke: 1.5px;
+  --oc-verdict-spinner-turn: calc(800ms * var(--oc-motion));
+  --oc-avatar-photo-radius: var(--oc-radius-lg);
+}

@@ -1,0 +1,5 @@
+{
+  "v": 1,
+  "notice": "Inline submit is off while we fix a Codeforces change.",
+  "rules": [{ "off": ["setting:inlineSubmit", "feature:problem-peek"], "upTo": "1.0.3" }]
+}

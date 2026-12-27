@@ -1,0 +1,9 @@
+/*
+ * Countdowns: time left to a contest and the contest phase label.
+ * Parts: digits, phase; the block over the table of chosen contests shortly before a round: its phase and its time.
+ */
+@custom-selector :--oc-countdown span.countdown;
+@custom-selector :--oc-countdown-digits .countdown span;
+@custom-selector :--oc-countdown-phase span.contest-state-phase;
+@custom-selector :--oc-countdown-block-phase #pageContent div.contest-state-phase;
+@custom-selector :--oc-countdown-block-time #pageContent div.countdown;

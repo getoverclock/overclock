@@ -1,0 +1,150 @@
+/*
+ * Talks: the private message list (/usertalk). Codeforces draws it as a data table; the table, its rows and cells
+ * belong to the table component, so these names cover only what sits inside the cells.
+ * Parts: person (the avatar holder in the Author and Recipient cells), person picture link, person name holder,
+ * message text, message line, status lines (sent and read), star, reply link.
+ * The one-line list (rows marked by the talk-rows adapter): head row, row, cell, self cell (the owner's own person
+ * cell, hidden), line text (the message cell), meta cell (status, star and Reply), sent line and its time, read line, unread person (the other
+ * person of a row with no read line).
+ */
+@custom-selector :--oc-talk-person .usertalks div.avatar;
+@custom-selector :--oc-talk-person-picture .usertalks .avatar > a:not(.rated-user);
+@custom-selector :--oc-talk-person-name .usertalks .avatar > div;
+@custom-selector :--oc-talk-text .usertalks td.talk-text;
+@custom-selector :--oc-talk-text-line .usertalks td.talk-text div, .usertalks td.talk-text p;
+@custom-selector :--oc-talk-status .usertalks td > div[data-oc-talk-status];
+@custom-selector :--oc-talk-star .usertalks img.starredUserTalk;
+@custom-selector :--oc-talk-reply .usertalks td > a[href^='?talk='];
+@custom-selector :--oc-talk-head-row .usertalks tr:has(> th);
+
+/* The table of the one-line list, and its head row: the head cells, the one over the other person (Codeforces' Author),
+ * and the one over the hidden self cell (Recipient). */
+@custom-selector :--oc-talk-frame .usertalks > .datatable;
+@custom-selector :--oc-talk-list-head-row .usertalks tr[data-oc-talk-head];
+@custom-selector :--oc-talk-head-cell .usertalks tr[data-oc-talk-head] > th;
+@custom-selector :--oc-talk-head-person .usertalks tr[data-oc-talk-head] > th[data-oc-col='author'];
+@custom-selector :--oc-talk-head-self .usertalks tr[data-oc-talk-head] > th[data-oc-col='recipient'];
+@custom-selector :--oc-talk-head-message .usertalks tr[data-oc-talk-head] > th[data-oc-col='message'];
+@custom-selector :--oc-talk-rows .usertalks tbody[data-oc-talk-rows];
+@custom-selector :--oc-talk-row .usertalks tr[data-oc-talk-row];
+@custom-selector :--oc-talk-cell .usertalks tr[data-oc-talk-row] > td;
+@custom-selector :--oc-talk-self .usertalks tr[data-oc-talk-row] > td[data-oc-talk-self];
+@custom-selector :--oc-talk-line-text .usertalks tr[data-oc-talk-row] > td.talk-text;
+@custom-selector :--oc-talk-line-text-part
+  .usertalks tr[data-oc-talk-row] > td.talk-text div,
+  .usertalks tr[data-oc-talk-row] > td.talk-text p;
+@custom-selector :--oc-talk-line-text-break .usertalks tr[data-oc-talk-row] > td.talk-text br;
+@custom-selector :--oc-talk-meta .usertalks tr[data-oc-talk-row] > td[data-oc-col='meta'];
+@custom-selector :--oc-talk-person-cell
+  .usertalks tr[data-oc-talk-row] > td[data-oc-col='author'],
+  .usertalks tr[data-oc-talk-row] > td[data-oc-col='recipient'];
+@custom-selector :--oc-talk-person-cell-hidden .usertalks > [data-oc-hidden-cols~='author'] td[data-oc-col='recipient'];
+@custom-selector :--oc-talk-list .usertalks > .datatable table;
+@custom-selector :--oc-talk-list-without-person .usertalks > [data-oc-hidden-cols~='author'] table;
+@custom-selector :--oc-talk-list-without-message .usertalks > [data-oc-hidden-cols~='message'] table;
+@custom-selector :--oc-talk-head-meta .usertalks tr[data-oc-talk-head] > th[data-oc-col='meta'];
+@custom-selector :--oc-talk-sent .usertalks td > div[data-oc-talk-status]:first-child;
+@custom-selector :--oc-talk-sent-time .usertalks td > div[data-oc-talk-status]:first-child > span;
+@custom-selector :--oc-talk-read .usertalks td > div[data-oc-talk-status] + div[data-oc-talk-status];
+@custom-selector :--oc-talk-person-unread .usertalks tr[data-oc-talk-unread] div.avatar;
+
+/* A message the reader wrote; one the other person has not read; and a new message for the reader. */
+@custom-selector :--oc-talk-own-text .usertalks tr[data-oc-talk-row][data-oc-talk-own] > td.talk-text;
+@custom-selector :--oc-talk-person-own-unread .usertalks tr[data-oc-talk-unread][data-oc-talk-own] div.avatar;
+@custom-selector :--oc-talk-new-text .usertalks tr[data-oc-talk-unread]:not([data-oc-talk-own]) > td.talk-text;
+@custom-selector :--oc-talk-line-link .usertalks tr[data-oc-talk-row] > td.talk-text a[href];
+
+/* The picture and the handle in a marked row alone: "Dialogues" has other rows and keeps the plain handle. */
+@custom-selector :--oc-talk-row-person .usertalks tr[data-oc-talk-row] div.avatar;
+@custom-selector :--oc-talk-row-picture .usertalks tr[data-oc-talk-row] .avatar > a:not(.rated-user);
+@custom-selector :--oc-talk-row-image .usertalks tr[data-oc-talk-row] .avatar > a:not(.rated-user) > img;
+@custom-selector :--oc-talk-row-name .usertalks tr[data-oc-talk-row] .avatar > div;
+@custom-selector :--oc-talk-row-handle .usertalks tr[data-oc-talk-row] .avatar > div > a[href];
+@custom-selector :--oc-talk-head-row-unchanged .usertalks > :not([data-oc-cols-changed]) tr[data-oc-talk-head];
+
+/* Only where the list follows the tabs: the warning about fraud can stand between them. */
+@custom-selector :--oc-talk-search
+  .second-level-menu + .usertalks > [data-oc-table-tools='head'] > div:not([class], [data-oc-table-holder]);
+@custom-selector :--oc-talk-star-drawn .usertalks tr[data-oc-talk-row] > td > span[data-oc-icon];
+@custom-selector :--oc-talk-row-reply .usertalks tr[data-oc-talk-row] > td > a[href^='?talk='];
+
+/* The warning of the site about fraud, over the talks. */
+@custom-selector :--oc-talk-caution div.user-talk-scam-caution;
+
+/*
+ * Codeforces' form for a private message, in its popup. The first names work on the form as the site
+ * sends it. The rest need the marks of the message window (features/talk-window).
+ * Parts: words of an old message, notice; window,
+ * popup body, shell (boxes around the form), glue (boxes that dissolve), gone (labels and empty cells), person (the
+ * one who gets the message), its title, picture and handle; history, list, head, words (own, other, first and last of a
+ * group, code); note, field, editor (toolbar and frame), the site's tools, frame, source, drafts, send.
+ */
+@custom-selector :--oc-talk-form-words .send-talk-form div[id^='history-text-content-'];
+@custom-selector :--oc-talk-form-notice
+  .send-talk-form div.alert,
+  .send-talk-form div.alert ul,
+  .send-talk-form div.alert li;
+@custom-selector :--oc-talk-window form[data-oc-talk-window];
+@custom-selector :--oc-talk-window-popup #facebox div.content[data-oc-has-talk];
+@custom-selector :--oc-talk-window-shell #facebox div.content[data-oc-has-talk] [data-oc-talk-part='shell'];
+@custom-selector :--oc-talk-window-glue form[data-oc-talk-window] [data-oc-talk-part='glue'];
+@custom-selector :--oc-talk-window-gone form[data-oc-talk-window] [data-oc-talk-part='gone'];
+@custom-selector :--oc-talk-window-person form[data-oc-talk-window] [data-oc-talk-part='person'];
+@custom-selector :--oc-talk-window-person-part form[data-oc-talk-window] [data-oc-talk-part='person'] div;
+@custom-selector :--oc-talk-window-person-words form[data-oc-talk-window] [data-oc-talk-part='person-words'];
+@custom-selector :--oc-talk-window-person-picture form[data-oc-talk-window] [data-oc-talk-part='person'] img;
+@custom-selector :--oc-talk-window-person-picture-link
+  form[data-oc-talk-window] [data-oc-talk-part='person'] a:has(> img);
+@custom-selector :--oc-talk-window-history form[data-oc-talk-window] [data-oc-talk-part='history'];
+@custom-selector :--oc-talk-window-list form[data-oc-talk-window] [data-oc-talk-part='list'];
+@custom-selector :--oc-talk-window-head form[data-oc-talk-window] [data-oc-talk-part='head'];
+@custom-selector :--oc-talk-window-text form[data-oc-talk-window] [data-oc-talk-part='text'];
+@custom-selector :--oc-talk-window-text-own
+  form[data-oc-talk-window] [data-oc-talk-part='text'][data-oc-talk-side='own'];
+@custom-selector :--oc-talk-window-text-other
+  form[data-oc-talk-window] [data-oc-talk-part='text'][data-oc-talk-side='other'];
+@custom-selector :--oc-talk-window-text-first
+  form[data-oc-talk-window] [data-oc-talk-part='text'][data-oc-talk-place~='first'];
+@custom-selector :--oc-talk-window-text-last
+  form[data-oc-talk-window] [data-oc-talk-part='text'][data-oc-talk-place~='last'];
+@custom-selector :--oc-talk-window-text-code
+  form[data-oc-talk-window] [data-oc-talk-part='text'] pre,
+  form[data-oc-talk-window] [data-oc-talk-part='text'] table;
+@custom-selector :--oc-talk-window-text-part
+  form[data-oc-talk-window] [data-oc-talk-part='text'] [style*='color'],
+  form[data-oc-talk-window] [data-oc-talk-part='text'] [style*='background'],
+  form[data-oc-talk-window] [data-oc-talk-part='text'] font[color];
+@custom-selector :--oc-talk-window-text-link form[data-oc-talk-window] [data-oc-talk-part='text'] a[href];
+@custom-selector :--oc-talk-window-text-block
+  form[data-oc-talk-window] [data-oc-talk-part='text'] p,
+  form[data-oc-talk-window] [data-oc-talk-part='text'] div:not(.oc-talk-window__code);
+@custom-selector :--oc-talk-window-text-picture
+  form[data-oc-talk-window] [data-oc-talk-part='text'] img:not(.oc-talk-window__face);
+@custom-selector :--oc-talk-window-title form[data-oc-talk-window] [data-oc-talk-part='person'] h4;
+@custom-selector :--oc-talk-window-person-name
+  form[data-oc-talk-window] [data-oc-talk-part='person'] a:not(:has(> img));
+@custom-selector :--oc-talk-window-note form[data-oc-talk-window] [data-oc-talk-part='note'];
+@custom-selector :--oc-talk-window-note-part
+  form[data-oc-talk-window] [data-oc-talk-part='note'] div,
+  form[data-oc-talk-window] [data-oc-talk-part='note'] ul,
+  form[data-oc-talk-window] [data-oc-talk-part='note'] li;
+@custom-selector :--oc-talk-window-rules-folded
+  form[data-oc-talk-window='reply']:not([data-oc-talk-rules]) [data-oc-talk-rule];
+@custom-selector :--oc-talk-window-note-line form[data-oc-talk-window] [data-oc-talk-part='note'] li;
+@custom-selector :--oc-talk-window-field form[data-oc-talk-window] [data-oc-talk-part='field'];
+@custom-selector :--oc-talk-window-editor form[data-oc-talk-window] div.wysiwyg[data-oc-talk-part='editor'];
+@custom-selector :--oc-talk-window-tools form[data-oc-talk-window] div.wysiwyg > ul.toolbar;
+@custom-selector :--oc-talk-window-editor-source
+  form[data-oc-talk-window][data-oc-talk-source] div.wysiwyg[data-oc-talk-part='editor'];
+@custom-selector :--oc-talk-window-frame form[data-oc-talk-window] div.wysiwyg > iframe;
+@custom-selector :--oc-talk-window-source form[data-oc-talk-window] textarea[data-oc-talk-part='editor'];
+@custom-selector :--oc-talk-window-drafts form[data-oc-talk-window] .drafts-show-drafts;
+@custom-selector :--oc-talk-window-send
+  form[data-oc-talk-window] input[data-oc-talk-part='send'],
+  form[data-oc-talk-window] button[data-oc-talk-part='send'];
+@custom-selector :--oc-talk-window-send-stepped
+  form[data-oc-talk-window][data-oc-talk-stepped] input[data-oc-talk-part='send'],
+  form[data-oc-talk-window][data-oc-talk-stepped] button[data-oc-talk-part='send'];
+@custom-selector :--oc-talk-window-send-asleep
+  form[data-oc-talk-window]:not([data-oc-talk-written]) input[data-oc-talk-part='send'],
+  form[data-oc-talk-window]:not([data-oc-talk-written]) button[data-oc-talk-part='send'];

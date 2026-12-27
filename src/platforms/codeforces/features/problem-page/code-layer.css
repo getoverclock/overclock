@@ -1,0 +1,91 @@
+/*
+ * The colored copy of the code, drawn under the text area of the editor card. Every property that places a glyph has
+ * the value of .oc-editor__text (problem-page.css), or the value a text area gets from the browser where a block would
+ * inherit another one. The lab check editor-colors compares the two pixel for pixel.
+ */
+.oc-editor__layer {
+  grid-area: 1 / 2;
+
+  /*
+   * Size: the layer takes the text area's size and never gives the card one. Layout: a key press lays out this box
+   * alone. No paint containment, and a scroller like the text area: only then does the browser place glyphs at the
+   * same fraction of a pixel in both.
+   */
+  contain: size layout;
+  overflow: auto;
+  scrollbar-width: none;
+  overflow-anchor: none;
+  color: var(--site-text);
+  font: var(--oc-code-font);
+  font-size: var(--oc-editor-text-size);
+  font-variant-ligatures: none;
+  line-height: var(--oc-editor-line-height);
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  text-rendering: auto;
+  white-space: pre;
+  tab-size: 4;
+  user-select: none;
+  pointer-events: none;
+}
+
+.oc-editor__sheet {
+  box-sizing: border-box;
+  padding: var(--oc-space-3) 0 0;
+}
+
+.oc-editor__line {
+  height: var(--oc-editor-line-height);
+}
+
+/* The colors of .oc-syntax (components.css), without its italic comments: the caret stands on upright text */
+.oc-editor__line::highlight(oc-code-keyword) {
+  color: var(--syn-keyword, var(--site-bad));
+}
+
+.oc-editor__line::highlight(oc-code-type) {
+  color: var(--syn-type, var(--site-accent-text));
+}
+
+.oc-editor__line::highlight(oc-code-string) {
+  color: var(--syn-string, var(--site-ok));
+}
+
+.oc-editor__line::highlight(oc-code-number) {
+  color: var(--syn-number, var(--site-accent-text));
+}
+
+.oc-editor__line::highlight(oc-code-function) {
+  color: var(--syn-function, var(--site-warn));
+}
+
+.oc-editor__line::highlight(oc-code-comment) {
+  color: var(--syn-comment, var(--site-text-3));
+}
+
+/* The browser's own line under text that an input method composes takes the transparent color of the text area */
+.oc-editor__line::highlight(oc-code-composed) {
+  text-decoration: underline;
+}
+
+/* Positioned, so the caret and the selection lie over the layer, a stacking context because of its containment */
+.oc-editor__text.oc-editor__text--painted {
+  position: relative;
+  grid-area: 1 / 2;
+  color: transparent;
+}
+
+/* Zen's open editor is a flex row, where the layer would stand beside the text area with no width: invisible code */
+html[data-oc-zen~='strip'] .oc-submit--problem[data-oc-sheet] .oc-editor:has(> .oc-editor__text--painted) {
+  display: grid;
+}
+
+/* The system's colors for text replace the transparent one, so the text area shows its own text again */
+@media (forced-colors: active) {
+  .oc-editor__layer {
+    display: none;
+  }
+}

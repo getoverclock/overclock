@@ -1,0 +1,81 @@
+/*
+ * Prose: regions whose inner markup is written by users (blog posts, comments, problem statements). Elements
+ * inside a prose region are handled by the prose component as generic text, not one by one.
+ * Comment bodies (.comment-content) take their size from the comment component, so they are not a prose region
+ * here; the parts below still style the text inside them.
+ * Parts: comment body (text size inherited from the comment), emphasis in a comment body, paragraph, heading, small heading, list, ordered list, list item, quote, link, inline code, inline code in the API reference, long inline code (marked by the prose-long-code adapter), code block
+ * body, table, table head cell, table cell, image, image that takes its height from its width, floated image (not in a post, where the blog component keeps the float), image with dark ink on a transparent ground (set by the
+ * statement-image-backdrop adapter), the same with ink that is only grey or black, rule, poll vote (the like button and count of a poll option in a post), spoiler, spoiler title, spoiler content.
+ * States: open spoiler (Codeforces adds spoiler-open when the title is clicked).
+ */
+@custom-selector :--oc-prose .ttypography:not(.comment-content .ttypography), .problem-statement;
+@custom-selector :--oc-prose-comment-body .comment-content .ttypography;
+@custom-selector :--oc-prose-comment-emphasis .comment-content .ttypography em;
+@custom-selector :--oc-prose-paragraph .ttypography p, .problem-statement p;
+@custom-selector :--oc-prose-heading
+  .ttypography h1,
+  .ttypography h2,
+  .ttypography h3,
+  .problem-statement h2,
+  .problem-statement h3;
+@custom-selector :--oc-prose-heading-small .ttypography h4, .ttypography h5, .ttypography h6;
+@custom-selector :--oc-prose-list .ttypography ul, .ttypography ol, .problem-statement ul, .problem-statement ol;
+@custom-selector :--oc-prose-list-ordered .ttypography ol, .problem-statement ol;
+@custom-selector :--oc-prose-list-item .ttypography li, .problem-statement li;
+@custom-selector :--oc-prose-quote .ttypography blockquote;
+@custom-selector :--oc-prose-link
+  .ttypography a:not(.rated-user, [data-oc-head-slot] a),
+  .problem-statement a:not(.rated-user, [data-oc-head-slot] a);
+@custom-selector :--oc-prose-handle .ttypography a.rated-user;
+@custom-selector :--oc-prose-code .ttypography code, .problem-statement code;
+@custom-selector :--oc-prose-reference-code #pageContent[data-oc-tab-row] > .ttypography code;
+@custom-selector :--oc-prose-code-long .ttypography code[data-oc-code-long];
+@custom-selector :--oc-prose-code-block .ttypography pre code, .problem-statement pre code;
+@custom-selector :--oc-prose-table .ttypography table, .problem-statement table;
+@custom-selector :--oc-prose-table-head .ttypography th, .problem-statement th;
+@custom-selector :--oc-prose-table-cell .ttypography td, .problem-statement td;
+@custom-selector :--oc-prose-image .ttypography img, .problem-statement img;
+
+/*
+ * Left out: a post picture with a height attribute alone, whose room an automatic height would drop. With both sizes
+ * in pixels the browser keeps the room from their ratio. The comments of an entry page sit inside .topic, but not
+ * inside its .content.
+ */
+@custom-selector :--oc-prose-image-free-height
+  .ttypography img:not([height]),
+  .ttypography img[width][height]:not([width$='%']),
+  .ttypography img[height]:not(.topic > .content *),
+  .problem-statement img;
+@custom-selector :--oc-prose-image-floated
+  .ttypography img[align='right']:not(.topic > .content *),
+  .ttypography img[align='left']:not(.topic > .content *),
+  .ttypography img[style*='float']:not(.topic > .content *),
+  .problem-statement img[align='right'],
+  .problem-statement img[align='left'];
+@custom-selector :--oc-prose-image-dark-ink
+  .ttypography img[data-oc-dark-ink='tile'],
+  .problem-statement img[data-oc-dark-ink='tile'];
+@custom-selector :--oc-prose-image-grey-ink
+  .ttypography img[data-oc-dark-ink='invert'],
+  .problem-statement img[data-oc-dark-ink='invert'];
+@custom-selector :--oc-prose-rule .ttypography hr;
+@custom-selector :--oc-prose-poll-vote .ttypography span.likeForm, .ttypography span.likeCount;
+@custom-selector :--oc-prose-spoiler .ttypography div.spoiler;
+@custom-selector :--oc-prose-spoiler-open div.spoiler.spoiler-open;
+@custom-selector :--oc-prose-spoiler-title .spoiler > b.spoiler-title;
+@custom-selector :--oc-prose-spoiler-open-title .spoiler-open > b.spoiler-title;
+@custom-selector :--oc-prose-spoiler-content .spoiler > div.spoiler-content;
+
+/* Parts of older statements, written in TeX: a table that draws only the lines its author asked for, and an epigraph. */
+@custom-selector :--oc-prose-tex-table .problem-statement table.tex-tabular;
+
+/* A table that is wider than its column (the wide-formula adapter) */
+@custom-selector :--oc-prose-table-wide .ttypography table[data-oc-wide-table];
+@custom-selector :--oc-prose-tex-cell .problem-statement .tex-tabular td;
+@custom-selector :--oc-prose-tex-cell-left .problem-statement td.tex-tabular-border-left;
+@custom-selector :--oc-prose-tex-cell-right .problem-statement td.tex-tabular-border-right;
+@custom-selector :--oc-prose-tex-cell-top .problem-statement td.tex-tabular-border-top;
+@custom-selector :--oc-prose-tex-cell-bottom .problem-statement td.tex-tabular-border-bottom;
+@custom-selector :--oc-prose-epigraph .problem-statement div.epigraph;
+@custom-selector :--oc-prose-epigraph-text .problem-statement div.epigraph-text;
+@custom-selector :--oc-prose-epigraph-source .problem-statement div.epigraph-source;

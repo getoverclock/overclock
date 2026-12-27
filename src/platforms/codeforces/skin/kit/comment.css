@@ -1,0 +1,816 @@
+/*
+ * Comments as the mock's thread (oc-comments, oc-comment, oc-thread): a 28 px avatar column, the head line
+ * (handle, time, quiet tools), the body, the foot (vote and Reply), and a hairline rail under each avatar for replies.
+ */
+
+:--oc-comment-block {
+  max-width: var(--oc-prose-measure);
+  margin: var(--oc-space-4) 0 0;
+  padding: var(--oc-space-5) 0 0;
+  border-top: var(--oc-border) solid var(--site-line);
+}
+
+:--oc-comment-block-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--oc-space-2);
+  margin: 0 0 var(--oc-space-2);
+  padding: 0;
+  font: var(--oc-prose-heading-font);
+  color: var(--site-text);
+}
+
+:--oc-comment-block-title-link {
+  font: var(--oc-prose-heading-font);
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+:--oc-comment-block-title-image {
+  display: none;
+}
+
+/* 2 px above and under a 20 px line: the 24 px line of the title it stands beside */
+:--oc-comment-tools {
+  margin: 0 0 var(--oc-space-2);
+  padding: var(--oc-space-0) 0;
+  font: var(--oc-text-ui);
+}
+
+:--oc-comment-tools-link {
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+  text-decoration: none;
+}
+
+:--oc-comment-tools-link:hover {
+  color: var(--site-text);
+}
+
+:--oc-comment,
+:--oc-comment-shown,
+:--oc-comment-hidden {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: var(--oc-text-ui);
+  color: var(--site-text);
+}
+
+:--oc-comment-root-next {
+  margin-top: var(--oc-space-2);
+  padding-top: var(--oc-space-2);
+  border-top: var(--oc-border) solid var(--site-line-soft);
+}
+
+:--oc-comment-list {
+  background: none;
+  margin: 0 0 0 var(--oc-thread-indent);
+  padding: 0 0 0 var(--oc-thread-inset);
+  border: 0;
+  border-left: var(--oc-border) solid var(--site-line);
+  list-style: none;
+}
+
+:--oc-comment-list-flat {
+  margin: 0;
+  padding: 0;
+  border-left: 0;
+}
+
+:--oc-comment-item {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One comment: the table becomes a two column grid; its body rows dissolve into it. */
+:--oc-comment-table {
+  display: grid;
+  grid-template-columns: var(--oc-comment-avatar-size) minmax(0, 1fr);
+  column-gap: var(--oc-comment-gap);
+  width: 100%;
+  margin: 0;
+  padding: var(--oc-space-3) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font: var(--oc-text-ui);
+}
+
+:--oc-comment-table-new {
+  margin-inline: calc(-1 * var(--oc-space-3));
+  padding-inline: var(--oc-space-3);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-accent-soft);
+}
+
+:--oc-comment-table-body {
+  display: contents;
+}
+
+:--oc-comment-left {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  vertical-align: top;
+}
+
+:--oc-comment-right {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+:--oc-comment-hidden-left {
+  display: grid;
+  place-items: center;
+  min-height: var(--oc-comment-avatar-size);
+  color: var(--site-text-3);
+}
+
+:--oc-comment-hidden-left::before {
+  content: '';
+  width: var(--oc-vote-icon-size);
+  height: var(--oc-vote-icon-size);
+  background: currentcolor;
+  mask: var(--oc-icon-chev-right) center / contain no-repeat;
+}
+
+:--oc-comment-indent {
+  display: none;
+}
+
+:--oc-comment-avatar {
+  width: var(--oc-comment-avatar-size);
+  margin: 0;
+  padding: 0;
+  font: var(--oc-text-small);
+}
+
+:--oc-comment-avatar-link {
+  display: block;
+  font: var(--oc-text-small);
+}
+
+:--oc-comment-avatar-image {
+  display: block;
+  width: var(--oc-comment-avatar-size);
+  height: var(--oc-comment-avatar-size);
+  border: 0;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-surface-2);
+  box-shadow: 0 0 0 var(--oc-border) var(--site-line);
+  object-fit: cover;
+}
+
+:--oc-comment-avatar-default {
+  opacity: var(--oc-comment-avatar-default-opacity);
+}
+
+:--oc-comment-avatar-name {
+  display: none;
+}
+
+/* Head: handle, time, then the quiet tools that show on hover and keyboard focus. */
+:--oc-comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-comment-avatar-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-2);
+}
+
+:--oc-comment-block :--oc-comment-time {
+  color: var(--site-text-2);
+}
+
+:--oc-comment-block :--oc-comment-handle {
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  text-decoration: none;
+}
+
+/* A late friend star is one more item of the head: it takes back the gap that comes with it */
+:--oc-comment-meta > oc-friend-mark.oc-friend-mark[data-oc-late] {
+  margin-inline-start: calc(0px - var(--oc-space-2));
+}
+
+:--oc-comment-meta-item {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+}
+
+/* One of them is the link #comment-... jumps to; the margin shows the whole head, also where the head wraps */
+:--oc-comment-meta-tool {
+  display: inline-flex;
+  align-items: center;
+  height: var(--oc-size-xs);
+  padding: 0 var(--oc-space-1);
+  border-radius: var(--oc-radius-xs);
+  scroll-margin-top: var(--oc-comment-anchor-gap);
+}
+
+:--oc-comment-meta-tool,
+:--oc-comment-favourite {
+  font: var(--oc-text-ui);
+  color: var(--site-text-3);
+  text-decoration: none;
+  opacity: 0;
+  transition:
+    opacity var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-comment-tools-revealed {
+  opacity: 1;
+}
+
+:--oc-comment-meta-tool:hover {
+  color: var(--site-text);
+}
+
+:--oc-comment-meta-tool:focus-visible,
+:--oc-comment-toggle:focus-visible {
+  border-radius: var(--oc-radius-xs);
+  outline: var(--oc-focus-ring);
+  outline-offset: 0;
+}
+
+:--oc-comment-toggle {
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+  text-decoration: none;
+  opacity: 1;
+}
+
+:--oc-comment-toggle:hover {
+  color: var(--site-text);
+}
+
+:--oc-comment-toggle-count {
+  font: inherit;
+  color: inherit;
+}
+
+:--oc-comment-content {
+  --oc-prose-text-measure: var(--oc-comment-text-measure);
+
+  max-width: var(--oc-comment-body-measure);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: var(--oc-comment-font);
+  color: var(--site-text);
+  text-wrap: pretty;
+}
+
+/* A link in a comment is seen without the pointer, as in a post. */
+:--oc-comment-content :--oc-prose-link {
+  text-decoration-color: color-mix(in oklab, var(--site-link) 45%, transparent);
+}
+
+:--oc-comment-content :--oc-prose-link:hover,
+:--oc-comment-content :--oc-prose-link:focus-visible {
+  text-decoration-color: currentcolor;
+}
+
+/* In a line of text a handle is text: a long one in a deep reply breaks instead of widening the page. */
+:--oc-comment-content :--oc-prose-handle {
+  display: inline;
+  font-weight: var(--oc-weight-medium);
+}
+
+/* A formula has no place to break: on a phone a wide one scrolls with its comment, and the page stays still. */
+@media (width < 600px) {
+  :--oc-root :--oc-prose-comment-body {
+    overflow: auto hidden;
+  }
+}
+
+/* A wide table scrolls inside itself, as in a post, so it never widens the page. */
+:--oc-comment-content :--oc-prose-table {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 0;
+  overflow: auto;
+}
+
+/* Foot: vote, then Reply as a ghost button. */
+:--oc-comment-reply {
+  color: var(--site-text-2);
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  margin: 6px 0 0 calc((var(--oc-vote-icon-size) - var(--oc-vote-size)) / 2 - var(--oc-space-1));
+  padding: 0;
+  font: var(--oc-text-ui);
+}
+
+:--oc-comment-vote-holder {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  font: var(--oc-comment-vote-font);
+  color: var(--site-text-2);
+}
+
+/* The revision switch of an edited comment and the score of a recent action hang at the end of the head line */
+:--oc-comment-head-end {
+  min-height: var(--oc-comment-avatar-size);
+  font-size: 0;
+}
+
+/*
+ * The number of the revision ends on the edge of the post. The arrow to the next revision hangs past it: it is unseen on
+ * the last one, and room for it would hold the number off the edge.
+ */
+:--oc-comment-revisions {
+  display: inline-flex;
+  gap: var(--oc-space-1);
+  align-items: center;
+  min-height: var(--oc-comment-avatar-size);
+  font: var(--oc-text-ui);
+}
+
+:--oc-comment-revisions :--oc-blog-revision {
+  font: inherit;
+}
+
+:--oc-comment-revision-next {
+  position: absolute;
+  left: calc(100% + var(--oc-space-1));
+}
+
+:--oc-comment-vote {
+  display: inline-flex;
+  align-items: center;
+  height: var(--oc-vote-size);
+  font: var(--oc-comment-vote-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-2);
+}
+
+:--oc-comment-vote-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--oc-vote-size);
+  height: var(--oc-vote-size);
+  border-radius: var(--oc-vote-radius);
+  color: var(--site-text-3);
+  text-decoration: none;
+  transition:
+    background-color var(--oc-dur-1) var(--oc-ease-out),
+    color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-comment-vote-button::before {
+  content: '';
+  width: var(--oc-vote-icon-size);
+  height: var(--oc-vote-icon-size);
+  background: currentcolor;
+  mask: var(--oc-icon-arrow-up) center / contain no-repeat;
+}
+
+:--oc-comment-vote-down::before {
+  mask-image: var(--oc-icon-arrow-down);
+}
+
+:--oc-comment-vote-button:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-comment-vote-button:active {
+  background: var(--site-pressed);
+}
+
+:--oc-comment-vote-button:focus-visible,
+:--oc-comment-reply-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 0;
+}
+
+:--oc-comment-vote-image {
+  display: none;
+}
+
+:--oc-comment-rating {
+  min-width: var(--oc-space-8);
+  padding: 0;
+  font: var(--oc-comment-vote-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-2);
+  text-align: center;
+}
+
+:--oc-comment-rating-positive {
+  color: var(--site-ok);
+}
+
+:--oc-comment-rating-negative {
+  color: var(--site-bad);
+}
+
+:--oc-comment-reply-arrow {
+  display: none;
+}
+
+:--oc-comment-reply-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  height: var(--oc-vote-size);
+  padding: 0 var(--oc-space-2);
+  border-radius: var(--oc-vote-radius);
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+  text-decoration: none;
+  transition:
+    background-color var(--oc-dur-1) var(--oc-ease-out),
+    color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-comment-reply-link::before {
+  content: '';
+  width: var(--oc-vote-icon-size);
+  height: var(--oc-vote-icon-size);
+  background: currentcolor;
+  mask: var(--oc-icon-reply) center / contain no-repeat;
+}
+
+:--oc-comment-reply-link:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-comment-reply-link:active {
+  background: var(--site-pressed);
+}
+
+:--oc-comment-preview {
+  margin: var(--oc-space-3) 0 0;
+  padding: var(--oc-space-3);
+  border: 0;
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+/* The editor's error line stays empty until the site writes a message into it. */
+:--oc-comment-editor-error {
+  margin: var(--oc-space-2) 0 0;
+  padding: 0;
+  font: var(--oc-text-small);
+  color: var(--site-bad);
+}
+
+:--oc-comment-editor-error:empty {
+  margin: 0;
+}
+
+/* Codeforces' Markdown editor, on every form that the comment editor does not dress: one card, tools as in ours. */
+:--oc-comment-editor-frame {
+  box-sizing: border-box;
+  width: auto;
+  padding: 0;
+  border: var(--oc-border) solid var(--site-line-strong);
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-input-background);
+}
+
+:--oc-comment-editor-frame:focus-within {
+  border-color: color-mix(in oklab, var(--site-accent) 70%, var(--site-line-strong));
+}
+
+:--oc-comment-editor-header {
+  padding: var(--oc-space-1);
+  border-bottom: var(--oc-border) solid var(--site-line);
+}
+
+:--oc-comment-editor-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+}
+
+:--oc-comment-editor-tool-cell {
+  float: none;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+:--oc-comment-editor-separator {
+  float: none;
+  height: var(--oc-space-4);
+  margin: 0 var(--oc-space-1);
+  background-color: var(--site-line-strong);
+}
+
+:--oc-comment-editor-tool {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--oc-size-lg);
+  height: var(--oc-size-lg);
+  padding: 0;
+  border-radius: var(--oc-radius-sm);
+  background-position: center;
+  color: var(--site-text-2);
+  filter: var(--oc-bitmap-filter);
+}
+
+:--oc-comment-editor-tool:hover {
+  background-color: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-comment-editor-tool:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: -1px;
+}
+
+/* The hidden words lie in a grid row under the icon, which must take no height. */
+:--oc-comment-editor-known-tool {
+  align-content: center;
+  background-image: none;
+  font-size: 0;
+  line-height: 0;
+  text-indent: 0;
+  filter: none;
+}
+
+:--oc-comment-editor-known-tool::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentcolor;
+  mask: center / contain no-repeat;
+}
+
+:--oc-comment-editor-tool-bold::before {
+  mask-image: var(--oc-icon-markdown-bold);
+}
+
+:--oc-comment-editor-tool-italic::before {
+  mask-image: var(--oc-icon-markdown-italic);
+}
+
+:--oc-comment-editor-tool-bullet-list::before {
+  mask-image: var(--oc-icon-markdown-bullet-list);
+}
+
+:--oc-comment-editor-tool-number-list::before {
+  mask-image: var(--oc-icon-markdown-number-list);
+}
+
+:--oc-comment-editor-tool-picture::before {
+  mask-image: var(--oc-icon-markdown-picture);
+}
+
+:--oc-comment-editor-tool-link::before {
+  mask-image: var(--oc-icon-markdown-link);
+}
+
+:--oc-comment-editor-tool-code::before {
+  mask-image: var(--oc-icon-markdown-code);
+}
+
+:--oc-comment-editor-tool-h1::before,
+:--oc-comment-editor-tool-h2::before,
+:--oc-comment-editor-tool-h3::before,
+:--oc-comment-editor-tool-h4::before,
+:--oc-comment-editor-tool-tags::before {
+  width: auto;
+  height: auto;
+  background: none;
+  mask: none;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+}
+
+:--oc-comment-editor-tool-h1::before {
+  content: 'H1';
+}
+
+:--oc-comment-editor-tool-h2::before {
+  content: 'H2';
+}
+
+:--oc-comment-editor-tool-h3::before {
+  content: 'H3';
+}
+
+:--oc-comment-editor-tool-h4::before {
+  content: 'H4';
+}
+
+:--oc-comment-editor-tool-tags::before {
+  content: 'Tags';
+}
+
+:--oc-comment-editor-tool-tags {
+  width: auto;
+  padding: 0 var(--oc-space-2);
+}
+
+:--oc-comment-editor-field {
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+:--oc-comment-editor-menu {
+  z-index: 1;
+  border-color: var(--site-line);
+  background: var(--oc-menu-background);
+}
+
+:--oc-comment-editor-menu-item {
+  border-color: var(--site-line-soft);
+}
+
+:--oc-comment-editor-menu-link,
+:--oc-comment-editor-menu-link:hover {
+  color: var(--site-text);
+}
+
+:--oc-comment-editor-menu-link:hover {
+  background-color: var(--site-hover);
+}
+
+:--oc-comment-jumper {
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface);
+  box-shadow:
+    inset 0 0 0 var(--oc-border) var(--site-line),
+    var(--oc-shadow-pop, none);
+  color: var(--site-text-2);
+}
+
+/* Past the indent cap a reply names the comment it answers (Overclock's own span, from comment-layout). */
+.oc-comment__to {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  font: var(--oc-text-ui);
+  color: var(--site-text-3);
+}
+
+.oc-comment__to::before {
+  content: '';
+  flex: none;
+  width: var(--oc-vote-icon-size);
+  height: var(--oc-vote-icon-size);
+  background: currentcolor;
+  mask: var(--oc-icon-reply) center / contain no-repeat;
+}
+
+/*
+ * On a phone the head is one row: the name of the comment above gives way to the author and the time, and the tools take
+ * room only while the comment is touched or holds the focus. Unseen tools used to wrap and leave an empty row over the
+ * text of a deep reply. A finger needs 32 px, as in the foot of a post.
+ */
+@media (width < 600px) {
+  :--oc-comment-block {
+    --oc-vote-size: var(--oc-size-lg);
+  }
+
+  :--oc-comment-reply {
+    margin-top: var(--oc-space-0);
+  }
+
+  :--oc-comment-block :--oc-comment-handle {
+    flex: none;
+  }
+
+  /* From nothing up to its words: a basis of its full width would send the time to a second row. */
+  :--oc-comment-meta > .oc-comment__to {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: max-content;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .oc-comment__to::before {
+    display: inline-block;
+    margin-right: var(--oc-space-1);
+    vertical-align: middle;
+  }
+
+  :--oc-comment-meta-item {
+    flex: none;
+  }
+
+  :--oc-comment-meta-quiet {
+    position: absolute;
+    width: 0;
+    overflow: hidden;
+  }
+
+  :--oc-comment-meta-quiet-used {
+    position: static;
+    width: auto;
+  }
+}
+
+:--oc-rich-form {
+  box-sizing: border-box;
+  float: none;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: var(--oc-border) solid var(--site-line-strong);
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-input-background);
+  overflow: hidden;
+}
+
+:--oc-rich-form-focus {
+  border-color: color-mix(in oklab, var(--site-accent) 70%, var(--site-line-strong));
+}
+
+:--oc-rich-form-source-card {
+  border-bottom: 0;
+  border-radius: var(--oc-radius-lg) var(--oc-radius-lg) 0 0;
+}
+
+:--oc-rich-form-native-tools {
+  display: none;
+}
+
+:--oc-rich-form-tools {
+  padding: var(--oc-space-1);
+  border-bottom: var(--oc-border) solid var(--site-line);
+}
+
+:--oc-rich-form-panel {
+  margin: var(--oc-space-2);
+}
+
+:--oc-rich-form-frame {
+  --oc-rich-editor-edge: var(--oc-space-3);
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 100%;
+  min-height: 240px;
+  max-height: 70dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text);
+  caret-color: var(--site-accent);
+  color-scheme: inherit;
+  font: var(--oc-text-body);
+}
+
+:--oc-rich-form-source {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  min-height: 240px;
+  margin: 0;
+  padding: var(--oc-space-3);
+  border: var(--oc-border) solid var(--site-line-strong);
+  border-top: 0;
+  border-radius: 0 0 var(--oc-radius-lg) var(--oc-radius-lg);
+  outline: 0;
+  background: var(--oc-input-background);
+  box-shadow: none;
+  color: var(--site-text);
+  font: 450 13.5px/21px var(--oc-font-mono);
+  resize: vertical;
+}

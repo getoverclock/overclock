@@ -1,0 +1,198 @@
+#!/usr/bin/env bash
+# measure <command...>: runs a timing measurement while builds and tests keep running. It runs alone: the
+# next measurement starts when this one has ended, first come, first served. While one runs, every process under a
+# heavy slot is held on the slow cores (macOS: the efficiency cores; elsewhere: nice 19), and its end releases them.
+# Everybody waits for it, so after OC_MEASURE_LIMIT seconds (600, at most 1200) the command and all it started end, and
+# the exit code is 76. Lab browsers
+# of other commands do not start meanwhile (tools/lab/browser-pool.ts); the measurement starts when those already open
+# have closed, or after OC_MEASURE_WAIT seconds (60), and stderr says what else was alive then.
+#
+# Measurements take turns with the browsers of other commands. The one that waited longest goes next, but not
+# - while a lab command with OC_LAB_PRIORITY=1, such as the full run before a merge, waits for browsers (reason:
+#   priority), nor
+# - after a measurement, before browsers had OC_MEASURE_REST percent (100) of the time it ran (reason: rest), nor
+# - while a browser request has waited over OC_MEASURE_REQUEST_AGE seconds (120), unless the measurement itself has
+#   waited OC_MEASURE_PATIENCE seconds (600) (reason: requests).
+# locks/measure-queue/<pid> holds "waiting <since> <reason>" or "running <since> <limit>", for the others and for load.
+# Every setting can be changed for all worktrees at once in the file `limits` (docs/agents.md).
+#
+# Replace this file with mv, never by writing into it: bash reads a running script from its file as it goes.
+set -u
+. "$(dirname "$0")/lib.sh"
+locks=$OC_AGENTS_DIR/locks
+queue=$locks/measure-queue
+# A measurement inside another one belongs to it, and would wait for its end for ever.
+is_alive "${OC_MEASURE_PID:-}" && exec "$@"
+limit=$(setting measure_limit "${OC_MEASURE_LIMIT:-}" 600)
+[ "$limit" -ge 1 ] || limit=600
+[ "$limit" -le 1200 ] || limit=1200
+echo "measure: ends after $limit s, with exit code 76 when the command still runs then (OC_MEASURE_LIMIT, at most 1200). Split a longer job into parts." >&2
+mkdir -p "$locks/heavy" "$queue"
+asked=$(date +%s)
+mine=
+reason=
+trap 'rm -f "$queue/$$" "$queue/.$$"' EXIT
+
+# In one step, so that nobody reads a half-written file.
+note() {
+  echo "$*" >"$queue/.$$" && mv -f "$queue/.$$" "$queue/$$"
+}
+
+# Sets reason to why this measurement may not start now; empty when it may.
+find_reason() {
+  local file pid state since until now
+  now=$(date +%s)
+  reason=
+  for file in "$queue"/*; do
+    pid=${file##*/}
+    is_alive "$pid" || { rm -f "$file"; continue; }
+    state= since=
+    { read -r state since _ <"$file"; } 2>/dev/null
+    [ "$state" = waiting ] && [ "$pid" != $$ ] || continue
+    # A waiting measurement renews its file at every look. An old file belongs to a dead one whose id was reused.
+    [ $((now - $(modified_at "$file" 2>/dev/null || echo 0))) -lt 30 ] || continue
+    if [ "$since" -lt "$asked" ] || { [ "$since" -eq "$asked" ] && [ "$pid" -lt $$ ]; }; then
+      reason=turn
+      return
+    fi
+  done
+  count_browsers
+  if [ "$priority_waiting" -gt 0 ]; then
+    reason=priority
+    return
+  fi
+  until=
+  { read -r until <"$locks/measure-rest"; } 2>/dev/null
+  if [ "$now" -lt "${until:-0}" ]; then
+    reason=rest
+    return
+  fi
+  if [ $((now - asked)) -lt "$(setting measure_patience "${OC_MEASURE_PATIENCE:-}" 600)" ]; then
+    [ "$(oldest_age ${waiting_files[@]+"${waiting_files[@]}"})" -gt "$(setting measure_request_age "${OC_MEASURE_REQUEST_AGE:-}" 120)" ] &&
+      reason=requests
+  fi
+}
+
+# Takes the one lock, unless another measurement lives. Those of older worktrees may hold measure2.
+take_slot() {
+  local d pid
+  [ "$(setting measure_slots "${OC_MEASURE_SLOTS:-}" 1)" -gt 0 ] || return
+  for d in "$locks"/measure[0-9]*; do
+    [ -d "$d" ] || continue
+    [ -n "$(live_owners "$d")" ] && return
+    pid=
+    { read -r pid <"$d/pid"; } 2>/dev/null
+    # Between its mkdir and its first write a lock has no owner yet.
+    [ -n "$pid" ] || [ $(($(date +%s) - $(modified_at "$d" 2>/dev/null || date +%s))) -gt 12 ] || return
+    end_left_child "$d/child"
+    release_held "$d/held"
+    rm -f "$d/pid" "$d/held" "$d/child"
+    rmdir "$d" 2>/dev/null
+  done
+  mkdir "$locks/measure1" 2>/dev/null || return
+  mine=$locks/measure1
+  echo $$ >"$mine/pid"
+  : >"$mine/held"
+}
+
+note waiting "$asked" turn
+last=turn
+while :; do
+  find_reason
+  if [ -z "$reason" ]; then
+    take_slot
+    [ -n "$mine" ] && break
+    reason=slot
+  fi
+  last=$reason
+  note waiting "$asked" "$reason"
+  sleep 2
+done
+from=$(date +%s)
+if [ $((from - asked)) -gt 10 ]; then
+  echo "measure: waited $((from - asked)) s for its turn (last reason: $last)" >&2
+fi
+
+# The time without browsers began with the first of the measurements that overlap.
+held_since=$from
+for file in "$queue"/*; do
+  state= since=
+  is_alive "${file##*/}" && { read -r state since _ <"$file"; } 2>/dev/null
+  [ "$state" = running ] && [ "$since" -lt "$held_since" ] && held_since=$since
+done
+note running "$held_since" "$limit"
+
+hold_heavy_jobs() {
+  # $$ is the measurement, also in this background copy of it, so the copy ends after a kill -9 too.
+  while is_alive $$; do
+    for f in "$locks"/heavy/slot*/pid; do
+      [ -f "$f" ] || continue
+      for p in $(descendants "$(cat "$f")"); do
+        grep -q "^$p " "$mine/held" || { hold_on_slow_cores "$p" && echo "$p $(started_at "$p")" >>"$mine/held"; }
+      done
+    done
+    sleep 2
+  done
+  # Killed, so `release` did not run. The next measurement may already hold jobs in the same folder.
+  [ "$(cat "$mine/pid" 2>/dev/null)" = $$ ] && release_held "$mine/held"
+}
+
+# Ends the command at the limit, and also after a kill -9 of the measurement, which leaves nobody else to do it. Fails
+# when the command ended by itself. run_with_me starts it beside the command.
+end_at_limit() {
+  while is_alive $$ && [ $(($(date +%s) - from)) -lt "$limit" ]; do
+    is_alive "$child" || return 1
+    sleep 1
+  done
+  is_alive "$child" && end_tree "$child"
+}
+
+release() {
+  local now rest until
+  [ -z "$guard" ] || kill "$guard" 2>/dev/null
+  kill "$holder" 2>/dev/null
+  wait "$holder" 2>/dev/null
+  now=$(date +%s)
+  rest=$((now + (now - held_since) * $(setting measure_rest "${OC_MEASURE_REST:-}" 100) / 100))
+  until=
+  { read -r until <"$locks/measure-rest"; } 2>/dev/null
+  if [ "$rest" -gt "${until:-0}" ]; then
+    echo "$rest" >"$queue/.$$" && mv -f "$queue/.$$" "$locks/measure-rest"
+  fi
+  rm -f "$queue/$$"
+  other=
+  for d in "$locks"/measure[0-9]*; do
+    [ "$d" != "$mine" ] && [ -n "$(live_owners "$d")" ] && other=$d
+  done
+  if [ -n "$other" ]; then
+    cat "$mine/held" >>"$other/held"
+  else
+    release_held "$mine/held"
+  fi
+  rm -f "$mine/held" "$mine/pid" "$mine/child"
+  rmdir "$mine" 2>/dev/null
+}
+
+hold_heavy_jobs &
+holder=$!
+guard=
+trap release EXIT
+export OC_MEASURE_PID=$$
+sleep 1
+count_browsers
+while [ "$browsers_running" -gt 0 ] && [ $(($(date +%s) - from)) -lt "$(setting measure_wait "${OC_MEASURE_WAIT:-}" 60)" ]; do
+  sleep 1
+  count_browsers
+done
+echo "measure: other browsers $((browsers_running + browsers_measured)), heavy jobs $(live_owners "$locks"/heavy/slot* | wc -l | tr -d ' ') at the start, after $(($(date +%s) - from)) s" >&2
+# A process group of its own for the command, so that what it left behind ends with it, and one for its guard, which
+# outlives a kill of the group of this script.
+set -m
+guard_command=end_at_limit
+run_with_me "$mine/child" "$@"
+rc=$?
+if [ $(($(date +%s) - from)) -ge "$limit" ] && wait "$guard"; then
+  echo "measure: ended after its limit of $limit s, so this is not a whole result (exit code 76). Split the job into parts." >&2
+  exit 76
+fi
+exit "$rc"

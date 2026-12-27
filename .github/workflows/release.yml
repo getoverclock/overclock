@@ -1,0 +1,65 @@
+name: Release draft
+
+# A pushed tag v<version> makes a DRAFT release with the store zip. The owner adds the GitHub zip, which needs files
+# that this repository does not hold (tools/release/github-overlay.json), reads the draft and publishes it by hand
+# (docs/release/releasing.md). Nothing here uploads to the Chrome Web Store.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  draft:
+    name: Check, build and draft the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: The tag is the version in package.json, on a commit of main
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::The tag is $TAG and package.json has $version."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::The commit of $TAG is not on main."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: pnpm install --frozen-lockfile
+      - name: The changelog has a dated entry for this version
+        run: pnpm exec tsx tools/docs/changelog-section.ts "$VERSION" > "$RUNNER_TEMP/notes.md"
+      - run: pnpm check
+      - run: pnpm zip
+      - run: pnpm zip:store
+      # release:verify refuses a version whose tag exists, and here it is the tag of this very release.
+      - name: Leave this tag out of the version check
+        run: git tag -d "$TAG"
+      - name: The full zip of this source is whole
+        run: pnpm release:verify --full
+      - name: The store zip is safe to upload
+        run: pnpm release:verify --strict
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/zips"
+          cp ".output/store/overclock-$VERSION-chrome.zip" "$RUNNER_TEMP/zips/overclock-$VERSION-store.zip"
+          gh release create "$TAG" --draft --verify-tag --title "Overclock $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP"/zips/*.zip

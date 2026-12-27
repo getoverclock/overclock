@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d">
+  <title id="t">One Codeforces page load</title>
+  <desc id="d">Four phases. At document_start the stylesheets and the theme apply before the page renders. While the page parses, one observer adapts new elements. When the DOM is ready, features read settings once and cached data once, and call the API only on a cache miss. When the page is idle, the contrast guard finishes, the page world scripts run, and the command palette loads its data only when it opens.</desc>
+  <style>
+    svg { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --box: #f6f8fa; --p1: #0969da; --p2: #8250df; --p3: #1a7f37; --p4: #bc4c00; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --box: #151b23; --p1: #4493f8; --p2: #ab7df8; --p3: #3fb950; --p4: #f0883e; }
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: var(--fg); font-size: 12.5px; }
+    .h { font-weight: 600; font-size: 14px; }
+    .k { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: var(--muted); }
+    .s { fill: var(--muted); font-size: 12px; }
+    .frame { fill: var(--bg); stroke: var(--line); }
+    .card { fill: var(--box); stroke: var(--line); }
+    .axis { stroke: var(--line); stroke-width: 2; }
+  </style>
+  <rect class="frame" x="0.5" y="0.5" width="959" height="399" rx="12" />
+  <text class="h" x="24" y="34">One page load, in order</text>
+  <line class="axis" x1="24" y1="62" x2="936" y2="62" />
+
+  <circle cx="24" cy="62" r="6" style="fill: var(--p1)" />
+  <circle cx="254" cy="62" r="6" style="fill: var(--p2)" />
+  <circle cx="484" cy="62" r="6" style="fill: var(--p3)" />
+  <circle cx="714" cy="62" r="6" style="fill: var(--p4)" />
+
+  <g>
+    <rect class="card" x="24" y="80" width="214" height="300" rx="8" style="stroke: var(--p1)" />
+    <text class="h" x="38" y="104">document_start</text>
+    <text class="k" x="38" y="122">before the first paint</text>
+    <text x="38" y="150">Chrome injects the own UI</text>
+    <text x="38" y="168">stylesheet and, in a palette</text>
+    <text x="38" y="186">theme, kit.css and ds-&lt;id&gt;.css</text>
+    <text x="38" y="214">The theme controller reads the</text>
+    <text x="38" y="232">copy in page localStorage and</text>
+    <text x="38" y="250">sets data-oc-theme on html</text>
+    <text x="38" y="278">The adapter scheduler and the</text>
+    <text x="38" y="296">contrast guard start watching</text>
+    <text x="38" y="324">Each feature tests matches(url)</text>
+    <text x="38" y="342">and waits for the DOM it needs</text>
+  </g>
+  <g>
+    <rect class="card" x="254" y="80" width="214" height="300" rx="8" style="stroke: var(--p2)" />
+    <text class="h" x="268" y="104">While the page parses</text>
+    <text class="k" x="268" y="122">MutationObserver batches</text>
+    <text x="268" y="150">One observer tests each added</text>
+    <text x="268" y="168">element against the union of</text>
+    <text x="268" y="186">all adapter selectors</text>
+    <text x="268" y="214">An adapter runs at most once</text>
+    <text x="268" y="232">per element and look</text>
+    <text x="268" y="260">Header and menu change as</text>
+    <text x="268" y="278">soon as #pageContent exists,</text>
+    <text x="268" y="296">so the layout shifts early</text>
+    <text x="268" y="314">or not at all</text>
+  </g>
+  <g>
+    <rect class="card" x="484" y="80" width="214" height="300" rx="8" style="stroke: var(--p3)" />
+    <text class="h" x="498" y="104">DOM ready</text>
+    <text class="k" x="498" y="122">features render</text>
+    <text x="498" y="150">Settings: one read of</text>
+    <text x="498" y="168">storage.sync, shared by every</text>
+    <text x="498" y="186">feature through one promise</text>
+    <text x="498" y="214">Cache: one read per entry,</text>
+    <text x="498" y="232">however many features ask</text>
+    <text x="498" y="260">API: only on a cache miss,</text>
+    <text x="498" y="278">through the one queue,</text>
+    <text x="498" y="296">one call per 2.1 s, no cookies</text>
+    <text x="498" y="324">A feature that throws is logged</text>
+    <text x="498" y="342">and the others keep going</text>
+  </g>
+  <g>
+    <rect class="card" x="714" y="80" width="222" height="300" rx="8" style="stroke: var(--p4)" />
+    <text class="h" x="728" y="104">Idle</text>
+    <text class="k" x="728" y="122">document_idle and later</text>
+    <text x="728" y="150">The contrast guard finishes in</text>
+    <text x="728" y="168">idle callbacks, then sleeps</text>
+    <text x="728" y="196">Page world scripts run:</text>
+    <text x="728" y="214">MathJax for inserted text,</text>
+    <text x="728" y="232">the rating graph on profiles</text>
+    <text x="728" y="260">The command palette loads</text>
+    <text x="728" y="278">problems and contests only</text>
+    <text x="728" y="296">when it first opens</text>
+  </g>
+</svg>

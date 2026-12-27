@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# watch [name-prefix]: the last heartbeat of every agent, or of those whose name starts with the prefix.
+# STALE: no heartbeat for over OC_STALE_SECONDS (240) and not DONE.
+set -u
+. "$(dirname "$0")/lib.sh"
+now=$(date +%s)
+for f in "$OC_AGENTS_DIR/beats/${1:-}"*; do
+  [ -f "$f" ] || continue
+  age=$((now - $(modified_at "$f")))
+  text=$(cut -f2- "$f")
+  flag="ok   "
+  case "$text" in
+  DONE*) flag="done " ;;
+  *) [ "$age" -gt "${OC_STALE_SECONDS:-240}" ] && flag="STALE" ;;
+  esac
+  printf '%s %5ss  %-28s %s\n' "$flag" "$age" "$(basename "$f")" "$(printf '%s' "$text" | cut -c1-110)"
+done

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="oc-popup-loading">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overclock</title>
+  </head>
+  <body class="oc oc-popup">
+    <header class="oc-popup__head">
+      <img class="oc-popup__logo" src="../../assets/logo/24.svg" width="24" height="24" alt="" />
+      <h1 class="oc-popup__name">Overclock</h1>
+      <span class="oc-popup__for">for Codeforces</span>
+    </header>
+    <main>
+      <p class="oc-popup__notice" id="notice" role="status" hidden></p>
+      <section class="oc-settings__section" id="paused" aria-label="Pause Overclock" hidden></section>
+      <section class="oc-settings__section" aria-labelledby="appearance-label">
+        <h2 class="oc-settings__label" id="appearance-label">Theme</h2>
+        <div class="oc-appearance" id="appearance"></div>
+      </section>
+      <section class="oc-settings__section" aria-labelledby="practice-label">
+        <h2 class="oc-settings__label" id="practice-label">Spoilers</h2>
+        <div id="practice"></div>
+      </section>
+      <div id="more" hidden></div>
+    </main>
+    <section class="oc-popup__pause" id="welcome" aria-label="Welcome page">
+      <button class="oc-popup__pause-opener" id="open-welcome" type="button">
+        Welcome page
+        <svg class="oc-icon oc-icon--sm" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M6.5 4.5 10 8l-3.5 3.5" />
+        </svg>
+      </button>
+    </section>
+    <section class="oc-popup__pause" id="pause" aria-label="Pause Overclock" hidden></section>
+    <footer class="oc-popup__foot">
+      <span class="oc-mono" id="version"></span>
+      <span class="oc-support-links" id="support"></span>
+      <button
+        class="oc-button oc-button--sm"
+        id="all-settings"
+        type="button"
+        aria-expanded="false"
+        aria-controls="more"
+      >
+        All settings
+        <svg class="oc-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5" /></svg>
+      </button>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

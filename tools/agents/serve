@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# serve [--minutes <n>] <port> <command...>: runs a local server that cannot be forgotten. It ends after 60 minutes (or
+# n), with the agent session or terminal that started it, and when serve is told to end. Start it in the background.
+# serve [--minutes <n>] <port>: gives a running one that much time again.
+# serve --stop <port>: ends it.
+#
+# A command that puts its server in the background and exits (astro with --json) is followed by the port.
+# servers/<port> holds "<pid of serve> <ends at>", servers/<port>.child the server's process, for clean.
+set -u
+. "$(dirname "$0")/lib.sh"
+usage='usage: serve [--minutes <n>] <port> [<command...>] | serve --stop <port>'
+servers=$OC_AGENTS_DIR/servers
+mkdir -p "$servers"
+minutes=60 stop=
+case "${1:-}" in
+--minutes) minutes=${2:-} && shift 2 ;;
+--stop) stop=1 && shift ;;
+esac
+port=${1:-}
+[[ $port =~ ^[0-9]+$ && $minutes =~ ^[0-9]+$ ]] || { echo "$usage" >&2; exit 2; }
+shift
+file=$servers/$port
+until=$(($(date +%s) + minutes * 60))
+owner=
+{ read -r owner _ <"$file"; } 2>/dev/null
+
+if [ -n "$stop" ]; then
+  is_alive "$owner" || { echo "serve: nothing on port $port was started with serve" >&2; exit 1; }
+  kill -TERM "$owner"
+  # serve deletes its file last. Its process id can stay for a while after it ended.
+  for ((tries = 0; tries < 100; tries++)); do
+    [ -f "$file" ] || exit 0
+    sleep 0.1
+  done
+  echo "serve: port $port has not ended after 10 s" >&2
+  exit 1
+fi
+if [ $# -eq 0 ]; then
+  is_alive "$owner" || { echo "serve: nothing on port $port was started with serve" >&2; exit 1; }
+  echo "$owner $until" >"$file"
+  exit 0
+fi
+
+listener() {
+  lsof -nP -t -iTCP:"$port" -sTCP:LISTEN 2>/dev/null | head -1
+}
+if ! is_alive "$owner"; then end_left_child "$file.child"; fi
+taken=$(listener)
+if [ -n "$taken" ]; then
+  echo "serve: port $port is in use by process $taken: $(ps -o command= -p "$taken" | cut -c1-120)" >&2
+  exit 1
+fi
+
+# The nearest process above that is no shell or package runner: the agent session, or the terminal.
+session=$PPID
+while [ "$session" -gt 1 ]; do
+  name=$(ps -o comm= -p "$session")
+  name=${name##*/}
+  case "${name#-}" in sh | bash | zsh | dash | fish | env | node | pnpm | npm) session=$(ps -o ppid= -p "$session" | tr -d ' ') ;; *) break ;; esac
+done
+
+child=
+finish() {
+  trap - EXIT
+  [ -z "$child" ] || end_tree "$child"
+  rm -f "$file" "$file.child"
+}
+trap finish EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+echo "$$ $until" >"$file"
+"$@" <&0 &
+child=$!
+echo "$child $(started_at "$child")" >"$file.child"
+while :; do
+  if ! is_alive "$child"; then
+    wait "$child"
+    rc=$?
+    child=$(listener)
+    [ -n "$child" ] || exit $rc
+    echo "$child $(started_at "$child")" >"$file.child"
+  fi
+  { read -r _ until <"$file"; } 2>/dev/null
+  if [ "$(date +%s)" -ge "$until" ]; then
+    echo "serve: ending port $port, its time is over" >&2
+    exit 0
+  fi
+  if [ "$session" -gt 1 ] && ! is_alive "$session"; then exit 0; fi
+  sleep 2 &
+  wait $!
+done

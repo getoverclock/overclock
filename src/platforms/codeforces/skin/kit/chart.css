@@ -1,0 +1,611 @@
+/*
+ * Charts: the rating graph with its title row, and the tooltip of Codeforces' activity calendar.
+ * Overclock's own heatmap is drawn in kit/profile.css.
+ */
+
+:--oc-chart-tick-label {
+  padding: 0;
+  color: var(--chart-axis);
+  font: var(--oc-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-chart-rating-form,
+:--oc-root:not([data-oc-graph='native']) :--oc-chart-legend,
+:--oc-root:not([data-oc-graph='native']) :--oc-chart-zoom-tip {
+  display: none;
+}
+
+/* Title row of the rating graph, built by the rating graph script */
+.oc-plot-head {
+  display: flex;
+  padding-top: 0;
+  padding-left: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1) var(--oc-space-2);
+  min-height: var(--oc-plot-head-row);
+  margin-bottom: var(--oc-space-3);
+  padding-bottom: var(--oc-space-2);
+  border-bottom: var(--oc-border) solid var(--site-line);
+}
+
+.oc-plot-head-title {
+  margin: 0;
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+}
+
+.oc-plot-head-sub,
+.oc-plot-head-break {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* On a phone the title, the switch of the view and the menu fill the first row; the contests line keeps a row of its own */
+@media (width < 720px) {
+  .oc-plot-head-break {
+    display: none;
+  }
+
+  .oc-plot-head-sub {
+    flex: 0 0 100%;
+    order: 1;
+    min-height: 16px;
+  }
+}
+
+.oc-plot-head-switch {
+  display: inline-flex;
+  gap: 0;
+  margin-left: auto;
+  padding: var(--oc-segmented-padding);
+  border-radius: var(--oc-segmented-radius);
+  background: var(--oc-segmented-track);
+}
+
+.oc-plot-head-view + .oc-plot-head-switch {
+  margin-left: 0;
+}
+
+.oc-plot-head-view[hidden],
+:--oc-root[data-oc-graph='native'] .oc-plot-head-view,
+.oc-plot-head-menu {
+  display: none;
+}
+
+:--oc-root[data-oc-graph='native'] .oc-plot-head-view + .oc-plot-head-switch {
+  margin-left: auto;
+}
+
+/* A phone has no room for two switches in one row, so the filter of the contests is a menu there */
+@media (width < 720px) {
+  .oc-plot-head-contests {
+    display: none;
+  }
+
+  .oc-plot-head-menu {
+    display: block;
+    margin: -2px 0 -2px auto;
+  }
+
+  .oc-plot-head-view:not([hidden]) ~ .oc-plot-head-menu {
+    margin-left: 0;
+  }
+
+  :--oc-root[data-oc-graph='native'] .oc-plot-head-view ~ .oc-plot-head-menu {
+    margin-left: auto;
+  }
+}
+
+.oc-plot-head-option {
+  height: calc(var(--oc-segmented-height-sm) - 2 * var(--oc-segmented-padding));
+  padding: var(--oc-segmented-item-padding);
+  border: 0;
+  border-radius: var(--oc-segmented-item-radius);
+  background: transparent;
+  color: var(--site-text-2);
+  font: var(--oc-segmented-font);
+  cursor: pointer;
+  transition:
+    background var(--oc-dur-1) var(--oc-ease-out),
+    color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-plot-head-option:hover {
+  color: var(--site-text);
+}
+
+.oc-plot-head-option:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 1px;
+}
+
+.oc-plot-head-option[aria-pressed='true'] {
+  background: var(--oc-segmented-thumb);
+  box-shadow: var(--oc-segmented-thumb-shadow);
+  color: var(--site-text);
+  font-weight: var(--oc-weight-medium);
+}
+
+/* Hover card of a rating point: date, contest, then rank, change and new rating */
+.oc-graph-card {
+  position: absolute;
+  top: var(--oc-graph-card-y);
+  left: var(--oc-graph-card-x);
+  z-index: 2;
+  width: var(--oc-graph-card-width);
+  padding: var(--oc-graph-card-padding);
+  border-radius: var(--oc-graph-card-radius);
+  background: var(--site-raised);
+  box-shadow: var(--oc-shadow-pop);
+  color: var(--site-text);
+  pointer-events: none;
+  transform: translateY(calc(var(--oc-graph-card-share) * 100%));
+}
+
+/* On a phone half the height of the plot holds the card only when it is small. Its sizes are in cardSize() too */
+.oc-graph-card-narrow {
+  width: 200px;
+  padding: 10px;
+}
+
+.oc-graph-card-narrow .oc-graph-card-name {
+  -webkit-line-clamp: 1;
+}
+
+.oc-graph-card-narrow .oc-graph-card-stats {
+  gap: var(--oc-space-2);
+  margin-top: var(--oc-space-2);
+  padding-top: var(--oc-space-2);
+}
+
+.oc-graph-card-date {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-graph-card-name {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  font: var(--oc-text-title-s);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.oc-graph-card-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--oc-space-3);
+  margin-top: var(--oc-space-3);
+  padding-top: var(--oc-space-3);
+  border-top: var(--oc-border) solid var(--site-line);
+}
+
+.oc-graph-card-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.oc-graph-card-value {
+  color: var(--rank, var(--site-text));
+  font: var(--oc-rating-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-graph-card-stat[data-oc-change='up'] .oc-graph-card-value {
+  color: var(--site-ok);
+}
+
+.oc-graph-card-stat[data-oc-change='down'] .oc-graph-card-value {
+  color: var(--site-bad);
+}
+
+.oc-graph-card-label {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-graph-card-from {
+  color: var(--site-text-3);
+}
+
+.oc-graph-card-title {
+  margin-top: var(--oc-space-2);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-graph-card-title .oc-graph-card-value {
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+}
+
+/*
+ * Rating graph as an SVG drawn by the rating graph script from the page's graph data: a vivid panel of rank bands in
+ * Codeforces' own colors, the same in every theme, with thresholds as separators. The inks of the plot are the same in every theme as well,
+ * because the bands under them are.
+ */
+.oc-rgraph {
+  position: relative;
+  height: var(--oc-graph-height);
+}
+
+/*
+ * Codeforces sizes the plot inline, so its limits give it the height of the drawn graph. The final height from the first paint
+ * saves a redraw and a jump of the page.
+ * Codeforces also resizes the plot on every window resize, and flot throws at 0 px; the fluid main column reaches 0.
+ */
+:--oc-chart-rating {
+  min-width: 1px;
+  min-height: var(--oc-graph-height);
+  max-height: var(--oc-graph-height);
+}
+
+:--oc-chart-rating[data-oc-native-plot='covered'] {
+  overflow: clip; /* On a phone flot can draw wider than the page, which then scrolled sideways with nothing to see there */
+  visibility: hidden;
+  margin-bottom: calc(-1 * var(--oc-graph-height));
+}
+
+/* Codeforces' own graph, by the switch in the settings, in a frame. Flot removes padding and draws from the corner, so the frame is outside */
+:--oc-root[data-oc-graph='native'] :--oc-chart-rating {
+  isolation: isolate;
+  max-width: calc(100% - 2 * (var(--oc-space-3) + var(--oc-border)));
+  margin: calc(2 * var(--oc-space-3) + var(--oc-border)) calc(var(--oc-space-3) + var(--oc-border))
+    calc(var(--oc-space-3) + var(--oc-border));
+}
+
+/* The box holds the frame's lower edge, which a collapsed margin would push into the next section */
+:--oc-root[data-oc-graph='native'] :--oc-profile-rating-box {
+  display: flow-root;
+}
+
+:--oc-root[data-oc-graph='native'] :--oc-chart-rating::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * (var(--oc-space-3) + var(--oc-border)));
+  z-index: -1;
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+}
+
+:--oc-root[data-oc-graph='native'] :--oc-chart-tick-label {
+  color: var(--site-text-3);
+}
+
+/*
+ * On a phone all month labels wrap, as "Jan" over "2022"; else they touch and only the last one wraps. The rule covers
+ * the hidden plot under the drawn graph too: flot measures a label once and would keep the wrong size on a change.
+ */
+@media (width < 480px) {
+  :--oc-chart-rating-time-label {
+    max-width: 44px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+.oc-rgraph[data-oc-hover] {
+  cursor: pointer;
+}
+
+.oc-rgraph-svg {
+  --oc-rgraph-ink: color-mix(in oklab, var(--oc-emblem-deep) 78%, var(--oc-emblem-light));
+  --oc-rgraph-gold: color-mix(in oklab, var(--oc-rating-line) 50%, var(--oc-rating-point));
+  --oc-rgraph-dark-gold: color-mix(in oklab, var(--oc-rating-casing) 60%, var(--oc-emblem-deep));
+  --oc-rgraph-best: var(--oc-rating-best);
+  --oc-rgraph-line: var(--oc-rgraph-gold);
+  --oc-rgraph-line-width: 2.2;
+  --oc-rgraph-casing: var(--oc-rgraph-dark-gold);
+  --oc-rgraph-casing-width: 4.6;
+  --oc-rgraph-point: var(--oc-rgraph-gold);
+  --oc-rgraph-point-edge: var(--oc-rgraph-dark-gold);
+  --oc-rgraph-point-size: 2.6px;
+  --oc-rgraph-point-edge-width: 1.2;
+  --oc-rgraph-pill: var(--oc-rgraph-ink);
+
+  display: block;
+  overflow: visible;
+}
+
+/* Hundreds of contests: the line alone. A point shows when it has a meaning, is hovered or has the focus */
+.oc-rgraph-crowded
+  .oc-rgraph-point:not(
+    .oc-rgraph-point-best,
+    .oc-rgraph-point-latest,
+    .oc-rgraph-point-milestone,
+    .oc-rgraph-point-unrated,
+    .oc-rgraph-point-active,
+    :focus-visible
+  )
+  .oc-rgraph-dot {
+  opacity: 0;
+}
+
+/* Hundreds of contests on a phone: thinner marks keep the shape of the line */
+.oc-rgraph-dense {
+  --oc-rgraph-line-width: 1.9;
+  --oc-rgraph-casing-width: 4.2;
+  --oc-rgraph-point-size: 1.6px;
+  --oc-rgraph-point-edge-width: 0.7;
+}
+
+/* A short history has room for larger points */
+.oc-rgraph-sparse {
+  --oc-rgraph-point-size: 4px;
+}
+
+.oc-rgraph-panel {
+  rx: var(--oc-radius-lg);
+  ry: var(--oc-radius-lg);
+}
+
+.oc-rgraph-threshold,
+.oc-rgraph-minor {
+  stroke: var(--oc-rating-separator);
+  stroke-width: 1;
+  shape-rendering: crispedges;
+}
+
+.oc-rgraph-minor {
+  stroke: var(--oc-rating-grid);
+}
+
+.oc-rgraph-tick {
+  fill: var(--chart-axis);
+  font: var(--oc-chart-label-font);
+  font-variant-numeric: tabular-nums;
+  dominant-baseline: central;
+}
+
+.oc-rgraph-tick-minor {
+  fill: var(--site-text-3);
+}
+
+.oc-rgraph-rank-label {
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-strong);
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.oc-rgraph-rank-date {
+  font-weight: 450;
+}
+
+.oc-rgraph-casing,
+.oc-rgraph-line,
+.oc-rgraph-break {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.oc-rgraph-casing {
+  stroke: var(--oc-rgraph-casing);
+  stroke-width: var(--oc-rgraph-casing-width);
+}
+
+.oc-rgraph-line {
+  stroke: var(--oc-rgraph-line);
+  stroke-width: var(--oc-rgraph-line-width);
+}
+
+/* A long time without a contest: dots, because no rating was measured there */
+.oc-rgraph-break {
+  stroke: var(--oc-rgraph-line);
+  stroke-width: 2;
+  stroke-dasharray: 0 9;
+}
+
+.oc-rgraph-break-casing {
+  stroke: var(--oc-rgraph-casing);
+  stroke-width: 4.4;
+}
+
+.oc-rgraph-dot {
+  r: var(--oc-rgraph-point-size);
+  fill: var(--oc-rgraph-own, var(--oc-rgraph-point));
+  stroke: var(--oc-rgraph-point-edge);
+  stroke-width: var(--oc-rgraph-point-edge-width);
+  transition: r var(--oc-dur-2) var(--oc-ease-out);
+}
+
+/* The upright line of the hovered contest; under the plot it lies on the page, so it takes the page's own line color */
+.oc-rgraph-guide {
+  opacity: 0;
+  pointer-events: none;
+  shape-rendering: crispedges;
+}
+
+.oc-rgraph-guide-on {
+  opacity: 1;
+}
+
+.oc-rgraph-guide-plot {
+  stroke: color-mix(in oklab, var(--oc-rgraph-ink) 30%, transparent);
+}
+
+.oc-rgraph-guide-strip {
+  stroke: var(--site-line-strong);
+}
+
+/* Filled with the band color behind it, an unrated point is an open ring; the edge makes the ring */
+.oc-rgraph-point.oc-rgraph-point-unrated .oc-rgraph-dot {
+  stroke-width: 1.8;
+}
+
+.oc-rgraph-point.oc-rgraph-point-milestone .oc-rgraph-dot {
+  r: 4.6px;
+  stroke: var(--oc-rgraph-ink);
+  stroke-width: 2;
+}
+
+/* The current rating in a white ring in a dark one, so a still picture shows where the person stands now */
+.oc-rgraph-point.oc-rgraph-point-latest .oc-rgraph-dot {
+  r: 4.4px;
+  fill: var(--oc-rgraph-own, var(--oc-rgraph-gold));
+  stroke: var(--oc-emblem-light);
+  stroke-width: 1.8;
+}
+
+/* Red in a white ring in a dark ring: the three together stand out on every band, the red ones included */
+.oc-rgraph-ring {
+  r: 7px;
+  fill: var(--oc-rgraph-ink);
+}
+
+.oc-rgraph-point-latest .oc-rgraph-ring {
+  r: 6.4px;
+}
+
+.oc-rgraph-point.oc-rgraph-point-best .oc-rgraph-dot {
+  r: 5px;
+  fill: var(--oc-rgraph-best);
+  stroke: var(--oc-emblem-light);
+  stroke-width: 1.8;
+}
+
+/* The calm ring around the current rating, over the drawing. Its pulses are in pulse.css */
+.oc-rgraph-now {
+  position: absolute;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid color-mix(in oklab, var(--oc-emblem-deep) 34%, transparent);
+  border-radius: 50%;
+  color: color-mix(in oklab, var(--oc-rating-casing) 60%, var(--oc-emblem-deep));
+  pointer-events: none;
+}
+
+.oc-rgraph-now[hidden] {
+  display: none;
+}
+
+.oc-rgraph-pill {
+  rx: 10px;
+  ry: 10px;
+  fill: var(--oc-rgraph-pill);
+}
+
+.oc-rgraph-pill-text {
+  fill: var(--oc-rating-on-pill);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-strong);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.oc-rgraph-stem {
+  stroke: var(--oc-rgraph-own);
+  stroke-width: 1.4;
+}
+
+.oc-rgraph-peak-line {
+  stroke: var(--oc-rgraph-own, var(--oc-rgraph-ink));
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+.oc-rgraph-bar {
+  rx: 2px;
+}
+
+.oc-rgraph-bar-up {
+  fill: var(--site-ok);
+}
+
+.oc-rgraph-bar-down {
+  fill: var(--site-bad);
+}
+
+.oc-rgraph-bar-flat {
+  fill: var(--site-text-3);
+}
+
+.oc-rgraph-zero {
+  stroke: var(--site-line-strong);
+  stroke-width: 1;
+  shape-rendering: crispedges;
+}
+
+.oc-rgraph-point.oc-rgraph-point-active .oc-rgraph-dot {
+  r: 6px;
+  stroke-width: 2.2;
+}
+
+.oc-rgraph-point:focus {
+  outline: none;
+}
+
+.oc-rgraph-point:focus-visible .oc-rgraph-dot {
+  r: 6px;
+  stroke: var(--oc-focus-color);
+  stroke-width: 3;
+}
+
+/* First draw: the line draws in from the left, then the points and the marks fade in */
+.oc-rgraph-intro .oc-rgraph-casing,
+.oc-rgraph-intro .oc-rgraph-line {
+  animation: oc-rgraph-draw calc(700ms * var(--oc-motion)) var(--oc-ease-out) both;
+  stroke-dasharray: 1;
+}
+
+.oc-rgraph-intro .oc-rgraph-break,
+.oc-rgraph-intro ~ .oc-rgraph-now,
+.oc-rgraph-intro .oc-rgraph-points {
+  animation: oc-rgraph-fade var(--oc-dur-4) var(--oc-ease-out) calc(700ms * var(--oc-motion)) both;
+}
+
+@keyframes oc-rgraph-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes oc-rgraph-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-rgraph-intro .oc-rgraph-casing,
+  .oc-rgraph-intro .oc-rgraph-line,
+  .oc-rgraph-intro .oc-rgraph-break,
+  .oc-rgraph-intro ~ .oc-rgraph-now,
+  .oc-rgraph-intro .oc-rgraph-points {
+    animation: none;
+  }
+}
+
+:--oc-chart-tip {
+  padding: 6px var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-tooltip-radius);
+  background: var(--site-tooltip);
+  box-shadow: var(--oc-shadow-xs);
+  color: var(--site-on-tooltip);
+  font: var(--oc-tooltip-font);
+  text-align: center;
+}

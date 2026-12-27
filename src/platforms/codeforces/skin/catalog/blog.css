@@ -1,0 +1,138 @@
+/*
+ * Blog: a post in the home feed, a blog list or its own entry page, and the recent actions page.
+ * Parts: post (the frame an adapter marks around a topic; entry on its own page, feed in a list of posts), topic, title, title link, byline (info), byline time,
+ * byline flag, first post of a feed, feed with no aside, content, options row (read more, expand), options row of a cut post, text of a cut post (carries the fade), attached contest line, a second one under it, the one that says the kind of the post (moved under the byline by the post-head adapter) and its links, foot (meta),
+ * foot halves, foot items, time (any time in a community area, small in lists, in the byline), an author's inactive button in a post, vote up and down, rating (positive, negative), foot icons, actions, revision, locale,
+ * image of a post or comment read as a diagram, color on white or a photo (post-image-kind adapter).
+ * On an entry page the comments sit inside .topic too: a name for the post alone starts at .topic > .content.
+ */
+
+/* One name for every Codeforces time inside the community areas (posts, comments, talks, catalog, recent actions). */
+@custom-selector :--oc-blog-time
+  .topic span.format-humantime,
+  .comment-table span.format-humantime,
+  .usertalks span.format-humantime,
+  ._catalogBlogEntry span.format-humantime,
+  ._CatalogHistorySidebarFrame_item span.format-humantime,
+  #pageContent > [data-oc-recent-action] span.format-humantime;
+@custom-selector :--oc-blog-time-small
+  .usertalks span.format-humantime,
+  ._catalogBlogEntry span.format-humantime,
+  ._CatalogHistorySidebarFrame_item span.format-humantime;
+@custom-selector :--oc-blog-topic-info-time .topic > .info > span.format-humantime;
+@custom-selector :--oc-blog-post-button-inactive .topic .ttypography span[style*='background-color'][style*='padding'];
+@custom-selector :--oc-blog-post [data-oc-post];
+@custom-selector :--oc-blog-post-next [data-oc-post] + [data-oc-post];
+@custom-selector :--oc-blog-feed-post [data-oc-post='feed'];
+@custom-selector :--oc-blog-entry-post [data-oc-post='entry'];
+@custom-selector :--oc-blog-feed-first [data-oc-post='feed']:not([data-oc-post] + [data-oc-post]);
+@custom-selector :--oc-blog-feed-alone #body[data-oc-aside-empty] [data-oc-post='feed'];
+
+/* The first post of a feed whose page draws a head row above it. */
+@custom-selector :--oc-blog-feed-under-head
+  #body:not([data-oc-home]) [data-oc-post='feed']:not([data-oc-post] + [data-oc-post]);
+
+/* The head row, the posts and the aside of a page of posts (page-shell adapter). */
+@custom-selector :--oc-blog-columns #body[data-oc-posts] > div:not([class]):not([id]);
+@custom-selector :--oc-blog-columns-alone #body[data-oc-posts][data-oc-aside-empty] > div:not([class]):not([id]);
+
+/* The name of the blog over a post on its own page. */
+@custom-selector :--oc-blog-owner [data-oc-posts] #pageContent > div > div:first-child > h3;
+@custom-selector :--oc-blog-topic div.topic;
+@custom-selector :--oc-blog-topic-title .topic > .title;
+@custom-selector :--oc-blog-topic-title-link .topic > .title a;
+@custom-selector :--oc-blog-topic-title-text .topic > .title a, .topic > .title p, .topic > .title h3;
+@custom-selector :--oc-blog-topic-info .topic > .info;
+
+/* The flag of a post in the language of the page; a post in the other language keeps its flag. */
+@custom-selector :--oc-blog-topic-info-image
+  .topic > .info > img[src$='/gb.png']:lang(en),
+  .topic > .info > img[src$='/ru.png']:lang(ru);
+@custom-selector :--oc-blog-topic-info-handle .topic > .info > a.rated-user;
+@custom-selector :--oc-blog-topic-content .topic > .content;
+@custom-selector :--oc-blog-options p.topic-options, p.collapsible-topic-options;
+@custom-selector :--oc-blog-read-more p.topic-options;
+@custom-selector :--oc-blog-options-link a.topic-read-more, a.topic-toggle-collapse;
+@custom-selector :--oc-blog-cut-options .collapsible-topic.collapsed .collapsible-topic-options;
+@custom-selector :--oc-blog-cut-text .collapsible-topic.collapsed .content > .ttypography;
+@custom-selector :--oc-blog-attached .topic > div:not([class]);
+@custom-selector :--oc-blog-attached-next .topic > div:not([class], [data-oc-post-kind]) ~ div:not([class]);
+@custom-selector :--oc-blog-attached-kind .topic > div[data-oc-post-kind];
+@custom-selector :--oc-blog-attached-icon .topic > div:not([class]) > img;
+@custom-selector :--oc-blog-attached-text .topic > div:not([class]) > span:not([data-oc-tag-list]);
+@custom-selector :--oc-blog-attached-link .topic > div[data-oc-attached] a;
+@custom-selector :--oc-blog-prose-block .topic .ttypography > *;
+@custom-selector :--oc-blog-button-row .topic .ttypography p[data-oc-button-row];
+@custom-selector :--oc-blog-button-row-item .topic .ttypography p[data-oc-button-row] > a[style*='padding'];
+@custom-selector :--oc-blog-lead-image
+  .topic .ttypography > p[data-oc-lead-float]:has(> img:only-child),
+  .comment-content .ttypography > p:has(> img:only-child);
+@custom-selector :--oc-blog-image-diagram .ttypography img[data-oc-post-image='diagram'];
+@custom-selector :--oc-blog-image-color-on-white .ttypography img[data-oc-post-image='color-on-white'];
+@custom-selector :--oc-blog-image-photo .ttypography img[data-oc-post-image='photo'];
+@custom-selector :--oc-blog-topic-prose .topic > .content > .ttypography;
+@custom-selector :--oc-blog-inline-time .ttypography a.contest-time;
+@custom-selector :--oc-blog-inline-zone .ttypography a.contest-time > sup.tz-superscript;
+
+/*
+ * Of a post still being parsed: what follows its byline.
+ * Parts of a post body: centred block, handle, start time, time zone, button (an author's link drawn as a button), button that
+ * is not a link, its label parts, button row, floated picture, picture floated left. They name no container, so a kit
+ * rule writes them after :--oc-blog-topic-prose.
+ */
+@custom-selector :--oc-blog-body-center center;
+@custom-selector :--oc-blog-body-handle a.rated-user;
+@custom-selector :--oc-blog-topic-unfinished .topic[data-oc-post-unfinished] > div:not(.title, .info);
+@custom-selector :--oc-blog-body-time a.contest-time;
+@custom-selector :--oc-blog-body-zone sup.tz-superscript;
+@custom-selector :--oc-blog-body-button
+  a[style*='background-color'][style*='padding'],
+  span[style*='background-color'][style*='padding'];
+@custom-selector :--oc-blog-body-button-inactive span[style*='background-color'][style*='padding'];
+@custom-selector :--oc-blog-body-button-label [data-oc-button-label];
+@custom-selector :--oc-blog-body-button-row [data-oc-button-row];
+@custom-selector :--oc-blog-body-float
+  img[align='right'],
+  img[align='left'],
+  img[style*='float: right'],
+  img[style*='float: left'];
+@custom-selector :--oc-blog-body-float-left img[align='left'], img[style*='float: left'];
+
+/* The centred caption over a post feed or the recent actions list; the head row already names the page, unless page-heading finds more in it. */
+@custom-selector :--oc-blog-feed-caption
+  #pageContent > div[style^='margin: 0 auto; text-align: center']:not([data-oc-heading='label']):has(+ div > div.topic),
+  #pageContent
+    > div[style^='margin: 0 auto; text-align: center']:not([data-oc-heading='label']):has(+ [data-oc-recent-action]);
+@custom-selector :--oc-blog-meta div.roundbox.meta;
+@custom-selector :--oc-blog-meta-side .meta .left-meta, .meta .right-meta;
+@custom-selector :--oc-blog-meta-list .meta .left-meta ul, .meta .right-meta ul;
+@custom-selector :--oc-blog-meta-item .meta .left-meta li, .meta .right-meta li;
+@custom-selector :--oc-blog-meta-link .meta .right-meta a;
+
+/* The comment bitmap's own link: the count link draws the one comment icon, so this second link to #comments goes. */
+@custom-selector :--oc-blog-meta-icon .meta .right-meta img, .right-meta li:last-child > a:first-child:not(:last-child);
+@custom-selector :--oc-blog-meta-author .meta .right-meta li:first-child:not([data-oc-rest]);
+@custom-selector :--oc-blog-meta-time .meta .right-meta li:nth-child(2):not([data-oc-rest]);
+@custom-selector :--oc-blog-meta-comments .meta .right-meta li:last-child > a:last-child;
+@custom-selector :--oc-blog-meta-clear .meta > br;
+@custom-selector :--oc-blog-meta-spacer
+  .meta > div:not([class], [data-oc-rest]),
+  .meta > span:not([class], [data-oc-rest]);
+@custom-selector :--oc-blog-meta-rest .meta > div[data-oc-rest], .meta > span[data-oc-rest];
+@custom-selector :--oc-blog-vote [class^='topic-vote-'];
+@custom-selector :--oc-blog-vote-up [class^='topic-vote-up'];
+@custom-selector :--oc-blog-vote-down [class^='topic-vote-down'];
+@custom-selector :--oc-blog-vote-image [class^='topic-vote-'] img;
+@custom-selector :--oc-blog-rating span.topic-rating;
+@custom-selector :--oc-blog-rating-positive span.topic-rating[style*='green'];
+@custom-selector :--oc-blog-rating-negative span.topic-rating[style*='red'];
+@custom-selector :--oc-blog-actions .topic-actions;
+@custom-selector :--oc-blog-revision a.leftRevision, a.rightRevision, span.revision;
+@custom-selector :--oc-blog-recent-actions .recent-actions, .show-originals, .show-translations;
+@custom-selector :--oc-blog-locale span.resource-locale;
+
+/* A post table cell whose math is only figures (post-table-numbers adapter): MathJax's output, and the plain figure. */
+@custom-selector :--oc-blog-table-figure-math
+  [data-oc-plain-number-math] .MathJax,
+  [data-oc-plain-number-math] .MathJax_Preview;
+@custom-selector :--oc-blog-table-figure .oc-math-number;

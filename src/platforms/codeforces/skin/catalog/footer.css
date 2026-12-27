@@ -1,0 +1,26 @@
+/*
+ * Footer: the bottom band with copyright, server time, legal links, the mobile switch and the sponsor.
+ * Parts: line (each child block), copyright (the first line), tagline (the "Web 2.0 platform" line), time line, its time (until a site script
+ * rewrites it as text) and its time zone mark, mobile line and its
+ * link, legal block, its links and the first of them, sponsor label ("Supported by"), sponsor block, sponsor link and image, link.
+ */
+@custom-selector :--oc-footer #footer;
+@custom-selector :--oc-footer-line #footer > div;
+@custom-selector :--oc-footer-copyright #footer > div:first-child;
+@custom-selector :--oc-footer-tagline #footer > div:nth-child(2):not(.smaller, [data-oc-rest]);
+@custom-selector :--oc-footer-time-line #footer > div:has(> span.format-timewithseconds, > sup.tz-superscript);
+@custom-selector :--oc-footer-time #footer span.format-timewithseconds;
+@custom-selector :--oc-footer-zone #footer sup.tz-superscript;
+@custom-selector :--oc-footer-mobile #footer > div:has(> a.switchToMobile);
+@custom-selector :--oc-footer-legal #footer > div.smaller;
+@custom-selector :--oc-footer-sponsor-label #footer > div:has(+ div img);
+@custom-selector :--oc-footer-sponsor #footer > div:has(> a > img);
+@custom-selector :--oc-footer-link #footer a;
+@custom-selector :--oc-footer-mobile-link #footer a.switchToMobile;
+@custom-selector :--oc-footer-legal-link #footer div.smaller > a;
+@custom-selector :--oc-footer-legal-link-first #footer div.smaller > a:first-child;
+@custom-selector :--oc-footer-sponsor-link #footer div > a:has(> img);
+@custom-selector :--oc-footer-image #footer img;
+
+/* An item while the parser is still in the footer (adapters/footer-unfinished.ts). */
+@custom-selector :--oc-footer-line-unfinished #footer[data-oc-footer-unfinished] > div;

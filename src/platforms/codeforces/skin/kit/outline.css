@@ -1,0 +1,97 @@
+/*
+ * "On this page" outline (prose-outline adapter): the sections of a long prose page in the otherwise empty aside.
+ * A quiet label, then the sections on a hairline rail; the section in view takes the text color and an accent mark
+ * on the rail. Hover is the aside link's (accent text). It stays in view while the page scrolls, and leaves when the aside shows its boxes or moves under
+ * the main column.
+ */
+
+.oc-outline {
+  position: sticky;
+  top: var(--oc-aside-top);
+  max-height: calc(100vh - var(--oc-aside-top) - var(--oc-space-4));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--oc-space-1) var(--oc-space-1) var(--oc-space-1) 0;
+  font: var(--oc-aside-font);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-2);
+}
+
+/* The aside spans the main column's height, so the outline has room to stay in view. */
+:--oc-sidebar:has(> .oc-outline) {
+  align-self: stretch;
+}
+
+/* The outline sticks, so a box that Codeforces adds goes above it: under it, the outline would slide over the box. */
+@media (width >= 1180px) {
+  :--oc-sidebar:has(> .oc-outline) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .oc-outline {
+    order: 1;
+  }
+}
+
+:--oc-root.oc-aside-all .oc-outline {
+  display: none;
+}
+
+.oc-outline__title {
+  margin: 0 0 var(--oc-space-2);
+  padding: var(--oc-space-0) 0;
+  font: var(--oc-aside-title-font);
+  letter-spacing: var(--oc-aside-title-tracking);
+  color: var(--oc-aside-title-color);
+}
+
+.oc-outline__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  box-shadow: inset var(--oc-border) 0 0 var(--site-line);
+}
+
+.oc-outline__list--nested {
+  box-shadow: none;
+}
+
+.oc-outline__item {
+  margin: 0;
+  padding: 0;
+}
+
+.oc-outline__link {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  padding: var(--oc-space-1) 0 var(--oc-space-1) var(--oc-space-3);
+  border-radius: var(--oc-radius-xs);
+  font: inherit;
+  color: var(--site-text-2);
+  text-decoration: none;
+  transition: color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-outline__list--nested .oc-outline__link {
+  padding-left: var(--oc-space-6);
+}
+
+.oc-outline__link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: calc(var(--oc-focus-width) * -1);
+}
+
+.oc-outline__link[aria-current='location'] {
+  box-shadow: inset 2px 0 0 var(--site-accent);
+  color: var(--site-text);
+  font-weight: var(--oc-weight-medium);
+}
+
+@media (width < 1180px) {
+  .oc-outline {
+    display: none;
+  }
+}

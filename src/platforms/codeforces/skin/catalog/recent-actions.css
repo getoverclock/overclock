@@ -1,0 +1,37 @@
+/*
+ * Recent actions page (/recent-actions): one entry per wrapper div. Comment entries are comment tables (the comment
+ * component); entries for a created or updated post are a plain table, named here.
+ * Parts: row (the wrapper), post table, post table body, post cell, post avatar, avatar picture, avatar name holder,
+ * post line (handle, arrow, title, time), entry title link (in both kinds), post notice. A comment entry has no
+ * left, right or content class, so its cells and its text have names here.
+ */
+@custom-selector :--oc-recent-actions-row #pageContent > [data-oc-recent-action];
+
+/* The head of a comment entry: "On <handle> -> <post title>, <time>" as inline text, then a favourite star. */
+@custom-selector :--oc-recent-actions-comment-head .comment-table .info > div[data-oc-comment-head];
+@custom-selector :--oc-recent-actions-comment-star
+  .comment-table .info > div[data-oc-comment-head] > span[style*='top: 2px'];
+@custom-selector :--oc-recent-actions-comment-star-shown
+  .comment-table:hover div[data-oc-comment-head] > span[style*='top: 2px'],
+  .comment-table:focus-within div[data-oc-comment-head] > span[style*='top: 2px'],
+  .comment-table div[data-oc-comment-head] > span[style*='top: 2px']:has(img.remove-favourite);
+@custom-selector :--oc-recent-actions-comment-separator .comment-table .info > div[data-oc-comment-head] > span.item;
+@custom-selector :--oc-recent-actions-comment-cell #pageContent > [data-oc-recent-action] .comment-table td;
+@custom-selector :--oc-recent-actions-comment-body
+  #pageContent > [data-oc-recent-action] .comment-table td > .ttypography;
+@custom-selector :--oc-recent-actions-post-table #pageContent > [data-oc-recent-action] > table:not([class]);
+@custom-selector :--oc-recent-actions-post-body
+  #pageContent > [data-oc-recent-action] > table:not([class]) > tbody,
+  #pageContent > [data-oc-recent-action] > table:not([class]) > * > tr;
+@custom-selector :--oc-recent-actions-post-cell #pageContent > [data-oc-recent-action] > table:not([class]) td;
+@custom-selector :--oc-recent-actions-post-avatar
+  #pageContent > [data-oc-recent-action] > table:not([class]) div.avatar;
+@custom-selector :--oc-recent-actions-post-avatar-picture
+  #pageContent > [data-oc-recent-action] > table:not([class]) .avatar > a:not(.rated-user);
+@custom-selector :--oc-recent-actions-post-avatar-image
+  #pageContent > [data-oc-recent-action] > table:not([class]) .avatar img;
+@custom-selector :--oc-recent-actions-post-avatar-name
+  #pageContent > [data-oc-recent-action] > table:not([class]) .avatar > div;
+@custom-selector :--oc-recent-actions-post-line #pageContent > [data-oc-recent-action] > table:not([class]) td > div;
+@custom-selector :--oc-recent-actions-entry-link #pageContent > [data-oc-recent-action] a[href^='/blog/entry/'];
+@custom-selector :--oc-recent-actions-post-notice #pageContent > [data-oc-recent-action] span.notice;

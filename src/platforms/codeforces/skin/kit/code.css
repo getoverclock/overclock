@@ -1,0 +1,187 @@
+/*
+ * Code (the mock's oc-code): pretty printed sources, blocks in posts and test data. A block on the page is a
+ * container with a hairline and the container radius; a block inside a card (the submission source) is flush,
+ * because the card is the container. Colors come only from the syntax roles; weight never carries meaning.
+ */
+
+:--oc-code {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 var(--oc-prose-gap);
+  padding: var(--oc-code-padding);
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-code-radius);
+  background: var(--oc-card-background);
+  box-shadow: none;
+  color: var(--site-text);
+  font: var(--oc-code-font);
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 4;
+}
+
+:--oc-code-flush {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+:--oc-code-lines {
+  margin: 0;
+  border: 0;
+  background: none;
+  padding: 0 0 0 calc(var(--oc-code-line-number-width) + var(--oc-space-3));
+  color: var(--site-text-3);
+  list-style: decimal;
+}
+
+:--oc-code-line {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  list-style: inherit;
+}
+
+:--oc-code-line::marker {
+  content: counter(list-item) '  ';
+  color: color-mix(in oklab, var(--site-text-3) 70%, transparent);
+  font: var(--oc-code-font);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-code-token {
+  color: var(--site-text);
+  font-style: normal;
+  font-weight: inherit;
+  background: none;
+}
+
+:--oc-code-token-keyword {
+  color: var(--syn-keyword);
+}
+
+:--oc-code-token-string {
+  color: var(--syn-string);
+}
+
+:--oc-code-token-number {
+  color: var(--syn-number);
+}
+
+:--oc-code-token-type {
+  color: var(--syn-type);
+}
+
+:--oc-code-token-function {
+  color: var(--syn-function);
+}
+
+:--oc-code-token-comment {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+:--oc-code-copy {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  height: var(--oc-button-height-xs);
+  margin: 0 0 0 var(--oc-space-2);
+  padding: var(--oc-button-padding-xs);
+  border: 0;
+  border-radius: var(--oc-button-radius-xs);
+  background: transparent;
+  box-shadow: none;
+  color: var(--site-text-2);
+  font: var(--oc-button-font);
+  font-size: var(--oc-button-font-size-xs);
+  font-weight: var(--oc-button-weight);
+  letter-spacing: var(--oc-tracking-ui);
+  text-transform: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-code-copy:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-code-copy:active {
+  background: var(--site-pressed);
+}
+
+:--oc-code-copy-done {
+  color: transparent;
+}
+
+:--oc-code-copy-done::after {
+  content: 'Copied';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--site-ok);
+}
+
+:--oc-code-editor {
+  border: var(--oc-input-border-width) solid var(--oc-input-border-color);
+  border-radius: var(--oc-input-radius);
+  background: var(--oc-input-background);
+  font: var(--oc-code-font);
+  font-variant-ligatures: none;
+  transition:
+    border-color var(--oc-dur-2) var(--oc-ease-out),
+    box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-code-editor-focus {
+  border-color: var(--site-accent);
+  box-shadow: 0 0 0 var(--oc-input-ring-width) var(--oc-input-focus-ring);
+}
+
+/* Submission view (the mock's oc-subview): source at the left, the tests in a sticky column at the right once they are shown. */
+.oc-subview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--oc-space-4);
+  align-items: start;
+}
+
+:--oc-code-subview-with-tests {
+  grid-template-columns: minmax(0, 1fr) var(--oc-subview-tests-width);
+}
+
+:--oc-code-subview-tests {
+  position: sticky;
+  top: var(--oc-aside-top);
+  max-height: calc(100vh - var(--oc-aside-top) - var(--oc-space-4));
+  overflow-y: auto;
+  padding: 0;
+  font: inherit;
+}
+
+:--oc-code-subview-test-data {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (width < 1280px) {
+  :--oc-code-subview-with-tests {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :--oc-code-subview-tests {
+    position: static;
+    max-height: none;
+  }
+}

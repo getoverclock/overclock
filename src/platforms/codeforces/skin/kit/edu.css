@@ -1,0 +1,613 @@
+/* EDU: course rows, the course path, lesson and step lists, the ITMO logo tile (prose.html reading shell). */
+
+:--oc-edu-path-row {
+  margin: 0 0 var(--oc-space-3);
+  padding: 0;
+  font: var(--oc-text-ui);
+}
+
+:--oc-edu-path-link {
+  font: var(--oc-text-ui);
+  color: var(--site-text-3);
+  text-decoration: none;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-edu-path-link:hover {
+  color: var(--site-text);
+}
+
+:--oc-edu-course-title {
+  margin: var(--oc-space-3) 0 var(--oc-space-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+}
+
+:--oc-edu-course-enter {
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-xs);
+  background: transparent;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  color: var(--site-link);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  text-decoration-thickness: var(--oc-border);
+  transition: text-decoration-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-edu-course-enter:hover {
+  text-decoration-color: currentcolor;
+}
+
+/* Two names, so the course row beats the prose and danger link rules that also match these elements. */
+:--oc-edu-courses-table :--oc-edu-course-enter {
+  color: var(--site-link);
+  text-decoration-color: transparent;
+}
+
+:--oc-edu-courses-table :--oc-edu-course-description {
+  display: -webkit-box;
+  max-width: var(--oc-doc-measure);
+  margin: var(--oc-space-1) 0 var(--oc-space-3);
+  overflow: hidden;
+  font: var(--oc-text-body);
+  color: var(--site-text-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+:--oc-edu-go-to-box {
+  display: none;
+}
+
+:--oc-edu-courses-table :--oc-edu-course-description-paragraph {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+:--oc-edu-course-fact {
+  width: 1%;
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-2);
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Script measures the search button in the head row after the first paint; the last column has its room before that. */
+:--oc-edu-courses-shell :--oc-table-frame {
+  --oc-table-tools-width: calc(var(--oc-size-md) + var(--oc-space-2));
+}
+
+/* The list of courses fills its column, so it ends where the lesson cards of a course end. */
+:--oc-edu-courses-shell :--oc-table-content-width {
+  width: auto;
+}
+
+/*
+ * A slow page is painted while the parser is still in the middle of it. Half a row of cards has another height than the
+ * whole row, and a table takes its column widths from every row, so both are drawn only when they are complete.
+ */
+:--oc-edu-content-unread :--oc-edu-contents-title,
+:--oc-edu-content-unread :--oc-edu-lessons,
+:--oc-edu-content-unread :--oc-table-frame {
+  display: none;
+}
+
+/* One column: Codeforces sends the aside before the content it stands under, which would push it down. */
+@media (width < 1000px) {
+  :--oc-edu-page-unread :--oc-sidebar {
+    display: none;
+  }
+}
+
+:--oc-edu-courses-shell :--oc-edu-course-fact-text {
+  font: var(--oc-text-ui);
+}
+
+:--oc-edu-courses-shell :--oc-edu-course-fact-link {
+  color: var(--site-text-2);
+}
+
+:--oc-edu-courses-shell :--oc-edu-course-fact-link:hover {
+  color: var(--site-text);
+}
+
+/* The course page has two lines in its head row: the path to the list of courses, and the name of the course. */
+:--oc-edu-course-shell > div::before {
+  min-height: var(--oc-edu-head-height);
+}
+
+:--oc-edu-course-shell .oc-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--oc-space-1) var(--oc-space-3);
+  min-height: var(--oc-edu-head-height);
+}
+
+.oc-head__path {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font: var(--oc-text-ui);
+  color: var(--site-text-3);
+  text-decoration: none;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-head__path:hover {
+  color: var(--site-text);
+}
+
+/* The head row says it: the name of the course, linked to the page itself. A path with a second step stays. */
+:--oc-edu-path-row-course {
+  display: none;
+}
+
+:--oc-edu-course-shell :--oc-edu-intro {
+  max-width: var(--oc-read-measure);
+  font: var(--oc-text-body);
+  letter-spacing: normal;
+}
+
+:--oc-edu-course-shell :--oc-edu-intro-paragraph {
+  max-width: var(--oc-small-text-measure);
+  margin: 0 0 var(--oc-space-2);
+}
+
+/*
+ * The course in one line: solved with its bar, the size of the course, and the step to go on with. It stands empty
+ * at its full height until every lesson is parsed.
+ */
+.oc-edu-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2) var(--oc-space-6);
+  min-height: var(--oc-size-lg);
+  margin: var(--oc-space-4) 0 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-edu-summary[hidden] {
+  display: none;
+}
+
+.oc-edu-summary__solved {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-3);
+  color: var(--site-text);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+}
+
+.oc-edu-summary__bar {
+  width: var(--oc-edu-summary-bar-width);
+  height: var(--oc-edu-bar-height);
+  border-radius: var(--oc-radius-full);
+  background: linear-gradient(to right, var(--site-accent) calc(var(--oc-edu-solved, 0) * 100%), var(--site-line) 0);
+}
+
+.oc-edu-summary__solved[data-done] > .oc-edu-summary__bar {
+  background: var(--site-ok);
+}
+
+.oc-edu-summary__size {
+  display: flex;
+  flex: none;
+  gap: var(--oc-space-4);
+}
+
+.oc-edu-summary__next {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.oc-edu-summary__target {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:--oc-edu-contents-title {
+  margin: var(--oc-space-6) 0 var(--oc-space-3);
+  padding: 0;
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+  text-transform: lowercase;
+}
+
+:--oc-edu-contents-title::first-letter {
+  text-transform: uppercase;
+}
+
+/* The lessons are cards of one height per row: 3 beside the aside at 1440 px, 2 at 1024 px, 1 on a phone. */
+:--oc-edu-lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--oc-edu-card-min)), 1fr));
+  gap: var(--oc-space-4);
+  margin: 0;
+  padding: 0;
+  font: var(--oc-text-ui);
+  list-style: none;
+}
+
+:--oc-edu-lesson {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: var(--oc-space-3) var(--oc-card-padding);
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  box-shadow: var(--oc-card-shadow);
+  list-style: none;
+}
+
+:--oc-edu-lesson-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  font: var(--oc-edu-lesson-font);
+  color: var(--site-text);
+}
+
+:--oc-edu-lesson-link {
+  min-width: 0;
+  font: inherit;
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-edu-lesson-link:hover {
+  color: var(--site-accent-text);
+}
+
+:--oc-edu-lesson-total {
+  flex: none;
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+  white-space: nowrap;
+}
+
+:--oc-edu-steps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: var(--oc-space-2) 0 0;
+  padding: 0;
+  font: inherit;
+  list-style: none;
+}
+
+/*
+ * One step is one row: number, bar with its count, then Theory and Practice. The fill of a hovered row reaches past
+ * the text on both sides, so the number stays on the left edge of the title.
+ */
+:--oc-edu-step {
+  display: grid;
+  flex: none;
+  grid-template-columns: var(--oc-edu-number-width) minmax(0, 1fr) auto auto;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--oc-edu-step-height);
+  margin: 0 calc(-1 * var(--oc-space-2));
+  padding: 0 0 0 var(--oc-space-2);
+  border-radius: var(--oc-radius-sm);
+  list-style: none;
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+  white-space: nowrap;
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-edu-step:hover {
+  background: var(--site-hover);
+}
+
+:--oc-edu-step-detail,
+:--oc-edu-step-success {
+  display: contents;
+  font: inherit;
+  color: inherit;
+}
+
+:--oc-edu-step-name {
+  grid-row: 1;
+  grid-column: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+}
+
+:--oc-edu-step-name-done::before,
+:--oc-edu-lesson-total-done::before {
+  content: '';
+  display: block;
+  width: var(--oc-edu-check-size);
+  height: var(--oc-edu-check-size);
+  background: var(--site-ok);
+  mask: var(--oc-icon-check-filled) center / contain no-repeat;
+}
+
+:--oc-edu-lesson-total-done {
+  align-self: center;
+}
+
+:--oc-edu-step-punctuation {
+  display: none;
+}
+
+:--oc-edu-step-progress {
+  display: inline-flex;
+  grid-row: 1;
+  grid-column: 2;
+  align-items: center;
+  gap: var(--oc-space-2);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+  white-space: nowrap;
+}
+
+:--oc-edu-step-progress::before {
+  content: '';
+  flex: none;
+  width: var(--oc-edu-bar-width);
+  height: var(--oc-edu-bar-height);
+  border-radius: var(--oc-radius-full);
+  background: linear-gradient(to right, var(--site-accent) calc(var(--oc-edu-solved, 0) * 100%), var(--site-line) 0);
+}
+
+:--oc-edu-step-progress-started {
+  color: var(--site-text);
+}
+
+:--oc-edu-step-progress-done::before {
+  background: var(--site-ok);
+}
+
+:--oc-edu-step-theory,
+:--oc-edu-step-practice {
+  display: inline-flex;
+  grid-row: 1;
+  align-items: center;
+  gap: var(--oc-space-1);
+  box-sizing: border-box;
+  height: var(--oc-size-md);
+  padding: 0 var(--oc-space-2);
+  border-radius: var(--oc-radius-sm);
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+  text-decoration: none;
+  text-transform: capitalize;
+  transition:
+    color var(--oc-dur-2) var(--oc-ease-out),
+    background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-edu-step-theory::before,
+:--oc-edu-step-practice::before {
+  content: '';
+  flex: none;
+  width: var(--oc-edu-icon-size);
+  height: var(--oc-edu-icon-size);
+  background: var(--site-text-3);
+  mask: var(--oc-icon-book) center / contain no-repeat;
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-edu-step-practice::before {
+  mask-image: var(--oc-icon-terminal);
+}
+
+:--oc-edu-step-theory {
+  grid-column: 3;
+}
+
+:--oc-edu-step-practice {
+  grid-column: 4;
+}
+
+:--oc-edu-step-theory:hover,
+:--oc-edu-step-practice:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-edu-step-theory:hover::before,
+:--oc-edu-step-practice:hover::before {
+  background: currentcolor;
+}
+
+:--oc-edu-step-theory:active,
+:--oc-edu-step-practice:active {
+  background: var(--site-pressed);
+}
+
+/* The foot of the card: the free height of a card with fewer steps goes over it. */
+:--oc-edu-results-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--oc-size-md);
+  margin: auto calc(-1 * var(--oc-space-2)) 0;
+  padding: 0 var(--oc-space-2);
+  list-style: none;
+}
+
+:--oc-edu-results-link {
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+  text-decoration: none;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-edu-results-link:hover {
+  color: var(--site-text);
+}
+
+/* Beside the aside at 1024 px: a shorter bar leaves the button room for its whole text. */
+@container oc-main (width < 720px) {
+  .oc-edu-summary__bar {
+    width: calc(var(--oc-edu-summary-bar-width) / 2);
+  }
+}
+
+/* Narrow: each part of the summary has its own line, and the button takes the width. */
+@container oc-main (width < 600px) {
+  .oc-edu-summary {
+    flex-wrap: wrap;
+    align-content: start;
+    min-height: calc(20px + var(--oc-space-3) + var(--oc-size-lg));
+    row-gap: var(--oc-space-3);
+  }
+
+  .oc-edu-summary__size {
+    margin-left: auto;
+  }
+
+  .oc-edu-summary__next {
+    flex: 0 0 100%;
+  }
+}
+
+@container oc-main (width < 420px) {
+  .oc-edu-summary {
+    min-height: calc(2 * 20px + 2 * var(--oc-space-3) + var(--oc-size-lg));
+  }
+
+  .oc-edu-summary__solved {
+    flex: 0 0 100%;
+  }
+
+  .oc-edu-summary__bar {
+    flex: 1;
+  }
+
+  .oc-edu-summary__size {
+    flex: 0 0 100%;
+    margin: 0;
+  }
+}
+
+:--oc-edu-path-link:focus-visible,
+:--oc-edu-course-enter:focus-visible,
+:--oc-edu-lesson-link:focus-visible,
+:--oc-edu-step-theory:focus-visible,
+:--oc-edu-step-practice:focus-visible,
+:--oc-edu-results-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-edu-path-link:focus-visible,
+:--oc-edu-course-enter:focus-visible,
+:--oc-edu-lesson-link:focus-visible,
+:--oc-edu-results-link:focus-visible {
+  border-radius: var(--oc-radius-xs);
+}
+
+:--oc-edu-description {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:--oc-edu-about-like-count {
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+}
+
+/* A site script writes the number once the page is parsed; until then it is only in the attribute. */
+:--oc-edu-about-like-count:empty::before {
+  content: attr(data-value);
+}
+
+:--oc-edu-about-name {
+  margin: 0 0 var(--oc-space-2);
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  color: var(--site-text);
+}
+
+/* A set height: the logo comes after the first paint, and the boxes under it stay where they are. */
+:--oc-edu-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--oc-edu-logo-height);
+  margin: var(--oc-space-3) 0 0;
+  padding: var(--oc-edu-logo-padding);
+  border-radius: var(--oc-edu-logo-radius);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  font: var(--oc-text-small);
+  text-align: center;
+}
+
+:--oc-edu-logo-failed::before {
+  content: attr(data-oc-image-failed);
+  font: var(--oc-text-title-s);
+  color: var(--site-text-2);
+}
+
+:--oc-edu-logo-image {
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+  border: 0;
+  filter: var(--oc-bitmap-filter);
+  vertical-align: middle;
+}
+
+:--oc-edu-logo-image-failed {
+  display: none;
+}
+
+:--oc-edu-logo-image[data-oc-dark-ink] {
+  padding: var(--oc-prose-ink-tile-padding);
+  border-radius: var(--oc-prose-image-radius);
+  background: var(--oc-prose-ink-tile);
+  filter: var(--oc-prose-ink-tile-filter);
+}
+
+:--oc-edu-recent-entry {
+  margin: 0;
+  padding: var(--oc-space-1) 0;
+  font: var(--oc-text-ui);
+  color: var(--site-text-3);
+}
+
+:--oc-edu-recent-text {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}

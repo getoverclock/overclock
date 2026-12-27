@@ -1,0 +1,306 @@
+/*
+ * The modes of the top bar: one group of rules per word that a style can set in skin/bars/_contract.css. A style and
+ * a user option set the same tokens, so both end up here. A style query reads the nearest bar, so a preview of
+ * another style in Customize Overclock never mixes with the page's own bar.
+ */
+
+/* ---------- The user's options, which beat the style's own values ---------- */
+
+:--oc-root[data-oc-bar][data-oc-bar-labels='text'] {
+  --oc-nav-labels: text;
+}
+
+:--oc-root[data-oc-bar][data-oc-bar-labels='icons'] {
+  --oc-nav-labels: icons;
+  --oc-bar-home: var(--oc-bar-home-with-icons);
+}
+
+:--oc-root[data-oc-bar][data-oc-bar-labels='both'] {
+  --oc-nav-labels: both;
+  --oc-bar-home: var(--oc-bar-home-with-icons);
+}
+
+:--oc-root[data-oc-bar][data-oc-bar-sticky='off'] {
+  --oc-bar-position: relative;
+  --oc-bar-stuck-height: 0px;
+}
+
+/*
+ * A short page needs its height to read, so there the bar is the top of the page and scrolls away with it. Under
+ * 1000 px is every maximized window on a screen of 1080 px or less, with a bookmarks bar or without, so opening that
+ * bar never changes the rule. Full screen asks for room at any height.
+ */
+@media (height < 1000px), (display-mode: fullscreen) {
+  :--oc-root[data-oc-bar]:not([data-oc-bar-sticky]) {
+    --oc-bar-position: var(--oc-bar-short-position);
+    --oc-bar-stuck-height: var(--oc-bar-short-stuck-height);
+  }
+}
+
+/* A problem is read from top to bottom, so there the bar leaves at every height */
+:--oc-root[data-oc-bar][data-oc-problem-page]:not([data-oc-bar-sticky]) {
+  --oc-bar-position: var(--oc-bar-short-position);
+  --oc-bar-stuck-height: var(--oc-bar-short-stuck-height);
+}
+
+/*
+ * A wide laptop window: the rows over the content stand closer, so one to two more lines fit. The header pulls the
+ * content up. The page takes the attribute as it opens and keeps it (src/themes/bar-style-controller.ts): a media query
+ * on the height would move the text under a reader when full screen starts.
+ */
+@media (width >= 1120px) {
+  :--oc-root[data-oc-bar][data-oc-close-rows] {
+    --oc-head-pull: calc(var(--oc-space-4) - var(--oc-head-margin));
+    --oc-head-gap: var(--oc-space-3);
+    --oc-problem-head-gap: var(--oc-space-1);
+  }
+}
+
+:--oc-root[data-oc-bar][data-oc-bar-accent='neutral'] {
+  --oc-bar-accent: var(--site-text);
+  --oc-bar-accent-soft: var(--site-selected);
+  --oc-bar-accent-text: var(--site-text);
+}
+
+/* ---------- --oc-bar-home ---------- */
+
+@container oc-bar style(--oc-bar-home: none) {
+  .oc-home {
+    display: none;
+  }
+}
+
+/* The mark is the Home tab here, so the row does not show that tab a second time. */
+@container oc-bar style(--oc-bar-home: mark) {
+  a.oc-nav__item[data-key='/'] {
+    display: none;
+  }
+}
+
+/* ---------- --oc-nav-labels ---------- */
+
+@container oc-bar style(--oc-nav-labels: icons) or style(--oc-nav-labels: both) or style(--oc-nav-labels: stacked) {
+  .oc-nav__item > .oc-nav__icon {
+    display: block;
+  }
+}
+
+/* The label leaves the picture and stays the tab's name for a screen reader. */
+@container oc-bar style(--oc-nav-labels: icons) {
+  .oc-nav__item {
+    width: var(--oc-nav-item-height);
+    padding: 0;
+  }
+
+  .oc-nav__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .oc-nav__chev {
+    display: none;
+  }
+}
+
+/* The chevron says what More is, so its dots stay away until it carries the icon of the current tab. */
+@container oc-bar style(--oc-nav-labels: both) {
+  .oc-nav__more:not([data-current]) > .oc-nav__icon {
+    display: none;
+  }
+}
+
+/* In a narrow bar More carries the name of the current tab, which needs the room of the icon. */
+@container oc-bar (width < 640px) and style(--oc-nav-labels: both) and style(--oc-nav-direction: row) {
+  .oc-nav__more > .oc-nav__icon {
+    display: none;
+  }
+}
+
+/* Signed out, Enter and Register take the room of that name, so More shows the icon of the current tab instead. */
+@container oc-bar (width < 480px) and style(--oc-nav-direction: row) {
+  .oc-bar:has(.oc-bar__link) .oc-nav__more[data-current] > .oc-nav__icon {
+    display: block;
+  }
+
+  .oc-bar:has(.oc-bar__link) .oc-nav__more[data-current] > .oc-nav__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container oc-bar style(--oc-nav-labels: stacked) {
+  .oc-nav__item {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .oc-nav__chev {
+    display: none;
+  }
+}
+
+/* ---------- --oc-nav-place ---------- */
+
+/* Three columns by number, so the tabs stay on the centre line when a style shows no name before them. */
+@container oc-bar style(--oc-nav-place: center) {
+  header.oc-bar {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  }
+
+  .oc-bar > .oc-home {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .oc-bar > .oc-nav {
+    grid-area: 1 / 2;
+  }
+
+  .oc-bar > .oc-tools {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+}
+
+@container oc-bar style(--oc-nav-place: hug) {
+  header.oc-bar {
+    width: fit-content;
+  }
+}
+
+/* ---------- --oc-jump-mode ---------- */
+
+@container oc-bar style(--oc-jump-mode: wide) {
+  .oc-jump__label {
+    display: none;
+  }
+
+  .oc-jump__hint {
+    display: inline;
+  }
+}
+
+/*
+ * The icon and the key: the key teaches the fastest way there. Its tight sides leave the seven default tabs in the
+ * row of a 1024 px window, beside the widest name (the logo of the full build).
+ */
+@container oc-bar style(--oc-jump-mode: key) or ((width < 1100px) and style(--oc-jump-mode: field) and style(--oc-nav-direction: row)) {
+  .oc-jump {
+    gap: 6px;
+    width: auto;
+    padding: 0 4px 0 6px;
+  }
+
+  .oc-jump__label {
+    display: none;
+  }
+}
+
+/* The icon alone is one tool among four, so it is bare at rest and takes their hover field. */
+@container oc-bar style(--oc-jump-mode: icon) or ((width < 960px) and style(--oc-nav-direction: row)) {
+  .oc-jump {
+    justify-content: center;
+    width: var(--oc-tool-size);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .oc-jump:hover {
+    background: var(--site-hover);
+  }
+
+  .oc-jump:active {
+    background: var(--site-pressed);
+  }
+
+  .oc-jump__label,
+  .oc-jump__hint,
+  .oc-jump__kbd {
+    display: none;
+  }
+}
+
+@container oc-bar (width < 640px) and style(--oc-nav-direction: row) {
+  .oc-account__rating {
+    display: none;
+  }
+}
+
+/* More carries the current tab's name when no tab fits, and the parts stand closer so the name clears the tools. */
+@container oc-bar (width < 560px) and style(--oc-nav-direction: row) {
+  header.oc-bar {
+    gap: 0;
+  }
+
+  .oc-tools {
+    gap: 0;
+  }
+}
+
+/* ---------- Tooltips: the name of a control that shows only an icon ---------- */
+
+/*
+ * The box exists only while the control has the pointer or the keyboard focus, so a page never pays for it, and only
+ * where --oc-bar-tip holds the text. The empty alternative text keeps a screen reader from saying the name twice.
+ */
+.oc-bar__icon-button:not([aria-expanded='true']):is(:hover, :focus-visible)::after,
+.oc-tools__bell-link:not([aria-expanded='true']):is(:hover, :focus-visible)::after {
+  --oc-bar-tip: attr(data-label) / '';
+}
+
+@container oc-bar style(--oc-nav-labels: icons) {
+  .oc-nav__item:not([aria-expanded='true']):is(:hover, :focus-visible)::after {
+    --oc-bar-tip: attr(data-label) / '';
+  }
+}
+
+@container oc-bar style(--oc-jump-mode: key) or style(--oc-jump-mode: icon) or ((width < 1100px) and style(--oc-nav-direction: row)) {
+  .oc-jump:is(:hover, :focus-visible)::after {
+    --oc-bar-tip: attr(data-label) / '';
+  }
+}
+
+.oc-bar__icon-button:is(:hover, :focus-visible)::after,
+.oc-tools__bell-link:is(:hover, :focus-visible)::after,
+.oc-nav__item:is(:hover, :focus-visible)::after,
+.oc-jump:is(:hover, :focus-visible)::after {
+  content: var(--oc-bar-tip, none);
+  position: absolute;
+  top: calc(100% + var(--oc-layer-gap));
+  left: 50%;
+  z-index: 1;
+  box-sizing: border-box;
+  height: var(--oc-tooltip-height);
+  padding: 5px var(--oc-space-2);
+  border-radius: var(--oc-tooltip-radius);
+  background: var(--site-tooltip);
+  color: var(--site-on-tooltip);
+  font: var(--oc-tooltip-font);
+  letter-spacing: normal;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+  animation: oc-bar-tip var(--oc-layer-in) var(--oc-ease-out) 300ms both;
+}
+
+/* The keyboard asks for the name by moving there, so it shows at once. */
+.oc-bar__icon-button:focus-visible::after,
+.oc-tools__bell-link:focus-visible::after,
+.oc-nav__item:focus-visible::after,
+.oc-jump:focus-visible::after {
+  animation-delay: 0ms;
+}
+
+@keyframes oc-bar-tip {
+  from {
+    opacity: 0;
+  }
+}

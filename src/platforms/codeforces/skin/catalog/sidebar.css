@@ -1,0 +1,166 @@
+/*
+ * Sidebar: the right column next to page content. Every box is a section with no box; a hairline parts two sections.
+ * Parts: section (off: hidden by the Focused aside on this page; replaced: hidden in every aside; lead: the first one it shows), fold (a box that
+ * opens on a click) with its title, chevron and closed body, title, action (the title's links), body, block, notice (a message that asks for an action) and its
+ * action, contest card (drawn by the aside-contests adapter) with its contests (lead: the first one), their names, the button of the lead, the word of a later one, and the note with its help mark, link, list, item, feed (recent actions) with its list and item (later: waits for "Show 15 more"), action entry (one recent action, drawn by the aside-actions adapter; active: under the pointer or with the focus; new: with comments the user has not seen) with its title, course and mark icon, menu item, the small tables (table, row, head, cell), foot, foot action (the link that ends a box), wrapper, image,
+ * bitmap, small print, icon.
+ * Part names start at the box class, so the kit can put the sidebar name in front of one to outweigh a generic rule.
+ */
+@custom-selector :--oc-sidebar #sidebar;
+@custom-selector :--oc-sidebar-outside-reading div:not([data-oc-shell='read']) > div:not([class]):not([id]) > #sidebar;
+@custom-selector :--oc-sidebar-section .roundbox.sidebox;
+@custom-selector :--oc-sidebar-section-personal .sidebox[data-oc-personal-box];
+@custom-selector :--oc-sidebar-section-off #sidebar > .sidebox[data-oc-aside-off];
+@custom-selector :--oc-sidebar-section-replaced #sidebar > .sidebox[data-oc-aside-off='always'];
+@custom-selector :--oc-sidebar-section-lead
+  #sidebar
+    > div.sidebox:not([data-oc-aside-off], [data-oc-filter-bar-source]):not(
+      div:not([data-oc-aside-off], [data-oc-filter-bar-source]) ~ div
+    );
+
+/*
+ * The first box once the ones ahead of it are gone: the filter box, which leaves for the filter bar and is read before
+ * and after it leaves, and "Find user". Then the same when the account menu also replaces the personal box.
+ */
+@custom-selector :--oc-sidebar-section-first-left
+  #sidebar
+    > div.sidebox:not([data-oc-filter-bar-source], [data-oc-aside-off='always']):not(
+      div:not([data-oc-filter-bar-source], [data-oc-aside-off='always']) ~ div
+    );
+@custom-selector :--oc-sidebar-section-first-left-without-personal
+  #sidebar
+    > div.sidebox:not([data-oc-filter-bar-source], [data-oc-aside-off='always'], [data-oc-personal-box]):not(
+      div:not([data-oc-filter-bar-source], [data-oc-aside-off='always'], [data-oc-personal-box]) ~ div
+    );
+
+/*
+ * The aside at the end of a page without a column, for boxes Overclock does not know (aside-end adapter): the aside,
+ * a box, and a box still closed under its row.
+ */
+@custom-selector :--oc-sidebar-end #sidebar[data-oc-aside-end];
+@custom-selector :--oc-sidebar-end-box #sidebar[data-oc-aside-end] > [data-oc-aside-end];
+@custom-selector :--oc-sidebar-end-box-title [data-oc-aside-end] > .caption.titled;
+@custom-selector :--oc-sidebar-end-box-closed #sidebar[data-oc-aside-end] > [data-oc-aside-end]:not([data-oc-open]);
+
+/* A table of a box Overclock does not know: every table of the known ones has a class or fills its box. */
+@custom-selector :--oc-sidebar-loose-table
+  #sidebar > .sidebox > table:not([class]),
+  #sidebar > .sidebox > div:not([class]) > table:not([class]);
+@custom-selector :--oc-sidebar-loose-cell td;
+
+/* Streams: one stream, its author, its time, and the note that more run. */
+@custom-selector :--oc-sidebar-streams #sidebar ._StreamsSidebarFrame_frame;
+@custom-selector :--oc-sidebar-stream #sidebar ._StreamsSidebarFrame_stream;
+@custom-selector :--oc-sidebar-stream-name #sidebar ._StreamsSidebarFrame_name p;
+@custom-selector :--oc-sidebar-stream-title #sidebar ._StreamsSidebarFrame_name a;
+@custom-selector :--oc-sidebar-stream-fact
+  #sidebar ._StreamsSidebarFrame_user,
+  #sidebar ._StreamsSidebarFrame_timeMark,
+  #sidebar .moreRunningStreamsSidebarNote;
+@custom-selector :--oc-sidebar-stream-next #sidebar ._StreamsSidebarFrame_stream + ._StreamsSidebarFrame_stream;
+
+/* "Find user": its form, the label that holds the field, and the wrappers of the label and of the button. */
+@custom-selector :--oc-sidebar-find-user #sidebar > .sidebox > .handleForm;
+@custom-selector :--oc-sidebar-find-user-part #sidebar .handleForm > div;
+@custom-selector :--oc-sidebar-find-user-label #sidebar .handleForm label;
+@custom-selector :--oc-sidebar-find-user-field #sidebar .handleForm input.handleBox;
+
+/* The aside while the page still arrives: its boxes are not final, or only its place under the content is not. */
+@custom-selector :--oc-sidebar-waiting #sidebar[data-oc-aside-waits=''];
+@custom-selector :--oc-sidebar-waiting-for-place #sidebar[data-oc-aside-waits='place'];
+@custom-selector :--oc-sidebar-waiting-for-reading-place #sidebar[data-oc-aside-waits='reading-place'];
+@custom-selector :--oc-sidebar-fold #sidebar > .ContestVirtualFrame, #sidebar > .ContestCloneSidebarFrame;
+@custom-selector :--oc-sidebar-fold-closed
+  #sidebar > .ContestVirtualFrame:not([data-oc-open]),
+  #sidebar > .ContestCloneSidebarFrame:not([data-oc-open]);
+@custom-selector :--oc-sidebar-fold-title .ContestVirtualFrame > .caption, .ContestCloneSidebarFrame > .caption;
+@custom-selector :--oc-sidebar-fold-chevron
+  #sidebar > .ContestVirtualFrame > .caption > .sidebar-caption-icon,
+  #sidebar > .ContestCloneSidebarFrame > .caption > .sidebar-caption-icon;
+@custom-selector :--oc-sidebar-fold-chevron-closed
+  #sidebar > .ContestVirtualFrame:not([data-oc-open]) > .caption > .sidebar-caption-icon,
+  #sidebar > .ContestCloneSidebarFrame:not([data-oc-open]) > .caption > .sidebar-caption-icon;
+@custom-selector :--oc-sidebar-fold-body-closed
+  #sidebar > .ContestVirtualFrame:not([data-oc-open]) > [data-page-url],
+  #sidebar > .ContestCloneSidebarFrame:not([data-oc-open]) > [data-page-url];
+@custom-selector :--oc-sidebar-title .sidebox .caption.titled;
+@custom-selector :--oc-sidebar-action .sidebox .caption .top-links;
+@custom-selector :--oc-sidebar-body .sidebox > div:not([class]);
+@custom-selector :--oc-sidebar-block .sidebox div:not([class]);
+@custom-selector :--oc-sidebar-box-unread #sidebar:not([data-oc-aside-read]) > .sidebox:not([data-oc-aside-block]);
+@custom-selector :--oc-sidebar-notice .sidebox div[data-oc-sidebar-notice];
+@custom-selector :--oc-sidebar-notice-action .sidebox a[href^='/contestRegistration'];
+@custom-selector :--oc-sidebar-contest-card .sidebox div[data-oc-aside-contest-card];
+@custom-selector :--oc-sidebar-contest .sidebox div[data-oc-aside-contest];
+@custom-selector :--oc-sidebar-contest-lead .sidebox div[data-oc-aside-contest-lead];
+@custom-selector :--oc-sidebar-contest-name .sidebox div[data-oc-aside-contest] > a;
+@custom-selector :--oc-sidebar-contest-lead-name .sidebox div[data-oc-aside-contest-lead] > a;
+@custom-selector :--oc-sidebar-contest-button .sidebox .oc-aside-contest__action > a;
+@custom-selector :--oc-sidebar-contest-word .sidebox .oc-aside-contest__state > a;
+@custom-selector :--oc-sidebar-contest-note-line .oc-aside-contest__note > div;
+@custom-selector :--oc-sidebar-contest-help .oc-aside-contest__note i[title];
+@custom-selector :--oc-sidebar-link
+  #sidebar a:not(.rated-user, .oc-place-map__box, [class^='_FilterByTagsFrame_addTagLink']);
+@custom-selector :--oc-sidebar-list #sidebar ul;
+@custom-selector :--oc-sidebar-item #sidebar li;
+@custom-selector :--oc-sidebar-feed .sidebox .recent-actions;
+@custom-selector :--oc-sidebar-feed-list .sidebox .recent-actions > ul;
+@custom-selector :--oc-sidebar-feed-item .sidebox .recent-actions li;
+@custom-selector :--oc-sidebar-feed-item-later .sidebox .recent-actions[data-oc-short-list] li:nth-child(n + 11);
+@custom-selector :--oc-sidebar-action-entry .sidebox div[data-oc-aside-action];
+@custom-selector :--oc-sidebar-action-entry-active .sidebox div[data-oc-aside-action]:is(:hover, :focus-within);
+@custom-selector :--oc-sidebar-action-entry-new .sidebox div[data-oc-aside-action][data-oc-new];
+@custom-selector :--oc-sidebar-action-title .sidebox div[data-oc-aside-action] > a;
+@custom-selector :--oc-sidebar-action-course .oc-aside-action__by > a:not(.rated-user);
+@custom-selector :--oc-sidebar-action-icon .oc-aside-action__mark > .oc-ico;
+@custom-selector :--oc-sidebar-menu-item .sidebox.sidebar-menu li;
+@custom-selector :--oc-sidebar-table .sidebox table.rtable:not([data-oc-contest-box]);
+@custom-selector :--oc-sidebar-table-row .sidebox:not(.virtual-contests) .rtable:not([data-oc-contest-box]) tr;
+@custom-selector :--oc-sidebar-table-head .sidebox .rtable:not([data-oc-contest-box]) th;
+@custom-selector :--oc-sidebar-table-cell .sidebox:not(.virtual-contests) .rtable:not([data-oc-contest-box]) td;
+
+/*
+ * Recent virtual contests (drawn by the aside-virtual adapter): the row (active: under the pointer or with the focus;
+ * later: waits for "Show 5 more"), its cells, the first cell and its emblem and link, the date with the result, and
+ * the delete link.
+ */
+@custom-selector :--oc-sidebar-virtual-row .virtual-contests .rtable tr[data-oc-aside-virtual];
+@custom-selector :--oc-sidebar-virtual-row-active
+  .virtual-contests .rtable tr[data-oc-aside-virtual]:is(:hover, :focus-within);
+@custom-selector :--oc-sidebar-virtual-row-later
+  .virtual-contests .rtable[data-oc-short-list] tr[data-oc-aside-virtual='later'];
+@custom-selector :--oc-sidebar-virtual-cell .virtual-contests .rtable td;
+@custom-selector :--oc-sidebar-virtual-name .virtual-contests .rtable td:first-child;
+@custom-selector :--oc-sidebar-virtual-emblem .virtual-contests .rtable .oc-contest-emblem;
+@custom-selector :--oc-sidebar-virtual-enter .virtual-contests .rtable td:first-child > a;
+@custom-selector :--oc-sidebar-virtual-time .virtual-contests .rtable td:nth-child(2);
+@custom-selector :--oc-sidebar-virtual-date .virtual-contests .rtable td:nth-child(2) > a;
+@custom-selector :--oc-sidebar-virtual-date-words .virtual-contests .rtable td:nth-child(2) > a > span;
+@custom-selector :--oc-sidebar-virtual-delete .virtual-contests .rtable td:nth-child(3);
+@custom-selector :--oc-sidebar-virtual-delete-shown .virtual-contests tr:is(:hover, :focus-within) > td:nth-child(3);
+@custom-selector :--oc-sidebar-foot .sidebox .bottom-links;
+@custom-selector :--oc-sidebar-foot-action .sidebox .bottom-links td[style*='text-align:right'];
+@custom-selector :--oc-sidebar-wrapper
+  #sidebar div:not([class]),
+  #sidebar span:not([class]),
+  #sidebar form,
+  #sidebar table:not([class]),
+  #sidebar tbody,
+  #sidebar tr:not([class]),
+  #sidebar td:not([class]),
+  #sidebar br,
+  #sidebar p,
+  #sidebar label;
+@custom-selector :--oc-sidebar-image #sidebar img;
+@custom-selector :--oc-sidebar-image-broken #sidebar img[data-oc-broken], #sidebar div[data-oc-broken];
+@custom-selector :--oc-sidebar-prose #sidebar .sidebox > section;
+@custom-selector :--oc-sidebar-paragraph #sidebar .sidebox > p;
+@custom-selector :--oc-sidebar-bitmap #sidebar img[src*='/images/icons/']:not([class]);
+@custom-selector :--oc-sidebar-check-row
+  #sidebar div.smaller:not([data-oc-duplicate-of]):has(> input[type='checkbox']),
+  #sidebar label[for='searchByProblemCheckbox'];
+@custom-selector :--oc-sidebar-small #sidebar .smaller:not(.rated-user);
+
+/* Codeforces marks a long handle smaller so it fits; the aside cuts it with an ellipsis at the row size instead. */
+@custom-selector :--oc-sidebar-handle-shrunk #sidebar a.rated-user.smaller;
+@custom-selector :--oc-sidebar-icon #sidebar i;

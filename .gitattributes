@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+pnpm-lock.yaml linguist-generated=true -diff
+**/*.generated.css linguist-generated=true
+**/vendor/** linguist-vendored=true

@@ -1,0 +1,40 @@
+{
+  "$schema": "./theme.schema.json",
+  "$description": "Ayu Mirage by Konstantin Pschera, MIT: https://github.com/ayu-theme/ayu-colors",
+  "$extensions": {
+    "io.github.dipankar-kumar-singh.overclock": {
+      "id": "ayu-mirage",
+      "name": "Ayu Mirage",
+      "kind": "dark",
+      "author": "Konstantin Pschera",
+      "source": "https://github.com/ayu-theme/ayu-colors",
+      "license": "MIT"
+    }
+  },
+  "base": {
+    "$type": "color",
+    "bg": { "$value": { "colorSpace": "srgb", "components": [0.1412, 0.1608, 0.2118], "hex": "#242936" } },
+    "surface": { "$value": { "colorSpace": "srgb", "components": [0.1569, 0.1804, 0.2314], "hex": "#282e3b" } },
+    "text": { "$value": { "colorSpace": "srgb", "components": [0.8, 0.7922, 0.7608], "hex": "#cccac2" } },
+    "text2": { "$value": { "colorSpace": "srgb", "components": [0.6745, 0.6902, 0.6941], "hex": "#acb0b1" } },
+    "text3": { "$value": { "colorSpace": "srgb", "components": [0.5529, 0.5882, 0.6275], "hex": "#8d96a0" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.0902, 0.1059, 0.1412], "hex": "#171b24" } },
+    "accent": { "$value": { "colorSpace": "srgb", "components": [1, 0.8, 0.4], "hex": "#ffcc66" } },
+    "onAccent": { "$value": { "colorSpace": "srgb", "components": [0.1412, 0.1608, 0.2118], "hex": "#242936" } },
+    "link": { "$value": { "colorSpace": "srgb", "components": [0.451, 0.8157, 1], "hex": "#73d0ff" } },
+    "ok": { "$value": { "colorSpace": "srgb", "components": [0.5294, 0.851, 0.4235], "hex": "#87d96c" } },
+    "bad": { "$value": { "colorSpace": "srgb", "components": [1, 0.4, 0.4], "hex": "#ff6666" } },
+    "warn": { "$value": { "colorSpace": "srgb", "components": [1, 0.8039, 0.4], "hex": "#ffcd66" } },
+    "comment": { "$value": { "colorSpace": "srgb", "components": [0.4314, 0.4863, 0.5608], "hex": "#6e7c8f" } },
+    "keyword": { "$value": { "colorSpace": "srgb", "components": [1, 0.651, 0.349], "hex": "#ffa659" } },
+    "string": { "$value": { "colorSpace": "srgb", "components": [0.8353, 1, 0.502], "hex": "#d5ff80" } },
+    "number": { "$value": { "colorSpace": "srgb", "components": [0.8745, 0.749, 1], "hex": "#dfbfff" } },
+    "function": { "$value": { "colorSpace": "srgb", "components": [1, 0.8039, 0.4], "hex": "#ffcd66" } },
+    "type": { "$value": { "colorSpace": "srgb", "components": [0.451, 0.8157, 1], "hex": "#73d0ff" } }
+  },
+  "override": {
+    "$type": "color",
+    "surface2": { "$value": { "colorSpace": "srgb", "components": [0.1216, 0.1412, 0.1882], "hex": "#1f2430" } },
+    "lineStrong": { "$value": { "colorSpace": "srgb", "components": [0.102, 0.1216, 0.1608], "hex": "#1a1f29" } }
+  }
+}

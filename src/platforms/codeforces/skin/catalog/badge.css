@@ -1,0 +1,16 @@
+/*
+ * Badges: short read-only facts set by the site or by an adapter.
+ * Parts: badge (the honor badge images on a profile), challenge (a hack count or inline colored count that the
+ * font-color-challenge adapter marks), label (a coloured word of the site).
+ * States: ok, bad, neutral; a label is info, ok, warn, bad or neutral.
+ */
+@custom-selector :--oc-badge div.badge;
+@custom-selector :--oc-badge-challenge [data-oc-challenge];
+@custom-selector :--oc-badge-challenge-ok [data-oc-challenge='ok'], span.successfulChallengeCount;
+@custom-selector :--oc-badge-challenge-bad [data-oc-challenge='bad'], span.unsuccessfulChallengeCount;
+@custom-selector :--oc-badge-challenge-neutral [data-oc-challenge='neutral'];
+@custom-selector :--oc-badge-label span.text-label;
+@custom-selector :--oc-badge-label-info span.text-label-blue, span.text-label-info;
+@custom-selector :--oc-badge-label-ok span.text-label-green, span.text-label-success;
+@custom-selector :--oc-badge-label-warn span.text-label-yellow, span.text-label-warning;
+@custom-selector :--oc-badge-label-bad span.text-label-red, span.text-label-error;

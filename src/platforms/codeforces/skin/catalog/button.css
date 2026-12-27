@@ -1,0 +1,50 @@
+/*
+ * Buttons: every push button Codeforces draws, as input[type=submit|button|reset] and button. Links that act as
+ * buttons are named by their own component (link: :--oc-link-action).
+ * Variants: primary, ghost, danger, small. States: :hover, :active, :focus-visible, :disabled (written by the kit).
+ */
+@custom-selector :--oc-button
+  input[type='submit'],
+  input[type='button'],
+  input[type='reset'],
+  button.showDiff,
+  button.challenge-button,
+  button.lock-problem-button,
+  button.recent-actions-translation-toggle;
+
+/*
+ * The one main action of a view: Submit on the submit pages, Run on the custom test page, Save changes in the
+ * settings, OK in a Codeforces.confirm dialog (its Cancel stays secondary) and the button that sends a popup. An aside never holds a primary button,
+ * so the problem page's sidebar Submit stays secondary.
+ */
+@custom-selector :--oc-button-primary
+  #singlePageSubmitButton,
+  #facebox div.confirm-proto input.ok,
+  #facebox div.content input[type='submit'],
+  #facebox div.new-organization-form input.submit,
+  #facebox button.lock-problem-button,
+  form.submit-form input.submit,
+  form.send-talk-form input[type='submit'],
+  form.customtest input[name='submit'],
+  #pageContent form input.submit[value='Save changes'];
+
+/* Quiet actions: the filter reset and the translation toggle of the recent actions. */
+@custom-selector :--oc-button-ghost input.submit.reset, input.reset-button, button.recent-actions-translation-toggle;
+
+/* Actions that remove something. */
+@custom-selector :--oc-button-danger form.delete-virtual-contest-form input[type='submit'];
+
+/* Buttons in an aside or next to a small field, 28 px high: aside forms, the gym searches, Compare. */
+@custom-selector :--oc-button-small
+  #sidebar input[type='submit'],
+  #sidebar input[type='button'],
+  button.showDiff,
+  button.challenge-button;
+
+/* Aside form actions whose wrapper loses its top padding in the aside: the gym filter and the gym name search. */
+@custom-selector :--oc-button-aside-action
+  #gym-filter-form input[type='submit'],
+  #sidebar form[class^='searchContestBy'] input[type='submit'];
+
+/* The Search button of the search page, in the table cell after its field. */
+@custom-selector :--oc-button-search-page form[action='/search'] td > input[type='submit'];

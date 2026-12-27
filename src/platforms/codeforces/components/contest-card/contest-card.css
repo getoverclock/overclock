@@ -1,0 +1,1320 @@
+/*
+ * The parts Overclock adds to the contest list in Lineup and Board: the emblem, chips, the writers line and the card of
+ * the next contest. The table around them is Codeforces' own and is laid out by skin/kit/contest-list.css.
+ */
+html:not([data-oc-contest-cards]) .oc-contest-writers {
+  display: contents;
+}
+
+html:not([data-oc-contest-cards]) .oc-contest-part,
+html:not([data-oc-contest-cards]) .oc-contest-emblem,
+html:not([data-oc-contest-cards]) .oc-contest-faces,
+html:not([data-oc-contest-cards]) .oc-contest-more,
+html:not([data-oc-contests-layout='lineup']) .oc-contest-hero,
+html:not([data-oc-contest-cards]) .oc-contest-few,
+html:not([data-oc-contest-cards]) .oc-contest-after,
+html[data-oc-contest-cards] .oc-contest-full,
+.oc-contest-native {
+  display: none;
+}
+
+/* A layout that has nothing to draw on this page */
+.oc-contests-layout > button[hidden] {
+  display: none;
+}
+
+/* ---------- Emblem: a mark on a plate in the rank's colour; hollow when the contest is unrated ---------- */
+.oc-contest-sprite {
+  position: absolute;
+  overflow: hidden;
+  width: 0;
+  height: 0;
+}
+
+.oc-contest-emblem {
+  --oc-contest-plate: var(--site-surface-2);
+  --oc-contest-mark: var(--oc-emblem-light);
+  --oc-contest-edge: var(--site-text-2);
+
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  width: var(--oc-size-xl);
+  height: var(--oc-size-xl);
+  border-radius: var(--oc-radius-md);
+  background: var(--oc-contest-plate);
+  color: var(--oc-contest-mark);
+}
+
+.oc-contest-emblem--poster {
+  width: 96px;
+  height: 120px;
+  border-radius: var(--oc-radius-lg);
+}
+
+.oc-contest-emblem > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.oc-contest-emblem::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--oc-emblem-light) 20%, transparent),
+    transparent 46%,
+    color-mix(in srgb, var(--oc-emblem-deep) 20%, transparent)
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--oc-emblem-light) 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--oc-emblem-light) 22%, transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.oc-contest-emblem--poster::after {
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--oc-emblem-light) 22%, transparent),
+    transparent 42%,
+    color-mix(in srgb, var(--oc-emblem-deep) 26%, transparent)
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--oc-emblem-light) 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--oc-emblem-light) 24%, transparent);
+}
+
+.oc-contest-emblem[data-emblem='div1'] {
+  --oc-contest-plate: var(--oc-emblem-red);
+  --oc-contest-edge: var(--rank-red);
+}
+
+.oc-contest-emblem[data-emblem='div2'] {
+  --oc-contest-plate: var(--oc-emblem-blue);
+  --oc-contest-edge: var(--rank-blue);
+}
+
+.oc-contest-emblem[data-emblem='div12'] {
+  --oc-contest-plate: var(--oc-emblem-blue);
+  --oc-contest-edge: var(--rank-red);
+}
+
+.oc-contest-emblem[data-emblem='div3'] {
+  --oc-contest-plate: var(--oc-emblem-cyan);
+  --oc-contest-edge: var(--rank-cyan);
+}
+
+.oc-contest-emblem[data-emblem='div4'] {
+  --oc-contest-plate: var(--oc-emblem-green);
+  --oc-contest-edge: var(--rank-green);
+}
+
+.oc-contest-emblem[data-emblem='edu'] {
+  --oc-contest-plate: var(--oc-emblem-violet);
+  --oc-contest-edge: var(--rank-violet);
+}
+
+.oc-contest-emblem[data-emblem='global'] {
+  --oc-contest-plate: var(--oc-emblem-orange);
+  --oc-contest-mark: var(--oc-emblem-on-orange);
+  --oc-contest-edge: var(--rank-orange);
+}
+
+.oc-contest-emblem[data-neutral] {
+  --oc-contest-mark: var(--site-text);
+}
+
+.oc-contest-emblem[data-emblem='generic'] {
+  --oc-contest-mark: var(--site-text-3);
+}
+
+.oc-contest-emblem[data-neutral]::after {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+}
+
+/* The mark's own rules cannot see the plate from inside <use>, so the hollow form reaches it through these values */
+.oc-contest-emblem[data-hollow] {
+  --oc-contest-plate: transparent;
+  --oc-contest-mark: var(--oc-contest-edge);
+  --oc-contest-lanes: 0;
+  --oc-contest-half: transparent;
+  --oc-contest-cut: color-mix(in oklab, var(--oc-contest-edge) 70%, transparent);
+}
+
+.oc-contest-emblem[data-hollow]::after {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--oc-contest-edge) 70%, transparent);
+}
+
+.oc-contest-emblem__line {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oc-contest-emblem__solid {
+  fill: currentcolor;
+}
+
+.oc-contest-emblem__lanes {
+  opacity: var(--oc-contest-lanes, 0.17);
+  fill: none;
+  stroke: currentcolor;
+}
+
+.oc-contest-emblem__half {
+  fill: var(--oc-contest-half, var(--oc-emblem-red));
+}
+
+.oc-contest-emblem__cut {
+  stroke: var(--oc-contest-cut, var(--site-surface));
+  stroke-width: 1.6;
+}
+
+.oc-contest-emblem--poster text {
+  fill: currentcolor;
+  font: var(--oc-text-caption);
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Division in words, chips and quiet lines ---------- */
+.oc-contest-division {
+  color: var(--site-text-3);
+  font-weight: var(--oc-weight-text);
+  white-space: nowrap;
+}
+
+.oc-contest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1);
+  min-width: 0;
+}
+
+.oc-contest-chip {
+  box-sizing: border-box;
+  overflow: hidden;
+  max-width: 100%;
+  height: var(--oc-badge-height);
+  padding: 0 6px;
+  border-radius: var(--oc-badge-radius);
+  background: var(--site-hover);
+  color: var(--site-text-2);
+  font: var(--oc-text-caption);
+  line-height: var(--oc-badge-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-contest-chip[data-chip='unrated'] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+}
+
+.oc-contest-round,
+.oc-contest-total,
+.oc-contest-quiet,
+.oc-contest-meta {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-contest-round {
+  margin-inline-end: var(--oc-space-1);
+  white-space: nowrap;
+}
+
+.oc-contest-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oc-contest-icon[data-icon='check'] {
+  stroke-width: 2;
+}
+
+/* ---------- Writers: photos, handles, how many more ---------- */
+.oc-contest-writers {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-width: 0;
+  height: var(--oc-size-xs);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* The only writer has no count to join: a long handle takes a second line and is never cut */
+html[data-oc-contest-cards] .oc-contest-more {
+  white-space: nowrap;
+}
+
+html[data-oc-contest-cards] .oc-contest-writers:not(:has(> .oc-contest-more)) > [data-oc-contest-sub] {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* The photos and the count open the list of all writers */
+.oc-contest-faces,
+.oc-contest-more {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.oc-contest-more:hover {
+  color: var(--site-text);
+}
+
+.oc-contest-more:empty {
+  display: none;
+}
+
+.oc-contest-faces:focus-visible {
+  border-radius: var(--oc-radius-full);
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-contest-writerpop > .oc-contest-people {
+  max-width: 336px;
+  padding: var(--oc-space-2);
+}
+
+.oc-contest-faces {
+  display: inline-flex;
+  flex: none;
+  isolation: isolate;
+}
+
+.oc-contest-face {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: var(--oc-size-xs);
+  height: var(--oc-size-xs);
+  border-radius: var(--oc-radius-full);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+  color: var(--site-text-3);
+  font: 600 11px/1 var(--oc-font-sans);
+}
+
+.oc-contest-faces > .oc-contest-face {
+  box-shadow:
+    inset 0 0 0 1px var(--site-line-strong),
+    0 0 0 2px var(--site-surface);
+}
+
+.oc-contest-face + .oc-contest-face {
+  margin-inline-start: calc(-1 * var(--oc-space-1));
+}
+
+.oc-contest-face:nth-child(1) {
+  z-index: 3;
+}
+
+.oc-contest-face:nth-child(2) {
+  z-index: 2;
+}
+
+.oc-contest-face:nth-child(3) {
+  z-index: 1;
+}
+
+.oc-contest-face > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-contest-face > img[data-loaded] {
+  opacity: 1;
+}
+
+.oc-contest-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1) var(--oc-space-3);
+}
+
+.oc-contest-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--oc-size-sm);
+  font: var(--oc-text-small);
+}
+
+.oc-contest-person > .oc-contest-face {
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+}
+
+/* ---------- State and result cells ---------- */
+
+/* Letters or a result alone stand in the middle of the row; two lines stand beside the title and the writers */
+.oc-contest-result {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.oc-contest-result[data-lines='1'] {
+  height: 100%;
+}
+
+.oc-contest-result:empty {
+  display: none;
+}
+
+/* One line. A count without room wraps out of it, and the margin keeps the focus ring of a letter whole. */
+.oc-contest-letters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2) 2px;
+  overflow: clip;
+  overflow-clip-margin: 3px;
+  height: 20px;
+}
+
+.oc-contest-letters > .oc-mark {
+  --oc-mark-cut: 5px;
+
+  flex: none;
+  min-width: 18px;
+  height: 20px;
+  padding-inline: 2px;
+  font-size: 11px;
+}
+
+.oc-contest-letters > .oc-mark[data-room='narrow'] {
+  display: none;
+}
+
+.oc-contest-letters__count {
+  margin-inline-start: 6px;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.oc-contest-outcome {
+  display: flex;
+  gap: var(--oc-space-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-contest-change {
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+/* "Virtual", or the rank alone. Above the dark blue Codeforces sets on a:link and a:visited. */
+.oc-contest-change:not([data-change]) {
+  color: var(--site-text);
+}
+
+/* The change and the new rating start at the same place in every row */
+.oc-contest-change[data-change] {
+  display: grid;
+  grid-template-columns: minmax(34px, auto) minmax(34px, auto);
+  column-gap: var(--oc-space-2);
+}
+
+.oc-contest-testing > b,
+.oc-contest-registered {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  white-space: nowrap;
+}
+
+.oc-contest-testing > b {
+  padding-inline-start: 3px;
+  color: var(--site-warn);
+}
+
+.oc-contest-said {
+  white-space: normal;
+}
+
+.oc-contest-testing > b::before {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentcolor 22%, transparent);
+  content: '';
+}
+
+.oc-contest-testing > .oc-contest-quiet {
+  display: block;
+  margin-top: var(--oc-space-1);
+}
+
+.oc-contest-outcome > .oc-contest-quiet,
+.oc-contest-testing > .oc-contest-quiet,
+.oc-contest-hero__time > .oc-contest-quiet {
+  line-height: 20px;
+}
+
+.oc-contest-registered {
+  color: var(--site-ok);
+}
+
+.oc-contest-own {
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  line-height: var(--oc-size-md);
+  white-space: nowrap;
+}
+
+/* ---------- The next contest ---------- */
+.oc-contest-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--oc-space-5);
+  box-sizing: border-box;
+  margin: 0 0 var(--oc-space-3);
+  padding: calc(var(--oc-space-5) - var(--oc-card-border-width));
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-contest-hero[data-group] {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* The plate stands in for the poster in a narrow column */
+.oc-contest-hero > .oc-contest-emblem:not(.oc-contest-emblem--poster),
+.oc-contest-meta__rank {
+  display: none;
+}
+
+.oc-contest-hero__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--oc-space-2);
+  min-width: 0;
+}
+
+.oc-contest-hero__eyebrow {
+  color: var(--site-text-3);
+  font: var(--oc-text-caption);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.oc-contest-hero__title {
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title);
+  letter-spacing: var(--oc-tracking-title);
+  text-wrap: balance;
+}
+
+.oc-contest-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-3);
+  color: var(--site-text-2);
+}
+
+.oc-contest-meta-item,
+.oc-contest-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.oc-contest-hero__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  min-width: 168px;
+  text-align: right;
+}
+
+.oc-contest-hero__time > span {
+  display: block;
+}
+
+.oc-contest-hero__count {
+  font: 600 28px/34px var(--oc-font-mono);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+a.oc-contest-hero__count {
+  color: var(--site-accent);
+}
+
+/* The action over its deadline, as in a row */
+.oc-contest-hero__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.oc-contest-hero__buttons {
+  display: flex;
+  gap: var(--oc-space-1);
+}
+
+/* Registration can stay open during the round: one quiet line under the buttons, as in a row */
+.oc-contest-hero__register {
+  display: flex;
+  gap: var(--oc-space-2);
+  margin-top: var(--oc-space-1);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  line-height: 20px;
+}
+
+.oc-contest-hero__register > a {
+  color: inherit;
+}
+
+.oc-contest-hero__register > a:hover {
+  color: var(--site-text);
+}
+
+.oc-contest-deadline {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.oc-contest-extra {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-contest-rated {
+  display: block;
+  color: var(--site-ok);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+}
+
+/* A class with a display of its own shows a hidden button */
+.oc-contest-show-more[hidden] {
+  display: none;
+}
+
+.oc-contest-show-more:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: var(--oc-space-2);
+}
+
+.oc-contest-hero__tickets {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--oc-space-2);
+}
+
+.oc-contest-ticket {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  min-height: 80px;
+  padding: var(--oc-space-2);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-bg);
+  box-shadow: inset 0 0 0 1px var(--site-line);
+}
+
+.oc-contest-ticket[data-mine] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--site-ok) 55%, var(--site-line));
+}
+
+/* The division, the button and "Registered" share one line on every ticket */
+.oc-contest-ticket__text {
+  padding-top: var(--oc-space-1);
+}
+
+.oc-contest-ticket .oc-contest-registered {
+  height: var(--oc-size-md);
+}
+
+.oc-contest-ticket__text > b {
+  display: block;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  white-space: nowrap;
+}
+
+.oc-contest-count {
+  color: inherit;
+}
+
+.oc-contest-count:hover {
+  color: var(--site-text);
+}
+
+.oc-contest-ticket__text > .oc-contest-count {
+  gap: var(--oc-space-1);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+@container oc-main (width < 720px) {
+  .oc-contest-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .oc-contest-hero[data-group] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oc-contest-hero__side {
+    flex-direction: row;
+    grid-column: 1 / -1;
+    align-items: center;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .oc-contest-hero__tickets {
+    grid-column: 1 / -1;
+  }
+}
+
+@container oc-main (width < 700px) {
+  .oc-contest-letters > .oc-mark[data-room='narrow'] {
+    display: inline-grid;
+  }
+
+  .oc-contest-letters > .oc-mark[data-room='wide'],
+  .oc-contest-outcome > .oc-contest-quiet {
+    display: none;
+  }
+}
+
+@container oc-main (width < 560px) {
+  .oc-contest-hero__side {
+    flex-wrap: wrap;
+  }
+
+  .oc-contest-extra {
+    flex: 0 0 100%;
+  }
+
+  .oc-contest-hero {
+    gap: var(--oc-space-4) var(--oc-space-3);
+    padding: var(--oc-space-4);
+  }
+
+  .oc-contest-hero > .oc-contest-emblem:not(.oc-contest-emblem--poster) {
+    display: block;
+  }
+
+  .oc-contest-hero > .oc-contest-emblem--poster {
+    display: none;
+  }
+
+  /* The facts wrap whole. The dot before a fact is as wide as the strip cut off at the left, so no line starts with one. */
+  .oc-contest-meta {
+    --oc-contest-dot-width: 12px;
+
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    margin-inline-start: calc(-1 * var(--oc-contest-dot-width));
+    clip-path: inset(0 0 0 var(--oc-contest-dot-width));
+    line-height: 20px;
+  }
+
+  .oc-contest-meta__fact,
+  .oc-contest-meta__part {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .oc-contest-meta__when > .oc-contest-meta__fact:first-child {
+    padding-inline-start: var(--oc-contest-dot-width);
+  }
+
+  .oc-contest-meta__dot {
+    display: inline-block;
+    width: var(--oc-contest-dot-width);
+    text-align: center;
+  }
+
+  tr[data-oc-contest-row='upcoming'] .oc-contest-meta__when,
+  tr[data-oc-contest-row='upcoming'] .oc-contest-meta__who {
+    display: contents;
+  }
+
+  /* The result arrives late: it is whole on the line of the date or wraps out of it, so it moves nothing */
+  tr[data-oc-contest-row='past'] .oc-contest-meta__when {
+    flex: 0 0 100%;
+    height: 20px;
+    overflow: hidden;
+  }
+
+  .oc-contest-meta__rank {
+    display: inline;
+  }
+
+  .oc-contest-outcome,
+  tr[data-oc-contest-row='past'] .oc-contest-meta__clock {
+    display: none;
+  }
+
+  .oc-contest-meta__part > .oc-contest-change[data-change] {
+    display: inline-flex;
+    gap: var(--oc-space-1);
+  }
+
+  .oc-contest-result {
+    height: var(--oc-size-md);
+  }
+
+  /* Higher for a finger. Seven tiles are 138 px wide, and at 360 px the cell has 135. */
+  .oc-contest-letters {
+    height: var(--oc-size-sm);
+    margin-inline-end: calc(-1 * var(--oc-space-1));
+  }
+
+  .oc-contest-letters > .oc-mark {
+    height: var(--oc-size-sm);
+  }
+
+  /* On its own line under the countdown, so the deadline starts at the left like the rest */
+  .oc-contest-hero__side > .oc-contest-hero__action:not(:has(.oc-contest-hero__buttons)) {
+    align-items: flex-start;
+  }
+}
+
+/* ---------- One to three contests: large cards over the full width (D251) ---------- */
+.oc-contest-few {
+  display: grid;
+  gap: var(--oc-space-4);
+  margin: 0 0 var(--oc-space-6);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-contest-large {
+  display: grid;
+  grid-template:
+    'plate name' auto
+    'time time' auto
+    'facts facts' auto
+    'people people' auto
+    'actions actions' 1fr
+    / 72px minmax(0, 1fr);
+  gap: var(--oc-space-4);
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  padding: 20px;
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+}
+
+.oc-contest-large > .oc-contest-emblem {
+  grid-area: plate;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--oc-radius-lg);
+}
+
+.oc-contest-large__name {
+  display: flex;
+  flex-direction: column;
+  grid-area: name;
+  align-items: flex-start;
+  align-self: center;
+  gap: var(--oc-space-1);
+  min-width: 0;
+}
+
+.oc-contest-large__name > .oc-contest-chips {
+  max-width: 100%;
+}
+
+.oc-contest-large__state {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  color: var(--site-text-2);
+  font: 600 14px/20px var(--oc-font-sans);
+}
+
+.oc-contest-large[data-stage='running'] .oc-contest-large__state {
+  color: var(--site-ok);
+}
+
+.oc-contest-large[data-stage='running'] .oc-contest-large__state::before {
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 3px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentcolor 22%, transparent);
+  content: '';
+}
+
+.oc-contest-large__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--site-text);
+  font: 650 22px/28px var(--oc-font-sans);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.oc-contest-large__time {
+  display: flex;
+  flex-direction: column;
+  grid-area: time;
+  gap: var(--oc-space-2);
+  min-width: 0;
+}
+
+.oc-contest-large__big {
+  font: 650 48px/52px var(--oc-font-sans);
+  letter-spacing: -0.03em;
+}
+
+.oc-contest-large__big[data-words] {
+  overflow-wrap: anywhere;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.oc-contest-large__big > small {
+  margin-inline-start: 10px;
+  color: var(--site-text-3);
+  font: 450 15px/20px var(--oc-font-sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.oc-contest-large__bar {
+  overflow: hidden;
+  height: 6px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-hover);
+}
+
+.oc-contest-large__bar > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--site-ok);
+}
+
+.oc-contest-large[data-stage='over'] .oc-contest-large__bar > i {
+  background: var(--site-warn);
+}
+
+.oc-contest-large__say {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--oc-space-2);
+  color: var(--site-text-2);
+  font: 450 14px/20px var(--oc-font-sans);
+}
+
+.oc-contest-large__say > a {
+  color: var(--site-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oc-contest-large .oc-contest-deadline {
+  color: inherit;
+  font: inherit;
+}
+
+.oc-contest-large__facts {
+  display: grid;
+  grid-area: facts;
+  grid-template-columns: minmax(0, 1.35fr) minmax(max-content, 0.8fr) minmax(max-content, 1fr);
+  gap: var(--oc-space-3);
+  margin: 0;
+  padding-top: var(--oc-space-4);
+  border-top: 1px solid var(--site-line);
+}
+
+.oc-contest-large__facts dt {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-contest-large__facts dd {
+  margin: 2px 0 0;
+  font: 600 16px/24px var(--oc-font-sans);
+  white-space: nowrap;
+}
+
+/* On a phone the time can stand under the day */
+.oc-contest-large__facts dd:first-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+}
+
+.oc-contest-large__facts dd > small {
+  color: var(--site-text-2);
+  font: 450 13px/20px var(--oc-font-sans);
+  white-space: nowrap;
+}
+
+.oc-contest-large__facts a {
+  color: inherit;
+}
+
+.oc-contest-large > .oc-contest-people {
+  grid-area: people;
+  gap: var(--oc-space-2) var(--oc-space-4);
+}
+
+.oc-contest-large .oc-contest-person {
+  gap: var(--oc-space-2);
+  height: 32px;
+  font: 600 14px/20px var(--oc-font-sans);
+}
+
+.oc-contest-large .oc-contest-person > .oc-contest-face {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.oc-contest-large__actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: actions;
+  align-self: end;
+  gap: var(--oc-space-2);
+}
+
+.oc-contest-large__actions > .oc-button {
+  flex: 1 1 0;
+  justify-content: center;
+  height: 44px;
+  padding-inline: 14px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.oc-contest-large__actions > .oc-button--primary {
+  flex-grow: 1.35;
+}
+
+.oc-contest-large__actions > .oc-contest-registered {
+  flex: 1;
+  justify-content: center;
+  height: 44px;
+  border-radius: var(--oc-radius-md);
+  background: color-mix(in oklab, var(--site-ok) 10%, transparent);
+  font: 600 15px/20px var(--oc-font-sans);
+}
+
+.oc-contest-large__actions > .oc-contest-own,
+.oc-contest-large__actions > .oc-contest-deadline {
+  color: var(--site-text-2);
+  font: 450 14px/44px var(--oc-font-sans);
+}
+
+@container oc-main (width >= 700px) {
+  .oc-contest-few[data-count='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The two cards share their rows, so the clocks, facts and buttons stand on one line */
+  .oc-contest-few[data-count='2'] > .oc-contest-large {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+
+  .oc-contest-large {
+    padding: var(--oc-space-5);
+  }
+
+  .oc-contest-few[data-count='1'] > .oc-contest-large {
+    grid-template:
+      'plate name name' auto
+      'time time actions' auto
+      'people people people' auto
+      'facts facts facts' auto
+      / 88px minmax(0, 1fr) minmax(280px, auto);
+  }
+
+  .oc-contest-few[data-count='1'] > .oc-contest-large > .oc-contest-emblem {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+@container oc-main (width >= 980px) {
+  .oc-contest-few[data-count='1'] > .oc-contest-large {
+    grid-template:
+      'plate name time' auto
+      'plate people actions' 1fr
+      'plate facts facts' auto
+      / 272px minmax(0, 1fr) 340px;
+    gap: var(--oc-space-5) 40px;
+    padding: 32px 36px 28px 0;
+  }
+
+  .oc-contest-few[data-count='1'] > .oc-contest-large > .oc-contest-emblem {
+    width: 100%;
+    height: calc(100% + 60px);
+    margin-top: -32px;
+    border-radius: 0;
+  }
+
+  .oc-contest-few[data-count='1'] .oc-contest-large__name {
+    align-self: start;
+    gap: var(--oc-space-2);
+  }
+
+  .oc-contest-few[data-count='1'] .oc-contest-large__title {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .oc-contest-few[data-count='1'] .oc-contest-large__big:not([data-words]) {
+    font-size: 68px;
+    line-height: 72px;
+  }
+
+  .oc-contest-few[data-count='1'] .oc-contest-large__facts dd {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .oc-contest-few[data-count='1'] .oc-contest-people {
+    align-self: start;
+  }
+
+  .oc-contest-few[data-count='2'] .oc-contest-large__title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  /* One large card with two beside it, never three narrow ones */
+  .oc-contest-few[data-count='3'] {
+    grid-template: 1fr 1fr / minmax(0, 1.32fr) minmax(0, 1fr);
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:first-child {
+    grid-row: 1 / 3;
+    grid-template:
+      'plate' 112px
+      'name' auto
+      'time' auto
+      'facts' auto
+      'people' auto
+      'actions' auto
+      / minmax(0, 1fr);
+    align-content: space-between;
+    padding-top: 0;
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:first-child > .oc-contest-emblem {
+    width: calc(100% + 2 * var(--oc-space-5));
+    height: 112px;
+    margin-inline: calc(-1 * var(--oc-space-5));
+    border-radius: 0;
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:first-child .oc-contest-large__title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:first-child .oc-contest-large__big:not([data-words]) {
+    font-size: 64px;
+    line-height: 68px;
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:not(:first-child) {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: var(--oc-space-3);
+    padding: var(--oc-space-4) 20px;
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:not(:first-child) > .oc-contest-people {
+    display: none;
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:not(:first-child) > .oc-contest-emblem {
+    width: 56px;
+    height: 56px;
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:not(:first-child) .oc-contest-large__title {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:not(:first-child) .oc-contest-large__big {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .oc-contest-few[data-count='3'] > .oc-contest-large:not(:first-child) .oc-contest-large__facts {
+    padding-top: var(--oc-space-3);
+  }
+}
+
+/* ---------- The contests after the ones of a short page, as the rows of Lineup ---------- */
+.oc-contest-after {
+  margin: 0 0 var(--oc-space-6);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-contest-after__title {
+  margin: 0 0 var(--oc-space-3);
+  color: var(--site-text);
+  font: 600 17px/24px var(--oc-font-sans);
+}
+
+.oc-contest-after__list {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  list-style: none;
+}
+
+.oc-contest-after__row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 120px 64px 96px 200px;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-3);
+  box-sizing: border-box;
+  min-height: 64px;
+  margin: 0;
+  padding: var(--oc-space-3);
+}
+
+.oc-contest-after__row + .oc-contest-after__row {
+  border-top: 1px solid var(--site-line);
+}
+
+.oc-contest-after__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-2);
+  min-width: 0;
+}
+
+.oc-contest-after__name > a {
+  overflow-wrap: anywhere;
+  color: var(--site-text);
+  font-weight: 600;
+}
+
+.oc-contest-after small {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-contest-after__start > small {
+  margin-inline-start: 6px;
+}
+
+.oc-contest-after__length {
+  color: var(--site-text-2);
+}
+
+.oc-contest-after__action {
+  justify-self: end;
+}
+
+@container oc-main (width < 700px) {
+  .oc-contest-after__row {
+    grid-template-columns: 40px auto auto 1fr;
+  }
+
+  .oc-contest-after__row > .oc-contest-emblem {
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+
+  .oc-contest-after__name {
+    grid-column: 2 / -1;
+  }
+
+  .oc-contest-after__left {
+    justify-self: end;
+  }
+
+  .oc-contest-after__action {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+
+  .oc-contest-after__action:empty {
+    display: none;
+  }
+}

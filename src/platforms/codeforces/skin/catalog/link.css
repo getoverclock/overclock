@@ -1,0 +1,35 @@
+/*
+ * Links: plain unclassed links in page content that are not prose (titles, names, breadcrumbs, table cells).
+ * Links inside prose (statements, posts, comments) are the prose component's link.
+ * Parts: none. States: :hover, :visited (written by the kit).
+ */
+
+/* Not prose links, the problem head Overclock places in a statement, or the names and actions that contest rows and blog posts draw themselves (contest name, row actions, post title, post foot). */
+@custom-selector :--oc-link
+  #pageContent
+    a:not(
+      [class],
+      [data-oc-contest-name],
+      [data-oc-contest-act],
+      [data-oc-contest-standings] > a,
+      .ttypography a,
+      .problem-statement a,
+      [data-oc-head-slot] a,
+      .topic > .title a,
+      .meta .right-meta a
+    );
+@custom-selector :--oc-link-mobile a.switchToMobile;
+
+/* Action links: the red destructive link (not the Register link of the contest list, which the contest component draws as a button) and the boxed "ask a question" style actions on contest pages. */
+@custom-selector :--oc-link-danger a.red-link:not(.datatable tr[data-contestid] *);
+@custom-selector :--oc-link-action div.action-link, a.ask-question-link, a.click-to-view-tests, a.information-box-link;
+@custom-selector :--oc-link-action-box div.ask-question-box, div.add-announcement-box;
+
+/* The page's one "create" action above a list ("Create group", "Create new list"), drawn as a small secondary button. */
+@custom-selector :--oc-link-create-button
+  #pageContent div.action-link a[href='/groups/create'],
+  #pageContent div.action-link a[href='/lists/new']:not(:has(> img));
+
+/* The Lists page: the action's row, the bitmap link before the button, and the two sections under it. */
+@custom-selector :--oc-link-lists-action #pageContent > div.action-link:has(> div > a[href='/lists/new']);
+@custom-selector :--oc-link-lists-action-icon #pageContent div.action-link a[href='/lists/new']:has(> img);

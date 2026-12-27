@@ -1,0 +1,16 @@
+/*
+ * Nav: the main menu bar under the header (HOME, TOP, CONTESTS and so on).
+ * Parts: box, container, list, item, link, search form.
+ */
+@custom-selector :--oc-nav .roundbox.menu-box:not([data-oc-rest]);
+@custom-selector :--oc-nav-container .menu-list-container;
+@custom-selector :--oc-nav-list ul.main-menu-list;
+@custom-selector :--oc-nav-item .main-menu-list li;
+@custom-selector :--oc-nav-link .main-menu-list a, .main-menu-list span.edu-menu-item;
+@custom-selector :--oc-nav-wrapper
+  .menu-box div:not([class]),
+  .menu-box .roundbox-lt,
+  .menu-box .roundbox-rt,
+  .menu-box .roundbox-lb,
+  .menu-box .roundbox-rb;
+@custom-selector :--oc-nav-search .menu-list-container form;

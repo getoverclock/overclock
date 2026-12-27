@@ -1,0 +1,5 @@
+/*
+ * Table marks: small icon links inside table rows.
+ * Parts: row submit (the submit icon link in the act column of problemset, contest and gym problem rows).
+ */
+@custom-selector :--oc-table-row-submit span.act-item > a[href*='/submit'];

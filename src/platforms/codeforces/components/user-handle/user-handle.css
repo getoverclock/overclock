@@ -1,0 +1,68 @@
+/*
+ * The user handle: Overclock's own handle links and the friend star after any handle, native or own. Rank colors
+ * come from Codeforces' own rank classes on the link, so this sheet sets no color on a handle.
+ */
+a.oc-user {
+  font-weight: var(--oc-weight-strong);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.oc-user:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a.oc-user[data-oc-size='small'] {
+  font-size: 0.92em;
+}
+
+a.oc-user[data-oc-size='large'] {
+  font-size: 1.15em;
+}
+
+/* The star sits on the handle's line, takes no line height of its own, and never wraps away from the handle */
+oc-friend-mark.oc-friend-mark {
+  display: inline;
+  margin-inline-start: 2px;
+  line-height: 0;
+  white-space: nowrap;
+}
+
+oc-friend-mark.oc-friend-mark::before {
+  content: '\2060';
+}
+
+oc-friend-mark.oc-friend-mark > svg {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  vertical-align: -1px;
+  overflow: visible;
+}
+
+/* A star that comes when its name is on the screen already hangs over the end of the name, so no name moves */
+oc-friend-mark.oc-friend-mark[data-oc-late] {
+  position: relative;
+  margin: 0;
+}
+
+oc-friend-mark.oc-friend-mark[data-oc-late]::before {
+  content: none;
+}
+
+oc-friend-mark.oc-friend-mark[data-oc-late] > svg {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+}
+
+oc-friend-mark.oc-friend-mark path {
+  fill: var(--oc-friend);
+  stroke: var(--oc-friend-edge);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}

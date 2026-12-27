@@ -1,0 +1,138 @@
+/* The key hint above a problem table */
+.oc-peek-hint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--oc-space-1);
+  margin: 0 0 var(--oc-space-2);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+}
+
+.oc-head__tools .oc-peek-hint {
+  margin: 0;
+}
+
+.oc-peek-hint__label {
+  margin-right: var(--oc-space-2);
+}
+
+.oc-peek-hint__label:last-child {
+  margin-right: 0;
+}
+
+@media (width < 1180px) {
+  .oc-head__tools .oc-peek-hint {
+    display: none;
+  }
+}
+
+.oc-peek-hint span,
+.oc-peek-open-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-peek-open-hint {
+  margin-left: auto;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* The peek button of a row shows with the pointer or the keyboard cursor on the row */
+.oc-peek-btn {
+  margin-left: var(--oc-space-1);
+  opacity: 0;
+  vertical-align: middle;
+}
+
+table.problems tr:hover .oc-peek-btn,
+table.problems tr:focus-within .oc-peek-btn,
+table.problems tr.oc-row-focus .oc-peek-btn,
+.oc-peek-btn:focus-visible {
+  opacity: 1;
+}
+
+/* The keyboard cursor on a problem row */
+table.problems tr.oc-row-focus > td {
+  background: var(--site-selected) !important;
+}
+
+table.problems tr.oc-row-focus > td:first-child,
+table.problems tr.oc-row-focus > td[data-oc-col-edge~='start'] {
+  box-shadow: inset 3px 0 0 var(--site-accent);
+}
+
+/* The statement in the sheet reads at the body size, not at the page's reading size */
+.oc-peek-body {
+  --oc-prose-font: var(--oc-text-body);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-3);
+}
+
+/* The panel can be dragged down to 360 px: a wide formula scrolls inside it and an image shrinks to fit. The skin's
+   math and image rules outweigh a class, so these win with !important. */
+.oc-peek-body .MathJax_Display,
+.oc-peek-body mjx-container[display] {
+  max-width: 100% !important;
+  overflow: auto hidden !important;
+}
+
+.oc-peek-body img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.oc-peek-chips {
+  --oc-chip-height: var(--oc-size-xs);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+.oc-peek-chips .oc-veil {
+  margin: 0;
+}
+
+/* The number in its rank color on a tint of it, as in the problem lists */
+.oc-peek-rating {
+  background: light-dark(
+    color-mix(in srgb, var(--rank) 4%, transparent),
+    color-mix(in srgb, var(--rank) 14%, transparent)
+  );
+  color: var(--rank);
+}
+
+.oc-peek-tags {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+/* On a wide window the page moves left, so the open sheet does not cover the problem list */
+@media (width >= 1700px) {
+  html.oc-peek-open #body {
+    width: auto !important;
+    max-width: none !important;
+    margin-right: calc(var(--oc-sheet-width) + var(--oc-space-6)) !important;
+    margin-left: var(--oc-space-6) !important;
+  }
+}
+
+html.oc-peek-open #MathJax_Message {
+  display: none !important;
+}
+
+/* In a contest's problem columns the peek button floats over the end of the name, so it never takes a second line */
+table.problems[data-oc-problem-columns] .oc-peek-btn {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  margin: 0;
+  transform: translateY(-50%);
+}

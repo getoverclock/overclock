@@ -1,0 +1,10 @@
+/*
+ * Filter bar: a native filter form after it moved into the Overclock bar above its table.
+ * Parts: form, the aside box the form leaves.
+ */
+@custom-selector :--oc-filter-bar-form form[data-oc-filter-bar-form];
+
+/* A filter that is one checkbox ("Friends only", "My only"). */
+@custom-selector :--oc-filter-bar-option form.friendsEnabledSwitch, form.myEnabledSwitch;
+@custom-selector :--oc-filter-bar-source-box #sidebar div[data-oc-filter-bar-source];
+@custom-selector :--oc-filter-bar-help-icon .oc-filter-bar__name + .icon-question-sign;

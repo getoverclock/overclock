@@ -1,0 +1,132 @@
+/*
+ * Button (the mock's oc-button). Anatomy only: every size, radius, border, font, shadow and motion value is a
+ * token that the design system sets, and every color is a theme role. The border is an inset shadow, so the box
+ * is the same size with and without it. Variants: primary (one per view), ghost, danger, small.
+ */
+
+:--oc-button {
+  box-sizing: border-box;
+  height: var(--oc-button-height);
+  min-height: var(--oc-button-height);
+  max-height: var(--oc-button-height);
+  padding: var(--oc-button-padding);
+  border: 0;
+  border-radius: var(--oc-button-radius);
+  background: var(--oc-button-background);
+  color: var(--site-text);
+  margin: 0;
+  font: var(--oc-button-font);
+  font-weight: var(--oc-button-weight);
+  letter-spacing: var(--oc-tracking-ui);
+  text-transform: var(--oc-button-text-transform);
+  white-space: nowrap;
+  box-shadow:
+    inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color),
+    var(--oc-button-shadow);
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    box-shadow var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out),
+    scale var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-button:hover {
+  background: color-mix(in oklab, var(--site-text) 5%, var(--oc-button-background));
+}
+
+:--oc-button:active {
+  background: color-mix(in oklab, var(--site-text) 9%, var(--oc-button-background));
+  scale: var(--oc-button-press-scale);
+}
+
+:--oc-button:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-button:disabled {
+  opacity: var(--oc-disabled-opacity);
+  pointer-events: none;
+  cursor: default;
+}
+
+/* The one main action of a view. */
+:--oc-button-primary {
+  background: var(--oc-button-primary-background);
+  color: var(--oc-button-primary-color);
+  font-weight: var(--oc-button-weight-primary);
+  box-shadow: var(--oc-button-primary-shadow);
+}
+
+:--oc-button-primary:hover {
+  background: var(--site-accent-hover);
+}
+
+:--oc-button-primary:active {
+  background: var(--site-accent-pressed);
+}
+
+:--oc-button-primary:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-button-primary:disabled {
+  background: var(--site-well);
+  color: var(--site-text-3);
+  box-shadow: inset 0 0 0 var(--oc-button-border-width) var(--site-line);
+  opacity: var(--oc-disabled-opacity);
+  pointer-events: none;
+}
+
+/* Quiet actions: no fill and no line until hover. */
+:--oc-button-ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--site-text-2);
+}
+
+:--oc-button-ghost:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-button-ghost:active {
+  background: var(--site-pressed);
+}
+
+/* Actions that remove something: the bad color on the line and the label, a soft bad layer on hover. */
+:--oc-button-danger {
+  color: var(--site-bad);
+  box-shadow:
+    inset 0 0 0 var(--oc-button-border-width) var(--site-bad-line),
+    var(--oc-button-shadow);
+}
+
+:--oc-button-danger:hover {
+  background: var(--site-bad-soft);
+}
+
+:--oc-button-danger:active {
+  background: color-mix(in oklab, var(--site-bad) 16%, var(--oc-button-background));
+}
+
+/* 28 px buttons in asides and next to small fields. */
+:--oc-button-small {
+  height: var(--oc-button-height-sm);
+  min-height: var(--oc-button-height-sm);
+  max-height: var(--oc-button-height-sm);
+  padding: var(--oc-button-padding-sm);
+  font-size: var(--oc-button-font-size-sm);
+}
+
+:--oc-button-aside-action {
+  margin-top: var(--oc-space-3);
+}
+
+:--oc-button-search-page {
+  margin-left: var(--oc-space-2);
+}

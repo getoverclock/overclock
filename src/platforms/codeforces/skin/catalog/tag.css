@@ -1,0 +1,22 @@
+/*
+ * Tags: problem topics. In the mock a tag is quiet text and a tag list separates two tags with a middle dot.
+ * Parts: tag (a tag on the problem page and in blog entries), filter (the tag filter of newer pages), row list (the
+ * tag list in a problem row), row tag (one tag of that list), hidden row tags (the button that stands for hidden
+ * tags), more row tags (the "+N" button that opens all tags of the row), post tag (a tag under a blog post) and its item (the span that holds one post tag and a comma).
+ * States: overflow row tag (third and later tags, and any tag that does not fit whole, folded into the "+N" count),
+ * cut row list and its cut tag (not even the first tag fits whole, so it ends with an ellipsis).
+ */
+@custom-selector :--oc-tag .tag-box, span.tag;
+@custom-selector :--oc-tag-filter [class^='_FilterByTagsFrame_'];
+@custom-selector :--oc-tag-row-list table.problems td > div[data-oc-row-tags];
+@custom-selector :--oc-tag-row-tag .problems td > div[data-oc-row-tags] > a;
+@custom-selector :--oc-tag-row-tag-overflow
+  .problems td > div[data-oc-row-tags] > a:nth-of-type(n + 3),
+  .problems td > div[data-oc-tags-shown='1'] > a:nth-of-type(n + 2),
+  .problems td > div[data-oc-tags-shown='0'] > a;
+@custom-selector :--oc-tag-row-list-cut table.problems td > div[data-oc-tag-cut];
+@custom-selector :--oc-tag-row-tag-cut .problems td > div[data-oc-tag-cut] > a:first-of-type;
+@custom-selector :--oc-tag-row-hidden .problems td > div[data-oc-row-tags] > button.oc-tagpill;
+@custom-selector :--oc-tag-row-more .problems td > div[data-oc-row-tags] > button.oc-more-tags;
+@custom-selector :--oc-tag-post a.tag.notice;
+@custom-selector :--oc-tag-post-item span[data-oc-tag-item];

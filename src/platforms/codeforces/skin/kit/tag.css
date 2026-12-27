@@ -1,0 +1,225 @@
+/*
+ * Tag: a problem topic as quiet text. No dot, no outline, no fill at rest. In a problem row the tags follow the name
+ * on one line, two tags are separated by a middle dot, and the third and later tags fold into "+N", a button that opens all of them. Hover lifts the
+ * text and draws a soft fill behind it. Hidden tags are the mock's veil (oc-veil).
+ */
+
+:--oc-tag-row-list {
+  display: inline-flex;
+  align-items: center;
+  float: none;
+  max-width: 100%;
+  margin-left: var(--oc-tag-name-gap);
+  padding: 0;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  font-size: 0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+:--oc-tag-row-tag {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  padding: var(--oc-tag-padding);
+  color: var(--oc-tag-color);
+  font: var(--oc-tag-font);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-tag-row-tag + a {
+  margin-left: var(--oc-tags-gap);
+}
+
+/* the hover fill sits behind the text and reaches into the gap, so the text never moves */
+:--oc-tag-row-tag::after {
+  content: '';
+  position: absolute;
+  inset: var(--oc-tag-hover-inset);
+  z-index: -1;
+  border-radius: var(--oc-tag-radius);
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+}
+
+/* the separator: a middle dot centred in the gap, only between two tags */
+:--oc-tag-row-tag + a::before {
+  content: '';
+  position: absolute;
+  left: calc(-0.5 * var(--oc-tags-gap) - 0.5 * var(--oc-tag-sep-size));
+  top: calc(50% - 0.5 * var(--oc-tag-sep-size));
+  width: var(--oc-tag-sep-size);
+  height: var(--oc-tag-sep-size);
+  border-radius: var(--oc-radius-full);
+  background: var(--oc-tag-sep-color);
+}
+
+:--oc-tag-row-tag:hover {
+  color: var(--site-text);
+}
+
+:--oc-tag-row-tag:hover::after {
+  background: var(--site-hover);
+}
+
+:--oc-tag-row-tag:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+  border-radius: var(--oc-tag-radius);
+}
+
+:--oc-tag-row-tag-overflow {
+  display: none;
+}
+
+:--oc-tag-row-list-cut {
+  max-width: var(--oc-tags-room);
+}
+
+:--oc-tag-row-tag-cut {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* "+N": as wide and high as its text, so the line stays as it is; what answers to the pointer is larger */
+:--oc-tag-row-more {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  min-width: 0;
+  height: auto;
+  margin: 0 0 0 var(--oc-tag-more-gap);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text-3);
+  font: var(--oc-tag-font);
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-tag-row-more::before {
+  content: '+' attr(data-oc-tags-all);
+}
+
+:--oc-tag-row-more::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  box-sizing: border-box;
+  width: max(28px, calc(100% + 12px));
+  padding: 0 var(--oc-space-1);
+  height: var(--oc-size-sm);
+  background-clip: content-box;
+  border-radius: var(--oc-tag-radius);
+  translate: -50% -50%;
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-tag-row-more:hover,
+:--oc-tag-row-more:focus-visible,
+:--oc-tag-row-more[aria-expanded='true'] {
+  color: var(--site-text-2);
+}
+
+:--oc-tag-row-more:hover::after,
+:--oc-tag-row-more:focus-visible::after,
+:--oc-tag-row-more[aria-expanded='true']::after {
+  background-color: var(--site-hover);
+}
+
+:--oc-tag-row-more:focus-visible {
+  outline: none;
+}
+
+:--oc-tag-row-more:focus-visible::after {
+  outline: var(--oc-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Hidden tags: one neutral dot per tag, no hue and no text, so the count stays visible. A click reveals the row */
+
+/* At rest the dots are the only sign the row can be revealed, so they keep 3:1 against the row */
+:--oc-tag-row-hidden {
+  --oc-veil-color: var(--site-text-3);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-veil-tag-gap);
+  width: auto;
+  height: var(--oc-size-sm);
+  min-width: var(--oc-size-sm);
+  margin: 0 calc(-1 * var(--oc-space-1));
+  padding: 0 var(--oc-space-1);
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: transparent;
+  box-shadow: none;
+  color: var(--site-text-3);
+  font-size: 0;
+  cursor: pointer;
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-tag-row-hidden i {
+  display: block;
+  width: var(--oc-tag-dot-size);
+  height: var(--oc-tag-dot-size);
+  border-radius: var(--oc-tag-dot-radius);
+  background: var(--oc-veil-color);
+}
+
+:--oc-tag-row-hidden:hover,
+:--oc-tag-row-hidden:focus-visible {
+  --oc-veil-color: var(--site-text-2);
+
+  background: var(--site-hover);
+}
+
+/* Tags under a blog post: the same quiet text, separated by a middle dot instead of Codeforces' comma */
+:--oc-tag-post-item {
+  padding: 0;
+  font-size: 0;
+}
+
+:--oc-tag-post {
+  position: relative;
+  color: var(--oc-tag-color);
+  font: var(--oc-tag-font);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-tag-post-item + :--oc-tag-post-item > :--oc-tag-post {
+  margin-left: var(--oc-tags-gap);
+}
+
+:--oc-tag-post-item + :--oc-tag-post-item > :--oc-tag-post::before {
+  content: '';
+  position: absolute;
+  left: calc(-0.5 * var(--oc-tags-gap) - 0.5 * var(--oc-tag-sep-size));
+  top: calc(50% - 0.5 * var(--oc-tag-sep-size));
+  width: var(--oc-tag-sep-size);
+  height: var(--oc-tag-sep-size);
+  border-radius: var(--oc-radius-full);
+  background: var(--oc-tag-sep-color);
+}
+
+:--oc-tag-post:hover {
+  color: var(--site-text);
+}
+
+:--oc-tag-post:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+  border-radius: var(--oc-tag-radius);
+}

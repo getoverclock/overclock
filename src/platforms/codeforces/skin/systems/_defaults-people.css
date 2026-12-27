@@ -1,0 +1,69 @@
+/*
+ * Token defaults of the people package (profile, contests, edu, API help). Values are the design mock's
+ * (ds-overclock.css, kit-pages.css). The orchestrator folds them into _defaults.css later.
+ */
+
+:--oc-root {
+  /* profile */
+  --oc-font-display: 'Overclock Geist', var(--oc-font-sans);
+  --oc-profile-handle-font: 700 40px/44px var(--oc-font-display);
+  --oc-profile-rating-font: 700 72px/72px var(--oc-font-display);
+  --oc-profile-rank-font: 700 32px/36px var(--oc-font-display);
+  --oc-profile-rank-long-font: 700 28px/30px var(--oc-font-display);
+  --oc-profile-stat-font: 650 18px/24px var(--oc-font-display);
+  --oc-profile-rank-wash: 14%;
+  --oc-profile-inset: color-mix(in oklab, var(--site-text) 8%, var(--site-surface));
+  --oc-profile-part-gap: var(--oc-space-10);
+  --oc-plot-head-row: var(--oc-segmented-height-sm);
+  --oc-graph-height: 400px;
+  --oc-graph-card-width: 300px;
+  --oc-graph-card-radius: var(--oc-hovercard-radius);
+  --oc-graph-card-padding: var(--oc-hovercard-padding);
+  --oc-heat-radius: 3px;
+  --oc-heat-scale-cell: 12px;
+  --oc-heat-month-row: 20px;
+  --oc-heat-gutter-left: 44px;
+  --oc-heat-gutter-right: 0px;
+  --oc-chart-label-font: var(--oc-text-small);
+  --oc-contest-name-min: 200px;
+  --oc-contest-name-max: 560px;
+  --oc-contest-title-change-max: 12em;
+  --oc-icon-document: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2H4.5A1.5 1.5 0 003 3.5v9A1.5 1.5 0 004.5 14h7a1.5 1.5 0 001.5-1.5V6z'/%3E%3Cpath d='M9 2v4h4M5.5 9h5M5.5 11.5h3'/%3E%3C/svg%3E");
+  --oc-icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 4H4a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V9.5M9 3h4v4M13 3L7.5 8.5'/%3E%3C/svg%3E");
+
+  /* edu and api */
+  --oc-doc-measure: var(--oc-prose-measure);
+  --oc-doc-heading-font: var(--oc-prose-heading-font);
+  --oc-doc-heading-gap: var(--oc-space-8);
+  --oc-toc-font: var(--oc-text-ui);
+  --oc-toc-code-font: var(--oc-text-mono-small);
+  --oc-toc-indent: var(--oc-space-3);
+  --oc-toc-group-font: var(--oc-aside-title-font);
+  --oc-edu-lesson-font: var(--oc-text-title-s);
+  --oc-edu-head-height: 52px;
+  --oc-edu-card-min: 288px;
+  --oc-edu-step-height: 36px;
+  --oc-edu-number-width: 24px;
+  --oc-edu-bar-width: 32px;
+  --oc-edu-bar-height: 4px;
+  --oc-edu-summary-bar-width: 120px;
+  --oc-edu-icon-size: 14px;
+  --oc-edu-check-size: 16px;
+  --oc-icon-book: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4.5v9M8 4.5A2.5 2.5 0 005.5 3H2v9h4a2 2 0 012 1.5A2 2 0 0110 12h4V3h-3.5A2.5 2.5 0 008 4.5z'/%3E%3C/svg%3E");
+  --oc-icon-check-filled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zm3.53 4.78a.75.75 0 00-1.06-1.06L7.25 8.44 5.78 6.97a.75.75 0 00-1.06 1.06l2 2a.75.75 0 001.06 0z'/%3E%3C/svg%3E");
+  --oc-edu-logo-radius: var(--oc-radius-md);
+  --oc-edu-logo-padding: var(--oc-space-3);
+  --oc-edu-logo-height: 108px;
+
+  /* contests */
+  --oc-contest-icon-size: 12px;
+  --oc-contest-star-size: 12px;
+  --oc-contest-name-font: var(--oc-text-body);
+  --oc-contest-first-line: 22px;
+  --oc-contest-row-edge: var(--oc-space-4);
+  --oc-contest-mark-column: 64px;
+  --oc-contest-count-width: 8ch;
+  --oc-contest-act-height: var(--oc-size-sm);
+  --oc-contest-act-font-size: 12px;
+  --oc-contest-star-filter: grayscale(1) brightness(0.72);
+}

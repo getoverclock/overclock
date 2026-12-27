@@ -1,0 +1,69 @@
+/*
+ * The Contests page as Grid: one line for the next contest and Overclock's own grid stand in place of Codeforces' two
+ * lists. The lists stay in the page, because the grid reads its rows from them. The grid itself is drawn by
+ * components/contest-grid/contest-grid.css.
+ */
+:--oc-root[data-oc-contests-layout='grid'] {
+  --oc-contest-grid-top: var(--oc-bar-reserve);
+}
+
+:--oc-root[data-oc-contests-layout='grid']:not([data-oc-contests-read='no-past'], [data-oc-contest-grid-missing])
+  :--oc-contest-past-list,
+:--oc-root[data-oc-contests-layout='grid']:not([data-oc-contest-upcoming-open]) :--oc-contest-upcoming-list {
+  display: none;
+}
+
+/* Until the grid is in it, the block's first child is the page numbers, whose larger margin would move the block 3 px */
+:--oc-root[data-oc-contests-layout='grid'] :--oc-contest-past-block {
+  display: flow-root;
+  margin-top: var(--oc-space-3);
+}
+
+/* The page numbers show with the grid over them; before it they would stand at the top and then jump down */
+:--oc-root[data-oc-contests-layout='grid']:not(
+    [data-oc-contest-grid-drawn],
+    [data-oc-contests-read='no-past'],
+    [data-oc-contest-grid-missing]
+  )
+  :--oc-contest-past-pages {
+  visibility: hidden;
+}
+
+/* The bar takes its width from the table under it, which has none while it is hidden */
+:--oc-root[data-oc-contests-layout='grid'] :--oc-contest-past-block > .oc-filter-bar {
+  width: 100%;
+}
+
+/* Codeforces' filters work on every page of the list, the grid's own on this one, so they are folded and named */
+:--oc-root[data-oc-contests-layout='grid']:not(
+    [data-oc-contest-filters-open],
+    [data-oc-contests-read='no-past'],
+    [data-oc-contest-grid-missing]
+  )
+  :--oc-contest-past-block
+  > .oc-filter-bar {
+  display: none;
+}
+
+:--oc-root[data-oc-contests-layout='grid'][data-oc-contest-filters-open]
+  :--oc-contest-past-block
+  > .oc-filter-bar::before {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  content: 'All pages';
+}
+
+/* The bar's tools sort and search the table, which does not show here */
+:--oc-root[data-oc-contests-layout='grid'] :--oc-contest-past-block > .oc-filter-bar > .oc-filter-bar__tools {
+  display: none;
+}
+
+/* The ring of a link would touch the next cell: 1 px here, and none to spare between the parts of a split */
+:--oc-root .oc-contest-grid a.oc-mark.oc-contest-grid__cell:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 1px;
+}
+
+:--oc-root .oc-contest-grid .oc-contest-grid__split > a.oc-mark.oc-contest-grid__cell:focus-visible {
+  outline-offset: 0;
+}

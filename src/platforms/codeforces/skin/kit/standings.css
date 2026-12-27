@@ -1,0 +1,418 @@
+/* Standings: score cells, column widths, rank and who columns, the own row and the standings card. */
+
+:--oc-standings-holder {
+  container: oc-standings / inline-size;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+:--oc-standings-table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: calc(
+    var(--oc-table-stick-2) + var(--oc-standings-total) + var(--oc-standings-extras, 1) * var(--oc-standings-extra) +
+      var(--oc-table-who-min) + var(--oc-problems, 6) * var(--oc-score-min)
+  );
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-standings-col-rank {
+  box-sizing: border-box;
+  width: var(--oc-table-stick-2);
+  text-align: right;
+}
+
+:--oc-standings-col-who {
+  box-sizing: border-box;
+  width: clamp(
+    var(--oc-table-who-min),
+    calc(
+      100cqi - var(--oc-table-stick-2) - var(--oc-standings-total) - var(--oc-standings-extras, 1) *
+        var(--oc-standings-extra) - var(--oc-problems, 6) * var(--oc-score-pitch)
+    ),
+    var(--oc-table-who-max)
+  );
+  text-align: left;
+}
+
+:--oc-standings-col-total {
+  box-sizing: border-box;
+  width: var(--oc-standings-total);
+  text-align: right;
+}
+
+:--oc-standings-col-extra {
+  box-sizing: border-box;
+  width: var(--oc-standings-extra);
+  text-align: center;
+}
+
+/* A problem's head is one line, its letter and its maximum score; the narrow padding keeps "F 2750" in a 64 px column */
+:--oc-standings-col-problem:--oc-table-head-cell {
+  padding-inline: var(--oc-space-1);
+  text-align: center;
+}
+
+/* Shown under the score instead (skin/adapters/standings-hacks.ts) */
+:--oc-standings-hacks-column {
+  display: none;
+}
+
+:--oc-standings-col-problem > br {
+  display: none;
+}
+
+:--oc-standings-col-problem:--oc-table-head-cell > a {
+  font: var(--oc-table-head-font);
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+:--oc-standings-col-problem:--oc-table-head-cell > a:hover {
+  color: var(--site-accent);
+}
+
+/* With the space Codeforces writes before it, the score stands 6 px after the letter */
+:--oc-standings-col-problem:--oc-table-head-cell > span {
+  margin-inline-start: 3px;
+  font: var(--oc-table-head-font);
+  color: var(--site-text-3);
+}
+
+:--oc-standings-row > td {
+  height: var(--oc-table-row-height);
+  padding-block: 0;
+  vertical-align: middle;
+}
+
+:--oc-standings-rank-cell {
+  padding-inline: 0 var(--oc-space-3);
+  color: var(--site-text-3);
+  text-align: right;
+}
+
+/* The same two lines as a score cell, so the ranks sit on the lines of the scores and times */
+:--oc-standings-rank-cell:--oc-table-cell {
+  line-height: 16px;
+}
+
+:--oc-standings-overall-rank {
+  display: block;
+  font: var(--oc-score-sub-font);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-standings-contestant {
+  padding-inline: var(--oc-space-3);
+  overflow: hidden;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* The names of a team go on as many lines as they need: no other place shows its last member */
+:--oc-standings-team {
+  padding-block: var(--oc-space-1);
+  white-space: normal;
+}
+
+/* Codeforces makes a handle inline-block, so a cell ellipsis would replace the whole handle: the handle cuts itself */
+:--oc-standings-handle {
+  max-width: calc(100% - var(--oc-icon-size) - var(--oc-standings-flag-gap) - var(--oc-space-4));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+:--oc-standings-flag {
+  margin-right: var(--oc-standings-flag-gap);
+  vertical-align: -2px;
+}
+
+:--oc-standings-mark {
+  margin-left: var(--oc-space-1);
+  font: var(--oc-text-caption);
+  color: var(--site-text-3);
+  vertical-align: baseline;
+}
+
+/* The star before a handle hangs in the gap after the flag, so it never moves the handle */
+:--oc-standings-mark-before {
+  display: inline-block;
+  width: var(--oc-standings-flag-gap);
+  margin: 0 0 0 calc(-1 * var(--oc-standings-flag-gap));
+  text-align: center;
+}
+
+:--oc-standings-mark a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:--oc-standings-total-cell {
+  padding-inline: var(--oc-space-2) var(--oc-space-3);
+  text-align: right;
+}
+
+:--oc-standings-total-cell > span:not(.oc-hacks) {
+  font: var(--oc-score-font);
+  color: var(--site-text);
+}
+
+/* The same two lines as a score cell, so the hacks sit on the line of the times */
+:--oc-standings-total-cell:--oc-table-cell {
+  line-height: 16px;
+}
+
+:--oc-standings-hacks {
+  display: block;
+  font: var(--oc-score-sub-font);
+  color: var(--site-text-2);
+  white-space: nowrap;
+}
+
+:--oc-standings-hacks > .oc-hacks__good {
+  color: var(--site-ok);
+}
+
+:--oc-standings-hacks > .oc-hacks__bad {
+  color: var(--site-bad);
+}
+
+:--oc-standings-hacks-off {
+  display: none;
+}
+
+:--oc-standings-extra-cell {
+  font: var(--oc-score-sub-font);
+  color: var(--site-text-2);
+  text-align: center;
+}
+
+:--oc-standings-score-cell {
+  padding-inline: var(--oc-space-1);
+  text-align: center;
+}
+
+:--oc-standings-score-cell > :--oc-standings-result {
+  display: block;
+  font: var(--oc-score-font);
+  color: var(--site-text);
+}
+
+:--oc-standings-score-cell > :--oc-standings-result-rejected {
+  color: var(--site-bad);
+}
+
+:--oc-standings-score-cell > :--oc-standings-result-hacked {
+  color: var(--site-warn);
+  text-decoration: line-through;
+}
+
+:--oc-standings-score-cell > :--oc-standings-result-unsubmitted {
+  color: var(--site-text-3);
+}
+
+:--oc-standings-score-cell > :--oc-standings-result-pending {
+  color: var(--site-text-2);
+}
+
+:--oc-standings-score-cell > :--oc-standings-result-time {
+  font: var(--oc-score-sub-font);
+  color: var(--site-text-2);
+}
+
+:--oc-standings-row-own > td {
+  background-color: var(--site-accent-soft);
+}
+
+:--oc-standings-row-own-start {
+  box-shadow: inset var(--oc-table-marker-width) 0 0 var(--site-accent);
+}
+
+/*
+ * A tint for the glance and a line whose shape says which of the three it is, because in some themes two of these colors
+ * are nearly one: a frame for the last one, a line for the ones before, a broken line for one that was sent again since.
+ * The quiet color of the time is made for the ground of the page, so on a tint the time takes the color of the text.
+ */
+:--oc-table-cell:--oc-standings-viewed-last {
+  --site-text-2: var(--site-text);
+
+  background: color-mix(in oklab, var(--site-bad) 16%, transparent);
+  box-shadow: inset 0 0 0 2px var(--site-bad);
+}
+
+:--oc-table-cell:--oc-standings-viewed {
+  --site-text-2: var(--site-text);
+
+  background: color-mix(in oklab, var(--site-ok) 16%, transparent);
+  box-shadow: inset 0 -2px 0 var(--site-ok);
+}
+
+:--oc-table-cell:--oc-standings-viewed-outdated {
+  --site-text-2: var(--site-text);
+
+  background: linear-gradient(90deg, var(--site-accent) 5px, transparent 5px) 0 100% / 9px 2px repeat-x
+    color-mix(in oklab, var(--site-accent) 16%, transparent);
+  box-shadow: none;
+}
+
+:--oc-standings-stats-row > td {
+  padding-block: var(--oc-space-2);
+  font: var(--oc-score-font);
+  color: var(--site-text-2);
+  text-align: center;
+  vertical-align: middle;
+}
+
+:--oc-standings-stats-words {
+  padding-inline: var(--oc-space-3);
+  font: var(--oc-text-caption);
+  text-align: left;
+}
+
+:--oc-standings-stats-row :--oc-standings-result {
+  display: inline;
+  font: inherit;
+  color: var(--site-text-2);
+}
+
+:--oc-standings-stats-notice {
+  font: var(--oc-score-sub-font);
+  color: var(--site-text-2);
+}
+
+/* Under the line that says whether the standings are final */
+:--oc-standings-heading ~ .oc-stand {
+  margin-top: var(--oc-space-2);
+}
+
+.oc-stand {
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  box-shadow: var(--oc-card-shadow);
+}
+
+.oc-stand.oc-st {
+  gap: var(--oc-space-6);
+  padding: var(--oc-card-padding);
+  min-height: 0;
+}
+
+.oc-st-label {
+  margin-bottom: var(--oc-space-1);
+  font: var(--oc-text-caption);
+  color: var(--site-text-3);
+}
+
+.oc-st-me {
+  border-right: var(--oc-border) solid var(--site-line);
+}
+
+/* The friends stand under the user there, not beside */
+@media (width <= 1100px) {
+  .oc-st-me {
+    border-right: 0;
+  }
+}
+
+.oc-st-main {
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+}
+
+.oc-st-main strong {
+  font: var(--oc-text-title);
+  color: var(--site-text);
+  letter-spacing: normal;
+}
+
+.oc-st-probs {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  color: var(--site-text);
+}
+
+.oc-st-delta {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-weight: var(--oc-weight-medium);
+}
+
+:--oc-standings-card-delta-up {
+  background: transparent;
+  color: var(--site-ok);
+}
+
+:--oc-standings-card-delta-down {
+  background: transparent;
+  color: var(--site-bad);
+}
+
+.oc-st-note {
+  font: var(--oc-text-caption);
+  color: var(--site-text-3);
+}
+
+.oc-st-chip,
+.oc-st-more {
+  height: var(--oc-badge-height);
+  padding: var(--oc-badge-padding);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-sm);
+  background: transparent;
+  font: var(--oc-text-caption);
+  color: var(--site-text-2);
+}
+
+.oc-st-chip:hover,
+.oc-st-more:hover {
+  border-color: var(--site-line);
+  background: color-mix(in oklab, var(--site-text) 5%, transparent);
+  color: var(--site-text);
+}
+
+.oc-st-chip-rank {
+  font: var(--oc-text-caption);
+  color: var(--site-text-3);
+}
+
+.oc-st-chip-name {
+  font-weight: var(--oc-weight-medium);
+}
+
+/* The page head already names the contest: the status and the double click note share one quiet line */
+:--oc-standings-heading-title {
+  display: none;
+}
+
+:--oc-standings-heading,
+:--oc-standings-heading-note {
+  display: contents;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-standings-heading-note-text {
+  display: inline;
+  margin: 0 0 0 var(--oc-space-3);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* A wide laptop window (kit/topbar-modes.css has the limits): the state, the clock and the note share one line, and
+   the card and the row under it stand closer to the table. */
+@media (width >= 1120px) {
+  :--oc-root[data-oc-close-rows] :--oc-standings-heading-break {
+    display: none;
+  }
+
+  :--oc-root[data-oc-close-rows] .oc-stand.oc-st {
+    margin-bottom: var(--oc-space-3);
+    padding-block: var(--oc-space-2);
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "./theme.schema.json",
+  "$description": "Tokyo Night Storm by enkia, MIT: https://github.com/tokyo-night/tokyo-night-vscode-theme",
+  "$extensions": {
+    "io.github.dipankar-kumar-singh.overclock": {
+      "id": "tokyo-night-storm",
+      "name": "Tokyo Night Storm",
+      "kind": "dark",
+      "author": "enkia",
+      "source": "https://github.com/tokyo-night/tokyo-night-vscode-theme",
+      "license": "MIT"
+    }
+  },
+  "base": {
+    "$type": "color",
+    "bg": { "$value": { "colorSpace": "srgb", "components": [0.1216, 0.1373, 0.2078], "hex": "#1f2335" } },
+    "surface": { "$value": { "colorSpace": "srgb", "components": [0.1412, 0.1569, 0.2314], "hex": "#24283b" } },
+    "text": { "$value": { "colorSpace": "srgb", "components": [0.7529, 0.7922, 0.9608], "hex": "#c0caf5" } },
+    "text2": { "$value": { "colorSpace": "srgb", "components": [0.6627, 0.6941, 0.8392], "hex": "#a9b1d6" } },
+    "text3": { "$value": { "colorSpace": "srgb", "components": [0.6039, 0.6471, 0.8078], "hex": "#9aa5ce" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.2314, 0.2588, 0.3804], "hex": "#3b4261" } },
+    "accent": { "$value": { "colorSpace": "srgb", "components": [0.4784, 0.6353, 0.9686], "hex": "#7aa2f7" } },
+    "onAccent": { "$value": { "colorSpace": "srgb", "components": [0.1412, 0.1569, 0.2314], "hex": "#24283b" } },
+    "link": { "$value": { "colorSpace": "srgb", "components": [0.4784, 0.6353, 0.9686], "hex": "#7aa2f7" } },
+    "ok": { "$value": { "colorSpace": "srgb", "components": [0.6196, 0.8078, 0.4157], "hex": "#9ece6a" } },
+    "bad": { "$value": { "colorSpace": "srgb", "components": [0.9686, 0.4627, 0.5569], "hex": "#f7768e" } },
+    "warn": { "$value": { "colorSpace": "srgb", "components": [0.8784, 0.6863, 0.4078], "hex": "#e0af68" } },
+    "comment": { "$value": { "colorSpace": "srgb", "components": [0.3725, 0.4118, 0.5882], "hex": "#5f6996" } },
+    "keyword": { "$value": { "colorSpace": "srgb", "components": [0.7333, 0.6039, 0.9686], "hex": "#bb9af7" } },
+    "string": { "$value": { "colorSpace": "srgb", "components": [0.6196, 0.8078, 0.4157], "hex": "#9ece6a" } },
+    "number": { "$value": { "colorSpace": "srgb", "components": [1, 0.6196, 0.3922], "hex": "#ff9e64" } },
+    "function": { "$value": { "colorSpace": "srgb", "components": [0.4784, 0.6353, 0.9686], "hex": "#7aa2f7" } },
+    "type": { "$value": { "colorSpace": "srgb", "components": [0.1647, 0.7647, 0.8706], "hex": "#2ac3de" } }
+  },
+  "override": {
+    "$type": "color",
+    "surface2": { "$value": { "colorSpace": "srgb", "components": [0.1059, 0.1176, 0.1804], "hex": "#1b1e2e" } },
+    "lineStrong": { "$value": { "colorSpace": "srgb", "components": [0.3294, 0.3608, 0.4941], "hex": "#545c7e" } }
+  }
+}

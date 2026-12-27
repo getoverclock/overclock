@@ -1,0 +1,59 @@
+/* A fixed overlay on the window's top edge: the page under it never moves */
+.oc-contest-line {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--oc-overlay-z);
+  height: 2px;
+  background: color-mix(in srgb, var(--site-text) 7%, transparent);
+  transition: height var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-contest-line[data-oc-open] {
+  height: 4px;
+}
+
+.oc-contest-line:focus-visible {
+  outline: var(--oc-focus-width) solid var(--oc-focus-color);
+  outline-offset: 0;
+}
+
+.oc-contest-line__fill {
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: var(--site-accent);
+  transition: background-color calc(600ms * var(--oc-motion)) linear;
+}
+
+/* The length of the contest is not known: a full pale line, so it never reads as a share */
+.oc-contest-line[data-oc-length-unknown] .oc-contest-line__fill {
+  opacity: 0.45;
+}
+
+.oc-contest-line[data-oc-tone='warn'] .oc-contest-line__fill {
+  background: var(--site-warn);
+}
+
+.oc-contest-line[data-oc-tone='bad'] .oc-contest-line__fill {
+  background: var(--site-bad);
+}
+
+.oc-contest-line__label {
+  display: none;
+  position: absolute;
+  top: calc(100% + var(--oc-space-2));
+  left: 0;
+  padding: var(--oc-space-0) var(--oc-space-2);
+  border-radius: var(--oc-radius-full);
+  background: var(--site-raised);
+  box-shadow: var(--oc-shadow-pop);
+  color: var(--site-text-2);
+  font: var(--oc-text-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.oc-contest-line[data-oc-open] .oc-contest-line__label {
+  display: block;
+}

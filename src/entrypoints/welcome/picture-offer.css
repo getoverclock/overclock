@@ -1,0 +1,51 @@
+/* The offer on the welcome page, in the look of that page. Only a build that leaves pictures out holds it. */
+.pictures {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.pictures[hidden],
+.pictures button[hidden],
+.pictures progress[hidden] {
+  display: none;
+}
+
+.pictures > .oc-picture-packs__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pictures .oc-picture-packs__title {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.pictures small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text2);
+}
+
+.pictures progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--live);
+}
+
+.pictures button {
+  flex: none;
+  padding: 0 16px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}

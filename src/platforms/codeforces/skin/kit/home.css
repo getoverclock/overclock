@@ -1,0 +1,329 @@
+/*
+ * Home: the head row would hold only the word "Home", so it is not drawn and takes no row: the first title and the
+ * aside start on one line. The word stays as the page's heading for screen readers.
+ */
+
+:--oc-home-shell > div {
+  grid-template-areas: 'main aside';
+}
+
+:--oc-home-shell > div::before {
+  display: none;
+}
+
+:--oc-home-shell .oc-head {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  clip-path: inset(50%);
+}
+
+/* A visit asks for the next contest, then for what is new; who is top rated changes slowly and comes last. */
+:--oc-home-shell :--oc-home-box {
+  order: 2;
+}
+
+:--oc-home-shell :--oc-home-recent {
+  order: 1;
+}
+
+:--oc-home-shell :--oc-home-next {
+  order: 0;
+}
+
+/* The titles of the boxes are the page's own headings: 13 px in the text colour, 12 px over what they name. */
+:--oc-home-shell {
+  --oc-aside-title-font: var(--oc-card-title-font);
+  --oc-aside-title-color: var(--site-text);
+  --oc-aside-title-tracking: var(--oc-tracking-ui);
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-sidebar-title {
+  min-height: 20px;
+  margin-bottom: var(--oc-space-3);
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-sidebar-foot-action {
+  height: 20px;
+}
+
+:--oc-home-shell .oc-post-search {
+  position: relative;
+}
+
+:--oc-home-shell .oc-post-search::before {
+  position: absolute;
+  inset: 0 auto auto var(--oc-space-0);
+  width: var(--oc-input-height);
+  height: var(--oc-input-height);
+  background: var(--site-text-3);
+  mask: var(--oc-table-search-mark) center / var(--oc-icon-size) no-repeat;
+  content: '';
+  pointer-events: none;
+}
+
+:--oc-home-shell .oc-post-search .oc-input {
+  padding-left: calc(var(--oc-space-8) + var(--oc-space-0));
+}
+
+/*
+ * Every list has the same first column for its mark or its place, so all their texts start on one line, and the last
+ * column ends at the right edge.
+ */
+:--oc-home-shell :--oc-sidebar :--oc-sidebar-action-entry {
+  grid-template-columns: var(--oc-aside-mark-column) minmax(0, 1fr) 52px 38px;
+}
+
+:--oc-home-shell .oc-aside-action__new,
+:--oc-home-shell .oc-aside-action__time {
+  display: block;
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-people-table {
+  margin-block: -6px;
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-people-place {
+  width: calc(var(--oc-aside-mark-column) + var(--oc-space-2));
+  min-width: calc(var(--oc-aside-mark-column) + var(--oc-space-2));
+  padding-right: 0;
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-people-name {
+  padding-left: 0;
+}
+
+/* Five people name the top; the whole list is behind "View all". */
+:--oc-home-shell :--oc-home-people-later {
+  display: none;
+}
+
+/* Top contributors: one row until a click opens it. "View all" then stands under the list, off the chevron. */
+:--oc-home-shell :--oc-sidebar :--oc-home-contributors-title {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+:--oc-home-shell :--oc-home-contributors-title:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-aside-fold__chevron {
+  display: flex;
+  margin-left: auto;
+  color: var(--site-text-3);
+  transition: rotate var(--oc-dur-2) var(--oc-ease-out);
+}
+
+[aria-expanded='false'] > .oc-aside-fold__chevron {
+  rotate: -90deg;
+}
+
+:--oc-home-shell :--oc-home-contributors-closed-part {
+  display: none;
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-contributors-table {
+  margin-top: 6px;
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-contributors-link {
+  position: static;
+  margin-top: 18px;
+  padding-left: var(--oc-aside-mark-column);
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-stream {
+  display: grid;
+  grid-template-columns: var(--oc-aside-mark-column) minmax(0, 1fr) auto;
+  padding: 0;
+}
+
+/* As far apart as two recent actions */
+:--oc-home-shell :--oc-sidebar :--oc-home-stream-next {
+  padding-top: var(--oc-space-4);
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-stream::before {
+  grid-row: 1 / span 2;
+  width: 16px;
+  height: 16px;
+  margin-top: var(--oc-space-0);
+  background: var(--site-text-3);
+  mask: var(--oc-icon-play) center / 16px 16px no-repeat;
+  content: '';
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-stream-name {
+  grid-column: 2 / -1;
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-stream-user {
+  grid-column: 2;
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-stream-time {
+  grid-column: 3;
+}
+
+:--oc-home-shell :--oc-sidebar :--oc-home-streams-note {
+  padding-left: var(--oc-aside-mark-column);
+}
+
+/* Room for the posts, 800 px with their rail, the gap and the wider aside. */
+@media (width >= 1240px) {
+  :--oc-home-shell {
+    --oc-aside-width: var(--oc-aside-width-home);
+    --oc-read-columns: minmax(0, 1fr) var(--oc-aside-width);
+  }
+}
+
+@media (width >= 1000px) {
+  /* The caption of the first box shares the baseline of the first title. */
+  :--oc-home-shell :--oc-sidebar {
+    display: grid;
+    grid-template-rows: auto auto auto minmax(var(--oc-home-recent-min), auto);
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--oc-space-2);
+  }
+
+  /*
+   * Codeforces sends the recent actions last. The first four rows belong to the contests, the search, the streams and
+   * the recent actions from the first paint, with less room than their first rows take, so no other box starts there
+   * and then drops.
+   */
+  :--oc-home-shell :--oc-sidebar::before {
+    content: '';
+    grid-row: 1 / 5;
+    grid-column: 1;
+  }
+
+  :--oc-home-shell :--oc-home-next,
+  :--oc-home-shell :--oc-home-box-unread {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  /* One gap parts the boxes, with no line, whatever box Codeforces sends first and whatever it adds. */
+  :--oc-root :--oc-home-shell :--oc-home-box {
+    --oc-aside-section-top: var(--oc-aside-gap);
+
+    padding-bottom: 0;
+    border-top: 0;
+  }
+
+  /* The contests stand first. Their title is on the line of the first post's title. */
+  :--oc-root :--oc-home-shell :--oc-home-next {
+    --oc-aside-section-top: 6px;
+  }
+
+  :--oc-home-shell .oc-post-search {
+    grid-row: 2;
+    grid-column: 1;
+    padding-bottom: 0;
+  }
+
+  :--oc-home-shell :--oc-home-next + .oc-post-search {
+    margin-top: var(--oc-space-4);
+  }
+
+  :--oc-home-shell :--oc-home-streams {
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  :--oc-home-shell :--oc-home-recent {
+    grid-row: 4;
+    grid-column: 1;
+  }
+}
+
+/*
+ * No room for an aside: the boxes join the grid of the page one by one, so the next contest can stand over the first
+ * post and the others stay under the last. The page keeps one column as wide as a post.
+ */
+@media (width < 1000px) {
+  :--oc-home-shell > div {
+    grid-template: auto auto minmax(100svh, auto) / repeat(2, minmax(0, 1fr));
+    max-width: var(--oc-post-measure);
+    margin-inline: auto;
+  }
+
+  /*
+   * Codeforces sends the boxes before the posts. The first rows belong to the contests, the search and the posts, which
+   * keep a screen of room while they are empty, so the other boxes never start at the top and then drop. Above, home
+   * turns this pseudo-element off, because the page uses it to hold the line of the head row.
+   */
+  :--oc-home-shell > div::before {
+    content: '';
+    display: block;
+    grid-row: 1 / 4;
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  :--oc-home-shell :--oc-sidebar {
+    display: contents;
+  }
+
+  :--oc-home-shell :--oc-page-content {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    order: 0;
+    padding-bottom: var(--oc-space-6);
+    border-bottom: var(--oc-border) solid var(--site-line);
+  }
+
+  :--oc-home-shell .oc-post-search {
+    grid-row: 2;
+    grid-column: 1 / -1;
+
+    /* The first row is empty without a contest ahead: its gap then moves out of the way. */
+    margin-top: calc(-1 * var(--oc-head-gap));
+    padding-bottom: 0;
+  }
+
+  :--oc-home-shell :--oc-home-box-unread {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  :--oc-home-shell :--oc-sidebar :--oc-home-next-box {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    order: -1;
+    margin-bottom: var(--oc-space-4);
+  }
+
+  :--oc-home-shell :--oc-sidebar :--oc-home-next-title {
+    display: none;
+  }
+}
+
+/* Between the footer's own phone layout and the full page, its one line is wider than this page's one column. */
+@media (width >= 480px) and (width < 1000px) {
+  :--oc-home-shell :--oc-footer {
+    flex-wrap: wrap;
+    gap: var(--oc-space-1) var(--oc-space-4);
+    height: auto;
+  }
+
+  :--oc-home-shell :--oc-footer-time-line::before,
+  :--oc-home-shell :--oc-footer-mobile::before,
+  :--oc-home-shell :--oc-footer-legal-link::before {
+    content: none;
+  }
+
+  :--oc-home-shell :--oc-footer-sponsor-label {
+    margin: 0 calc(-1 * var(--oc-space-3)) 0 0;
+  }
+}
+
+@media (width < 720px) {
+  :--oc-home-shell > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

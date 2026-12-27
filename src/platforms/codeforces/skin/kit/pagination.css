@@ -1,0 +1,113 @@
+/*
+ * Pagination (the mock's oc-pagination): 32 px number targets with a 4 px gap; hover is the text layer; the current
+ * page is a choice, so it takes the raised thumb of the segmented control.
+ */
+
+:--oc-pagination {
+  margin: var(--oc-space-4) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+/* Codeforces keeps the page ranges at least 400 px wide, wider than a phone */
+:--oc-pagination-ranges {
+  min-width: min(400px, 100%);
+}
+
+:--oc-pagination-list {
+  display: flex;
+  border: 0;
+  background: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-pagination-gap);
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * The "..." item holds no link, so the item itself keeps the 32 px step of the row. A range of the standings is "201", a
+ * span, "-", a span and "400" in one link: a grid or flex box would make each a part of its own, so items and links are
+ * inline blocks, and their words stay one line whatever markup is inside.
+ */
+:--oc-pagination-item {
+  display: inline-block;
+  min-width: var(--oc-pagination-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  line-height: var(--oc-pagination-size);
+  text-align: center;
+  white-space: nowrap;
+  list-style: none;
+}
+
+:--oc-pagination-link,
+:--oc-pagination-inactive {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: var(--oc-pagination-size);
+  height: var(--oc-pagination-size);
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--oc-pagination-radius);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  line-height: var(--oc-pagination-size);
+  text-align: center;
+  vertical-align: top;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-pagination-link:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+:--oc-pagination-link:active {
+  background: var(--site-pressed);
+}
+
+:--oc-pagination-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-pagination-link-active,
+:--oc-pagination-link-active:hover {
+  background: var(--oc-segmented-thumb);
+  box-shadow: var(--oc-segmented-thumb-shadow);
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-pagination-item-active {
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-pagination-arrow {
+  color: var(--site-text-2);
+}
+
+:--oc-pagination-inactive {
+  opacity: var(--oc-disabled-opacity);
+  pointer-events: none;
+  color: var(--site-text-3);
+}

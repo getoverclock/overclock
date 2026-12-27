@@ -1,0 +1,5 @@
+/* A ratings page: its columns, the pager of its list and the arrows the button of the next page replaces. */
+@custom-selector :--oc-ratings-columns #body[data-oc-ratings-page] > div:not([class]):not([id]);
+@custom-selector :--oc-ratings-pager div.pagination[data-oc-ratings-pager];
+@custom-selector :--oc-ratings-pager-list div.pagination[data-oc-ratings-pager] > ul;
+@custom-selector :--oc-ratings-pager-arrow div.pagination [data-oc-ratings-arrow];

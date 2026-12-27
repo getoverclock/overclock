@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# scrollbars hold <pid>: gives the test browser of Playwright scrollbars that take room, until the process <pid> ends.
+# macOS lays scrollbars over the page while no mouse is connected, and a check of the room of a scrollbar then judges
+# nothing. The setting belongs to "Google Chrome for Testing" alone. Several processes may hold it. The last one that
+# ends, also by a crash, brings the value back that was there before. scrollbars release: ends the holds of dead processes.
+set -u
+. "$(dirname "$0")/lib.sh"
+[ "$(uname)" = Darwin ] || exit 0
+app=${OC_SCROLLBARS_APP:-com.google.chrome.for.testing}
+key=AppleShowScrollBars
+dir=$OC_AGENTS_DIR/locks/scrollbars
+mkdir -p "$dir/holders"
+
+locked() {
+  local tries=0
+  until mkdir "$dir/busy" 2>/dev/null; do
+    tries=$((tries + 1))
+    # Every step under this lock takes well under a second, so its owner is gone.
+    [ $tries -gt 100 ] && rmdir "$dir/busy" 2>/dev/null
+    sleep 0.1
+  done
+  "$@"
+  rmdir "$dir/busy"
+}
+
+release() {
+  local file
+  for file in "$dir/holders"/*; do
+    [ -e "$file" ] && ! kill -0 "$(basename "$file")" 2>/dev/null && rm -f "$file"
+  done
+  [ -n "$(ls "$dir/holders")" ] && return
+  [ -e "$dir/before" ] || return
+  if [ "$(cat "$dir/before")" = none ]; then defaults delete "$app" $key 2>/dev/null
+  else defaults write "$app" $key -string "$(cat "$dir/before")"; fi
+  rm -f "$dir/before"
+}
+
+hold() {
+  release
+  [ -e "$dir/before" ] || { defaults read "$app" $key 2>/dev/null || echo none; } > "$dir/before"
+  : > "$dir/holders/$1"
+  defaults write "$app" $key -string Always
+}
+
+case ${1:-} in
+  hold)
+    locked hold "$2"
+    # Its own session, so that a stop of the command and of its terminal does not stop this wait too.
+    perl -MPOSIX -e 'exit if fork; POSIX::setsid(); exec @ARGV' bash -c 'while kill -0 "$1" 2>/dev/null; do sleep 1; done; exec bash "$2" release' _ "$2" "$(cd "$(dirname "$0")" && pwd)/scrollbars" < /dev/null > /dev/null 2>&1
+    ;;
+  release) locked release ;;
+  *) echo 'scrollbars hold <pid> | scrollbars release' >&2; exit 2 ;;
+esac

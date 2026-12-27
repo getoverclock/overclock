@@ -1,0 +1,354 @@
+/* The "Show test" button after a failed verdict in Codeforces' status tables */
+.oc-show-test {
+  margin-left: var(--oc-space-2);
+  vertical-align: middle;
+}
+
+/* ---------- Live verdict pill: the verdict and its test number always show in full ---------- */
+
+/* The pill takes the width its text needs, from the toast width up to a cap; past the cap the title wraps to a
+   second line and only the facts line ends with an ellipsis */
+.oc-toast.oc-live-pill {
+  width: max-content;
+  min-width: min(var(--oc-toast-width), calc(100vw - 2 * var(--oc-space-4)));
+  max-width: min(440px, calc(100vw - 2 * var(--oc-space-4)));
+}
+
+.oc-live-pill .oc-toast__title {
+  white-space: normal;
+}
+
+/* ---------- Failed test sheet: facts of the test, then input, expected and own output, each with copy ---------- */
+.oc-test-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-4);
+}
+
+.oc-test-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--oc-space-4);
+}
+
+.oc-test-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.oc-test-stat__label {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-test-stat__value {
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The verdict as the tables write it: a dot in the verdict color, then the words */
+.oc-test-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--site-bad);
+  font: var(--oc-verdict-font);
+  white-space: nowrap;
+}
+
+.oc-test-verdict.is-warn {
+  color: var(--site-warn);
+}
+
+.oc-test-verdict::before {
+  content: '';
+  flex: none;
+  width: var(--oc-verdict-dot);
+  height: var(--oc-verdict-dot);
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.oc-test-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--oc-space-3);
+}
+
+/* A block of test data drawn as the problem page draws its samples: a hairline box, a label row, then the text */
+.oc-test-code {
+  min-width: 0;
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-code-radius);
+  background: var(--oc-card-background);
+  overflow: clip;
+}
+
+.oc-test-code__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-2);
+  height: var(--oc-code-head-height);
+  padding: var(--oc-code-head-padding);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+  color: var(--site-text-3);
+  font: var(--oc-label-font);
+}
+
+/* Forced: Codeforces styles every pre on its pages */
+.oc-test-code__text {
+  max-height: 40vh;
+  margin: 0 !important;
+  padding: var(--oc-code-padding) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--site-text);
+  font: var(--oc-code-font) !important;
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 4;
+}
+
+.oc-test-code__line {
+  display: block;
+}
+
+/* The first different line: the answer in the ok color, the own output in the bad color */
+.oc-test-code__line:is(.is-diff-ok, .is-diff-bad) {
+  margin: 0 -4px;
+  padding: 0 4px;
+  border-radius: var(--oc-radius-xs);
+}
+
+.oc-test-code__line.is-diff-ok {
+  background: var(--site-ok-soft);
+  color: var(--site-ok);
+}
+
+.oc-test-code__line.is-diff-bad {
+  background: var(--site-bad-soft);
+  color: var(--site-bad);
+}
+
+.oc-test-note {
+  margin: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-test-note.is-warn {
+  color: var(--site-warn);
+}
+
+.oc-test-keep,
+.oc-test-kept {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+.oc-test-kept {
+  color: var(--site-ok);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-test-retry {
+  display: flex;
+  gap: var(--oc-space-2);
+}
+
+/* ---------- Verdict bloom (D95): the box or pill warms from inside in the verdict colour and settles ---------- */
+.oc-bloom-host {
+  position: relative;
+}
+
+.oc-bloom {
+  --oc-bloom-ink: var(--site-text-3);
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    110% 130% at var(--oc-bloom-at, 16% 108%),
+    color-mix(in oklab, var(--oc-bloom-ink) 20%, transparent),
+    transparent 72%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--oc-bloom-ink) 50%, transparent),
+    inset 0 0 18px -2px color-mix(in oklab, var(--oc-bloom-ink) 16%, transparent),
+    0 0 22px -4px color-mix(in oklab, var(--oc-bloom-ink) 42%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: oc-bloom 520ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+.oc-toast > .oc-bloom {
+  --oc-bloom-at: 26px 50%;
+}
+
+.oc-bloom.is-ok {
+  --oc-bloom-ink: var(--site-ok);
+
+  animation-duration: 800ms;
+}
+
+.oc-bloom.is-bad {
+  --oc-bloom-ink: var(--site-bad);
+
+  animation-name: oc-bloom-dim;
+}
+
+.oc-bloom.is-warn {
+  --oc-bloom-ink: var(--site-warn);
+}
+
+.oc-bloom.is-plain {
+  animation-name: oc-bloom-dim;
+}
+
+.oc-bloom-droop {
+  animation: oc-bloom-droop 520ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+
+.oc-bloom-dot {
+  animation: oc-bloom-dot 800ms var(--oc-ease-out) both;
+}
+
+/*
+ * Codeforces' own status row; the script sets the attribute only in Overclock Dark and Light, so Classic stays native
+ * (D17). The tint is a layer over each cell, because the skin's cell background and divider win over an animation.
+ */
+html.oc-skin tr[data-oc-bloom] > td {
+  --oc-bloom-ink: var(--site-text-3);
+  --oc-row-bloom-time: 520ms;
+
+  position: relative;
+}
+
+html.oc-skin tr[data-oc-bloom] > td::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--oc-bloom-ink) 14%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: oc-row-bloom var(--oc-row-bloom-time) cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+html.oc-skin tr[data-oc-bloom='ok'] > td {
+  --oc-bloom-ink: var(--site-ok);
+  --oc-row-bloom-time: 800ms;
+}
+
+html.oc-skin tr[data-oc-bloom='bad'] > td {
+  --oc-bloom-ink: var(--site-bad);
+}
+
+html.oc-skin tr[data-oc-bloom='warn'] > td {
+  --oc-bloom-ink: var(--site-warn);
+}
+
+@keyframes oc-bloom {
+  0% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes oc-bloom-dim {
+  0% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes oc-bloom-droop {
+  0% {
+    opacity: 0.55;
+    translate: 0 -1px;
+  }
+
+  45% {
+    opacity: 1;
+    translate: 0 1.5px;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes oc-bloom-dot {
+  0% {
+    scale: 0.9;
+  }
+
+  35% {
+    scale: 1.04;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes oc-row-bloom {
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion keeps the colour and drops the glow that spreads and every movement */
+@media (prefers-reduced-motion: reduce) {
+  .oc-bloom {
+    background: color-mix(in oklab, var(--oc-bloom-ink) 9%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--oc-bloom-ink) 45%, transparent);
+  }
+
+  .oc-bloom-droop,
+  .oc-bloom-dot {
+    animation: none;
+  }
+}
+
+/* The submit box result in the four verdict colours, with the pill's icons */
+.oc-result.is-warn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  color: var(--site-warn);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-result.is-plain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+}

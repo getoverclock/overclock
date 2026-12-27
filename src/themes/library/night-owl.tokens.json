@@ -1,0 +1,41 @@
+{
+  "$schema": "./theme.schema.json",
+  "$description": "Night Owl by Sarah Drasner, MIT: https://github.com/sdras/night-owl-vscode-theme",
+  "$extensions": {
+    "io.github.dipankar-kumar-singh.overclock": {
+      "id": "night-owl",
+      "name": "Night Owl",
+      "kind": "dark",
+      "author": "Sarah Drasner",
+      "source": "https://github.com/sdras/night-owl-vscode-theme",
+      "license": "MIT"
+    }
+  },
+  "base": {
+    "$type": "color",
+    "bg": { "$value": { "colorSpace": "srgb", "components": [0.0039, 0.0863, 0.1529], "hex": "#011627" } },
+    "surface": { "$value": { "colorSpace": "srgb", "components": [0.0431, 0.1608, 0.2588], "hex": "#0b2942" } },
+    "text": { "$value": { "colorSpace": "srgb", "components": [0.8392, 0.8706, 0.9216], "hex": "#d6deeb" } },
+    "text2": { "$value": { "colorSpace": "srgb", "components": [0.5373, 0.6431, 0.7333], "hex": "#89a4bb" } },
+    "text3": { "$value": { "colorSpace": "srgb", "components": [0.502, 0.6431, 0.7608], "hex": "#80a4c2" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.1137, 0.2314, 0.3255], "hex": "#1d3b53" } },
+    "accent": { "$value": { "colorSpace": "srgb", "components": [0.5098, 0.6667, 1], "hex": "#82aaff" } },
+    "onAccent": { "$value": { "colorSpace": "srgb", "components": [0.0039, 0.0863, 0.1529], "hex": "#011627" } },
+    "link": { "$value": { "colorSpace": "srgb", "components": [0.5098, 0.6667, 1], "hex": "#82aaff" } },
+    "ok": { "$value": { "colorSpace": "srgb", "components": [0.1333, 0.8549, 0.4314], "hex": "#22da6e" } },
+    "bad": { "$value": { "colorSpace": "srgb", "components": [0.9373, 0.3255, 0.3137], "hex": "#ef5350" } },
+    "warn": { "$value": { "colorSpace": "srgb", "components": [0.9255, 0.7686, 0.5529], "hex": "#ecc48d" } },
+    "comment": { "$value": { "colorSpace": "srgb", "components": [0.3882, 0.4667, 0.4667], "hex": "#637777" } },
+    "keyword": { "$value": { "colorSpace": "srgb", "components": [0.7804, 0.5725, 0.9176], "hex": "#c792ea" } },
+    "string": { "$value": { "colorSpace": "srgb", "components": [0.9255, 0.7686, 0.5529], "hex": "#ecc48d" } },
+    "number": { "$value": { "colorSpace": "srgb", "components": [0.9686, 0.549, 0.4235], "hex": "#f78c6c" } },
+    "function": { "$value": { "colorSpace": "srgb", "components": [0.5098, 0.6667, 1], "hex": "#82aaff" } },
+    "type": { "$value": { "colorSpace": "srgb", "components": [1, 0.7961, 0.5451], "hex": "#ffcb8b" } }
+  },
+  "override": {
+    "$type": "color",
+    "surface2": { "$value": { "colorSpace": "srgb", "components": [0.0431, 0.1451, 0.2275], "hex": "#0b253a" } },
+    "lineStrong": { "$value": { "colorSpace": "srgb", "components": [0.3725, 0.4941, 0.5922], "hex": "#5f7e97" } },
+    "accentSoft": { "$value": { "colorSpace": "srgb", "components": [0.1137, 0.2314, 0.3255], "hex": "#1d3b53" } }
+  }
+}

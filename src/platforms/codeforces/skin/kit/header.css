@@ -1,0 +1,401 @@
+/*
+ * The bar (the mock's oc-bar): one structure that holds the site's name, the navigation and the tools, drawn by the
+ * top bar style the user picked. The site header feature builds it; Codeforces' own header, invisible, holds its
+ * place in the page. Every value here is a token of skin/bars/_contract.css. What a style
+ * turns on and off as a whole (icons, a centred row, a wide search field) is a mode: kit/topbar-modes.css. The menus
+ * of the bar are in kit/barmenu.css.
+ */
+
+:--oc-header {
+  grid-area: bar; /* On the 404 page it is a child of the body, a grid in the rail, and would take a cell of its own. */
+  box-sizing: border-box;
+  height: var(--oc-bar-reserve);
+  min-height: 0;
+  margin: 0 0 var(--oc-head-pull);
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.oc-bar-wrap {
+  grid-area: bar;
+  display: block;
+  position: var(--oc-bar-position);
+  top: 0;
+  z-index: var(--oc-bar-layer);
+  box-sizing: border-box;
+  height: var(--oc-bar-wrap-height);
+  padding: var(--oc-bar-wrap-padding);
+  pointer-events: none;
+  container: oc-bar / inline-size;
+}
+
+/*
+ * The page colour behind the room above a floating bar and behind its upper half, so a page that scrolls under the
+ * bar never shows above it. The lower half stays open: there the page passes behind the bar's own glass and corners.
+ */
+.oc-bar-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(var(--oc-bar-offset) + var(--oc-bar-height) / 2);
+  background: var(--site-bg);
+}
+
+/*
+ * The bar takes no room of its own: it lies over the room Codeforces' header keeps. On a slow computer the page
+ * paints before the bar is mounted, and a bar that pushed the page down then counted as a shift of the whole page.
+ */
+:--oc-page-body > .oc-bar-wrap {
+  margin-bottom: calc(-1 * var(--oc-bar-reserve));
+}
+
+/* The profile charts use the class oc-bar for other things, so every rule here names its place. */
+header.oc-bar {
+  display: var(--oc-bar-display);
+  flex-direction: var(--oc-bar-direction);
+  align-items: var(--oc-bar-align);
+  gap: var(--oc-bar-gap);
+  box-sizing: border-box;
+  height: var(--oc-bar-height);
+  max-width: var(--oc-bar-max-width);
+  margin: 0 auto;
+  padding: var(--oc-bar-padding);
+  border-radius: var(--oc-bar-radius);
+  background: var(--oc-bar-background);
+  backdrop-filter: var(--oc-bar-blur);
+  box-shadow:
+    0 0 0 var(--oc-bar-border-width) var(--site-line),
+    var(--oc-bar-shadow);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  cursor: auto;
+  pointer-events: auto;
+  view-transition-name: oc-bar;
+}
+
+/* The link home around the home mark (kit/topbar-mark.css) */
+.oc-home {
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--oc-nav-item-height);
+  margin: var(--oc-home-margin);
+  padding: var(--oc-home-padding);
+  border-radius: var(--oc-nav-item-radius);
+  text-decoration: none;
+}
+
+/* Tools: Jump to, Customize, the bell, the account */
+.oc-tools {
+  display: flex;
+  flex: none;
+  flex-direction: var(--oc-tools-direction);
+  align-items: var(--oc-tools-align);
+  gap: var(--oc-tools-gap);
+  margin: var(--oc-tools-margin);
+}
+
+.oc-tools__bell {
+  position: relative;
+  display: flex;
+}
+
+/* A page without Codeforces' bell keeps its place, so the bar has the same shape on every page. */
+.oc-tools__bell:empty {
+  width: var(--oc-tool-size);
+}
+
+.oc-tools__bell-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--oc-tool-size);
+  height: var(--oc-tool-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-tool-radius);
+  background: none;
+  color: var(--site-text-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-tools__bell-link svg,
+.oc-bar__icon-button svg {
+  width: var(--oc-tool-icon-size);
+  height: var(--oc-tool-icon-size);
+  stroke-width: var(--oc-icon-stroke);
+}
+
+.oc-tools__bell-link:hover,
+.oc-tools__bell-link[aria-expanded='true'] {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-tools__bell-link:active {
+  background: var(--site-pressed);
+}
+
+.oc-jump {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  width: var(--oc-jump-width);
+  height: var(--oc-tool-size);
+  padding: 0 6px 0 10px;
+  border: 0;
+  border-radius: var(--oc-tool-radius);
+  background: var(--oc-jump-background);
+  box-shadow: var(--oc-jump-shadow);
+  color: var(--site-text-2);
+  font: var(--oc-input-font);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+/* With the command palette switched off the field has nothing to open. */
+.oc-jump[hidden] {
+  display: none;
+}
+
+.oc-jump:hover {
+  background: var(--site-pressed);
+  color: var(--site-text);
+}
+
+.oc-jump:active {
+  background: color-mix(in oklab, var(--site-text) 14%, transparent);
+  color: var(--site-text);
+}
+
+/* One ring for every control of the bar, drawn inside it, so it never touches a neighbour or the edge of the bar. */
+.oc-jump:focus-visible,
+.oc-account:focus-visible,
+.oc-tools__bell-link:focus-visible,
+.oc-bar__icon-button:focus-visible,
+.oc-bar__link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-bar-focus-offset);
+  border-radius: var(--oc-tool-radius);
+}
+
+.oc-home:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-bar-focus-offset);
+  border-radius: var(--oc-nav-item-radius);
+}
+
+.oc-jump svg {
+  flex: none;
+  width: var(--oc-tool-icon-size);
+  height: var(--oc-tool-icon-size);
+  stroke-width: var(--oc-icon-stroke);
+}
+
+.oc-jump__hint {
+  display: none;
+}
+
+.oc-jump__kbd {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--oc-kbd-size);
+  height: var(--oc-kbd-size);
+  margin-left: auto;
+  padding: 0 5px;
+  border: 0;
+  border-radius: var(--oc-kbd-radius);
+  background: var(--site-raised);
+  box-shadow:
+    inset 0 0 0 var(--oc-border) var(--site-line-strong),
+    0 1px 0 var(--site-line-strong);
+  color: var(--site-text-2);
+  font: var(--oc-kbd-font);
+  white-space: nowrap;
+}
+
+/* The account: the avatar carries the rank as a ring, so the bar does not need the full handle. */
+.oc-account {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  height: var(--oc-tool-size);
+  padding: 0 6px 0 4px;
+  border: 0;
+  border-radius: var(--oc-tool-radius);
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-button-font);
+  font-weight: var(--oc-weight-strong);
+  cursor: pointer;
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-account:hover,
+.oc-account[aria-expanded='true'] {
+  background: var(--site-hover);
+}
+
+.oc-account:active {
+  background: var(--site-pressed);
+}
+
+.oc-account svg {
+  flex: none;
+  color: var(--site-text-3);
+  stroke-width: var(--oc-icon-stroke);
+}
+
+.oc-account__avatar {
+  display: grid;
+
+  /* A row of its own height would grow with a tall picture, and the picture would hang out of the ring */
+  grid-template: 100% / 100%;
+  place-items: center;
+  flex: none;
+  width: var(--oc-avatar-size);
+  height: var(--oc-avatar-size);
+  border-radius: var(--oc-avatar-radius);
+  background: var(--site-surface-2);
+
+  /* An outline, not two shadows: its gap is open, so the ring is right on every bar, menu and hover field. */
+  outline: var(--oc-account-ring-width) solid var(--rank, var(--site-line-strong));
+  outline-offset: var(--oc-account-ring-gap);
+  color: var(--site-text-2);
+  font: var(--oc-avatar-font);
+}
+
+.oc-account__avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--oc-avatar-radius);
+  object-fit: cover;
+}
+
+/* A promotion to watch again, until the person did it once */
+.oc-account[data-oc-relive] {
+  position: relative;
+}
+
+.oc-account[data-oc-relive]::after {
+  position: absolute;
+  top: 3px;
+  left: calc(var(--oc-avatar-size) + 1px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rank, var(--site-text));
+  content: '';
+}
+
+.oc-account__avatar--menu {
+  --oc-avatar-size: var(--oc-size-lg);
+}
+
+/* Rank colors are tuned for the page; on the tinted bar a fifth of the text color keeps the small number at 4.5:1. */
+.oc-account__rating {
+  min-width: 4ch; /* Four digits, also for a rating the browser does not know yet, so no tab moves when it arrives. */
+  color: color-mix(in oklab, var(--rank, var(--site-text)) 80%, var(--site-text));
+  font: var(--oc-rating-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-account__rating[hidden] {
+  display: none;
+}
+
+/* Customize, and signed out Codeforces' Enter and Register links */
+.oc-bar__icon-button,
+.oc-bar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--oc-tool-size);
+  padding: var(--oc-button-padding);
+  border: 0;
+  border-radius: var(--oc-tool-radius);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-button-font);
+  font-weight: var(--oc-button-weight);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-bar__icon-button {
+  width: var(--oc-tool-size);
+  padding: 0;
+}
+
+.oc-bar__icon-button:hover,
+.oc-bar__icon-button[aria-expanded='true'],
+.oc-bar__link:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-bar__icon-button:active,
+.oc-bar__link:active {
+  background: var(--site-pressed);
+}
+
+/* Codeforces' bell lies over the bar's own bell button and shows its count alone; the button takes the clicks. */
+:--oc-header-bell {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+:--oc-header-bell-image {
+  display: none;
+}
+
+:--oc-header-bell-count {
+  position: absolute;
+  top: 2px;
+  left: auto;
+  right: 1px;
+  box-sizing: border-box;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 4px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font: var(--oc-bell-count-font);
+  text-align: center;
+}
+
+:--oc-header-bell-count:empty {
+  display: none;
+}
+
+:--oc-header-edge-bell {
+  clip-path: inset(100%);
+  pointer-events: none;
+}

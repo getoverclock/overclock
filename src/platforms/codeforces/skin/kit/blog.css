@@ -1,0 +1,420 @@
+/* Blog post: title, byline, prose (owned by reading), options, attached contest and the vote foot. Mock: oc-post. */
+
+:--oc-blog-post {
+  max-width: var(--oc-prose-measure);
+  margin: 0;
+  padding: 0;
+}
+
+:--oc-blog-post-next {
+  margin-top: var(--oc-post-gap);
+  padding-top: var(--oc-post-gap);
+  border-top: var(--oc-border) solid var(--site-line);
+}
+
+:--oc-blog-topic {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  font: var(--oc-text-ui);
+  border: 0;
+  background: none;
+}
+
+:--oc-blog-topic-title {
+  margin: 0 0 var(--oc-space-2);
+  padding: 0;
+  font: var(--oc-post-title-font);
+  border: 0;
+}
+
+:--oc-blog-topic-title-text {
+  margin: 0;
+  padding: 0;
+  font: var(--oc-post-title-font);
+  font-weight: var(--oc-weight-strong);
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+:--oc-blog-topic-title-text:hover {
+  color: var(--site-accent-text);
+}
+
+:--oc-blog-topic-info {
+  margin: 0;
+  padding: 0;
+  font: var(--oc-byline-font);
+  font-size: 0;
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-3);
+}
+
+:--oc-blog-topic-info-handle {
+  margin-right: var(--oc-space-3);
+  font: var(--oc-byline-font);
+  font-weight: var(--oc-weight-strong);
+  text-decoration: none;
+}
+
+:--oc-blog-time {
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-3);
+  white-space: nowrap;
+}
+
+:--oc-blog-time-small {
+  font: var(--oc-text-small);
+}
+
+:--oc-blog-topic-info-time {
+  margin-right: var(--oc-space-3);
+}
+
+/* An author's button-like span (a link that is not live yet) reads as quiet text next to the prose links. */
+:--oc-blog-post-button-inactive {
+  margin: 0 0 0 var(--oc-space-3);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--site-text-3);
+}
+
+:--oc-blog-topic-info-image {
+  display: none;
+}
+
+:--oc-blog-topic-content {
+  margin: var(--oc-space-3) 0 0;
+  padding: 0;
+  font: var(--oc-text-read);
+  border: 0;
+}
+
+/* The read more and expand links end the foot row at the right, as in the mock's oc-post__foot. */
+:--oc-blog-options {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  font-family: var(--oc-font-sans);
+  line-height: var(--oc-size-sm);
+  font-size: 0;
+}
+
+:--oc-blog-options-link {
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--site-link) 35%, transparent);
+  text-decoration-thickness: var(--oc-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-blog-options-link + :--oc-blog-options-link {
+  margin-left: var(--oc-space-4);
+}
+
+:--oc-blog-options-link:hover {
+  text-decoration-color: currentcolor;
+}
+
+:--oc-blog-options-link:focus-visible {
+  border-radius: var(--oc-radius-xs);
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-blog-cut-options::before {
+  content: none;
+}
+
+/* The fade over a cut post is a mask, so it fades into whatever is behind the post in every theme. */
+:--oc-blog-cut-text {
+  mask-image: linear-gradient(var(--site-text) calc(100% - var(--oc-post-fade-height)), transparent);
+}
+
+:--oc-blog-attached {
+  margin: var(--oc-space-3) 0 0;
+  padding: 0;
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-3);
+}
+
+:--oc-blog-attached-icon {
+  display: none;
+}
+
+:--oc-blog-attached-text {
+  padding: 0;
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-3);
+}
+
+/* The pseudo-class outweighs the prose heading margin, so the first block sits under the byline. */
+:--oc-blog-prose-block:first-child {
+  margin-top: 0;
+}
+
+/* An author's centred button row (a link and a disabled label) reads as left aligned links, as in the mock. */
+:--oc-blog-button-row {
+  margin: var(--oc-space-4) 0 0;
+  text-align: start;
+}
+
+:--oc-blog-button-row-item {
+  margin: 0;
+  padding: 0;
+}
+
+/* A first paragraph that only holds a floated picture has no height, so its margin would push the text down. */
+:--oc-blog-lead-image:first-child {
+  margin: 0;
+}
+
+/* A diagram drawn on white turns dark in a dark theme and stays so on hover; a photo keeps its colors in a hairline. */
+:--oc-blog-image-diagram {
+  --oc-prose-image-filter: var(--oc-post-diagram-filter);
+  --oc-prose-image-hover-filter: var(--oc-post-diagram-filter);
+}
+
+:--oc-blog-image-photo {
+  box-shadow: 0 0 0 var(--oc-border) var(--oc-post-photo-frame);
+}
+
+/* Color on a white ground keeps its colors on a light tile in a dark theme. */
+:--oc-blog-image-color-on-white {
+  box-sizing: content-box;
+  max-width: calc(100% - 2 * var(--oc-post-color-tile-padding));
+  padding: var(--oc-post-color-tile-padding);
+  background: var(--oc-post-color-tile);
+}
+
+/* The site's top margin on the prose would add to the content gap under the byline. */
+:--oc-blog-topic-prose:first-child {
+  margin-top: 0;
+}
+
+/* The contest time inside prose reads at the prose size, its zone as plain quiet text, not a superscript. */
+:--oc-blog-inline-time {
+  font: inherit;
+}
+
+:--oc-blog-feed-caption {
+  display: none;
+}
+
+:--oc-blog-inline-zone {
+  top: 0;
+  margin-left: 0.3em;
+  font: var(--oc-text-small);
+  vertical-align: baseline;
+  color: var(--site-text-3);
+}
+
+/* Foot: vote, then the author, time and comment count as quiet items. Mock: oc-post__foot. */
+:--oc-blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-3);
+  height: auto;
+  margin: var(--oc-space-3) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font: var(--oc-post-foot-font);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-3);
+}
+
+:--oc-blog-meta-side {
+  float: none;
+  margin: 0;
+  padding: 0;
+}
+
+:--oc-blog-meta-list {
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: inherit;
+}
+
+:--oc-blog-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  float: none;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  line-height: var(--oc-size-sm);
+  list-style: none;
+}
+
+:--oc-blog-meta-link {
+  color: var(--site-text-3);
+  text-decoration: none;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-blog-meta-link:hover {
+  color: var(--site-text);
+}
+
+:--oc-blog-meta-icon,
+:--oc-blog-meta-author,
+:--oc-blog-meta-time {
+  display: none;
+}
+
+/* The comment count reads as the mock's ghost button: a message icon, then the number. */
+:--oc-blog-meta-comments {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  height: var(--oc-vote-size);
+  padding: 0 var(--oc-space-2);
+  border-radius: var(--oc-vote-radius);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-2);
+}
+
+:--oc-blog-meta-comments::before {
+  content: '';
+  width: var(--oc-vote-icon-size);
+  height: var(--oc-vote-icon-size);
+  background: currentcolor;
+  mask: var(--oc-icon-msg) center / contain no-repeat;
+}
+
+:--oc-blog-meta-comments:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-blog-meta-comments:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-blog-meta-clear,
+:--oc-blog-meta-spacer {
+  display: none;
+}
+
+/* Codeforces sets the star of a post off its line with inline offsets; without a box of its own they move nothing. */
+:--oc-blog-meta-rest {
+  display: contents;
+  font: inherit;
+  line-height: normal;
+}
+
+/* Vote: two 24 px icon buttons around the score. Mock: oc-vote. */
+:--oc-blog-vote {
+  display: inline-grid;
+  place-items: center;
+  width: var(--oc-vote-size);
+  height: var(--oc-vote-size);
+  border-radius: var(--oc-vote-radius);
+  color: var(--site-text-3);
+  text-decoration: none;
+  transition:
+    background-color var(--oc-dur-1) var(--oc-ease-out),
+    color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-blog-vote::before {
+  content: '';
+  width: var(--oc-vote-icon-size);
+  height: var(--oc-vote-icon-size);
+  background: currentcolor;
+  mask: var(--oc-icon-arrow-up) center / contain no-repeat;
+}
+
+:--oc-blog-vote-down::before {
+  mask-image: var(--oc-icon-arrow-down);
+}
+
+:--oc-blog-vote:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-blog-vote:active {
+  background: var(--site-pressed);
+}
+
+:--oc-blog-vote:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 0;
+}
+
+:--oc-blog-vote-image {
+  display: none;
+}
+
+:--oc-blog-rating {
+  min-width: 22px;
+  padding: 0 var(--oc-space-1);
+  font: var(--oc-badge-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-2);
+  text-align: center;
+}
+
+:--oc-blog-rating-positive {
+  color: var(--site-ok);
+}
+
+:--oc-blog-rating-negative {
+  color: var(--site-bad);
+}
+
+:--oc-blog-actions {
+  margin: 0 0 0 auto;
+  padding: 0;
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+:--oc-blog-revision,
+:--oc-blog-locale {
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+  text-decoration: none;
+}
+
+:--oc-blog-recent-actions {
+  padding: 0;
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+}
+
+/* Figures an author wrote as TeX inside a post table read in the table's type, as every other table figure. */
+:--oc-blog-table-figure-math {
+  display: none;
+}
+
+:--oc-blog-table-figure {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}

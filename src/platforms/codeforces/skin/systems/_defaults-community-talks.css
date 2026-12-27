@@ -1,0 +1,13 @@
+/* Tokens of the talks list (kit-pages.css .oc-talk__text and the comment reply icon). */
+
+:--oc-root {
+  --oc-talk-text-measure: 640px;
+  --oc-talk-star-size: 12px;
+  --oc-talk-reply-icon-size: 16px;
+  --oc-talk-row-height: 64px;
+  --oc-talk-picture-size: 40px;
+  --oc-talk-person-width: 244px;
+  --oc-talk-meta-width: 220px;
+  --oc-talk-time-width: 84px;
+  --oc-talk-unread-size: 8px;
+}

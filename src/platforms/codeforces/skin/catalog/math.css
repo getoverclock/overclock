@@ -1,0 +1,15 @@
+/*
+ * Math: the containers of formulas. MathJax measures and positions every node inside them, so only the
+ * containers have names; the inner nodes are an exception in exceptions.json.
+ * Parts: inline formula, display formula, source preview, loading message, plain TeX span (problems written
+ * without MathJax), monospace TeX span, small TeX span.
+ */
+@custom-selector :--oc-math span.MathJax;
+@custom-selector :--oc-math-block div.MathJax_Display;
+@custom-selector :--oc-math-wide span.MathJax[data-oc-wide-formula];
+@custom-selector :--oc-math-preview span.MathJax_Preview;
+@custom-selector :--oc-math-message div#MathJax_Message;
+@custom-selector :--oc-math-tex span.tex-span, span.tex-font-style-it, span.tex-font-style-bf, span.tex-font-style-sl;
+@custom-selector :--oc-math-tex-script .tex-span sub, .tex-span sup;
+@custom-selector :--oc-math-tex-mono span.tex-font-style-tt;
+@custom-selector :--oc-math-tex-small span.tex-font-size-small;

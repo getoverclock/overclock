@@ -1,0 +1,55 @@
+/*
+ * A problem ID as a letter tile and the contest number after it. What holds the two parts is an inline block that runs
+ * from right to left: that alone draws the last part first. With flex, a copied row would read "2294" and "A" on two
+ * lines, because each part would be a block of its own.
+ */
+.oc-problem-tile,
+.oc-problem-tile__number {
+  display: inline-block;
+  direction: ltr;
+  box-sizing: border-box;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.oc-problem-tile {
+  min-width: var(--oc-problem-tile-width);
+  height: var(--oc-problem-tile-height);
+  padding: var(--oc-problem-tile-padding);
+  border-radius: var(--oc-problem-tile-radius);
+  background: var(--oc-problem-tile-background);
+  color: var(--oc-problem-tile-color);
+  font: var(--oc-problem-tile-font);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--oc-problem-tile-height);
+  text-align: center;
+}
+
+.oc-problem-tile__number {
+  min-width: var(--oc-problem-number-width);
+  color: var(--oc-problem-number-color);
+  font: var(--oc-problem-number-font);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.oc-problem-tile__number + .oc-problem-tile {
+  margin-right: var(--oc-problem-tile-gap);
+}
+
+.oc-problem-tile[data-state='tried'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--oc-problem-tile-ring) var(--oc-problem-tile-tried);
+}
+
+.oc-problem-tile[data-state='solved'] {
+  background: var(--oc-problem-tile-solved);
+  color: var(--oc-problem-tile-on-solved);
+}
+
+/* An outline, because a border would take room from the letter and a shadow cannot be dashed */
+.oc-problem-tile[data-state='unsent'] {
+  background: transparent;
+  outline: var(--oc-problem-tile-ring) dashed var(--oc-problem-tile-unsent);
+  outline-offset: calc(-1 * var(--oc-problem-tile-ring));
+}

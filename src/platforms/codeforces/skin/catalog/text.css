@@ -1,0 +1,67 @@
+/*
+ * Text: generic text outside prose and comment text, which the reading and comment components own: times (not
+ * those inside a post, a comment, a talk or a blog catalog row, which the blog components style),
+ * timezone marks, lists, headings, small print. No name matches inside an element Overclock built (class oc).
+ * Parts: time, timezone, list, list item, heading (and one name per level), bold, rule, small, nowrap.
+ */
+@custom-selector :--oc-text-time
+  span.format-humantime:not(.topic *, .comment-table *, .usertalks *, ._catalogBlogEntry *),
+  span.format-time:not(.topic *, .comment-table *, .usertalks *, ._catalogBlogEntry *),
+  span.format-date:not(.topic *, .comment-table *, .usertalks *, ._catalogBlogEntry *),
+  span.format-timetime:not(.topic *, .comment-table *, .usertalks *, ._catalogBlogEntry *);
+@custom-selector :--oc-text-timezone sup.tz-superscript:not(.ttypography *);
+@custom-selector :--oc-text-list
+  #pageContent ul:not([class]):not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent ol:not([class]):not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-list-item
+  #pageContent li:not([class]):not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-heading
+  #pageContent h1:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent h2:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent h3:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent h4:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-heading-1
+  #pageContent h1:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-heading-2
+  #pageContent h2:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-heading-3
+  #pageContent h3:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-heading-4
+  #pageContent h4:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-bold
+  #pageContent b:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent strong:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-content-rule
+  #pageContent hr:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-small
+  #pageContent .small:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent .smaller:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent small:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-nowrap span.nowrap, span.thinnbsp;
+@custom-selector :--oc-text-emphasis
+  #pageContent b:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent strong:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent i:not([class]):not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent em:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent sup:not([class]):not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent sub:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-paragraph
+  #pageContent p:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent center:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent hr:not(.ttypography *, .problem-statement *, .comment-content *, .oc *),
+  #pageContent h5:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-code
+  #pageContent
+    code:not(.ttypography *, .problem-statement *, .comment-content *, .question-response *, .search-help *, .oc *);
+@custom-selector :--oc-text-monospace div.monospaced, .information-box;
+
+/* A name only: the kit gives these no rule, so prose keeps what the reading components set. */
+@custom-selector :--oc-text-block #body p, #body center, #body strong, #body section;
+@custom-selector :--oc-text-plain-link a.non-decorated;
+
+/* Loose text outside prose: rules and headings that sit directly in the page or in a card. */
+@custom-selector :--oc-text-rule
+  body:not([data-oc-page-state]) > hr,
+  .roundbox hr:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);
+@custom-selector :--oc-text-loose-heading body > h3:not([data-oc-repeated]);
+@custom-selector :--oc-text-strong p > b:not(.ttypography *, .problem-statement *, .comment-content *, .oc *);

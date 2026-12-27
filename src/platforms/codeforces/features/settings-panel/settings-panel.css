@@ -1,0 +1,250 @@
+/*
+ * Customize Overclock: a modal side sheet with every setting. The rows come from settings-ui.css; here are the panel
+ * body and the theme cards, each a small page drawn from its own theme's roles (theme-cards.ts).
+ */
+
+/* No scrim, so the page behind shows the theme a card just applied */
+dialog.oc-sheet.oc-settings-panel::backdrop {
+  background: none;
+}
+
+/* Under the bar, so the bar shows each choice while the panel is open. Classic has no bar and no such token. */
+.oc-sheet.oc-settings-panel {
+  top: max(var(--oc-sheet-inset), calc(var(--oc-bar-reserve, 0px) + 8px));
+}
+
+.oc-settings-panel__body {
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+
+  & > .oc-settings__section {
+    padding: var(--oc-space-6) var(--oc-space-5) var(--oc-space-5);
+  }
+}
+
+/* The version, and where to report a problem */
+.oc-settings-panel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+.oc-theme-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+}
+
+.oc-theme-cards__group {
+  margin: var(--oc-space-2) 0 0;
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+  color: var(--site-text-2);
+}
+
+.oc-theme-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--oc-space-3);
+}
+
+.oc-theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+
+  &:hover {
+    box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+  }
+
+  &[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 2px var(--site-accent);
+  }
+
+  &:focus-visible {
+    outline: var(--oc-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.oc-theme-card__preview {
+  display: flex;
+  gap: 2px;
+  height: 84px;
+  border-radius: var(--oc-radius-xs);
+  overflow: clip;
+}
+
+/* The small page: a top bar with the site's name in the accent colour, a title, two text lines, an accent button and two rank colors */
+.oc-theme-card__page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding-bottom: 7px;
+  background: var(--site-bg);
+  box-shadow: inset 0 0 0 1px var(--site-line);
+}
+
+.oc-theme-card__bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 15px;
+  padding: 0 7px;
+  background: var(--site-surface);
+  box-shadow: inset 0 -1px 0 var(--site-line);
+}
+
+.oc-theme-card__site {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--site-accent);
+}
+
+.oc-theme-card__title,
+.oc-theme-card__line,
+.oc-theme-card__button,
+.oc-theme-card__rank {
+  border-radius: 2px;
+}
+
+.oc-theme-card__title {
+  width: 58%;
+  height: 6px;
+  margin: 3px 8px 1px;
+  background: var(--site-text);
+}
+
+.oc-theme-card__line {
+  width: 78%;
+  height: 3px;
+  margin: 0 8px;
+  background: var(--site-text-3);
+}
+
+.oc-theme-card__line--short {
+  width: 52%;
+}
+
+.oc-theme-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: auto 8px 0;
+}
+
+.oc-theme-card__button {
+  flex: none;
+  width: 24px;
+  height: 9px;
+  background: var(--site-accent);
+}
+
+.oc-theme-card__rank {
+  width: 14px;
+  height: 4px;
+}
+
+.oc-theme-card__rank[data-rank='red'] {
+  background: var(--rank-red);
+}
+
+.oc-theme-card__rank[data-rank='blue'] {
+  background: var(--rank-blue);
+}
+
+.oc-theme-card__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-theme-card[aria-pressed='true'] .oc-theme-card__name {
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-theme-card__note {
+  margin-top: -2px;
+  font: var(--oc-text-small);
+  color: var(--site-text-2);
+  text-wrap: pretty;
+}
+
+/* Logo credits: one line per logo, 1,000 and more of them, so the browser draws only the lines in view */
+.oc-credits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oc-credits__note {
+  margin: 0 0 var(--oc-space-3);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-credits__note--next {
+  margin-top: var(--oc-space-6);
+}
+
+.oc-credits__row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--oc-space-3);
+  align-items: baseline;
+  padding: var(--oc-space-2) 0;
+  border-top: 1px solid var(--site-line);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  overflow-wrap: anywhere;
+  content-visibility: auto;
+  contain-intrinsic-height: auto 33px;
+}
+
+/* The picture the person came from */
+.oc-credits__row[aria-current] {
+  background: var(--site-selected);
+  box-shadow: 0 0 0 var(--oc-space-2) var(--site-selected);
+  clip-path: inset(0 calc(-1 * var(--oc-space-2)));
+}
+
+.oc-credits__link {
+  color: var(--site-link);
+}
+
+.oc-credits__name {
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+@media (width < 480px) {
+  .oc-credits__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--oc-space-1);
+  }
+
+  .oc-credits__name {
+    grid-column: 1 / -1;
+  }
+}

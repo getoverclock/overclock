@@ -1,0 +1,15 @@
+/*
+ * Search: the site search box in the old main menu and the search page's large field.
+ * Parts: input, page input, page button.
+ */
+@custom-selector :--oc-search-input input.search;
+@custom-selector :--oc-search-page-input input.search-large;
+@custom-selector :--oc-search-page-form-table #pageContent form[action='/search'] > table;
+
+/* The search syntax help box and the example queries in it. */
+@custom-selector :--oc-search-help-card div.roundbox:has(> div.search-help);
+@custom-selector :--oc-search-help div.search-help;
+@custom-selector :--oc-search-help-code div.search-help code;
+
+/* The head of the results holds the floating form that sorts them. */
+@custom-selector :--oc-search-results-head #pageContent h4:has(> form.by-form);

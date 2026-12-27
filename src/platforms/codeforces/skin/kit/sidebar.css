@@ -1,0 +1,1290 @@
+/*
+ * Aside (the mock's oc-aside, oc-section, oc-list and oc-notice). Sections have no box: a hairline and space part
+ * them. The page component places the column; this file draws what is inside it. A rule that starts with the
+ * sidebar name outweighs the generic table and caption rules, whatever the file order.
+ */
+
+:--oc-sidebar {
+  --oc-table-divider-width: 0px;
+
+  grid-area: aside;
+  float: none;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font: var(--oc-aside-font);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text-2);
+}
+
+:--oc-sidebar-section {
+  --oc-aside-section-top: var(--oc-space-4);
+
+  position: relative;
+  margin: 0;
+  padding: var(--oc-aside-section-padding);
+  padding-top: var(--oc-aside-section-top);
+  border: 0;
+  border-top: var(--oc-aside-divider-width) solid var(--site-line);
+  border-radius: var(--oc-aside-section-radius);
+  background: var(--oc-aside-section-background);
+  box-shadow: none;
+  font: var(--oc-aside-font);
+  color: var(--site-text-2);
+}
+
+:--oc-sidebar-section:first-of-type,
+:--oc-sidebar-section-first-left {
+  --oc-aside-section-top: var(--oc-space-1);
+
+  border-top: 0;
+}
+
+/* Not drawn until nothing in it moves any more; see aside-wait.ts */
+:--oc-sidebar-waiting {
+  visibility: hidden;
+}
+
+/* The widths where kit/page.css puts the aside under the content */
+@media (width < 1180px) {
+  :--oc-sidebar-waiting-for-place {
+    visibility: hidden;
+  }
+}
+
+@media (width < 1000px) {
+  :--oc-sidebar-waiting-for-reading-place {
+    visibility: hidden;
+  }
+}
+
+/* The Focused aside (setting asideBlocks): boxes that belong to other pages go, and the first one left has no hairline. */
+:--oc-root:not(.oc-aside-all) :--oc-sidebar-section-off {
+  display: none;
+}
+
+:--oc-root:not(.oc-aside-all) :--oc-sidebar-section-lead {
+  --oc-aside-section-top: var(--oc-space-1);
+
+  border-top: 0;
+}
+
+/* "Find user" while the palette finds people: gone from the Focused aside and from the one with every box */
+:--oc-sidebar-section-replaced {
+  display: none;
+}
+
+/* Clean mode: the account menu holds every link of the personal box, so the box goes. */
+:--oc-root.oc-clean.oc-account-menu :--oc-sidebar-section-personal {
+  display: none;
+}
+
+:--oc-root.oc-clean.oc-account-menu :--oc-sidebar-section-first-left-without-personal {
+  --oc-aside-section-top: var(--oc-space-1);
+
+  border-top: 0;
+}
+
+/* "Find user" with the palette off: the label, the field and the button in one row */
+:--oc-sidebar-find-user {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+:--oc-sidebar-find-user-part {
+  flex: none;
+  padding: 0;
+}
+
+:--oc-sidebar-find-user-part:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+
+:--oc-sidebar-find-user-label {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding: 0;
+}
+
+:--oc-sidebar-find-user-field {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: var(--oc-input-height-sm);
+}
+
+:--oc-sidebar :--oc-sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-sm);
+  margin: 0 0 var(--oc-space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font: var(--oc-aside-title-font);
+  letter-spacing: var(--oc-aside-title-tracking);
+  text-align: left;
+  text-transform: none;
+  color: var(--oc-aside-title-color);
+}
+
+:--oc-sidebar :--oc-sidebar-action {
+  position: static;
+  margin-left: auto;
+  padding: 0;
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+:--oc-sidebar :--oc-sidebar-action a {
+  color: var(--site-text-3);
+}
+
+:--oc-sidebar :--oc-sidebar-action a:hover {
+  color: var(--site-text);
+}
+
+:--oc-sidebar-block {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  text-align: left;
+}
+
+:--oc-sidebar-body > div + div {
+  margin-top: var(--oc-space-3);
+}
+
+/* Notice: the state at the left of the first line, the action at its right, the name under it, then the time. */
+:--oc-sidebar :--oc-sidebar-notice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-2);
+  margin: 0;
+  padding: var(--oc-space-1) 0 var(--oc-space-3);
+  border: 0;
+  font: var(--oc-aside-font);
+  color: var(--site-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-sidebar :--oc-sidebar-notice + div {
+  padding-top: var(--oc-space-3);
+  border-top: var(--oc-border) solid var(--site-line-soft);
+}
+
+:--oc-sidebar :--oc-sidebar-notice:last-child {
+  padding-bottom: 0;
+}
+
+:--oc-sidebar-notice > br {
+  display: none;
+}
+
+:--oc-sidebar-notice > span:first-child {
+  grid-row: 1;
+  grid-column: 1;
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+  letter-spacing: 0;
+  color: var(--site-text-2);
+}
+
+:--oc-sidebar-notice > a {
+  grid-column: 1 / -1;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  color: var(--site-text);
+  text-wrap: pretty;
+}
+
+:--oc-sidebar :--oc-sidebar-notice-action {
+  display: inline-flex;
+  grid-row: 1;
+  grid-column: 3;
+  align-items: center;
+  height: var(--oc-button-height-sm);
+  padding: var(--oc-button-padding-sm);
+  border-radius: var(--oc-button-radius);
+  background: var(--oc-button-background);
+  box-shadow: inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color);
+  font: var(--oc-button-font);
+  font-size: var(--oc-button-font-size-sm);
+  font-weight: var(--oc-button-weight);
+  color: var(--site-text);
+  white-space: nowrap;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-sidebar :--oc-sidebar-notice-action:hover {
+  background: color-mix(in oklab, var(--site-text) 5%, var(--oc-button-background));
+  color: var(--site-text);
+}
+
+:--oc-sidebar :--oc-sidebar-notice-action:active {
+  background: color-mix(in oklab, var(--site-text) 9%, var(--oc-button-background));
+}
+
+/* The time left joins the phase on the meta line: "Contest is running · 3 days". */
+:--oc-sidebar-notice > span:not(:first-child) {
+  grid-row: 1;
+  grid-column: 2;
+  min-width: 0;
+  font: var(--oc-text-small);
+  color: var(--site-text-2);
+  white-space: nowrap;
+}
+
+:--oc-sidebar-notice > span:not(:first-child)::before {
+  content: '·';
+  margin: 0 6px 0 calc(6px - var(--oc-space-2));
+}
+
+/*
+ * The contests in one card (aside-contests adapter). The first one is the lead: emblem, name and facts, then the
+ * countdown over the start, with the one primary button of the aside. Each later one is a row of two lines, 65 px high
+ * with its hairline.
+ */
+:--oc-sidebar :--oc-sidebar-contest-card {
+  padding: 0 var(--oc-space-4);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+:--oc-root :--oc-sidebar :--oc-sidebar-contest,
+:--oc-root :--oc-sidebar :--oc-sidebar-contest:last-child {
+  grid-template-columns: var(--oc-size-xl) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--oc-space-3);
+  margin: 0;
+  padding: var(--oc-space-3) 0;
+  border-top: var(--oc-border) solid var(--site-line-soft);
+}
+
+:--oc-root :--oc-sidebar :--oc-sidebar-contest-lead,
+:--oc-root :--oc-sidebar :--oc-sidebar-contest-lead:last-child {
+  align-items: start;
+  padding: var(--oc-space-4) 0;
+  border-top: 0;
+}
+
+:--oc-sidebar :--oc-sidebar-contest > .oc-contest-emblem {
+  display: block;
+  grid-row: 1 / span 2;
+  grid-column: 1;
+
+  /* Over the colour of a notice's first words */
+  color: var(--oc-contest-mark);
+}
+
+:--oc-sidebar :--oc-sidebar-contest-name {
+  display: block;
+  grid-column: 2;
+  align-self: end;
+  overflow: hidden;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-table-name-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:--oc-sidebar :--oc-sidebar-contest-lead-name {
+  display: -webkit-box;
+  font: var(--oc-text-title-s);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.oc-aside-contest__native {
+  display: none;
+}
+
+.oc-aside-contest__facts,
+.oc-aside-contest__line,
+.oc-aside-contest__caption {
+  margin-top: var(--oc-space-0);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-aside-contest__facts {
+  grid-column: 2;
+  min-height: 16px;
+  color: var(--site-text-3);
+}
+
+.oc-aside-contest__rated {
+  color: var(--site-ok);
+}
+
+.oc-aside-contest__act {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--oc-space-3);
+  margin-top: var(--oc-space-4);
+}
+
+.oc-aside-contest__count {
+  display: block;
+  color: var(--site-text);
+  font: var(--oc-aside-count-font);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.oc-aside-contest__caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--oc-space-2);
+  min-height: 16px;
+  color: var(--site-text-3);
+}
+
+.oc-aside-contest__live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding-left: 3px;
+  color: var(--site-ok);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-aside-contest__live::before {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentcolor 22%, transparent);
+  content: '';
+}
+
+:--oc-sidebar :--oc-sidebar-contest-button,
+.oc-aside-contest__off {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--oc-button-height);
+  margin: 0;
+  padding: var(--oc-button-padding);
+  border: 0;
+  border-radius: var(--oc-button-radius);
+  font: var(--oc-button-font);
+  letter-spacing: var(--oc-tracking-ui);
+  white-space: nowrap;
+}
+
+:--oc-sidebar :--oc-sidebar-contest-button {
+  background: var(--oc-button-primary-background);
+  box-shadow: var(--oc-button-primary-shadow);
+  color: var(--oc-button-primary-color);
+  font-weight: var(--oc-button-weight-primary);
+}
+
+:--oc-sidebar :--oc-sidebar-contest-button:hover {
+  background: var(--site-accent-hover);
+  color: var(--oc-button-primary-color);
+}
+
+:--oc-sidebar :--oc-sidebar-contest-button:active {
+  background: var(--site-accent-pressed);
+}
+
+:--oc-sidebar :--oc-sidebar-contest-button:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-aside-contest__off {
+  background: none;
+  box-shadow: inset 0 0 0 var(--oc-button-border-width) var(--site-line);
+  color: var(--site-text-3);
+  font-weight: var(--oc-button-weight);
+}
+
+.oc-aside-contest__line {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  align-self: start;
+  gap: var(--oc-space-1);
+  height: 16px;
+  color: var(--site-text-2);
+  white-space: nowrap;
+}
+
+.oc-aside-contest__time {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.oc-aside-contest__left {
+  color: var(--site-text-3);
+}
+
+.oc-aside-contest__state {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  padding-left: var(--oc-space-1);
+}
+
+/* The words are the link; its press area is 32 px high and reaches the edge of the card */
+:--oc-sidebar :--oc-sidebar-contest-word {
+  display: inline;
+  position: relative;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-accent-text);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-sidebar :--oc-sidebar-contest-word:hover,
+:--oc-sidebar :--oc-sidebar-contest-word:active {
+  background: none;
+  color: var(--site-accent-text);
+  text-decoration: underline;
+}
+
+:--oc-sidebar :--oc-sidebar-contest-word::after {
+  position: absolute;
+  inset: calc(-1 * var(--oc-space-2)) calc(-1 * var(--oc-space-4)) calc(-1 * var(--oc-space-2))
+    calc(-1 * var(--oc-space-3));
+  content: '';
+}
+
+.oc-aside-contest__state .oc-contest-registered {
+  gap: var(--oc-space-1);
+  height: 16px;
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-aside-contest__wait {
+  color: var(--site-text-3);
+}
+
+.oc-aside-contest__note,
+:--oc-sidebar :--oc-sidebar-contest-note-line {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-aside-contest__note {
+  flex: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-sidebar :--oc-sidebar-contest-help {
+  /* The glyph stands 1 px high in its box */
+  position: relative;
+  top: 1px;
+  margin: 0;
+  line-height: 1;
+}
+
+/* Names in lists use the text color; the accent answers the pointer. */
+:--oc-sidebar-link {
+  border-radius: var(--oc-radius-xs);
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--site-text);
+  text-decoration: none;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-sidebar-link:hover {
+  color: var(--site-accent-text);
+  text-decoration: none;
+}
+
+:--oc-sidebar-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-sidebar-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:--oc-sidebar-item {
+  border: 0;
+  background: none;
+  list-style: none;
+}
+
+:--oc-sidebar :--oc-sidebar-feed {
+  margin: 0;
+  padding: 0;
+}
+
+:--oc-sidebar-feed-item {
+  margin: 0;
+  padding: 0;
+  font: var(--oc-aside-font);
+  color: var(--site-text-3);
+}
+
+/* The rows keep 8 px over and under their text, which the title and the button already have */
+:--oc-sidebar :--oc-sidebar-feed-list {
+  margin: calc(-1 * var(--oc-space-2)) 0;
+}
+
+:--oc-sidebar-feed-item-later {
+  display: none;
+}
+
+/*
+ * A recent action, a row of a table without lines, always 54 px high: what happened, the title over the author, how many
+ * comments are new, and when. The fill under the pointer reaches past the text edge, as in the small tables.
+ */
+:--oc-sidebar :--oc-sidebar-action-entry {
+  display: grid;
+  grid-template-columns: var(--oc-aside-mark-column) minmax(0, 1fr);
+  margin: 0 calc(-1 * var(--oc-space-2));
+  padding: var(--oc-space-2);
+  border-radius: var(--oc-radius-md);
+  color: var(--site-text-3);
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-sidebar :--oc-sidebar-action-entry-active {
+  background: var(--site-hover);
+}
+
+:--oc-sidebar :--oc-edu-recent-entry {
+  padding: 0;
+}
+
+.oc-aside-action__icon {
+  grid-row: 1 / span 2;
+  width: 16px;
+  height: 16px;
+  margin-top: var(--oc-space-0);
+  color: var(--site-text-3);
+}
+
+:--oc-sidebar :--oc-sidebar-action-title {
+  display: block;
+  grid-column: 2 / -1;
+  overflow: hidden;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-table-name-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:--oc-sidebar :--oc-sidebar-action-title:hover {
+  color: var(--site-accent-text);
+}
+
+.oc-aside-action__by {
+  display: flex;
+  grid-row: 2;
+  grid-column: 2;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 16px;
+  margin-top: var(--oc-space-0);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* Home fills both columns, see kit/home.css */
+.oc-aside-action__new,
+.oc-aside-action__time {
+  display: none;
+  grid-row: 2;
+  margin-top: var(--oc-space-0);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.oc-aside-action__new {
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-sidebar-action-entry-active > .oc-aside-action__time {
+  color: var(--site-text-2);
+}
+
+:--oc-sidebar-action-entry-new > .oc-aside-action__icon,
+:--oc-sidebar-action-entry-new > .oc-aside-action__new {
+  color: var(--site-accent-text);
+}
+
+.oc-aside-action__who,
+:--oc-sidebar :--oc-sidebar-action-course {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-aside-action__who {
+  flex: 0 1 auto;
+
+  /* Shows a late friend star, which hangs over the end of the name */
+  margin-inline-end: -8px;
+  padding-inline-end: 8px;
+}
+
+/* A long course name gives way before the handle does */
+:--oc-sidebar :--oc-sidebar-action-course {
+  flex: 0 100 auto;
+  color: var(--site-text-3);
+  font: inherit;
+}
+
+:--oc-sidebar :--oc-sidebar-action-course:hover {
+  color: var(--site-text);
+}
+
+.oc-aside-action__mark {
+  display: flex;
+  color: inherit;
+}
+
+/* The mark around the icon has the words, so the pointer reads those. */
+:--oc-sidebar :--oc-sidebar-action-icon {
+  color: inherit;
+  pointer-events: none;
+}
+
+/* "Show 15 more" under the first rows, and nothing in its place once they show */
+.oc-aside-more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 calc(-1 * var(--oc-space-2));
+  padding: var(--oc-space-2) 0 var(--oc-space-2) var(--oc-aside-mark-column);
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+  cursor: pointer;
+}
+
+.oc-aside-more:hover {
+  color: var(--site-text);
+}
+
+.oc-aside-more:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-aside-more > svg {
+  color: var(--site-text-3);
+}
+
+:--oc-sidebar-menu-item {
+  margin: 0;
+  padding: 6px 0;
+  font: var(--oc-aside-font);
+}
+
+/*
+ * The small tables are lists (the mock's oc-list): no grid lines, no column heads, one line per row, and a soft
+ * fill under the pointer that reaches past the text edge.
+ */
+:--oc-sidebar :--oc-sidebar-table {
+  width: calc(100% + 2 * var(--oc-space-2));
+  margin: 0 calc(-1 * var(--oc-space-2));
+  padding: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font: var(--oc-aside-font);
+}
+
+:--oc-sidebar :--oc-sidebar-table-row {
+  border: 0;
+  background: none;
+  font: var(--oc-aside-font);
+}
+
+/* A head cell that stands alone is the name of the box (the contest box); a row of them only labels columns. */
+:--oc-sidebar :--oc-sidebar-table-head {
+  box-sizing: border-box;
+  padding: var(--oc-space-1) var(--oc-space-2);
+  border: 0;
+  background: none;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  text-transform: none;
+  color: var(--site-text);
+}
+
+:--oc-sidebar :--oc-sidebar-table-head:nth-child(n + 2),
+:--oc-sidebar :--oc-sidebar-table-head:nth-last-child(n + 2) {
+  display: none;
+}
+
+:--oc-sidebar :--oc-sidebar-table-cell {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 0;
+  height: var(--oc-size-lg);
+  padding: var(--oc-space-1) var(--oc-space-2);
+  overflow: hidden;
+  border: 0;
+  background: none;
+  font: var(--oc-aside-font);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--site-text);
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-sidebar :--oc-sidebar-table-cell:first-child {
+  border-radius: var(--oc-radius-md) 0 0 var(--oc-radius-md);
+}
+
+:--oc-sidebar :--oc-sidebar-table-cell:last-child {
+  border-radius: 0 var(--oc-radius-md) var(--oc-radius-md) 0;
+}
+
+:--oc-sidebar :--oc-sidebar-table-cell:only-child {
+  border-radius: var(--oc-radius-md);
+}
+
+/* The first of three or more columns is an id or a place; the last column is a number that belongs to the name. */
+:--oc-sidebar :--oc-sidebar-table-cell:first-child:nth-last-child(n + 3),
+:--oc-sidebar :--oc-sidebar-table-cell:last-child:nth-child(n + 2) {
+  width: auto;
+  max-width: none;
+  overflow: visible;
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+}
+
+:--oc-sidebar :--oc-sidebar-table-cell:last-child:nth-child(n + 2) {
+  text-align: right;
+  color: var(--site-text-2);
+}
+
+:--oc-sidebar :--oc-sidebar-table-cell:first-child:nth-last-child(n + 3) > a,
+:--oc-sidebar :--oc-sidebar-table-cell:last-child:nth-child(n + 2) > a {
+  color: var(--site-text-3);
+}
+
+:--oc-sidebar :--oc-sidebar-table-cell:first-child:nth-last-child(n + 3) > a:hover,
+:--oc-sidebar :--oc-sidebar-table-cell:last-child:nth-child(n + 2) > a:hover {
+  color: var(--site-text);
+}
+
+:--oc-sidebar :--oc-sidebar-table-cell > span {
+  font: inherit;
+  color: var(--site-text-2);
+}
+
+:--oc-sidebar :--oc-sidebar-table-row:hover > td {
+  background: var(--site-hover);
+}
+
+:--oc-sidebar :--oc-sidebar-foot {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font: var(--oc-text-small);
+  text-align: left;
+  color: var(--site-text-3);
+}
+
+/* The text between two links is an empty flex item, so two gaps of 6 px part them */
+:--oc-sidebar :--oc-sidebar-foot td:first-child {
+  display: flex;
+  gap: 6px;
+  font-size: 0;
+}
+
+:--oc-sidebar :--oc-sidebar-foot a {
+  margin: 0;
+  padding-block: var(--oc-space-1);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/*
+ * The gap belongs to the links that stay: a foot whose only link stands on the title line takes no room. Under them
+ * the box ends at their words, as every box does, and their padding reaches over its edge.
+ */
+:--oc-sidebar :--oc-sidebar-foot td:first-child > a {
+  margin-block: var(--oc-space-2) calc(-1 * var(--oc-space-1));
+}
+
+:--oc-sidebar :--oc-sidebar-foot a:hover {
+  color: var(--site-text);
+}
+
+/* The link that ends a box ("View all") is the section's action, so it sits at the right end of the title line. */
+:--oc-sidebar :--oc-sidebar-foot-action {
+  position: absolute;
+  top: var(--oc-aside-section-top);
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: var(--oc-size-sm);
+  padding: 0;
+  font: var(--oc-text-small);
+}
+
+:--oc-sidebar-small {
+  margin: 0;
+  padding: var(--oc-space-0) 0;
+  font: var(--oc-text-small);
+  color: var(--site-text-2);
+}
+
+/* A checkbox and its label in one row: as flex items, the space Codeforces writes between them does not count */
+:--oc-sidebar-check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+:--oc-sidebar-check-row > input {
+  margin: 0;
+}
+
+/* The box's name is a title; the link rule above makes it inherit the bold of its head cell */
+:--oc-contest-box-name {
+  font: var(--oc-card-title-font);
+}
+
+:--oc-sidebar-bitmap {
+  opacity: 0.7;
+  filter: var(--oc-bitmap-filter);
+  vertical-align: middle;
+}
+
+/* Under the main column the aside is two text columns of sections (a grid row would leave a gap beside the tall status filter), parted from the page by one hairline. */
+:--oc-page-shell-full :--oc-sidebar {
+  display: block;
+  columns: 2;
+  column-gap: var(--oc-column-gap);
+  margin-top: var(--oc-space-6);
+  padding-top: var(--oc-space-6);
+  border-top: var(--oc-border) solid var(--site-line);
+}
+
+/* No section shows: no hairline, and no space, under the main column */
+:--oc-root:not(.oc-aside-all) :--oc-page-shell-full-aside-empty :--oc-sidebar {
+  display: none;
+}
+
+:--oc-page-shell-full :--oc-sidebar :--oc-sidebar-section {
+  margin: 0 0 var(--oc-space-6);
+  padding: 0;
+  border-top: 0;
+  break-inside: avoid;
+}
+
+@media (width < 1180px) {
+  :--oc-sidebar-outside-reading {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--oc-space-6) var(--oc-column-gap);
+    align-items: start;
+    margin-top: var(--oc-space-6);
+    padding-top: var(--oc-space-6);
+    border-top: var(--oc-border) solid var(--site-line);
+  }
+
+  :--oc-sidebar-outside-reading :--oc-sidebar-section {
+    padding: 0;
+    border-top: 0;
+  }
+}
+
+/* A reading page keeps the aside beside the prose down to 1000 px, see page.css. */
+@media (width < 1000px) {
+  :--oc-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--oc-space-6) var(--oc-column-gap);
+    align-items: start;
+    margin-top: var(--oc-space-6);
+    padding-top: var(--oc-space-6);
+    border-top: var(--oc-border) solid var(--site-line);
+  }
+
+  :--oc-sidebar :--oc-sidebar-section {
+    padding: 0;
+    border-top: 0;
+  }
+}
+
+@media (width < 720px) {
+  :--oc-sidebar,
+  :--oc-page-shell-full :--oc-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+    columns: 1;
+  }
+}
+
+/*
+ * A recent virtual contest, a row like a recent action and as high: the emblem, the name over the date and the result,
+ * and the cross. The cross keeps its place while it is out of sight, so the name never changes its length.
+ */
+:--oc-sidebar :--oc-sidebar-virtual-row {
+  display: grid;
+  grid-template-columns: var(--oc-aside-mark-column) minmax(0, 1fr) auto;
+  column-gap: 0;
+  padding: var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: none;
+  font: var(--oc-aside-font);
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-row-active {
+  background: var(--site-hover);
+}
+
+/* The row has the fill, so its cells do not add the one of every table */
+:--oc-sidebar :--oc-sidebar-virtual-row-active > td {
+  background: none;
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-row-later {
+  display: none;
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-cell {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-name {
+  display: contents;
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-emblem {
+  display: block;
+  grid-row: 1 / span 2;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--oc-radius-sm);
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-enter {
+  grid-row: 1;
+  grid-column: 2;
+  overflow: hidden;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-table-name-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-enter:hover {
+  color: var(--site-accent-text);
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-time {
+  display: flex;
+  grid-row: 2;
+  grid-column: 2;
+  overflow: hidden;
+  height: 16px;
+  margin-top: var(--oc-space-0);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* One width for every date, so the results stand under each other */
+:--oc-sidebar :--oc-sidebar-virtual-date {
+  flex: none;
+  min-width: 92px;
+  color: var(--site-text-3);
+  font: inherit;
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-date:hover {
+  color: var(--site-text);
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-date-words {
+  color: inherit;
+  font: inherit;
+}
+
+.oc-aside-virtual__result {
+  overflow: hidden;
+  color: var(--site-text-2);
+  text-overflow: ellipsis;
+}
+
+.oc-aside-virtual__sign {
+  display: flex;
+  order: -1;
+  color: var(--site-text-3);
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-delete {
+  display: flex;
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  align-items: center;
+  padding-left: var(--oc-space-3);
+  opacity: 0;
+  transition: opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-sidebar :--oc-sidebar-virtual-delete-shown {
+  opacity: 1;
+}
+
+/* A finger cannot rest on a row */
+@media (hover: none) {
+  :--oc-sidebar :--oc-sidebar-virtual-delete {
+    opacity: 1;
+  }
+}
+
+/* Virtual participation and Clone Contest to Mashup: one row with a chevron, closed until a click opens it. */
+:--oc-sidebar :--oc-sidebar-fold-title {
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Closed, the section is its title row alone, so the space under it equals the space above */
+:--oc-sidebar-fold-closed {
+  padding-bottom: var(--oc-space-4);
+}
+
+:--oc-sidebar-fold-title:hover {
+  color: var(--site-text);
+}
+
+:--oc-sidebar-fold-title:focus-visible {
+  outline: var(--oc-focus-ring);
+}
+
+/* Codeforces gives the chevron a 5 px right margin; without it the glyph ends on the aside's right edge with the
+   other trailing icons */
+:--oc-sidebar-fold-chevron {
+  order: 2;
+  margin-right: 0;
+  margin-left: auto;
+  color: var(--site-text-3);
+  transition: rotate var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-sidebar-fold-chevron-closed {
+  rotate: -90deg;
+}
+
+:--oc-sidebar-fold-body-closed {
+  display: none;
+}
+
+:--oc-sidebar-fold [data-page-url] {
+  margin-top: var(--oc-space-2);
+}
+
+:--oc-sidebar-image-broken {
+  display: none;
+}
+
+:--oc-sidebar-prose {
+  margin: 0;
+  padding: 0;
+}
+
+/* The Lists page gives every paragraph an inset of 1em, off the edge of the section's title */
+:--oc-sidebar-paragraph {
+  margin: 0 0 var(--oc-space-2);
+  font: var(--oc-text-small);
+}
+
+:--oc-sidebar-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* A box Overclock does not know can hold a table wider than the aside: it scrolls inside the box, not with the page */
+:--oc-sidebar-loose-table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+:--oc-sidebar-loose-table :--oc-sidebar-loose-cell {
+  padding: var(--oc-space-0) var(--oc-space-3) var(--oc-space-0) 0;
+}
+
+:--oc-sidebar-image {
+  max-width: 100%;
+}
+
+/* Streams: the title, then who streams and when, each on its line */
+:--oc-sidebar-streams {
+  padding: 0;
+}
+
+/* The space stands over each stream but the first, so the box ends like every other one whatever follows its last line. */
+:--oc-sidebar-stream,
+:--oc-sidebar-stream:last-of-type {
+  margin: 0;
+  padding: var(--oc-space-1) 0 0;
+  border: 0;
+  text-align: left;
+}
+
+:--oc-sidebar-stream-next,
+:--oc-sidebar-stream-next:last-of-type {
+  padding-top: var(--oc-space-3);
+}
+
+:--oc-sidebar-stream-name {
+  margin: 0;
+}
+
+:--oc-sidebar-stream-title {
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-table-name-weight);
+  overflow-wrap: anywhere;
+}
+
+:--oc-sidebar-stream-fact {
+  margin: var(--oc-space-0) 0 0;
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+}
+
+/* The search of posts on home (home-post-search adapter) */
+.oc-post-search {
+  margin: 0;
+  padding: 0 0 var(--oc-space-4);
+}
+
+.oc-post-search .oc-input {
+  width: 100%;
+}
+
+/*
+ * The end of a page without an aside column (aside-end adapter): each box that Overclock does not know is one closed
+ * row over the width of the content. The shell in front outweighs the rules that hide an empty aside.
+ */
+:--oc-root:not(.oc-aside-all) :--oc-page-shell :--oc-sidebar-end,
+:--oc-root:not(.oc-aside-all) :--oc-page-shell-full-aside-empty :--oc-sidebar-end {
+  display: block;
+  columns: auto;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+
+.oc-end-row {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--oc-size-lg) + var(--oc-space-2));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: var(--oc-border) solid var(--site-line);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-aside-title-font);
+  letter-spacing: var(--oc-aside-title-tracking);
+  text-align: left;
+  cursor: pointer;
+}
+
+.oc-end-row:hover {
+  color: var(--site-text);
+}
+
+.oc-end-row:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-end-row > svg {
+  flex: none;
+  margin-left: auto;
+  color: var(--site-text-3);
+  transition: rotate var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-end-row[aria-expanded='false'] > svg {
+  rotate: -90deg;
+}
+
+/* The user asked for every box on every page: the page has its column, so nothing is closed at its end */
+:--oc-root.oc-aside-all .oc-end-row {
+  display: none;
+}
+
+:--oc-root:not(.oc-aside-all) :--oc-sidebar-end-box {
+  margin: 0;
+  padding: var(--oc-space-1) 0 var(--oc-space-4);
+  overflow-x: auto;
+  border-top: 0;
+}
+
+/* The row says the name of the box */
+:--oc-root:not(.oc-aside-all) :--oc-sidebar :--oc-sidebar-end-box-title {
+  display: none;
+}
+
+:--oc-root:not(.oc-aside-all) :--oc-sidebar-end-box-closed {
+  display: none;
+}
+
+/* One type size per list: a long handle keeps the row size and the cell cuts it with an ellipsis. */
+:--oc-sidebar-handle-shrunk {
+  font-size: inherit;
+}

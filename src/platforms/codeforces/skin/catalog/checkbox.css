@@ -1,0 +1,14 @@
+/*
+ * Checkboxes and radio buttons, drawn as the mock's check and radio. Overclock's switches (label.oc-switch) and
+ * fields with an oc- class keep their own look.
+ * Parts: radio. States: :checked, :hover, :focus-visible, :disabled, :indeterminate (written by the kit).
+ */
+@custom-selector :--oc-checkbox
+  #body input[type='checkbox']:not([class^='oc-']):not(label[class^='oc-'] > input),
+  #facebox input[type='checkbox'];
+@custom-selector :--oc-checkbox-radio
+  #body input[type='radio']:not([class^='oc-']):not(label[class^='oc-'] > input),
+  #facebox input[type='radio'];
+
+/* A native setting that an Overclock control on the same page already gives: the aside "Hide solved problems". */
+@custom-selector :--oc-checkbox-duplicate-setting #sidebar div[data-oc-duplicate-of];

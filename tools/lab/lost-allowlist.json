@@ -1,0 +1,412 @@
+[
+  {
+    "native": "^div#footer > div$",
+    "text": "Web 2\\.0|switch to",
+    "decision": "D270",
+    "reason": "The slogan of the site says nothing about the page. The link to the desktop version stands without its words."
+  },
+  {
+    "native": "^form > input\\.search$",
+    "shownBy": ".oc-jump",
+    "rewritten": [["^field query$", "Jump to"]],
+    "reason": "Search: \"Jump to\" in the bar opens the palette, which searches problems, contests and people."
+  },
+  {
+    "native": "^div\\.roundbox\\.sidebox\\.borderTopRound > div\\.caption\\.titled$",
+    "text": "Pay attention",
+    "decision": "D219",
+    "reason": "The box is called \"Contests\" now."
+  },
+  {
+    "native": "^div\\.info > img$",
+    "text": "^In English$",
+    "decision": "D270",
+    "reason": "The flag of a post in the language of the page. A post in the other language keeps its flag."
+  },
+  {
+    "native": "^li > img$",
+    "text": "^Publication date$",
+    "decision": "D270",
+    "reason": "The small calendar before the date of a post. The date itself stays."
+  },
+  {
+    "page": "home|contests",
+    "native": "^span\\.countdown > span$",
+    "shownBy": "[data-oc-aside-block=\"pay-attention\"], [data-oc-contest-row], .oc-contest-hero",
+    "rewritten": [
+      ["^3 days$", "2d 18h"],
+      ["^(\\d+) days$", "$1d"]
+    ],
+    "reason": "Time to a contest: the clock of its card or its row."
+  },
+  {
+    "page": "home",
+    "native": "^div > span\\.contest-state-phase$",
+    "shownBy": "[data-oc-aside-block=\"pay-attention\"]",
+    "rewritten": [
+      ["^Contest is running$", "Ends"],
+      ["^Before contest$", "2d 18h"]
+    ],
+    "reason": "State of a contest: the word and the clock on its card."
+  },
+  {
+    "native": "^div\\.smaller > label$",
+    "shownBy": ".oc-filter-bar label.oc-switch",
+    "rewritten": [["^Hide solved problems$", "Hide solved"]],
+    "reason": "The same switch stands in the filter bar."
+  },
+  {
+    "native": "^tr > th$",
+    "text": "^Last submission$",
+    "decision": "D270",
+    "reason": "The head of a box with one column. The title of the box says it."
+  },
+  {
+    "native": "^tr > th\\.text-align-left$",
+    "text": "^Name$",
+    "decision": "D270",
+    "reason": "The head of a box with one column. The title of the box says it."
+  },
+  {
+    "page": "submission|failed-submission",
+    "native": "^div\\.datatable > div$",
+    "text": "^General$",
+    "decision": "D270",
+    "reason": "The caption of a table with one row. The head of the submission shows that row."
+  },
+  {
+    "page": "submission|failed-submission",
+    "native": "^tr > th\\.top$",
+    "text": "^(Author|Verdict)$",
+    "decision": "D270",
+    "reason": "The head of the submission shows the author and the verdict without the names of their columns."
+  },
+  {
+    "page": "contest-status",
+    "native": "^div#pageContent\\.content-with-sidebar > div$",
+    "text": "^Sort by:$",
+    "decision": "D124",
+    "reason": "The sort order is a select in the filter bar."
+  },
+  {
+    "page": "contest-status",
+    "native": "^(label > input|form\\.choose-order > label)$",
+    "decision": "D124",
+    "reason": "The sort order is a select in the filter bar that sets these buttons."
+  },
+  {
+    "native": "^(div\\.datatable|div#pageContent\\.content-with-sidebar) > div$",
+    "shownBy": ".oc-head h1, .oc-head [aria-current]",
+    "rewritten": [
+      ["^Submit solution$", "Submit"],
+      ["^Contest status$", "Status"],
+      ["^Top Recent Blog Posts$", "Top"],
+      ["^Courses$", "Edu"],
+      ["^My friends$", "Friends"],
+      ["^Favourite problems$", "Fav. problems"],
+      ["^Available groups$", "Groups"],
+      ["^\\S+ submissions$", "Submissions"],
+      ["^\\S+'s talks$", "Talks"]
+    ],
+    "reason": "One title per page (D1): the head row says it, by the name of the page or of its open tab."
+  },
+  {
+    "native": "^div\\.roundbox\\.sidebox\\..*> div\\.caption\\.titled$",
+    "text": "filter$|Filter Problems$",
+    "decision": "D270",
+    "reason": "The filters stand in the bar over the table, each with its name."
+  },
+  {
+    "native": "^div > input\\.reset-button$",
+    "decision": "D270",
+    "reason": "Reset comes with the first filter. Before that there is nothing to reset."
+  },
+  {
+    "page": "contests|gyms",
+    "native": "^div > input$",
+    "shownBy": ".oc-filter-bar__apply",
+    "rewritten": [["^Filter$", "Apply"]],
+    "reason": "The button of the filter bar."
+  },
+  {
+    "page": "contests",
+    "native": "SelectBox\\.filter(Rated|Tried)",
+    "shownBy": ".oc-filter-bar .SelectBox",
+    "rewritten": [["^Doesn't matter$", "Any"]],
+    "reason": "The same list, with a shorter word for no filter."
+  },
+  {
+    "page": "contests",
+    "native": "^div\\.shiftUp > span\\.notice",
+    "shownBy": ".oc-filter-bar input",
+    "reason": "The words stand in the empty field."
+  },
+  {
+    "native": "virtual-contests\\.borderTopRound > div\\.caption",
+    "shownBy": ".virtual-contests > .caption",
+    "rewritten": [["virt\\.", "virtual"]],
+    "reason": "The whole word."
+  },
+  {
+    "native": "> td\\.status-small",
+    "shownBy": ".status-frame-datatable td > [data-oc-when]",
+    "rewritten": [["^([A-Z][a-z]{2})/0?(\\d+)/(\\d{4}) (\\d\\d:\\d\\d).*$", "$1 $2, $3, $4"]],
+    "reason": "The same date, shorter. Its tooltip has the year, the time and the zone."
+  },
+  {
+    "native": "> a\\.change-virtual-contest-start-time$",
+    "shownBy": "a.change-virtual-contest-start-time",
+    "rewritten": [["^([A-Z][a-z]{2})/0?(\\d+)/(\\d{4}) (\\d\\d:\\d\\d).*$", "$1 $2, $3, $4"]],
+    "reason": "The same link with a shorter date. Its tooltip has the time."
+  },
+  {
+    "page": "contests",
+    "native": "^td\\.small(\\.dark|\\.bottom)* > a\\.rated-user$",
+    "shownBy": ".oc-contest-writers",
+    "reason": "Up to three writers stand in the row. The photos and the count open a list with a link to each."
+  },
+  {
+    "page": "contests",
+    "native": "> div$",
+    "text": "^Until closing$",
+    "shownBy": "[data-oc-contest-row], .oc-contest-hero",
+    "rewritten": [["^Until closing$", "Closes in"]],
+    "reason": "The same deadline as a sentence."
+  },
+  {
+    "page": "contests",
+    "native": "> div\\.notice$",
+    "text": "extra registration",
+    "shownBy": ".oc-contest-extra, [data-oc-contest-note]",
+    "rewritten": [["^\\*has extra registration$", "Extra registration"]],
+    "reason": "The help mark of the site says it, in the card of the next contest or beside the deadline of a row."
+  },
+  {
+    "page": "contests",
+    "native": "^tr > td(\\.dark|\\.bottom)*$",
+    "text": "/20\\d\\d$",
+    "shownBy": "[data-oc-contest-cell=\"start\"], .oc-contest-meta",
+    "rewritten": [["^([A-Z][a-z]{2})/0?(\\d+)/20\\d\\d$", "$1 $2"]],
+    "reason": "The start of a contest in the short form."
+  },
+  {
+    "page": "contest|gym-contest",
+    "native": "^div\\.notice > div$",
+    "text": "^standard input/output$",
+    "decision": "D270",
+    "reason": "Both streams are standard, as in nearly every problem. A problem with files names them."
+  },
+  {
+    "page": "contest-standings|contest-friends",
+    "native": "^tr > th\\.top$",
+    "decision": "D124",
+    "reason": "A column of hacks without a value in any row."
+  },
+  {
+    "page": "groups",
+    "native": "^tr > td\\.smaller(\\.dark)?$",
+    "shownBy": "td.smaller",
+    "rewritten": [["^([A-Z][a-z]{2})/0?(\\d+)/(\\d{4}) (\\d\\d:\\d\\d).*$", "$1 $2, $3, $4"]],
+    "reason": "The same time in the short form."
+  },
+  {
+    "page": ".*submit|customtest",
+    "native": "> select$",
+    "shownBy": ".oc-lang-trigger",
+    "reason": "The language picker, which sets the same field."
+  },
+  {
+    "page": ".*submit|customtest",
+    "native": "> textarea#sourceCodeTextarea$",
+    "shownBy": ".oc-editor-card textarea",
+    "rewritten": [["^field source$", "Solution for"]],
+    "reason": "Our editor writes into the same field."
+  },
+  {
+    "native": "> label\\.toggleEditorCheckboxLabel$",
+    "decision": "D14",
+    "reason": "Our editor stands in place of the one that the box switches off."
+  },
+  {
+    "page": ".*submit",
+    "native": "^(td > input|tr > td\\.field-name)$",
+    "shownBy": ".oc-editor-card button",
+    "rewritten": [["^(field sourceFile|Or choose file:)$", "Open file, or drop it on the editor"]],
+    "reason": "\"Open file\" reads a source file into the editor."
+  },
+  {
+    "page": ".*submit|customtest",
+    "native": "^(tr\\.programSourceTr > td\\.field-name|div > div)$",
+    "text": "^Source( code)?:$",
+    "decision": "D289",
+    "reason": "The box says \"Paste or write your solution here\" itself. The label stays for screen readers."
+  },
+  {
+    "page": "customtest",
+    "native": "^div > input$",
+    "shownBy": ".oc-submit .oc-button--primary",
+    "rewritten": [["^Run$", "Run"]],
+    "reason": "The Run button of our box presses it."
+  },
+  {
+    "native": "click-to-view-tests",
+    "shownBy": ".oc-subhead__actions",
+    "rewritten": [["^(Click|to see test details)$", "Test details"]],
+    "reason": "A button in the head of the submission."
+  },
+  {
+    "page": "ratings",
+    "native": "^label > select$",
+    "shownBy": ".oc-loc-trigger",
+    "rewritten": [
+      ["^any country$", "Country"],
+      ["^any organization$", "Organization"]
+    ],
+    "reason": "A picker with search that sets the same field."
+  },
+  {
+    "page": "ratings",
+    "native": "^div > label$",
+    "text": "^City:$",
+    "decision": "D270",
+    "reason": "Codeforces lists a city only once a country is chosen, and then the picker is there."
+  },
+  {
+    "page": "ratings",
+    "native": "^div\\.datatable\\.ratingsDatatable > div$",
+    "shownBy": ".oc-ratings-pager__other",
+    "rewritten": [["^Rating: users participated in recent 6 months$", "Show everyone, active or not"]],
+    "reason": "The foot of the list says that it holds active people, with the link to everyone."
+  },
+  {
+    "page": "ratings-friends",
+    "native": "^li > a$",
+    "text": "^Rating \\(all\\)$",
+    "decision": "D221",
+    "reason": "The World tab opens the list, and its foot has \"Show everyone, active or not\"."
+  },
+  {
+    "page": "profile",
+    "native": "^div\\.smaller > a#unset-title-photo$",
+    "shownBy": ".oc-pc-menu",
+    "open": ".oc-pc-icon-btn[aria-label=\"More\"]",
+    "rewritten": [["^Unset photo$", "Remove photo"]],
+    "reason": "The More menu of the card."
+  },
+  {
+    "page": "profile",
+    "native": "^ul > li$",
+    "text": "@",
+    "decision": "D33",
+    "reason": "The email stands masked in the More menu, and a press shows it."
+  },
+  {
+    "page": "profile|profile-other",
+    "native": "^(ul > li|li > span\\.format-humantime)$",
+    "text": "^Registered:$|years ago$",
+    "shownBy": ".oc-profile-card",
+    "rewritten": [["^(Registered:|\\d+ years ago)$", "Member since"]],
+    "reason": "The card says since when. The day is in the tooltip."
+  },
+  {
+    "page": "profile|profile-other",
+    "native": "^(ul > li|li > span)$",
+    "shownBy": ".oc-pc-menu",
+    "open": ".oc-pc-icon-btn[aria-label=\"More\"]",
+    "rewritten": [["^online now$", "Online"]],
+    "reason": "The More menu of the card."
+  },
+  {
+    "page": "profile|profile-other",
+    "native": "^label > select$",
+    "shownBy": ".oc-plot-head-contests, .oc-plot-head select, .oc-plot-head",
+    "rewritten": [
+      ["^Only rated$", "Rated"],
+      ["^field graphType$", "With unrated"]
+    ],
+    "reason": "The switch in the head of the graph sets the same field (D248)."
+  },
+  {
+    "native": "flot-tick-label",
+    "decision": "D248",
+    "reason": "Our graph has its own axis."
+  },
+  {
+    "native": "_UserActivityFrame_counter(Value|Description)$",
+    "shownBy": ".oc-stat-tile",
+    "rewritten": [
+      ["^(\\d+) (problems?|days?)$", "$1"],
+      ["^solved for all time$", "solved in total"],
+      ["^solved for the last (year|month)$", "in the last $1"],
+      ["^in a row max\\.$", "Longest run of days with a solve"],
+      ["^in a row for the last (year|month)$", "in the last $1"]
+    ],
+    "reason": "The tiles of the card, with the last year and month in their tooltip (D33)."
+  },
+  {
+    "page": "profile-other",
+    "native": "^h1 > img\\.removeFriend\\.friendStar$",
+    "shownBy": ".oc-profile-hero-actions button",
+    "rewritten": [["^Click to remove from users.*$", "Following"]],
+    "reason": "The Following button presses the star."
+  },
+  {
+    "page": "talks",
+    "native": "^div > span\\.format-humantime$",
+    "shownBy": "td[data-oc-col=\"meta\"]",
+    "rewritten": [["^\\d+ years ago$", "Has been read"]],
+    "reason": "The time of reading is in the tooltip of the time."
+  },
+  {
+    "page": "talks",
+    "width": 390,
+    "native": "^tr > th\\.top$",
+    "text": "^Message$",
+    "decision": "D270",
+    "reason": "On a phone a talk is a card without column names."
+  },
+  {
+    "page": "talks",
+    "native": "^tr > th\\.top(\\.left)?$",
+    "shownBy": "[data-oc-talk-head] > th",
+    "rewritten": [["^(Author|Recipient)$", "Person"]],
+    "reason": "One column names the other person, not two columns."
+  },
+  {
+    "page": "talks",
+    "native": "^td\\.talk-text(\\.dark)? > div$",
+    "shownBy": "td.talk-text",
+    "reason": "The lines of a message follow each other in one line, and its tooltip has all of it."
+  },
+  {
+    "page": "not-found",
+    "native": "^body > h3$",
+    "shownBy": ".oc-pagestate",
+    "rewritten": [["^Запрошенный URL не найден на сервере\\.$", "The requested URL was not found on this server"]],
+    "reason": "The same sentence in English."
+  },
+  {
+    "page": "contests",
+    "width": 390,
+    "native": "^tr > th\\.top$",
+    "text": "^Length$",
+    "decision": "D270",
+    "reason": "On a phone a contest is a card without column names. Its line says 2h."
+  },
+  {
+    "page": "ratings|ratings-friends",
+    "width": 390,
+    "native": "^th\\.top > span$",
+    "text": "^Number of participations$",
+    "decision": "D229",
+    "reason": "A narrow list keeps rank, handle and rating."
+  },
+  {
+    "page": "blog-entry|blog-tutorial|edu-course",
+    "width": 390,
+    "native": "^span\\.item > a\\.hideComment$",
+    "shownBy": "a.hideComment",
+    "open": ".comment-table .info .format-humantime:visible",
+    "reason": "A tap on a comment, or the focus in it, shows its tools beside the time."
+  }
+]

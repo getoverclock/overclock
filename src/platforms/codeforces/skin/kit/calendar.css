@@ -1,0 +1,149 @@
+/*
+ * Calendar page: the Google Calendar iframe sits in the mock's oc-panel frame under the head row. The inside of the
+ * iframe is Google's page and cannot follow the theme, so a dark page inverts it through a token.
+ */
+
+/* The head row already names the page, so the centred caption under it goes. */
+:--oc-calendar-title {
+  display: none;
+}
+
+:--oc-calendar-frame {
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  box-shadow: var(--oc-card-shadow);
+  padding: 0;
+  font: var(--oc-text-ui);
+  overflow: clip;
+}
+
+:--oc-calendar-embed {
+  font: var(--oc-text-ui);
+  margin: 0;
+  border: 0;
+  vertical-align: top;
+  filter: var(--oc-embed-filter);
+}
+
+:--oc-calendar-streams {
+  margin: var(--oc-space-3) 0 0;
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+}
+
+/*
+ * The date picker is a menu: it opens under its field, and its script writes the place. The script counts on months
+ * of 220 px, so the days share that width.
+ */
+:--oc-date-picker {
+  box-sizing: content-box;
+  padding: var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-menu-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-menu-shadow);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+:--oc-date-picker-links {
+  padding: 0;
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+:--oc-date-picker-link {
+  display: inline-block;
+  padding: var(--oc-space-1) var(--oc-space-2);
+  border-radius: var(--oc-radius-sm);
+  color: var(--site-text-2);
+}
+
+:--oc-date-picker-link:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-date-picker-link-off {
+  color: var(--site-text-3);
+}
+
+:--oc-date-picker-head {
+  height: auto;
+  padding: var(--oc-space-1) 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-date-picker-field {
+  height: var(--oc-input-height-sm);
+  padding: 0 var(--oc-space-1);
+  border-radius: var(--oc-radius-sm);
+  background: transparent;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-date-picker-field:hover {
+  background: var(--site-hover);
+}
+
+:--oc-date-picker-field option {
+  background: var(--site-raised);
+  color: var(--site-text);
+}
+
+:--oc-date-picker-grid {
+  border: 0;
+  border-collapse: collapse;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+}
+
+:--oc-date-picker-weekday,
+:--oc-date-picker-weekday-link {
+  padding: 0;
+  background: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-date-picker-cell {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+
+:--oc-date-picker-cell-off {
+  color: var(--site-text-3);
+}
+
+:--oc-date-picker-day {
+  height: var(--oc-size-md);
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text);
+  line-height: var(--oc-size-md);
+}
+
+:--oc-date-picker-day-today {
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-accent-line);
+}
+
+:--oc-date-picker-day-over {
+  background: var(--site-hover);
+}
+
+:--oc-date-picker-day-current {
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+}

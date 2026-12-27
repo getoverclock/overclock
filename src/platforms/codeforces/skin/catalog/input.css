@@ -1,0 +1,43 @@
+/*
+ * Inputs: single line text fields, number, date and file inputs. Overclock's own fields (class oc-*) are left out.
+ * Codeforces adds its popups (#facebox) to the page outside #body, so every control names both.
+ * Parts: number, file.
+ * States: :hover, :focus-visible, :disabled, :read-only, :autofill, :user-invalid (written by the kit).
+ */
+@custom-selector :--oc-input
+  #body form input:not([type]):not(.search):not([class^='oc-']),
+  #body input[type='text']:not([class^='oc-']),
+  #body input[type='password'],
+  #body input[type='email'],
+  #body input[type='number'],
+  #body input[type='search']:not([class^='oc-']),
+  #body input[type='url'],
+  #body input[type='tel'],
+  #body input[type='date'],
+  #body input[type='datetime-local'],
+  #body input[type='time'],
+  #body input[type='englishName'],
+  #facebox input:not([type]):not([class^='oc-']):not(.filter > input),
+  #facebox input[type='text']:not([class^='oc-']),
+  #facebox input[type='englishName'],
+  label > input[class^='_CatalogViewFrame_filter'];
+
+/* Number inputs: the tab size on the submit pages. */
+@custom-selector :--oc-input-number #body input[type='number'];
+
+/* File inputs: the source file and the photo upload. The browser button inside is ::file-selector-button. */
+@custom-selector :--oc-input-file #body input[type='file'];
+
+/* A text field in a label and field table, whose inline width (15em) is narrower than the mock's field column. */
+@custom-selector :--oc-input-in-form
+  td.field-name + td > input:not([type='checkbox']):not([type='radio']):not([type='file']);
+
+/* The two fields of an aside range (the problemset difficulty): equal halves of the aside width. */
+@custom-selector :--oc-input-problem-code #body input[name='submittedProblemCode'];
+@custom-selector :--oc-input-range-part div[class^='_FilterByTagsFrame_difficulty'] input;
+@custom-selector :--oc-input-range-end div[class^='_FilterByTagsFrame_difficulty'] input[name='maxDifficulty'];
+@custom-selector :--oc-input-status-test-count div.status-filter-form-part input[name='judgedTestCount'];
+
+/* The text field of an inline filter bar control: the control draws the frame. */
+@custom-selector :--oc-input-in-filter-bar span.oc-filter-bar__control--inline > input;
+@custom-selector :--oc-input-with-hint-in-filter-bar span.oc-filter-bar__control--inline > input[placeholder];

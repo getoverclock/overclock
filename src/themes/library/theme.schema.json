@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "theme.schema.json",
+  "title": "Overclock palette theme",
+  "description": "One palette theme as a W3C Design Tokens (DTCG 2025.10) file. Base colors are required; override holds optional values for derived roles. Every other role is derived by the engine.",
+  "type": "object",
+  "required": ["$extensions", "base"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$description": {
+      "type": "string"
+    },
+    "$extensions": {
+      "type": "object",
+      "required": ["io.github.dipankar-kumar-singh.overclock"],
+      "properties": {
+        "io.github.dipankar-kumar-singh.overclock": {
+          "type": "object",
+          "required": ["id", "name", "kind", "author", "source", "license"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Lowercase kebab-case; the file is named <id>.tokens.json."
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "enum": ["light", "dark"]
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^(https?://|part of Overclock$)",
+              "description": "The official palette or theme repository the colors come from; the themes of Overclock itself say so."
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "description": "SPDX id of the source license, such as MIT."
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "$type",
+        "bg",
+        "surface",
+        "text",
+        "text2",
+        "text3",
+        "line",
+        "accent",
+        "onAccent",
+        "link",
+        "ok",
+        "bad",
+        "warn",
+        "comment",
+        "keyword",
+        "string",
+        "number",
+        "function",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$type": {
+          "const": "color"
+        },
+        "$description": {
+          "type": "string"
+        },
+        "bg": {
+          "$ref": "#/$defs/color",
+          "description": "Page background."
+        },
+        "surface": {
+          "$ref": "#/$defs/color",
+          "description": "Cards, tables, inputs and panels."
+        },
+        "text": {
+          "$ref": "#/$defs/color",
+          "description": "Main text."
+        },
+        "text2": {
+          "$ref": "#/$defs/color",
+          "description": "Secondary text."
+        },
+        "text3": {
+          "$ref": "#/$defs/color",
+          "description": "Muted text; must still reach 4.5:1."
+        },
+        "line": {
+          "$ref": "#/$defs/color",
+          "description": "Card and row separators."
+        },
+        "accent": {
+          "$ref": "#/$defs/color",
+          "description": "Primary buttons, focus, selected indicators."
+        },
+        "onAccent": {
+          "$ref": "#/$defs/color",
+          "description": "Text drawn on the accent."
+        },
+        "link": {
+          "$ref": "#/$defs/color",
+          "description": "Links."
+        },
+        "ok": {
+          "$ref": "#/$defs/color",
+          "description": "Accepted verdicts and success."
+        },
+        "bad": {
+          "$ref": "#/$defs/color",
+          "description": "Rejected verdicts and errors."
+        },
+        "warn": {
+          "$ref": "#/$defs/color",
+          "description": "Warnings."
+        },
+        "comment": {
+          "$ref": "#/$defs/color",
+          "description": "Code comments."
+        },
+        "keyword": {
+          "$ref": "#/$defs/color",
+          "description": "Code keywords."
+        },
+        "string": {
+          "$ref": "#/$defs/color",
+          "description": "Code strings."
+        },
+        "number": {
+          "$ref": "#/$defs/color",
+          "description": "Code numbers."
+        },
+        "function": {
+          "$ref": "#/$defs/color",
+          "description": "Code function names."
+        },
+        "type": {
+          "$ref": "#/$defs/color",
+          "description": "Code type names."
+        }
+      }
+    },
+    "override": {
+      "type": "object",
+      "required": ["$type"],
+      "additionalProperties": false,
+      "properties": {
+        "$type": {
+          "const": "color"
+        },
+        "$description": {
+          "type": "string"
+        },
+        "surface2": {
+          "$ref": "#/$defs/color",
+          "description": "Inset areas: table headers, code, segmented tracks. Default: text 4% over surface."
+        },
+        "lineStrong": {
+          "$ref": "#/$defs/color",
+          "description": "Control borders. Default: text 18% over line."
+        },
+        "accentSoft": {
+          "$ref": "#/$defs/color",
+          "description": "Selected backgrounds. Default: accent 16% over surface."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "object",
+      "required": ["$value"],
+      "additionalProperties": false,
+      "properties": {
+        "$type": {
+          "const": "color"
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$value": {
+          "$ref": "#/$defs/srgb"
+        }
+      }
+    },
+    "srgb": {
+      "type": "object",
+      "required": ["colorSpace", "components"],
+      "additionalProperties": false,
+      "properties": {
+        "colorSpace": {
+          "const": "srgb"
+        },
+        "components": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "alpha": {
+          "const": 1
+        },
+        "hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    }
+  }
+}

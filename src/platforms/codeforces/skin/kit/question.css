@@ -1,0 +1,74 @@
+/* Contest questions: the time in tabular figures, the answer subject as a quiet label, the answer in the mono face */
+
+:--oc-question-time {
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+  white-space: nowrap;
+}
+
+:--oc-question-subject {
+  display: block;
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+:--oc-question-divider,
+:--oc-question-break {
+  display: none;
+}
+
+:--oc-question-answer-text {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--oc-text-mono);
+  color: var(--site-text);
+}
+
+:--oc-table-cell:--oc-question-hidden-cell {
+  background: var(--site-accent-soft);
+}
+
+:--oc-table-cell:--oc-question-hidden-start {
+  box-shadow: inset var(--oc-table-marker-width) 0 0 var(--site-accent);
+}
+
+/* On a phone the answer stands under its question and takes the whole width, so nobody scrolls sideways for each line */
+@container oc-main (width < 640px) {
+  :--oc-question-table {
+    display: block;
+  }
+
+  :--oc-question-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  :--oc-question-head-row {
+    grid-template-columns: auto auto 1fr;
+  }
+
+  :--oc-table-head-cell:--oc-question-head-cell {
+    align-content: center;
+    min-width: 0;
+  }
+
+  :--oc-table-cell:--oc-question-cell {
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    padding-block: var(--oc-space-2);
+  }
+
+  :--oc-table-cell:--oc-question-short-cell {
+    padding-bottom: 0;
+    box-shadow: none;
+  }
+
+  :--oc-question-wide-cell {
+    grid-column: 1 / -1;
+  }
+}

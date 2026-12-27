@@ -1,0 +1,2539 @@
+{
+  "01kh5gc44": {
+    "name": "Indian Institute of Technology BHU",
+    "line": "Deep Blue, the machine that beat world chess champion Garry Kasparov, was built by a small IBM team. One of them learned engineering here.",
+    "sources": [
+      {
+        "claim": "Deep Blue team member studied here",
+        "article": "https://en.wikipedia.org/wiki/IIT_(BHU)_Varanasi"
+      },
+      {
+        "claim": "Deep Blue beat Kasparov",
+        "article": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Jay Chaudhry",
+        "known": "founded Zscaler",
+        "article": "https://en.wikipedia.org/wiki/Jay_Chaudhry"
+      },
+      {
+        "name": "Akhlesh Lakhtakia",
+        "known": "pioneer of sculptured thin films",
+        "article": "https://en.wikipedia.org/wiki/Akhlesh_Lakhtakia"
+      }
+    ]
+  },
+  "00582g326": {
+    "name": "Indian Institute of Technology Roorkee",
+    "line": "India's oldest engineering college was made to build the Ganges Canal. A student from here, Ganga Ram, gave Lahore many of its landmarks.",
+    "sources": [
+      {
+        "claim": "oldest engineering institution",
+        "article": "https://en.wikipedia.org/wiki/IIT_Roorkee"
+      },
+      {
+        "claim": "made for the canal",
+        "article": "https://en.wikipedia.org/wiki/IIT_Roorkee"
+      },
+      {
+        "claim": "Lahore buildings",
+        "article": "https://en.wikipedia.org/wiki/Ganga_Ram"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Ganga_Ram"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Naveen Jain",
+        "known": "founded InfoSpace",
+        "article": "https://en.wikipedia.org/wiki/Naveen_Jain"
+      },
+      {
+        "name": "Ajit Gupta",
+        "known": "founded Aryaka",
+        "article": "https://en.wikipedia.org/wiki/Ajit_Gupta"
+      }
+    ]
+  },
+  "03w5sq511": {
+    "name": "Indian Institute of Technology Kharagpur",
+    "line": "This is where the IITs began. One student from here now runs Google, and another built Google Scholar.",
+    "sources": [
+      {
+        "claim": "first IIT",
+        "article": "https://en.wikipedia.org/wiki/IIT_Kharagpur"
+      },
+      {
+        "claim": "Pichai studied here",
+        "article": "https://en.wikipedia.org/wiki/Sundar_Pichai"
+      },
+      {
+        "claim": "Pichai runs Google",
+        "article": "https://en.wikipedia.org/wiki/Sundar_Pichai"
+      },
+      {
+        "claim": "Google Scholar",
+        "article": "https://en.wikipedia.org/wiki/Anurag_Acharya"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Anurag_Acharya"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "K. Radhakrishnan",
+        "known": "led India's first Mars mission",
+        "article": "https://en.wikipedia.org/wiki/Koppillil_Radhakrishnan"
+      },
+      {
+        "name": "V. Narayanan",
+        "known": "rocket engineer who heads ISRO",
+        "article": "https://en.wikipedia.org/wiki/V._Narayanan_(engineer)"
+      }
+    ]
+  },
+  "05f11g639": {
+    "name": "International Institute of Information Technology, Hyderabad",
+    "line": "A Turing Award winner, Raj Reddy, was its founding chairman. Vint Cerf, one of the fathers of the Internet, has sat on its council.",
+    "sources": [
+      {
+        "claim": "founding chairman",
+        "article": "https://en.wikipedia.org/wiki/Raj_Reddy"
+      },
+      {
+        "claim": "Turing Award",
+        "article": "https://en.wikipedia.org/wiki/Raj_Reddy"
+      },
+      {
+        "claim": "council",
+        "article": "https://en.wikipedia.org/wiki/Vint_Cerf"
+      },
+      {
+        "claim": "father of the Internet",
+        "article": "https://en.wikipedia.org/wiki/Vint_Cerf"
+      }
+    ]
+  },
+  "049tgcd06": {
+    "name": "Indian Institute of Technology Delhi",
+    "line": "India shops on Flipkart and orders dinner on Zomato. People who studied here started both.",
+    "sources": [
+      {
+        "claim": "Flipkart founders studied here",
+        "article": "https://en.wikipedia.org/wiki/Flipkart"
+      },
+      {
+        "claim": "a Zomato co-founder studied here",
+        "article": "https://en.wikipedia.org/wiki/IIT_Delhi"
+      },
+      {
+        "claim": "the programming club",
+        "article": "https://en.wikipedia.org/wiki/Vinod_Khosla"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Vinod Khosla",
+        "known": "co-founded Sun Microsystems",
+        "article": "https://en.wikipedia.org/wiki/Vinod_Khosla"
+      },
+      {
+        "name": "Raghuram Rajan",
+        "known": "led India's central bank",
+        "article": "https://en.wikipedia.org/wiki/Raghuram_Rajan"
+      }
+    ]
+  },
+  "05pjsgx75": {
+    "name": "Indian Institute of Technology Kanpur",
+    "line": "In 2002 three people here found a fast way to tell any prime number with certainty. Two of them had only just finished their bachelor's degrees.",
+    "sources": [
+      {
+        "claim": "found here in 2002",
+        "article": "https://en.wikipedia.org/wiki/AKS_primality_test"
+      },
+      {
+        "claim": "fast and certain",
+        "article": "https://en.wikipedia.org/wiki/AKS_primality_test"
+      },
+      {
+        "claim": "Kayal's degree",
+        "article": "https://en.wikipedia.org/wiki/Neeraj_Kayal"
+      },
+      {
+        "claim": "Saxena's degree",
+        "article": "https://en.wikipedia.org/wiki/Nitin_Saxena"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "N. R. Narayana Murthy",
+        "known": "co-founded Infosys",
+        "article": "https://en.wikipedia.org/wiki/N._R._Narayana_Murthy"
+      },
+      {
+        "name": "Abhay Bhushan",
+        "known": "wrote the FTP protocol",
+        "article": "https://en.wikipedia.org/wiki/Abhay_Bhushan"
+      },
+      {
+        "name": "Ashoke Sen",
+        "known": "string theory, Breakthrough Prize",
+        "article": "https://en.wikipedia.org/wiki/Ashoke_Sen"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "Maraal",
+        "known": "solar powered drone",
+        "article": "https://en.wikipedia.org/wiki/IIT_Kanpur"
+      }
+    ]
+  },
+  "01ztcvt22": {
+    "name": "Delhi Technological University",
+    "line": "The Pentium chip and Paytm lead back to one campus. A manager of the Pentium project and the founder of Paytm both graduated here.",
+    "sources": [
+      {
+        "claim": "Pentium project",
+        "article": "https://en.wikipedia.org/wiki/Vinod_Dham"
+      },
+      {
+        "claim": "graduated here",
+        "article": "https://en.wikipedia.org/wiki/Vinod_Dham"
+      },
+      {
+        "claim": "graduated here",
+        "article": "https://en.wikipedia.org/wiki/Vijay_Shekhar_Sharma"
+      },
+      {
+        "claim": "Paytm",
+        "article": "https://en.wikipedia.org/wiki/Vijay_Shekhar_Sharma"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Udaynandan Reddy",
+        "known": "founded Yupp TV",
+        "article": "https://en.wikipedia.org/wiki/Udaynandan_Reddy"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "Arka",
+        "known": "solar car with two seats, 2012",
+        "article": "https://en.wikipedia.org/wiki/Delhi_Technological_University"
+      }
+    ]
+  },
+  "013v3cc28": {
+    "name": "Indian Institute of Technology Dhanbad",
+    "line": "The team that set up India's first base in Antarctica was led by a geologist from these classrooms, then the Indian School of Mines.",
+    "sources": [
+      {
+        "claim": "led the expedition",
+        "article": "https://en.wikipedia.org/wiki/Harsh_Gupta"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Harsh_Gupta"
+      },
+      {
+        "claim": "first base",
+        "article": "https://en.wikipedia.org/wiki/Dakshin_Gangotri"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Gulshan Lal Tandon",
+        "known": "pioneer of Indian mining",
+        "article": "https://en.wikipedia.org/wiki/Gulshan_Lal_Tandon"
+      }
+    ]
+  },
+  "03q21mh05": {
+    "name": "Cairo University",
+    "line": "Mohamed Atalla studied here, then co-invented the MOSFET, the transistor that changed electronics. Naguib Mahfouz studied here, then won a Nobel Prize.",
+    "sources": [
+      {
+        "claim": "the MOSFET",
+        "article": "https://en.wikipedia.org/wiki/MOSFET"
+      },
+      {
+        "claim": "changed electronics",
+        "article": "https://en.wikipedia.org/wiki/MOSFET"
+      },
+      {
+        "claim": "Atalla studied here",
+        "article": "https://en.wikipedia.org/wiki/Mohamed_M._Atalla"
+      },
+      {
+        "claim": "Mahfouz studied here",
+        "article": "https://en.wikipedia.org/wiki/Naguib_Mahfouz"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Magdi Yacoub",
+        "known": "pioneer of heart transplants",
+        "article": "https://en.wikipedia.org/wiki/Magdi_Yacoub"
+      }
+    ]
+  },
+  "00cb9w016": {
+    "name": "Ain Shams University",
+    "line": "The geologist who helped NASA choose where Apollo would land on the Moon, Farouk El-Baz, was a student here.",
+    "sources": [
+      {
+        "claim": "landing sites",
+        "article": "https://en.wikipedia.org/wiki/Farouk_El-Baz"
+      },
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Farouk_El-Baz"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Mostafa El-Sayed",
+        "known": "nanoscience, US National Medal of Science",
+        "article": "https://en.wikipedia.org/wiki/Mostafa_El-Sayed"
+      },
+      {
+        "name": "Yasmine El-Mehairy",
+        "known": "founded SuperMama",
+        "article": "https://en.wikipedia.org/wiki/Yasmine_El-Mehairy"
+      }
+    ]
+  },
+  "01fczmh85": {
+    "name": "Netaji Subhas University of Technology",
+    "line": "Ira Singhal came first in all of India in the civil services exam, one of the hardest in the country. She studied engineering here.",
+    "sources": [
+      {
+        "claim": "first in the exam",
+        "article": "https://en.wikipedia.org/wiki/Ira_Singhal"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Ira_Singhal"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Naveen Kasturia",
+        "known": "actor, TVF Pitchers",
+        "article": "https://en.wikipedia.org/wiki/Naveen_Kasturia"
+      }
+    ]
+  },
+  "028vtqb15": {
+    "name": "Birla Institute of Technology, Mesra",
+    "line": "\"Attention Is All You Need\" is the paper behind today's chatbots. The first of its eight authors learned computing here.",
+    "sources": [
+      {
+        "claim": "eight authors",
+        "article": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+      },
+      {
+        "claim": "base of today's AI",
+        "article": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Ashish_Vaswani"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Nigar Shaji",
+        "known": "led India's mission to the Sun",
+        "article": "https://en.wikipedia.org/wiki/Nigar_Shaji"
+      },
+      {
+        "name": "Karan Bajaj",
+        "known": "founded WhiteHat Jr",
+        "article": "https://en.wikipedia.org/wiki/Karan_Bajaj"
+      }
+    ]
+  },
+  "03v0r5n49": {
+    "name": "Indian Institute of Technology Madras",
+    "line": "RSS, the feed behind podcasts, and Google News both come from engineers who sat in these classrooms.",
+    "sources": [
+      {
+        "claim": "RSS",
+        "article": "https://en.wikipedia.org/wiki/Ramanathan_V._Guha"
+      },
+      {
+        "claim": "Guha studied here",
+        "article": "https://en.wikipedia.org/wiki/Ramanathan_V._Guha"
+      },
+      {
+        "claim": "Google News",
+        "article": "https://en.wikipedia.org/wiki/Krishna_Bharat"
+      },
+      {
+        "claim": "Bharat studied here",
+        "article": "https://en.wikipedia.org/wiki/Krishna_Bharat"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Sridhar Vembu",
+        "known": "founded Zoho",
+        "article": "https://en.wikipedia.org/wiki/Sridhar_Vembu"
+      },
+      {
+        "name": "Hari Balakrishnan",
+        "known": "co-founded Cambridge Mobile Telematics",
+        "article": "https://en.wikipedia.org/wiki/Hari_Balakrishnan"
+      },
+      {
+        "name": "Venkatesan Guruswami",
+        "known": "list decoding of codes",
+        "article": "https://en.wikipedia.org/wiki/Venkatesan_Guruswami"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "SHAKTI",
+        "known": "open source processors",
+        "article": "https://en.wikipedia.org/wiki/SHAKTI_(microprocessor)"
+      }
+    ]
+  },
+  "05qkq7x38": {
+    "name": "Nirma University",
+    "line": "Pranav Mistry won an Invention Award for SixthSense, a computer that you wear and steer with your hands. He is a graduate of this university.",
+    "sources": [
+      {
+        "claim": "what it is",
+        "article": "https://en.wikipedia.org/wiki/SixthSense"
+      },
+      {
+        "claim": "award",
+        "article": "https://en.wikipedia.org/wiki/Pranav_Mistry"
+      },
+      {
+        "claim": "graduate",
+        "article": "https://en.wikipedia.org/wiki/Pranav_Mistry"
+      }
+    ]
+  },
+  "001p3jz28": {
+    "name": "Birla Institute of Technology and Science, Pilani",
+    "line": "Hotmail, the first free email on the web, was co-founded by a student who began here. In 2012 only 1.47% of applicants got in.",
+    "sources": [
+      {
+        "claim": "Hotmail",
+        "article": "https://en.wikipedia.org/wiki/Sabeer_Bhatia"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Sabeer_Bhatia"
+      },
+      {
+        "claim": "acceptance rate in 2012",
+        "article": "https://en.wikipedia.org/wiki/BITS_Pilani"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Preetish Nijhawan",
+        "known": "co-founded Akamai",
+        "article": "https://en.wikipedia.org/wiki/Preetish_Nijhawan"
+      },
+      {
+        "name": "Nasir Memon",
+        "known": "pioneer of digital forensics",
+        "article": "https://en.wikipedia.org/wiki/Nasir_Memon"
+      }
+    ]
+  },
+  "02qyf5152": {
+    "name": "Indian Institute of Technology Bombay",
+    "line": "More than a billion people in India carry one digital identity, Aadhaar. The man who led it is a graduate, and so is a founder of Ola.",
+    "sources": [
+      {
+        "claim": "more than a billion",
+        "article": "https://en.wikipedia.org/wiki/Aadhaar"
+      },
+      {
+        "claim": "Nilekani led it",
+        "article": "https://en.wikipedia.org/wiki/Nandan_Nilekani"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Nandan_Nilekani"
+      },
+      {
+        "claim": "Ola founder studied here",
+        "article": "https://en.wikipedia.org/wiki/Bhavish_Aggarwal"
+      },
+      {
+        "claim": "Ola",
+        "article": "https://en.wikipedia.org/wiki/Ola_Consumer"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Subhash Khot",
+        "known": "Unique Games Conjecture",
+        "article": "https://en.wikipedia.org/wiki/Subhash_Khot"
+      },
+      {
+        "name": "K. Sivan",
+        "known": "led India's space agency",
+        "article": "https://en.wikipedia.org/wiki/K._Sivan"
+      },
+      {
+        "name": "Parag Agrawal",
+        "known": "led Twitter as CEO",
+        "article": "https://en.wikipedia.org/wiki/Parag_Agrawal"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "Pratham",
+        "known": "student satellite",
+        "article": "https://en.wikipedia.org/wiki/Pratham_(satellite)"
+      }
+    ]
+  },
+  "05a1qpv97": {
+    "name": "Bangladesh University of Engineering and Technology",
+    "line": "Fazlur Rahman Khan studied here, then designed the Sears Tower: the tallest building in the world for 25 years.",
+    "sources": [
+      {
+        "claim": "25 years",
+        "article": "https://en.wikipedia.org/wiki/Fazlur_Rahman_Khan"
+      },
+      {
+        "claim": "he studied here",
+        "article": "https://en.wikipedia.org/wiki/Fazlur_Rahman_Khan"
+      }
+    ]
+  },
+  "05hm0vv72": {
+    "name": "Shahjalal University of Science and Technology",
+    "line": "Students here built the first search engine of Bangladesh as a thesis project. In 2018 a team from here won NASA's Space Apps Challenge.",
+    "sources": [
+      {
+        "claim": "the search engine",
+        "article": "https://en.wikipedia.org/wiki/Pipilika"
+      },
+      {
+        "claim": "built by students",
+        "article": "https://en.wikipedia.org/wiki/Pipilika"
+      },
+      {
+        "claim": "NASA",
+        "article": "https://en.wikipedia.org/wiki/Shahjalal_University_of_Science_and_Technology"
+      }
+    ]
+  },
+  "01sebzx27": {
+    "name": "National Institute of Technology Jamshedpur",
+    "line": "An electrical engineer from this college, Malli Mastan Babu, climbed the highest peak of every continent in 172 days, a record in 2006.",
+    "sources": [
+      {
+        "claim": "the record",
+        "article": "https://en.wikipedia.org/wiki/Malli_Mastan_Babu"
+      },
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Malli_Mastan_Babu"
+      }
+    ]
+  },
+  "026vtd268": {
+    "name": "Maulana Azad National Institute of Technology",
+    "studiedHere": [
+      {
+        "name": "Naveen Polishetty",
+        "known": "actor and screenwriter",
+        "article": "https://en.wikipedia.org/wiki/Naveen_Polishetty"
+      }
+    ]
+  },
+  "05sttyy11": {
+    "name": "Jaypee Institute of Information Technology",
+    "studiedHere": [
+      {
+        "name": "Kriti Sanon",
+        "known": "actress, National Film Award",
+        "article": "https://en.wikipedia.org/wiki/Kriti_Sanon"
+      }
+    ]
+  },
+  "03m098d13": {
+    "name": "Damascus University",
+    "line": "Dina Katabi reads people's sleep and breathing from radio waves alone. She took her first degree here, at the oldest university in Syria.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Dina_Katabi"
+      },
+      {
+        "claim": "radio sensing",
+        "article": "https://en.wikipedia.org/wiki/Dina_Katabi"
+      },
+      {
+        "claim": "oldest in Syria",
+        "article": "https://en.wikipedia.org/wiki/Damascus_University"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Nizar Qabbani",
+        "known": "poet read across the Arab world",
+        "article": "https://en.wikipedia.org/wiki/Nizar_Qabbani"
+      },
+      {
+        "name": "Ghada al-Samman",
+        "known": "novelist",
+        "article": "https://en.wikipedia.org/wiki/Ghada_al-Samman"
+      }
+    ]
+  },
+  "04txgxn49": {
+    "name": "ITMO University",
+    "line": "The ICPC world title came here seven times, more than to any other university.",
+    "sources": [
+      {
+        "claim": "seven titles",
+        "article": "https://en.wikipedia.org/wiki/ITMO_University"
+      },
+      {
+        "claim": "ICPC results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ]
+  },
+  "057gnqw22": {
+    "name": "Islamic University of Technology",
+    "studiedHere": [
+      {
+        "name": "Tawfique Hasan",
+        "known": "leads graphene engineering at Cambridge",
+        "article": "https://en.wikipedia.org/wiki/Tawfique_Hasan"
+      }
+    ]
+  },
+  "01hz4v948": {
+    "name": "National Institute of Technology Karnataka",
+    "line": "Frontier was the first computer to pass a billion billion sums a second. The lab chief who had it built, Thomas Zacharia, graduated here.",
+    "sources": [
+      {
+        "claim": "Frontier",
+        "article": "https://en.wikipedia.org/wiki/Thomas_Zacharia"
+      },
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Thomas_Zacharia"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "K. V. Kamath",
+        "known": "built ICICI Bank",
+        "article": "https://en.wikipedia.org/wiki/K._V._Kamath"
+      }
+    ]
+  },
+  "05t4pvx35": {
+    "name": "Chandigarh University",
+    "line": "India won the T20 World Cup in 2024, and a student of this university, Arshdeep Singh, was joint top wicket taker.",
+    "sources": [
+      {
+        "claim": "T20 World Cup",
+        "article": "https://en.wikipedia.org/wiki/Arshdeep_Singh"
+      },
+      {
+        "claim": "student here",
+        "article": "https://en.wikipedia.org/wiki/Arshdeep_Singh"
+      }
+    ]
+  },
+  "02af4h012": {
+    "name": "Jadavpur University",
+    "line": "India's first second-generation computer was built here with ISI Kolkata in 1964. The JU in its name, ISIJU-1, is this place.",
+    "sources": [
+      {
+        "claim": "the computer",
+        "article": "https://en.wikipedia.org/wiki/Jadavpur_University"
+      }
+    ]
+  },
+  "04909p852": {
+    "name": "National Institute of Technology Kurukshetra",
+    "studiedHere": [
+      {
+        "name": "S. N. Subrahmanyan",
+        "known": "leads Larsen & Toubro",
+        "article": "https://en.wikipedia.org/wiki/S._N._Subrahmanyan"
+      }
+    ]
+  },
+  "011gmn932": {
+    "name": "National Institute of Technology Rourkela",
+    "studiedHere": [
+      {
+        "name": "C. P. Gurnani",
+        "known": "led Tech Mahindra as CEO",
+        "article": "https://en.wikipedia.org/wiki/C._P._Gurnani"
+      },
+      {
+        "name": "Akash Khurana",
+        "known": "actor and screenwriter",
+        "article": "https://en.wikipedia.org/wiki/Akash_Khurana"
+      }
+    ]
+  },
+  "00mzz1w90": {
+    "name": "Alexandria University",
+    "line": "Ahmed Zewail caught chemical reactions in the act, in millionths of a billionth of a second. The Nobel winner began here.",
+    "sources": [
+      {
+        "claim": "degrees here",
+        "article": "https://en.wikipedia.org/wiki/Ahmed_Zewail"
+      },
+      {
+        "claim": "femtochemistry",
+        "article": "https://en.wikipedia.org/wiki/Ahmed_Zewail"
+      },
+      {
+        "claim": "Nobel Prize",
+        "article": "https://en.wikipedia.org/wiki/Ahmed_Zewail"
+      }
+    ]
+  },
+  "02j8ga255": {
+    "name": "American International University-Bangladesh",
+    "line": "Bangladesh's cricket team knows this campus well: Taskin Ahmed, Litton Das and Mahmudullah are all alumni.",
+    "sources": [
+      {
+        "claim": "alumnus",
+        "article": "https://en.wikipedia.org/wiki/Taskin_Ahmed"
+      },
+      {
+        "claim": "alumnus",
+        "article": "https://en.wikipedia.org/wiki/Litton_Das"
+      },
+      {
+        "claim": "alumnus",
+        "article": "https://en.wikipedia.org/wiki/Mahmudullah"
+      }
+    ]
+  },
+  "05wv2vq37": {
+    "name": "University of Dhaka",
+    "line": "The boson is named after a teacher of this university. Satyendra Nath Bose wrote here the paper that he sent to Einstein in 1924.",
+    "sources": [
+      {
+        "claim": "wrote the paper here in 1924",
+        "article": "https://en.wikipedia.org/wiki/Satyendra_Nath_Bose"
+      },
+      {
+        "claim": "boson",
+        "article": "https://en.wikipedia.org/wiki/Satyendra_Nath_Bose"
+      },
+      {
+        "claim": "sent to Einstein",
+        "article": "https://en.wikipedia.org/wiki/Satyendra_Nath_Bose"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Muhammad Yunus",
+        "known": "microcredit, Nobel Peace Prize",
+        "article": "https://en.wikipedia.org/wiki/Muhammad_Yunus"
+      }
+    ]
+  },
+  "00qzypv28": {
+    "name": "Vellore Institute of Technology University",
+    "line": "Anand Prakash, a computer science graduate from here, found a way into any Facebook account in 2016. His security company later sold for $100 million.",
+    "sources": [
+      {
+        "claim": "the bug",
+        "article": "https://en.wikipedia.org/wiki/Anand_Prakash"
+      },
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Anand_Prakash"
+      },
+      {
+        "claim": "sale",
+        "article": "https://en.wikipedia.org/wiki/Anand_Prakash"
+      }
+    ]
+  },
+  "055f7t516": {
+    "name": "National Research University Higher School of Economics",
+    "line": "Its team won the World Finals of programming in 2023. The university itself is younger than the contest: it opened in 1992.",
+    "sources": [
+      {
+        "claim": "founded in 1992",
+        "article": "https://en.wikipedia.org/wiki/Higher_School_of_Economics"
+      },
+      {
+        "claim": "the contest is older",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      },
+      {
+        "claim": "World Finals results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ]
+  },
+  "017ebfz38": {
+    "name": "National Institute of Technology Warangal",
+    "line": "AlphaFold gave biology the shapes of its proteins. Pushmeet Kohli, who helped to lead that work at DeepMind, learned computer science here.",
+    "sources": [
+      {
+        "claim": "AlphaFold",
+        "article": "https://en.wikipedia.org/wiki/Pushmeet_Kohli"
+      },
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Pushmeet_Kohli"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Siva S. Banda",
+        "known": "flight control research, US Air Force",
+        "article": "https://en.wikipedia.org/wiki/Siva_S._Banda"
+      }
+    ]
+  },
+  "00njsd438": {
+    "name": "Google",
+    "line": "The Transformer, the design behind today's language models, was invented here. Its AlphaGo was the first program to beat a top human at Go.",
+    "sources": [
+      {
+        "claim": "the Transformer",
+        "article": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)"
+      },
+      {
+        "claim": "AlphaGo",
+        "article": "https://en.wikipedia.org/wiki/Google"
+      },
+      {
+        "claim": "the eight authors",
+        "article": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+      }
+    ],
+    "foundedBy": [
+      {
+        "name": "Larry Page",
+        "article": "https://en.wikipedia.org/wiki/Larry_Page"
+      },
+      {
+        "name": "Sergey Brin",
+        "article": "https://en.wikipedia.org/wiki/Sergey_Brin"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "Google Search",
+        "known": "the most used search engine",
+        "article": "https://en.wikipedia.org/wiki/Google"
+      },
+      {
+        "name": "Kubernetes",
+        "known": "runs containers at scale",
+        "article": "https://en.wikipedia.org/wiki/Kubernetes"
+      }
+    ]
+  },
+  "04ywb0864": {
+    "name": "Jahangirnagar University",
+    "line": "Nobody has scored more Test runs for Bangladesh than Mushfiqur Rahim. Between matches, he studied history here.",
+    "sources": [
+      {
+        "claim": "record",
+        "article": "https://en.wikipedia.org/wiki/Mushfiqur_Rahim"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Mushfiqur_Rahim"
+      }
+    ]
+  },
+  "047x65e68": {
+    "name": "National Institute of Technology Tiruchirappalli",
+    "line": "N. Chandrasekaran went from computer classes here to the top of Tata, the group behind Jaguar, Air India and TCS.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Natarajan_Chandrasekaran"
+      },
+      {
+        "claim": "chairman of Tata",
+        "article": "https://en.wikipedia.org/wiki/Natarajan_Chandrasekaran"
+      },
+      {
+        "claim": "Air India",
+        "article": "https://en.wikipedia.org/wiki/Tata_Group"
+      },
+      {
+        "claim": "Jaguar",
+        "article": "https://en.wikipedia.org/wiki/Tata_Group"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Rajesh Gopinathan",
+        "known": "led TCS as CEO",
+        "article": "https://en.wikipedia.org/wiki/Rajesh_Gopinathan"
+      },
+      {
+        "name": "T. V. Narendran",
+        "known": "leads Tata Steel",
+        "article": "https://en.wikipedia.org/wiki/T._V._Narendran"
+      }
+    ]
+  },
+  "04qr3zq92": {
+    "name": "University of Electronic Science and Technology of China",
+    "line": "The first Internet billionaire of China came from here: Ding Lei, who started NetEase and still runs it.",
+    "sources": [
+      {
+        "claim": "first billionaire",
+        "article": "https://en.wikipedia.org/wiki/Ding_Lei"
+      },
+      {
+        "claim": "graduate",
+        "article": "https://en.wikipedia.org/wiki/Ding_Lei"
+      },
+      {
+        "claim": "NetEase",
+        "article": "https://en.wikipedia.org/wiki/Ding_Lei"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Sun Yafang",
+        "known": "chaired Huawei for 19 years",
+        "article": "https://en.wikipedia.org/wiki/Sun_Yafang"
+      }
+    ]
+  },
+  "00v0z9322": {
+    "name": "Moscow Institute of Physics and Technology",
+    "line": "Graphene, a sheet of carbon one atom thick, won the Nobel Prize for two physicists, and both are graduates of this institute.",
+    "sources": [
+      {
+        "claim": "Geim studied here",
+        "article": "https://en.wikipedia.org/wiki/Andre_Geim"
+      },
+      {
+        "claim": "Novoselov studied here",
+        "article": "https://en.wikipedia.org/wiki/Konstantin_Novoselov"
+      },
+      {
+        "claim": "Nobel Prize for graphene",
+        "article": "https://en.wikipedia.org/wiki/Graphene"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Lev Landau",
+        "known": "taught here, Nobel Prize",
+        "article": "https://en.wikipedia.org/wiki/Moscow_Institute_of_Physics_and_Technology"
+      },
+      {
+        "name": "Nikolay Storonsky",
+        "known": "co-founded Revolut",
+        "article": "https://en.wikipedia.org/wiki/Nik_Storonsky"
+      },
+      {
+        "name": "Serg Bell",
+        "known": "founded Acronis",
+        "article": "https://en.wikipedia.org/wiki/Serg_Bell"
+      }
+    ]
+  },
+  "00k8zt527": {
+    "name": "KIIT University",
+    "studiedHere": [
+      {
+        "name": "Swayams Mishra",
+        "known": "chess grandmaster",
+        "article": "https://en.wikipedia.org/wiki/Swayams_Mishra"
+      }
+    ]
+  },
+  "056wyhh33": {
+    "name": "National Institute of Technology Patna",
+    "studiedHere": [
+      {
+        "name": "Manas Bihari Verma",
+        "known": "helped design India's Tejas jet",
+        "article": "https://en.wikipedia.org/wiki/Manas_Bihari_Verma"
+      }
+    ]
+  },
+  "02ytfzr55": {
+    "name": "Indian Institute of Engineering Science and Technology, Shibpur",
+    "line": "Fazlur Rahman Khan, whose tube design holds up the tallest towers on Earth, began his engineering studies here.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Fazlur_Rahman_Khan"
+      },
+      {
+        "claim": "tube design",
+        "article": "https://en.wikipedia.org/wiki/Fazlur_Rahman_Khan"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Badal Sarkar",
+        "known": "changed Indian street theatre",
+        "article": "https://en.wikipedia.org/wiki/Badal_Sircar"
+      }
+    ]
+  },
+  "01k8vtd75": {
+    "name": "Mansoura University",
+    "line": "A dinosaur is named after this place. Mansourasaurus weighed as much as an elephant; a professor from here and his students found it in the desert.",
+    "sources": [
+      {
+        "claim": "the name",
+        "article": "https://en.wikipedia.org/wiki/Mansourasaurus"
+      },
+      {
+        "claim": "team from here",
+        "article": "https://en.wikipedia.org/wiki/Mansourasaurus"
+      },
+      {
+        "claim": "weight",
+        "article": "https://en.wikipedia.org/wiki/Mansourasaurus"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Hesham Sallam",
+        "known": "founded the fossil centre here",
+        "article": "https://en.wikipedia.org/wiki/Hesham_Sallam"
+      }
+    ]
+  },
+  "03y8mtb59": {
+    "name": "Jordan University of Science and Technology",
+    "line": "The first nuclear reactor of Jordan runs on this campus. It opened in December 2016.",
+    "sources": [
+      {
+        "claim": "first reactor",
+        "article": "https://en.wikipedia.org/wiki/Jordan_University_of_Science_and_Technology"
+      },
+      {
+        "claim": "2016",
+        "article": "https://en.wikipedia.org/wiki/Jordan_University_of_Science_and_Technology"
+      }
+    ]
+  },
+  "02xfp8v59": {
+    "name": "Universidade de Brasília",
+    "line": "Rico Malvar's mathematics helps computers to pack sound and pictures small. He was a student here, and then a professor for 14 years.",
+    "sources": [
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Rico_Malvar"
+      },
+      {
+        "claim": "taught here",
+        "article": "https://en.wikipedia.org/wiki/Rico_Malvar"
+      },
+      {
+        "claim": "codecs",
+        "article": "https://en.wikipedia.org/wiki/Rico_Malvar"
+      }
+    ]
+  },
+  "010pmpe69": {
+    "name": "Lomonosov Moscow State University",
+    "line": "ICPC world champion in 2018 and in 2019. Sixty years earlier, a visiting student invented Quicksort here.",
+    "sources": [
+      {
+        "claim": "Quicksort",
+        "article": "https://en.wikipedia.org/wiki/Quicksort"
+      },
+      {
+        "claim": "Setun",
+        "article": "https://en.wikipedia.org/wiki/Setun"
+      },
+      {
+        "claim": "counts in threes",
+        "article": "https://en.wikipedia.org/wiki/Setun"
+      },
+      {
+        "claim": "ICPC results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Tony Hoare",
+        "known": "Turing Award winner",
+        "article": "https://en.wikipedia.org/wiki/Tony_Hoare"
+      },
+      {
+        "name": "Andrey Kolmogorov",
+        "known": "founded modern probability theory",
+        "article": "https://en.wikipedia.org/wiki/Andrey_Kolmogorov"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "Setun",
+        "known": "computer that counts in threes",
+        "article": "https://en.wikipedia.org/wiki/Setun"
+      }
+    ]
+  },
+  "03mzvxz96": {
+    "name": "University of Aleppo",
+    "studiedHere": [
+      {
+        "name": "Khaled Khalifa",
+        "known": "novelist, In Praise of Hatred",
+        "article": "https://en.wikipedia.org/wiki/Khaled_Khalifa"
+      }
+    ]
+  },
+  "023znxa73": {
+    "name": "St Petersburg University",
+    "line": "Five times champion of the programming World Finals, last in 2025. Dmitri Mendeleev was teaching here when he drew up the periodic table.",
+    "sources": [
+      {
+        "claim": "taught here",
+        "article": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev"
+      },
+      {
+        "claim": "the table",
+        "article": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev"
+      },
+      {
+        "claim": "World Finals results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Grigori Perelman",
+        "known": "proved the Poincaré conjecture",
+        "article": "https://en.wikipedia.org/wiki/Grigori_Perelman"
+      },
+      {
+        "name": "Pavel Durov",
+        "known": "founded VK and Telegram",
+        "article": "https://en.wikipedia.org/wiki/Pavel_Durov"
+      },
+      {
+        "name": "Ivan Pavlov",
+        "known": "conditioned reflex, Nobel Prize",
+        "article": "https://en.wikipedia.org/wiki/Ivan_Pavlov"
+      }
+    ]
+  },
+  "00wk2mp56": {
+    "name": "Beihang University",
+    "studiedHere": [
+      {
+        "name": "Jiang Bin",
+        "known": "co-founded GoerTek",
+        "article": "https://en.wikipedia.org/wiki/Jiang_Bin_(entrepreneur)"
+      }
+    ]
+  },
+  "02x2v6p15": {
+    "name": "University of Bucharest",
+    "studiedHere": [
+      {
+        "name": "Dan-Virgil Voiculescu",
+        "known": "invented free probability theory",
+        "article": "https://en.wikipedia.org/wiki/Dan-Virgil_Voiculescu"
+      },
+      {
+        "name": "Eugène Ionesco",
+        "known": "playwright of the absurd",
+        "article": "https://en.wikipedia.org/wiki/Eugène_Ionesco"
+      }
+    ]
+  },
+  "00a2xv884": {
+    "name": "Zhejiang University",
+    "line": "DeepSeek shook the world of AI in 2025, and Pinduoduo changed how China shops. The founders of both studied here.",
+    "sources": [
+      {
+        "claim": "DeepSeek founder studied here",
+        "article": "https://en.wikipedia.org/wiki/Liang_Wenfeng"
+      },
+      {
+        "claim": "January 2025",
+        "article": "https://en.wikipedia.org/wiki/DeepSeek"
+      },
+      {
+        "claim": "Pinduoduo founder studied here",
+        "article": "https://en.wikipedia.org/wiki/Colin_Huang"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Tsung-Dao Lee",
+        "known": "Nobel Prize in Physics",
+        "article": "https://en.wikipedia.org/wiki/Tsung-Dao_Lee"
+      },
+      {
+        "name": "Shi Yuzhu",
+        "known": "founded Giant Interactive",
+        "article": "https://en.wikipedia.org/wiki/Shi_Yuzhu"
+      }
+    ]
+  },
+  "Q7423715": {
+    "name": "Sardar Patel Institute of Technology",
+    "line": "Saurabh Netravalkar took a degree in computing here, writes software at Oracle, and bowled the USA past Pakistan at a cricket World Cup.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Saurabh_Netravalkar"
+      },
+      {
+        "claim": "Oracle",
+        "article": "https://en.wikipedia.org/wiki/Saurabh_Netravalkar"
+      },
+      {
+        "claim": "win over Pakistan",
+        "article": "https://en.wikipedia.org/wiki/Saurabh_Netravalkar"
+      }
+    ]
+  },
+  "Q7961321": {
+    "name": "Walchand College of Engineering, Sangli",
+    "line": "The house of Chanel is run by an engineer from this college. Leena Nair took her degree in electronics here.",
+    "sources": [
+      {
+        "claim": "CEO of Chanel",
+        "article": "https://en.wikipedia.org/wiki/Leena_Nair"
+      },
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Leena_Nair"
+      }
+    ]
+  },
+  "046qksq74": {
+    "name": "Dayananda Sagar College of Engineering",
+    "studiedHere": [
+      {
+        "name": "Nosthush Kenjige",
+        "known": "cricketer for the United States",
+        "article": "https://en.wikipedia.org/wiki/Nosthush_Kenjige"
+      }
+    ]
+  },
+  "04h9pn542": {
+    "name": "Seoul National University",
+    "line": "June Huh dreamed of being a poet and came late to mathematics, in his last years here. In 2022 he won the Fields Medal.",
+    "sources": [
+      {
+        "claim": "poet",
+        "article": "https://en.wikipedia.org/wiki/June_Huh"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/June_Huh"
+      },
+      {
+        "claim": "Fields Medal",
+        "article": "https://en.wikipedia.org/wiki/June_Huh"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Lee Hae-jin",
+        "known": "founded Naver",
+        "article": "https://en.wikipedia.org/wiki/Lee_Hae-jin"
+      },
+      {
+        "name": "Kim Beom-soo",
+        "known": "founded Kakao",
+        "article": "https://en.wikipedia.org/wiki/Kim_Beom-soo_(businessman)"
+      },
+      {
+        "name": "Bang Si-hyuk",
+        "known": "created BTS",
+        "article": "https://en.wikipedia.org/wiki/Bang_Si-hyuk"
+      }
+    ]
+  },
+  "00bsj2955": {
+    "name": "Punjab Engineering College",
+    "line": "Kalpana Chawla took her engineering degree here, then became the first woman of Indian origin to fly in space.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Kalpana_Chawla"
+      },
+      {
+        "claim": "first in space",
+        "article": "https://en.wikipedia.org/wiki/Kalpana_Chawla"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Satish Dhawan",
+        "known": "built India's space programme",
+        "article": "https://en.wikipedia.org/wiki/Satish_Dhawan"
+      },
+      {
+        "name": "Jaspal Bhatti",
+        "known": "comedian, Flop Show",
+        "article": "https://en.wikipedia.org/wiki/Jaspal_Bhatti"
+      }
+    ]
+  },
+  "00p991c53": {
+    "name": "Huazhong University of Science and Technology",
+    "line": "WeChat carries the daily life of more than a billion people. The engineer who created it, Allen Zhang, studied here.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Allen_Zhang"
+      },
+      {
+        "claim": "created WeChat",
+        "article": "https://en.wikipedia.org/wiki/Allen_Zhang"
+      },
+      {
+        "claim": "users",
+        "article": "https://en.wikipedia.org/wiki/WeChat"
+      }
+    ]
+  },
+  "0576gt767": {
+    "name": "Hangzhou Dianzi University",
+    "line": "Before Alibaba, Jack Ma was a lecturer here. He taught English and international trade.",
+    "sources": [
+      {
+        "claim": "taught here",
+        "article": "https://en.wikipedia.org/wiki/Jack_Ma"
+      }
+    ]
+  },
+  "0181a8730": {
+    "name": "Harcourt Butler Technical University",
+    "line": "IndiaMART, where small factories across India find their buyers, was built by a computer science graduate of this college.",
+    "sources": [
+      {
+        "claim": "IndiaMART",
+        "article": "https://en.wikipedia.org/wiki/Dinesh_Agarwal"
+      },
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Dinesh_Agarwal"
+      }
+    ]
+  },
+  "054psm803": {
+    "name": "Sri Sivasubramaniya Nadar College of Engineering",
+    "line": "More than 500 Test wickets, and an engineering degree from here: Ravichandran Ashwin did both.",
+    "sources": [
+      {
+        "claim": "wickets",
+        "article": "https://en.wikipedia.org/wiki/Ravichandran_Ashwin"
+      },
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Ravichandran_Ashwin"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Pradeep Ranganathan",
+        "known": "film director and actor",
+        "article": "https://en.wikipedia.org/wiki/Pradeep_Ranganathan"
+      }
+    ]
+  },
+  "0004vyj87": {
+    "name": "Arab Academy for Science, Technology, and Maritime Transport",
+    "line": "Africa's first Olympic medal in fencing and Egypt's first chess grandmaster: both belong to students of this academy.",
+    "sources": [
+      {
+        "claim": "fencing",
+        "article": "https://en.wikipedia.org/wiki/Alaaeldin_Abouelkassem"
+      },
+      {
+        "claim": "student here",
+        "article": "https://en.wikipedia.org/wiki/Alaaeldin_Abouelkassem"
+      },
+      {
+        "claim": "chess",
+        "article": "https://en.wikipedia.org/wiki/Ahmed_Adly"
+      },
+      {
+        "claim": "graduate",
+        "article": "https://en.wikipedia.org/wiki/Ahmed_Adly"
+      }
+    ]
+  },
+  "04j1w0q97": {
+    "name": "Islamic University",
+    "line": "The first hat-trick by a Bangladeshi in women's T20 internationals was taken by a law student from here, Fahima Khatun.",
+    "sources": [
+      {
+        "claim": "hat-trick",
+        "article": "https://en.wikipedia.org/wiki/Fahima_Khatun"
+      },
+      {
+        "claim": "student here",
+        "article": "https://en.wikipedia.org/wiki/Fahima_Khatun"
+      }
+    ]
+  },
+  "02v51f717": {
+    "name": "Peking University",
+    "line": "Champion of the programming World Finals in 2022 and 2024. Tu Youyou, whose malaria drug has saved millions of lives, studied here.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Tu_Youyou"
+      },
+      {
+        "claim": "saved millions",
+        "article": "https://en.wikipedia.org/wiki/Tu_Youyou"
+      },
+      {
+        "claim": "World Finals results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Robin Li",
+        "known": "co-founded Baidu",
+        "article": "https://en.wikipedia.org/wiki/Robin_Li"
+      },
+      {
+        "name": "Yitang Zhang",
+        "known": "breakthrough on prime gaps",
+        "article": "https://en.wikipedia.org/wiki/Yitang_Zhang"
+      },
+      {
+        "name": "Wang Xuan",
+        "known": "computer typesetting of Chinese",
+        "article": "https://en.wikipedia.org/wiki/Wang_Xuan_(computer_scientist)"
+      }
+    ]
+  },
+  "Q10828960": {
+    "name": "High School for Gifted Students, Hanoi University of Science",
+    "line": "The first Fields Medal winner of Vietnam went to school here. Of every 100 who apply, about 6 get in.",
+    "sources": [
+      {
+        "claim": "6 in 100",
+        "article": "https://en.wikipedia.org/wiki/High_School_for_Gifted_Students,_VNU_University_of_Science"
+      },
+      {
+        "claim": "the medal",
+        "article": "https://en.wikipedia.org/wiki/Ngô_Bảo_Châu"
+      },
+      {
+        "claim": "he went here",
+        "article": "https://en.wikipedia.org/wiki/Ngô_Bảo_Châu"
+      }
+    ]
+  },
+  "0220qvk04": {
+    "name": "Shanghai Jiao Tong University",
+    "line": "Three times champion of the programming World Finals. The father of China's space rockets, Qian Xuesen, graduated from here.",
+    "sources": [
+      {
+        "claim": "graduated here",
+        "article": "https://en.wikipedia.org/wiki/Qian_Xuesen"
+      },
+      {
+        "claim": "father of rocketry",
+        "article": "https://en.wikipedia.org/wiki/Qian_Xuesen"
+      },
+      {
+        "claim": "World Finals results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Wu Wenjun",
+        "known": "machine proof of geometry theorems",
+        "article": "https://en.wikipedia.org/wiki/Wu_Wenjun"
+      },
+      {
+        "name": "Wang An",
+        "known": "founded Wang Laboratories",
+        "article": "https://en.wikipedia.org/wiki/An_Wang"
+      }
+    ]
+  },
+  "03cve4549": {
+    "name": "Tsinghua University",
+    "line": "China's first master's degree in mathematics was earned here. A creator of ResNet studied here, and the founders of Moonshot AI were friends here.",
+    "sources": [
+      {
+        "claim": "first master's degree",
+        "article": "https://en.wikipedia.org/wiki/Shiing-Shen_Chern"
+      },
+      {
+        "claim": "ResNet",
+        "article": "https://en.wikipedia.org/wiki/Kaiming_He"
+      },
+      {
+        "claim": "Moonshot AI",
+        "article": "https://en.wikipedia.org/wiki/Moonshot_AI"
+      },
+      {
+        "claim": "the campus",
+        "article": "https://en.wikipedia.org/wiki/Tsinghua_University"
+      },
+      {
+        "claim": "ICPC results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Shiing-Shen Chern",
+        "known": "reshaped modern geometry",
+        "article": "https://en.wikipedia.org/wiki/Shiing-Shen_Chern"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "GLM",
+        "known": "open language models",
+        "article": "https://en.wikipedia.org/wiki/Z.ai"
+      }
+    ]
+  },
+  "01460j859": {
+    "name": "Universitat Politècnica de València",
+    "line": "Santiago Calatrava learned architecture here. He gave Valencia its City of Arts and Sciences, and New York its World Trade Center station.",
+    "sources": [
+      {
+        "claim": "City of Arts",
+        "article": "https://en.wikipedia.org/wiki/Santiago_Calatrava"
+      },
+      {
+        "claim": "student here",
+        "article": "https://en.wikipedia.org/wiki/Santiago_Calatrava"
+      },
+      {
+        "claim": "the station",
+        "article": "https://en.wikipedia.org/wiki/Santiago_Calatrava"
+      }
+    ]
+  },
+  "01173vs27": {
+    "name": "University of Chittagong",
+    "line": "Tiny loans for people no bank would serve: the idea grew from an economics teacher's research here, and won a Nobel Peace Prize.",
+    "sources": [
+      {
+        "claim": "research here",
+        "article": "https://en.wikipedia.org/wiki/Grameen_Bank"
+      },
+      {
+        "claim": "for the poor",
+        "article": "https://en.wikipedia.org/wiki/Grameen_Bank"
+      },
+      {
+        "claim": "Nobel Peace Prize",
+        "article": "https://en.wikipedia.org/wiki/Grameen_Bank"
+      }
+    ]
+  },
+  "036rp1748": {
+    "name": "Universidade de São Paulo",
+    "line": "The pion helps to hold every atomic nucleus together. One of its discoverers, César Lattes, learned physics here.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/César_Lattes"
+      },
+      {
+        "claim": "pion",
+        "article": "https://en.wikipedia.org/wiki/César_Lattes"
+      },
+      {
+        "claim": "holds nuclei together",
+        "article": "https://en.wikipedia.org/wiki/Pion"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Miguel Nicolelis",
+        "known": "pioneer of brain-machine interfaces",
+        "article": "https://en.wikipedia.org/wiki/Miguel_Nicolelis"
+      }
+    ]
+  },
+  "059yx9a68": {
+    "name": "Universidad Nacional de Colombia",
+    "line": "Gabriel García Márquez studied law here, gave it up for writing, and won the Nobel Prize in Literature.",
+    "sources": [
+      {
+        "claim": "studied law here",
+        "article": "https://en.wikipedia.org/wiki/Gabriel_García_Márquez"
+      },
+      {
+        "claim": "gave it up",
+        "article": "https://en.wikipedia.org/wiki/Gabriel_García_Márquez"
+      },
+      {
+        "claim": "Nobel Prize",
+        "article": "https://en.wikipedia.org/wiki/Gabriel_García_Márquez"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Rodolfo Llinás",
+        "known": "pioneer of brain research",
+        "article": "https://en.wikipedia.org/wiki/Rodolfo_Llinás"
+      }
+    ]
+  },
+  "039bjqg32": {
+    "name": "University of Warsaw",
+    "line": "The ICPC world title came here in 2003 and in 2007. Later, two of its computer science graduates helped build OpenAI.",
+    "sources": [
+      {
+        "claim": "Zaremba, co-founder of OpenAI",
+        "article": "https://en.wikipedia.org/wiki/Wojciech_Zaremba"
+      },
+      {
+        "claim": "Pachocki, chief scientist of OpenAI",
+        "article": "https://en.wikipedia.org/wiki/Jakub_Pachocki"
+      },
+      {
+        "claim": "ICPC results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Alfred Tarski",
+        "known": "shaped modern logic",
+        "article": "https://en.wikipedia.org/wiki/Alfred_Tarski"
+      },
+      {
+        "name": "Wacław Sierpiński",
+        "known": "the Sierpinski triangle",
+        "article": "https://en.wikipedia.org/wiki/Wacław_Sierpiński"
+      }
+    ]
+  },
+  "01aff2v68": {
+    "name": "University of Waterloo",
+    "line": "BlackBerry and Ethereum each had a founder who left here early to build it. The ICPC world title came here in 1994 and in 1999.",
+    "sources": [
+      {
+        "claim": "BlackBerry",
+        "article": "https://en.wikipedia.org/wiki/Mike_Lazaridis"
+      },
+      {
+        "claim": "Buterin studied here",
+        "article": "https://en.wikipedia.org/wiki/Vitalik_Buterin"
+      },
+      {
+        "claim": "he left for Ethereum",
+        "article": "https://en.wikipedia.org/wiki/Vitalik_Buterin"
+      },
+      {
+        "claim": "the co-op program",
+        "article": "https://en.wikipedia.org/wiki/University_of_Waterloo"
+      },
+      {
+        "claim": "the Nobel Prize",
+        "article": "https://en.wikipedia.org/wiki/Donna_Strickland"
+      },
+      {
+        "claim": "ICPC results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Chamath Palihapitiya",
+        "known": "founded Social Capital",
+        "article": "https://en.wikipedia.org/wiki/Chamath_Palihapitiya"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "Maple",
+        "known": "computer algebra system",
+        "article": "https://en.wikipedia.org/wiki/Maple_(software)"
+      }
+    ]
+  },
+  "x-usaco": {
+    "name": "USA Computing Olympiad",
+    "line": "For an American coder, the road to the International Olympiad in Informatics starts here. This contest has picked the US team since the 1990s.",
+    "sources": [
+      {
+        "claim": "selects the team",
+        "article": "https://en.wikipedia.org/wiki/USA_Computing_Olympiad"
+      },
+      {
+        "claim": "since 1993",
+        "article": "https://en.wikipedia.org/wiki/USA_Computing_Olympiad"
+      }
+    ]
+  },
+  "006teas31": {
+    "name": "Shanghai University",
+    "line": "Wang Xingxing built a robot dog for his master's thesis here. It grew into Unitree, which makes robots that walk on four legs and on two.",
+    "sources": [
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Wang_Xingxing"
+      },
+      {
+        "claim": "the robot dog",
+        "article": "https://en.wikipedia.org/wiki/Wang_Xingxing"
+      },
+      {
+        "claim": "Unitree",
+        "article": "https://en.wikipedia.org/wiki/Wang_Xingxing"
+      }
+    ]
+  },
+  "016jp5b92": {
+    "name": "Tanta University",
+    "line": "One doctor from here brought horror and science fiction to modern Arabic readers. Another became the best chess player in Africa.",
+    "sources": [
+      {
+        "claim": "horror",
+        "article": "https://en.wikipedia.org/wiki/Ahmed_Khaled_Tawfik"
+      },
+      {
+        "claim": "doctor from here",
+        "article": "https://en.wikipedia.org/wiki/Ahmed_Khaled_Tawfik"
+      },
+      {
+        "claim": "chess",
+        "article": "https://en.wikipedia.org/wiki/Bassem_Amin"
+      },
+      {
+        "claim": "doctor from here",
+        "article": "https://en.wikipedia.org/wiki/Bassem_Amin"
+      }
+    ]
+  },
+  "02zrtpp84": {
+    "name": "Visvesvaraya National Institute of Technology",
+    "studiedHere": [
+      {
+        "name": "Ramesh Jain",
+        "known": "pioneer of image and video search",
+        "article": "https://en.wikipedia.org/wiki/Ramesh_Jain"
+      },
+      {
+        "name": "Pradeep Kar",
+        "known": "founded Microland",
+        "article": "https://en.wikipedia.org/wiki/Pradeep_Kar"
+      },
+      {
+        "name": "Satyendra Pakhalé",
+        "known": "industrial designer",
+        "article": "https://en.wikipedia.org/wiki/Satyendra_Pakhalé"
+      }
+    ]
+  },
+  "057zh3y96": {
+    "name": "The University of Tokyo",
+    "line": "Umami, the fifth taste, was found here in 1908. Later two people from here won Nobel Prizes for catching neutrinos.",
+    "sources": [
+      {
+        "claim": "found here in 1908",
+        "article": "https://en.wikipedia.org/wiki/Umami"
+      },
+      {
+        "claim": "neutrinos",
+        "article": "https://en.wikipedia.org/wiki/Masatoshi_Koshiba"
+      },
+      {
+        "claim": "Koshiba here",
+        "article": "https://en.wikipedia.org/wiki/Masatoshi_Koshiba"
+      },
+      {
+        "claim": "neutrinos",
+        "article": "https://en.wikipedia.org/wiki/Takaaki_Kajita"
+      },
+      {
+        "claim": "Kajita here",
+        "article": "https://en.wikipedia.org/wiki/Takaaki_Kajita"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Kunihiko Kodaira",
+        "known": "first Fields Medal of Japan",
+        "article": "https://en.wikipedia.org/wiki/Kunihiko_Kodaira"
+      },
+      {
+        "name": "Syukuro Manabe",
+        "known": "first climate models, Nobel Prize",
+        "article": "https://en.wikipedia.org/wiki/Syukuro_Manabe"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "TRON",
+        "known": "operating system design, 1984",
+        "article": "https://en.wikipedia.org/wiki/TRON_project"
+      }
+    ]
+  },
+  "00f2ys339": {
+    "name": "Manipal Institute of Technology",
+    "line": "The engineer who took Microsoft into the cloud and AI, Satya Nadella, got his first degree here.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Satya_Nadella"
+      },
+      {
+        "claim": "cloud",
+        "article": "https://en.wikipedia.org/wiki/Satya_Nadella"
+      },
+      {
+        "claim": "runs Microsoft",
+        "article": "https://en.wikipedia.org/wiki/Satya_Nadella"
+      },
+      {
+        "claim": "AI",
+        "article": "https://en.wikipedia.org/wiki/Satya_Nadella"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Rajeev Suri",
+        "known": "led Nokia as CEO",
+        "article": "https://en.wikipedia.org/wiki/Rajeev_Suri"
+      }
+    ]
+  },
+  "04w9fbh59": {
+    "name": "Beijing University of Posts and Telecommunications",
+    "line": "This university sends its own satellites up. The first main one, BUPT-1, rode a Long March rocket in January 2023.",
+    "sources": [
+      {
+        "claim": "satellite",
+        "article": "https://en.wikipedia.org/wiki/Beijing_University_of_Posts_and_Telecommunications"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Diane Wang",
+        "known": "founded DHgate",
+        "article": "https://en.wikipedia.org/wiki/Diane_Wang"
+      }
+    ]
+  },
+  "05apxxy63": {
+    "name": "Korea Advanced Institute of Science and Technology",
+    "line": "A robot built here won the DARPA Robotics Challenge. The founder of the company behind PUBG studied here, and so did the founder of Nexon.",
+    "sources": [
+      {
+        "claim": "the robot",
+        "article": "https://en.wikipedia.org/wiki/HUBO"
+      },
+      {
+        "claim": "Krafton's founder",
+        "article": "https://en.wikipedia.org/wiki/Chang_Byung-gyu"
+      },
+      {
+        "claim": "PUBG",
+        "article": "https://en.wikipedia.org/wiki/Chang_Byung-gyu"
+      },
+      {
+        "claim": "Nexon's founder",
+        "article": "https://en.wikipedia.org/wiki/Kim_Jung-ju"
+      }
+    ]
+  },
+  "05bqach95": {
+    "name": "National Taiwan University",
+    "line": "Barry Lam left here and founded Quanta, a giant of laptop making. Andrew Yao left here and won the Turing Award for the theory of computation.",
+    "sources": [
+      {
+        "claim": "Lam studied here",
+        "article": "https://en.wikipedia.org/wiki/Barry_Lam"
+      },
+      {
+        "claim": "laptops",
+        "article": "https://en.wikipedia.org/wiki/Quanta_Computer"
+      },
+      {
+        "claim": "Yao studied here",
+        "article": "https://en.wikipedia.org/wiki/Andrew_Yao"
+      },
+      {
+        "claim": "Turing Award",
+        "article": "https://en.wikipedia.org/wiki/Andrew_Yao"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Yuan T. Lee",
+        "known": "Nobel Prize in Chemistry",
+        "article": "https://en.wikipedia.org/wiki/Yuan_T._Lee"
+      }
+    ]
+  },
+  "04exz5k48": {
+    "name": "Tanjungpura University",
+    "line": "Veddriq Leonardo won speed climbing at the 2024 Olympics, Indonesia's first gold outside badminton. He is from this university.",
+    "sources": [
+      {
+        "claim": "Olympic gold",
+        "article": "https://en.wikipedia.org/wiki/Veddriq_Leonardo"
+      },
+      {
+        "claim": "student here",
+        "article": "https://en.wikipedia.org/wiki/Veddriq_Leonardo"
+      }
+    ]
+  },
+  "05fnp1145": {
+    "name": "Al-Azhar University",
+    "line": "People have come here to learn for more than 1,000 years. It is one of the oldest universities on Earth.",
+    "sources": [
+      {
+        "claim": "founded about 970",
+        "article": "https://en.wikipedia.org/wiki/Al-Azhar_University"
+      },
+      {
+        "claim": "one of the oldest",
+        "article": "https://en.wikipedia.org/wiki/Al-Azhar_University"
+      }
+    ]
+  },
+  "01yj56c84": {
+    "name": "Beijing Jiaotong University",
+    "line": "Third in the world in 2025: only two of the 139 teams at the World Finals of programming beat the one from here.",
+    "sources": [
+      {
+        "claim": "139 teams",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      },
+      {
+        "claim": "World Finals results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ]
+  },
+  "05s92vm98": {
+    "name": "Xidian University",
+    "line": "The founder of Lenovo learned radar here. In 2013 his company became the largest seller of PCs in the world.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Liu_Chuanzhi"
+      },
+      {
+        "claim": "radar",
+        "article": "https://en.wikipedia.org/wiki/Liu_Chuanzhi"
+      },
+      {
+        "claim": "largest",
+        "article": "https://en.wikipedia.org/wiki/Lenovo"
+      }
+    ]
+  },
+  "021036w13": {
+    "name": "Belarusian State University",
+    "line": "World of Tanks was made by a company that Victor Kislyi started. He studied physics here.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Victor_Kislyi"
+      },
+      {
+        "claim": "World of Tanks",
+        "article": "https://en.wikipedia.org/wiki/Wargaming_(company)"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Svetlana Alexievich",
+        "known": "Nobel Prize in Literature",
+        "article": "https://en.wikipedia.org/wiki/Svetlana_Alexievich"
+      }
+    ]
+  },
+  "034q1za58": {
+    "name": "Guru Gobind Singh Indraprastha University",
+    "studiedHere": [
+      {
+        "name": "Taapsee Pannu",
+        "known": "actress, Pink and Thappad",
+        "article": "https://en.wikipedia.org/wiki/Taapsee_Pannu"
+      }
+    ]
+  },
+  "047908t24": {
+    "name": "Universidade Federal de Pernambuco",
+    "line": "Pedagogy of the Oppressed is one of the most cited books in all of social science. Its author, Paulo Freire, was a student here.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Paulo_Freire"
+      },
+      {
+        "claim": "most cited",
+        "article": "https://en.wikipedia.org/wiki/Pedagogy_of_the_Oppressed"
+      }
+    ]
+  },
+  "033vjfk17": {
+    "name": "Wuhan University",
+    "line": "Only Apple and Samsung sell more phones than Xiaomi. Its founder, Lei Jun, came here in 1987 as a village boy who had built his own lamp.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Lei_Jun"
+      },
+      {
+        "claim": "the lamp",
+        "article": "https://en.wikipedia.org/wiki/Lei_Jun"
+      },
+      {
+        "claim": "phones",
+        "article": "https://en.wikipedia.org/wiki/Xiaomi"
+      }
+    ]
+  },
+  "05k89ew48": {
+    "name": "University of Jordan",
+    "studiedHere": [
+      {
+        "name": "Rana Dajani",
+        "known": "molecular biologist, stem cells",
+        "article": "https://en.wikipedia.org/wiki/Rana_Dajani"
+      }
+    ]
+  },
+  "05x2bcf33": {
+    "name": "Carnegie Mellon University",
+    "line": "The smiley :-) was first typed here, in 1982. The creators of Java and Duolingo took their PhDs here.",
+    "sources": [
+      {
+        "claim": "smiley",
+        "article": "https://en.wikipedia.org/wiki/Emoticon"
+      },
+      {
+        "claim": "1982",
+        "article": "https://en.wikipedia.org/wiki/Emoticon"
+      },
+      {
+        "claim": "Java's creator",
+        "article": "https://en.wikipedia.org/wiki/James_Gosling"
+      },
+      {
+        "claim": "Duolingo's founder",
+        "article": "https://en.wikipedia.org/wiki/Luis_von_Ahn"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "John Forbes Nash Jr.",
+        "known": "game theory, Nobel Prize",
+        "article": "https://en.wikipedia.org/wiki/John_Forbes_Nash_Jr."
+      },
+      {
+        "name": "Andy Bechtolsheim",
+        "known": "co-founded Sun Microsystems",
+        "article": "https://en.wikipedia.org/wiki/Andy_Bechtolsheim"
+      },
+      {
+        "name": "Andy Warhol",
+        "known": "pop art",
+        "article": "https://en.wikipedia.org/wiki/Andy_Warhol"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "Mach",
+        "known": "kernel under macOS",
+        "article": "https://en.wikipedia.org/wiki/Mach_(kernel)"
+      },
+      {
+        "name": "Navlab",
+        "known": "early self-driving cars",
+        "article": "https://en.wikipedia.org/wiki/Navlab"
+      }
+    ]
+  },
+  "01tgyzw49": {
+    "name": "National University of Singapore",
+    "line": "Razer, the snake on gaming mice around the world, was co-founded by a man who studied law here.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Min-Liang_Tan"
+      },
+      {
+        "claim": "gaming hardware",
+        "article": "https://en.wikipedia.org/wiki/Razer_Inc."
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Olivia Lum",
+        "known": "founded Hyflux",
+        "article": "https://en.wikipedia.org/wiki/Olivia_Lum"
+      }
+    ]
+  },
+  "01rxvg760": {
+    "name": "Nanjing University",
+    "line": "Physicists thought nature could not tell left from right. Chien-Shiung Wu, a graduate of this university, proved that it can.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Chien-Shiung_Wu"
+      },
+      {
+        "claim": "left and right",
+        "article": "https://en.wikipedia.org/wiki/Wu_experiment"
+      }
+    ]
+  },
+  "05jcsqx24": {
+    "name": "Saratov State University",
+    "line": "In 2006 a team from here beat every other university at the ICPC World Finals. In 2025 a team from here won a medal there.",
+    "sources": [
+      {
+        "claim": "the 2006 title",
+        "article": "https://en.wikipedia.org/wiki/Saratov_State_University"
+      },
+      {
+        "claim": "ICPC results",
+        "article": "https://en.wikipedia.org/wiki/International_Collegiate_Programming_Contest"
+      }
+    ]
+  },
+  "013q1eq08": {
+    "name": "Fudan University",
+    "studiedHere": [
+      {
+        "name": "Guo Guangchang",
+        "known": "co-founded Fosun",
+        "article": "https://en.wikipedia.org/wiki/Guo_Guangchang"
+      }
+    ]
+  },
+  "00yae6e25": {
+    "name": "University of Wrocław",
+    "line": "Max Born showed that quantum physics runs on chance, and Otto Stern proved that atoms act like tiny magnets. Both studied here.",
+    "sources": [
+      {
+        "claim": "Born studied here",
+        "article": "https://en.wikipedia.org/wiki/Max_Born"
+      },
+      {
+        "claim": "chance",
+        "article": "https://en.wikipedia.org/wiki/Max_Born"
+      },
+      {
+        "claim": "Stern studied here",
+        "article": "https://en.wikipedia.org/wiki/Otto_Stern"
+      },
+      {
+        "claim": "atoms as magnets",
+        "article": "https://en.wikipedia.org/wiki/Otto_Stern"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Hugo Steinhaus",
+        "known": "rebuilt Polish mathematics here",
+        "article": "https://en.wikipedia.org/wiki/Hugo_Steinhaus"
+      }
+    ]
+  },
+  "023rhb549": {
+    "name": "Chongqing University",
+    "line": "Huawei was started by a man who learned to put pipes and wires into buildings. Ren Zhengfei studied that here.",
+    "sources": [
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Ren_Zhengfei"
+      },
+      {
+        "claim": "Huawei",
+        "article": "https://en.wikipedia.org/wiki/Ren_Zhengfei"
+      }
+    ]
+  },
+  "022kvet57": {
+    "name": "Alexandru Ioan Cuza University",
+    "line": "The natural unit of an electron's magnetism has two names in Romania: Bohr and Procopiu. Ștefan Procopiu was a student here.",
+    "sources": [
+      {
+        "claim": "the two names",
+        "article": "https://en.wikipedia.org/wiki/Bohr_magneton"
+      },
+      {
+        "claim": "student here",
+        "article": "https://en.wikipedia.org/wiki/Ștefan_Procopiu"
+      }
+    ]
+  },
+  "05v9jqt67": {
+    "name": "South China Agricultural University",
+    "studiedHere": [
+      {
+        "name": "Luo Xiwen",
+        "known": "brought precision machines to rice fields",
+        "article": "https://en.wikipedia.org/wiki/Luo_Xiwen"
+      }
+    ]
+  },
+  "02sehzp52": {
+    "name": "Belarusian State University of Informatics and Radioelectronics",
+    "line": "The pass that won the 1972 Olympic basketball final, with no time left on the clock, came from Ivan Edeshko. He trained at this university.",
+    "sources": [
+      {
+        "claim": "the pass",
+        "article": "https://en.wikipedia.org/wiki/Ivan_Edeshko"
+      },
+      {
+        "claim": "trained here",
+        "article": "https://en.wikipedia.org/wiki/Belarusian_State_University_of_Informatics_and_Radioelectronics"
+      }
+    ]
+  },
+  "04dbch786": {
+    "name": "Yandex",
+    "line": "Russia searches the web here more than anywhere else. ClickHouse was built here, and the name means Yet Another iNDEXer.",
+    "sources": [
+      {
+        "claim": "search",
+        "article": "https://en.wikipedia.org/wiki/Yandex"
+      },
+      {
+        "claim": "the name",
+        "article": "https://en.wikipedia.org/wiki/Yandex"
+      },
+      {
+        "claim": "ClickHouse",
+        "article": "https://en.wikipedia.org/wiki/ClickHouse"
+      }
+    ],
+    "foundedBy": [
+      {
+        "name": "Arkady Volozh",
+        "article": "https://en.wikipedia.org/wiki/Arkady_Volozh"
+      },
+      {
+        "name": "Ilya Segalovich",
+        "article": "https://en.wikipedia.org/wiki/Ilya_Segalovich"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "CatBoost",
+        "known": "gradient boosting library",
+        "article": "https://en.wikipedia.org/wiki/CatBoost"
+      }
+    ]
+  },
+  "00apj8t60": {
+    "name": "Bandung Institute of Technology",
+    "studiedHere": [
+      {
+        "name": "Achmad Zaky",
+        "known": "co-founded Bukalapak",
+        "article": "https://en.wikipedia.org/wiki/Achmad_Zaky"
+      },
+      {
+        "name": "I Gede Wenten",
+        "known": "pioneer of membrane technology",
+        "article": "https://en.wikipedia.org/wiki/I_Gede_Wenten"
+      }
+    ]
+  },
+  "033zpbv42": {
+    "name": "Moscow Aviation Institute",
+    "studiedHere": [
+      {
+        "name": "Svetlana Savitskaya",
+        "known": "first woman to walk in space",
+        "article": "https://en.wikipedia.org/wiki/Svetlana_Savitskaya"
+      },
+      {
+        "name": "Vasily Mishin",
+        "known": "took over the Soviet Moon rocket",
+        "article": "https://en.wikipedia.org/wiki/Vasily_Mishin"
+      }
+    ]
+  },
+  "04204gr61": {
+    "name": "Universidad de La Habana",
+    "studiedHere": [
+      {
+        "name": "Alejo Carpentier",
+        "known": "novelist of the Latin American boom",
+        "article": "https://en.wikipedia.org/wiki/Alejo_Carpentier"
+      }
+    ]
+  },
+  "056jcdv47": {
+    "name": "Shri Govindram Seksaria Institute of Technology and Science",
+    "studiedHere": [
+      {
+        "name": "Deepak B. Phatak",
+        "known": "computer scientist, Aakash tablet",
+        "article": "https://en.wikipedia.org/wiki/Deepak_B._Phatak"
+      }
+    ]
+  },
+  "02aaqv166": {
+    "name": "Taras Shevchenko National University of Kyiv",
+    "line": "How do you pack balls in eight dimensions? Maryna Viazovska found the answer and won the Fields Medal. She began here.",
+    "sources": [
+      {
+        "claim": "eight dimensions",
+        "article": "https://en.wikipedia.org/wiki/Maryna_Viazovska"
+      },
+      {
+        "claim": "Fields Medal",
+        "article": "https://en.wikipedia.org/wiki/Maryna_Viazovska"
+      },
+      {
+        "claim": "student here",
+        "article": "https://en.wikipedia.org/wiki/Maryna_Viazovska"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Theodosius Dobzhansky",
+        "known": "shaped modern theory of evolution",
+        "article": "https://en.wikipedia.org/wiki/Theodosius_Dobzhansky"
+      },
+      {
+        "name": "Mikhail Bulgakov",
+        "known": "wrote The Master and Margarita",
+        "article": "https://en.wikipedia.org/wiki/Mikhail_Bulgakov"
+      },
+      {
+        "name": "Mikhail Kravchuk",
+        "known": "Kravchuk polynomials",
+        "article": "https://en.wikipedia.org/wiki/Mikhail_Kravchuk"
+      }
+    ]
+  },
+  "04c4dkn09": {
+    "name": "University of Science and Technology of China",
+    "line": "Jiuzhang, a computer made of light, did in minutes what would take a supercomputer billions of years. It was built here in 2020.",
+    "sources": [
+      {
+        "claim": "the comparison",
+        "article": "https://en.wikipedia.org/wiki/Jiuzhang_(quantum_computer)"
+      },
+      {
+        "claim": "minutes, December 2020",
+        "article": "https://en.wikipedia.org/wiki/Jiuzhang_(quantum_computer)"
+      },
+      {
+        "claim": "built here",
+        "article": "https://en.wikipedia.org/wiki/Jiuzhang_(quantum_computer)"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Pan Jianwei",
+        "known": "led the first quantum satellite",
+        "article": "https://en.wikipedia.org/wiki/Pan_Jianwei"
+      },
+      {
+        "name": "Xiaowei Zhuang",
+        "known": "super-resolution microscopy",
+        "article": "https://en.wikipedia.org/wiki/Xiaowei_Zhuang"
+      }
+    ]
+  },
+  "024c2fq17": {
+    "name": "Sharif University of Technology",
+    "line": "Maryam Mirzakhani, the first woman to win the Fields Medal, studied here. Of 500,000 who pass the national exam, only the top 800 get in.",
+    "sources": [
+      {
+        "claim": "the Fields Medal",
+        "article": "https://en.wikipedia.org/wiki/Maryam_Mirzakhani"
+      },
+      {
+        "claim": "she studied here",
+        "article": "https://en.wikipedia.org/wiki/Maryam_Mirzakhani"
+      },
+      {
+        "claim": "the exam",
+        "article": "https://en.wikipedia.org/wiki/Sharif_University_of_Technology"
+      }
+    ]
+  },
+  "0064kty71": {
+    "name": "Sun Yat-sen University",
+    "studiedHere": [
+      {
+        "name": "Xu Yinchuan",
+        "known": "world champion of Chinese chess",
+        "article": "https://en.wikipedia.org/wiki/Sun_Yat-sen_University"
+      }
+    ]
+  },
+  "036nfer12": {
+    "name": "University of Central Florida",
+    "line": "Rockets need people, so Florida founded this university close to Cape Canaveral. One graduate went up and painted the first watercolor in space.",
+    "sources": [
+      {
+        "claim": "for the space program",
+        "article": "https://en.wikipedia.org/wiki/University_of_Central_Florida"
+      },
+      {
+        "claim": "painting in space",
+        "article": "https://en.wikipedia.org/wiki/Nicole_Stott"
+      },
+      {
+        "claim": "studied here",
+        "article": "https://en.wikipedia.org/wiki/Nicole_Stott"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Eduardo Sánchez",
+        "known": "co-directed The Blair Witch Project",
+        "article": "https://en.wikipedia.org/wiki/Eduardo_Sánchez_(director)"
+      }
+    ]
+  },
+  "02n96ep67": {
+    "name": "East China Normal University",
+    "line": "Draw a line across China and 94% of its people live on one side. Hu Huanyong, who drew it, taught at this university.",
+    "sources": [
+      {
+        "claim": "94 percent",
+        "article": "https://en.wikipedia.org/wiki/Heihe–Tengchong_Line"
+      },
+      {
+        "claim": "who drew it",
+        "article": "https://en.wikipedia.org/wiki/Heihe–Tengchong_Line"
+      },
+      {
+        "claim": "taught here",
+        "article": "https://en.wikipedia.org/wiki/Hu_Huanyong"
+      }
+    ],
+    "studiedHere": [
+      {
+        "name": "Meigu Guan",
+        "known": "gave the Chinese postman problem",
+        "article": "https://en.wikipedia.org/wiki/Meigu_Guan"
+      },
+      {
+        "name": "Mian Chin",
+        "known": "studies the air at NASA",
+        "article": "https://en.wikipedia.org/wiki/Mian_Chin"
+      }
+    ]
+  },
+  "00d0nc645": {
+    "name": "Microsoft",
+    "line": "Two school friends wrote a BASIC for the Altair without having one to test it on. That program became Microsoft.",
+    "sources": [
+      {
+        "claim": "written without an Altair",
+        "article": "https://en.wikipedia.org/wiki/Altair_BASIC"
+      },
+      {
+        "claim": "friends",
+        "article": "https://en.wikipedia.org/wiki/Microsoft"
+      }
+    ],
+    "foundedBy": [
+      {
+        "name": "Bill Gates",
+        "known": "wrote tic-tac-toe as a schoolboy",
+        "article": "https://en.wikipedia.org/wiki/Bill_Gates"
+      },
+      {
+        "name": "Paul Allen",
+        "known": "met Gates at school",
+        "article": "https://en.wikipedia.org/wiki/Paul_Allen"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "Windows",
+        "known": "operating system",
+        "article": "https://en.wikipedia.org/wiki/Microsoft_Windows"
+      },
+      {
+        "name": "Visual Studio Code",
+        "known": "code editor",
+        "article": "https://en.wikipedia.org/wiki/Visual_Studio_Code"
+      }
+    ]
+  },
+  "055vj5234": {
+    "name": "Zhejiang University of Finance and Economics",
+    "line": "Peng Lei taught here for five years, then left to help found Alibaba. In 2014 she founded Ant, its payments company.",
+    "sources": [
+      {
+        "claim": "taught here",
+        "article": "https://en.wikipedia.org/wiki/Peng_Lei"
+      },
+      {
+        "claim": "Alibaba",
+        "article": "https://en.wikipedia.org/wiki/Peng_Lei"
+      },
+      {
+        "claim": "Ant",
+        "article": "https://en.wikipedia.org/wiki/Peng_Lei"
+      }
+    ]
+  },
+  "041re0e60": {
+    "name": "R.V. College of Engineering",
+    "line": "Anil Kumble took 619 Test wickets and a degree in mechanical engineering from this college.",
+    "sources": [
+      {
+        "claim": "wickets",
+        "article": "https://en.wikipedia.org/wiki/Anil_Kumble"
+      },
+      {
+        "claim": "degree here",
+        "article": "https://en.wikipedia.org/wiki/Anil_Kumble"
+      }
+    ],
+    "madeHere": [
+      {
+        "name": "StudSat",
+        "known": "tiny satellite built by students",
+        "article": "https://en.wikipedia.org/wiki/R.V._College_of_Engineering"
+      }
+    ]
+  }
+}

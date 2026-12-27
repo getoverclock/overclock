@@ -1,0 +1,127 @@
+/*
+ * The usage counts card: the first-run notice and the questions about usage data. It stands in the toast corner, above
+ * the verdict pill, and waits for an answer.
+ */
+.oc-toast.oc-usage-card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--oc-space-2);
+  width: 380px;
+  padding: var(--oc-space-4);
+  overflow: hidden;
+
+  &:has(> .oc-usage-card__body:focus-visible) {
+    outline: var(--oc-focus-ring);
+  }
+}
+
+.oc-toast.oc-usage-card--wide {
+  width: 460px;
+}
+
+.oc-usage-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--oc-space-2);
+}
+
+.oc-usage-card__title {
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+  text-wrap: balance;
+}
+
+/* How much of the foot of the text is faded; registered so that the scroll position can move it smoothly. */
+@property --oc-usage-card-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Driven by the scroll position, not by time: as high as the text that is still below, at most 40px. */
+@keyframes oc-usage-card-fade {
+  0% {
+    --oc-usage-card-fade: 40px;
+  }
+
+  100% {
+    --oc-usage-card-fade: 0;
+  }
+}
+
+/* The only part that scrolls and shrinks. The space around it leaves room for the focus ring of the link. */
+.oc-usage-card__body {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--oc-space-2);
+  min-height: 0;
+  margin: 0 calc(-1 * var(--oc-space-1));
+  padding: 0 var(--oc-space-1) var(--oc-space-1);
+  outline: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(to bottom, currentcolor calc(100% - var(--oc-usage-card-fade)), transparent);
+  animation: oc-usage-card-fade linear both;
+  animation-timeline: scroll(self);
+  animation-range: calc(100% - 40px) 100%;
+}
+
+.oc-usage-card__head,
+.oc-usage-card > .oc-usage-answers {
+  flex: none;
+}
+
+/*
+ * The card waits, so it stands under everything the person opens: over the page and its top bar (20), under every list
+ * and panel (30 and up). A message toast leaves by itself and stays over all of them.
+ */
+.oc-toasts:has(> .oc-usage-card) {
+  z-index: 25;
+}
+
+/* My practice covers the page as a layer of its own, and the card belongs to what the person sees. */
+html.oc-view-open .oc-toasts:has(> .oc-usage-card) {
+  z-index: calc(var(--oc-overlay-z) - 18);
+}
+
+html[data-oc-zen] .oc-usage-card {
+  display: none;
+}
+
+/* Beside a side sheet the card needs its own width; without the room it waits until the sheet closes. */
+@media (480px <= width < 860px) {
+  html.oc-sheet-open .oc-usage-card {
+    display: none;
+  }
+}
+
+/* On a phone sized window the card is a sheet at the foot of the page, never more than 60% of it. */
+@media (width < 480px) {
+  html:not(.oc-sheet-open) .oc-toasts:has(> .oc-usage-card) {
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    & > .oc-toast:not(.oc-usage-card) {
+      margin-right: var(--oc-space-4);
+    }
+  }
+
+  .oc-toast.oc-usage-card {
+    order: 1;
+    width: 100%;
+    max-width: none;
+    max-height: 60vh;
+    border-radius: var(--oc-toast-radius) var(--oc-toast-radius) 0 0;
+  }
+
+  /* The question about the handle is read whole before its two answers, so it may take more of the window. */
+  .oc-toast.oc-usage-card--wide {
+    max-height: 85vh;
+  }
+}

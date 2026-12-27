@@ -1,0 +1,413 @@
+/*
+ * Prose (the mock's oc-prose): statements, blog entries, tutorials, edu lessons and comment bodies. The text sits
+ * on the page with no box, at the reading size and measure. Comment bodies take the comment size from the comment component.
+ */
+
+:--oc-prose {
+  max-width: var(--oc-prose-measure);
+  padding: 0;
+  font: var(--oc-prose-font);
+  letter-spacing: var(--oc-tracking-read);
+  color: var(--site-text);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+:--oc-prose-comment-body {
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  overflow-wrap: break-word;
+}
+
+:--oc-prose-comment-emphasis {
+  font-style: italic;
+}
+
+:--oc-prose-paragraph {
+  max-width: var(--oc-prose-text-measure);
+  margin: 0 0 var(--oc-prose-gap);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+:--oc-prose-heading {
+  max-width: var(--oc-prose-text-measure);
+  margin: var(--oc-prose-heading-margin);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--oc-prose-heading-font);
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+  text-wrap: balance;
+}
+
+:--oc-prose-heading-small {
+  max-width: var(--oc-prose-text-measure);
+  margin: var(--oc-space-6) 0 var(--oc-space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--oc-prose-heading-small-font);
+  letter-spacing: var(--oc-tracking-title);
+  color: var(--site-text);
+}
+
+:--oc-prose-list {
+  max-width: var(--oc-prose-text-measure);
+  margin: 0 0 var(--oc-prose-gap);
+  padding: 0 0 0 var(--oc-prose-list-indent);
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+:--oc-prose-list-ordered {
+  padding: 0 0 0 var(--oc-prose-list-indent-ordered);
+}
+
+:--oc-prose-list-item {
+  margin: var(--oc-space-1) 0;
+  padding: 0 0 0 var(--oc-space-0);
+  font: inherit;
+}
+
+/*
+ * The indent fits "9."; a longer list moves all its items in by one digit for each digit more, so no number hangs out
+ * of the column, where a box would cut it. The items after the one found by its place from the end complete the list.
+ */
+:--oc-prose-list-ordered > li:nth-last-child(n + 10),
+:--oc-prose-list-ordered > li:nth-last-child(n + 10) ~ li,
+:--oc-prose-list-ordered[start]:not(
+    [start='1'],
+    [start='2'],
+    [start='3'],
+    [start='4'],
+    [start='5'],
+    [start='6'],
+    [start='7'],
+    [start='8'],
+    [start='9']
+  )
+  > li {
+  margin-left: 1ch;
+}
+
+:--oc-prose-list-ordered > li:nth-last-child(n + 100),
+:--oc-prose-list-ordered > li:nth-last-child(n + 100) ~ li {
+  margin-left: 2ch;
+}
+
+:--oc-prose-list-item::marker {
+  color: var(--site-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-prose-quote {
+  max-width: var(--oc-prose-text-measure);
+  margin: 0 0 var(--oc-prose-gap);
+  padding: var(--oc-space-0) 0 var(--oc-space-0) var(--oc-space-4);
+  border: 0;
+  background: none;
+  box-shadow: inset var(--oc-border) 0 0 var(--site-line-strong);
+  color: var(--site-text-2);
+}
+
+:--oc-prose-link {
+  background: none;
+  color: var(--site-link);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--oc-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-prose-link:hover {
+  text-decoration-color: currentcolor;
+}
+
+:--oc-prose-link:focus-visible {
+  border-radius: var(--oc-radius-xs);
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-prose-handle {
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--oc-weight-medium);
+  line-height: inherit;
+  text-decoration: none;
+}
+
+:--oc-prose-code {
+  margin: 0;
+  padding: var(--oc-prose-code-padding);
+  border: 0;
+  border-radius: var(--oc-prose-code-radius);
+  background: var(--site-hover);
+  color: var(--site-text);
+  font: var(--oc-prose-code-font);
+  letter-spacing: 0;
+  box-decoration-break: clone;
+}
+
+:--oc-prose-reference-code {
+  font: var(--oc-text-mono);
+}
+
+:--oc-prose-code-long {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--oc-space-2) 0;
+  padding: var(--oc-space-2) var(--oc-space-3);
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-code-radius);
+  background: var(--oc-card-background);
+  font: var(--oc-code-font);
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:--oc-prose-code-block {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  white-space: inherit;
+}
+
+:--oc-prose-table {
+  min-width: min(480px, 100%);
+  max-width: 100%;
+  margin: 0 0 var(--oc-prose-gap);
+  padding: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  box-shadow: 0 0 0 var(--oc-card-border-width) var(--oc-card-border-color);
+  color: var(--site-text);
+  font: var(--oc-prose-table-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--oc-tracking-ui);
+  overflow: clip;
+}
+
+:--oc-prose-table-head {
+  box-sizing: border-box;
+  height: var(--oc-table-head-height);
+  padding: var(--oc-prose-table-cell-padding);
+  border: 0;
+  background: var(--oc-table-head-background);
+  box-shadow: inset 0 calc(-1 * var(--oc-table-divider-width)) 0 var(--site-line);
+  color: var(--oc-table-head-color);
+  font: var(--oc-table-head-font);
+  text-align: left;
+  vertical-align: middle;
+}
+
+:--oc-prose-table-cell {
+  padding: var(--oc-prose-table-cell-padding);
+  border: 0;
+  background: none;
+  box-shadow: inset 0 calc(-1 * var(--oc-table-divider-width)) 0 var(--oc-table-divider-color);
+  color: var(--site-text);
+  font: inherit;
+  vertical-align: top;
+}
+
+:--oc-prose-table tr:last-child > td {
+  box-shadow: none;
+}
+
+:--oc-prose-image {
+  max-width: 100%;
+  border-radius: var(--oc-prose-image-radius);
+  filter: var(--oc-prose-image-filter);
+  transition: filter var(--oc-dur-2) var(--oc-ease-out);
+}
+
+/* A post picture with a height attribute is left out: an automatic height would drop the room its author reserved. */
+:--oc-prose-image-free-height {
+  height: auto;
+}
+
+:--oc-prose-image:hover {
+  filter: var(--oc-prose-image-hover-filter);
+}
+
+/* A picture floated beside text would leave a column of a few words inside the text measure. */
+:--oc-prose-image-floated {
+  display: block;
+  float: none;
+  margin: 0 0 var(--oc-prose-gap);
+}
+
+:--oc-prose-image-dark-ink {
+  box-sizing: content-box;
+  max-width: calc(100% - 2 * var(--oc-prose-ink-tile-padding));
+  padding: var(--oc-prose-ink-tile-padding);
+  background: var(--oc-prose-ink-tile);
+}
+
+/* Grey ink on a clear ground turns light in a dark theme, in place of a light tile louder than the text around it. */
+:--oc-prose-image-grey-ink {
+  --oc-prose-image-filter: var(--oc-post-diagram-filter);
+  --oc-prose-image-hover-filter: var(--oc-post-diagram-filter);
+}
+
+:--oc-prose-rule {
+  height: 0;
+  margin: var(--oc-prose-rule-margin);
+  border: 0;
+  border-top: var(--oc-border) solid var(--site-line);
+  background: none;
+}
+
+:--oc-prose-poll-vote {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-prose-spoiler {
+  margin: 0 0 var(--oc-space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+:--oc-prose-spoiler::before {
+  content: none;
+}
+
+:--oc-prose-spoiler-open {
+  margin-bottom: var(--oc-prose-gap);
+}
+
+:--oc-prose-spoiler-title {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--oc-size-md);
+  margin-left: calc(-1 * var(--oc-space-2));
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  letter-spacing: var(--oc-tracking-ui);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-1) var(--oc-ease-out),
+    color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-prose-spoiler-title::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin: 0 var(--oc-space-2) 0 var(--oc-space-0);
+  border-right: 1.5px solid currentcolor;
+  border-bottom: 1.5px solid currentcolor;
+  rotate: -45deg;
+  transition: rotate var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-prose-spoiler-open-title::before {
+  rotate: 45deg;
+}
+
+:--oc-prose-spoiler-title:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-prose-spoiler-title:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: calc(-1 * var(--oc-focus-width));
+}
+
+:--oc-prose-spoiler-title:active {
+  background: var(--site-pressed);
+}
+
+:--oc-prose-spoiler-content {
+  margin: var(--oc-space-2) 0 0;
+  padding: var(--oc-space-0) 0 var(--oc-space-0) var(--oc-space-4);
+  border: 0;
+  background: none;
+  box-shadow: inset var(--oc-border) 0 0 var(--site-line-strong);
+}
+
+:--oc-prose-tex-table {
+  min-width: 0;
+  border-collapse: collapse;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:--oc-prose-tex-table :--oc-prose-tex-cell {
+  box-shadow: none;
+  vertical-align: middle;
+}
+
+/* It scrolls by itself: the statement of a split layout has no other way to its last columns */
+:--oc-prose-table-wide {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+
+:--oc-prose-tex-cell-left {
+  border-left: var(--oc-border) solid var(--site-line-strong);
+}
+
+:--oc-prose-tex-cell-right {
+  border-right: var(--oc-border) solid var(--site-line-strong);
+}
+
+:--oc-prose-tex-cell-top {
+  border-top: var(--oc-border) solid var(--site-line-strong);
+}
+
+:--oc-prose-tex-cell-bottom {
+  border-bottom: var(--oc-border) solid var(--site-line-strong);
+}
+
+/* At the right as Codeforces has it, and only as wide as its words, so the line belongs to the quotation */
+:--oc-prose-epigraph {
+  width: fit-content;
+  max-width: min(100%, 360px);
+  margin: 0 0 var(--oc-prose-gap) auto;
+  color: var(--site-text-2);
+}
+
+:--oc-prose-epigraph-text {
+  width: auto;
+  margin: 0;
+}
+
+:--oc-prose-epigraph-source {
+  margin-top: var(--oc-space-1);
+  padding-top: var(--oc-space-1);
+  border-top: var(--oc-border) solid var(--site-line-strong);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-align: right;
+}

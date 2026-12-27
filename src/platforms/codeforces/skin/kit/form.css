@@ -1,0 +1,632 @@
+/*
+ * Forms (the mock's oc-field and oc-form): Codeforces' label and field tables become a label column and a field
+ * column, labels in the label font and text-2, help text small in text-3, an error small in the bad color.
+ */
+
+:--oc-form {
+  margin: 0;
+  padding: 0;
+  font: var(--oc-text-ui);
+}
+
+:--oc-form-table {
+  margin: 0;
+  padding: 0;
+  font: var(--oc-text-ui);
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: none;
+}
+
+:--oc-form-label-cell {
+  box-sizing: border-box;
+  min-width: 160px;
+  padding: var(--oc-space-2) var(--oc-space-6) var(--oc-space-2) 0;
+  border: 0;
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-label-font);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Under 1280 px one line per label pushes the second settings column out of the card. */
+@media (width < 1280px) {
+  :--oc-form-label-cell {
+    white-space: normal;
+  }
+}
+
+:--oc-form-field-cell {
+  padding: var(--oc-space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  vertical-align: middle;
+}
+
+:--oc-form-field-plain {
+  padding: var(--oc-space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+:--oc-form-label {
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  cursor: pointer;
+}
+
+:--oc-form-label-in-cell {
+  color: inherit;
+  font: inherit;
+}
+
+/* A narrow window has no room for two columns: the label stands over its field, as in the popups. */
+@media (width < 640px) {
+  /* The limit follows the window and not the parent: some of these tables stand in a grid that grows with them. */
+  :--oc-form-page-table {
+    --oc-form-table-field-width: 100%;
+
+    max-width: calc(100vw - 2 * var(--oc-page-pad));
+  }
+
+  :--oc-form-page-table,
+  :--oc-form-page-body,
+  :--oc-form-page-row {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  :--oc-form-page-cell {
+    display: block;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding-right: 0;
+  }
+
+  :--oc-form-page-label-cell {
+    padding-bottom: 0;
+  }
+
+  :--oc-form-page-empty-cell {
+    display: none;
+  }
+
+  :--oc-form-page-field {
+    box-sizing: border-box;
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Codeforces lifts this row 5 px into the field above it */
+:--oc-form-message-row {
+  position: static;
+  margin: 0;
+  padding: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-form-help {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-form-error {
+  color: var(--site-bad);
+  font: var(--oc-text-small);
+}
+
+:--oc-form-setting {
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+:--oc-form-setting-value {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+:--oc-form-notice {
+  margin: var(--oc-space-2) 0;
+  padding: var(--oc-space-2) var(--oc-space-3);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: var(--site-warn-soft);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+:--oc-form-hint {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/*
+ * Star picker: the site's sprite is replaced by one star mask per 25 px cell. Empty stars in the faint text color,
+ * the chosen value in the accent, a hovered star previews its value in a softer accent.
+ */
+:--oc-form-star-picker {
+  background: none;
+  vertical-align: middle;
+}
+
+:--oc-form-star-picker::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--oc-star-picker-empty);
+  mask: var(--oc-icon-star-cell) left center / var(--oc-star-picker-cell) var(--oc-star-picker-cell) repeat-x;
+}
+
+:--oc-form-star-picker-value {
+  background: var(--oc-star-picker-filled);
+  mask: var(--oc-icon-star-cell) left center / var(--oc-star-picker-cell) var(--oc-star-picker-cell) repeat-x;
+}
+
+:--oc-form-star-picker-star {
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  outline: 0;
+}
+
+:--oc-form-star-picker-star:hover {
+  background: var(--oc-star-picker-preview);
+  mask: var(--oc-icon-star-cell) left center / var(--oc-star-picker-cell) var(--oc-star-picker-cell) repeat-x;
+}
+
+:--oc-form-star-picker-star:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: calc(-1 * var(--oc-focus-width));
+}
+
+:--oc-form-star-picker-reset {
+  margin-left: var(--oc-space-2);
+  vertical-align: middle;
+}
+
+/* Aside filter forms: label over field, full aside width, the action row at the start. */
+:--oc-form-aside-tag-filter {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--oc-space-2);
+}
+
+:--oc-form-aside-difficulty,
+:--oc-form-aside-tags {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+}
+
+:--oc-form-aside-difficulty,
+:--oc-form-aside-tag-filter > :--oc-form-aside-tags:has(> *) {
+  margin-bottom: var(--oc-space-3);
+}
+
+:--oc-form-aside-range-label {
+  display: grid;
+  gap: var(--oc-field-gap);
+  color: var(--site-text-2);
+  font: var(--oc-label-font);
+  cursor: default;
+}
+
+/* The site writes a dash between the two fields; the dash is hidden and a quiet "to" takes its place. */
+:--oc-form-aside-range {
+  display: flex;
+  align-items: center;
+  float: none;
+  color: var(--site-text-3);
+  font-size: 0;
+}
+
+:--oc-form-aside-range::after {
+  content: 'to';
+  order: 1;
+  margin: 0 var(--oc-space-2);
+  font: var(--oc-text-ui);
+}
+
+:--oc-form-aside-label,
+:--oc-form-aside-label label {
+  color: var(--site-text-2);
+  font: var(--oc-label-font);
+}
+
+:--oc-form-aside-label {
+  display: block;
+  margin-bottom: var(--oc-field-gap);
+}
+
+/* Gym filter checkboxes: the box before its label, as everywhere else. */
+:--oc-form-aside-check-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--oc-space-2);
+}
+
+:--oc-form-aside-check-box {
+  order: -1;
+  float: none;
+  line-height: 0;
+}
+
+:--oc-form-status-test-row {
+  display: flex;
+  gap: var(--oc-space-2);
+}
+
+:--oc-form-aside-actions {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+:--oc-form-aside-extra {
+  margin: 0;
+  padding: 0;
+  font: var(--oc-text-ui);
+  text-align: left;
+}
+
+/* Both on one row in the aside. In a panel of the filter bar they follow each other. */
+:--oc-form-aside-tag-filter > :--oc-form-aside-actions {
+  grid-row: 3;
+  grid-column: 1;
+}
+
+:--oc-form-aside-tag-filter > :--oc-form-aside-extra {
+  grid-row: 3;
+  grid-column: 2;
+  text-align: right;
+}
+
+/* Add tag: a quiet text button, the ghost button's anatomy at 28 px. */
+:--oc-form-aside-text-action {
+  display: inline-flex;
+  align-items: center;
+  height: var(--oc-button-height-sm);
+  padding: var(--oc-button-padding-sm);
+  border-radius: var(--oc-button-radius);
+  color: var(--site-text-2);
+  font: var(--oc-button-font);
+  font-size: var(--oc-button-font-size-sm);
+  font-weight: var(--oc-button-weight);
+  text-decoration: none;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-form-aside-text-action:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+:--oc-form-aside-text-action:active {
+  background: var(--site-pressed);
+}
+
+:--oc-form-aside-text-action:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* "from" and "to" of the gym ranges: quiet words, not labels. */
+:--oc-form-aside-range-word {
+  margin: 0 var(--oc-space-2) 0 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+}
+
+:--oc-form-status-filter :--oc-button {
+  max-width: max-content;
+  margin: var(--oc-space-3) var(--oc-space-2) 0 0;
+}
+
+/* Ratings location filter: each select under its label, side by side. */
+:--oc-form-location-label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--oc-field-gap);
+  margin: 0 var(--oc-space-4) var(--oc-space-3) 0;
+  color: var(--site-text-2);
+  font: var(--oc-label-font);
+  text-align: left;
+  vertical-align: top;
+}
+
+:--oc-form-aside-range-word-between {
+  margin: 0 var(--oc-space-2);
+}
+
+:--oc-form-status-test-count-label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+:--oc-form-location {
+  text-align: left;
+}
+
+:--oc-form-label-quiet {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+/* A field the page focused at load shows its rest border; the focus ring returns with the first key or click. */
+:--oc-form-field-focused-at-load:focus:focus-visible {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+}
+
+:--oc-form-choice-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2) var(--oc-space-4);
+  margin: 0;
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+}
+
+/* One checkbox and its label: the row's gap parts them, so the box brings no margin of its own */
+:--oc-form-toggle-row {
+  column-gap: var(--oc-space-2);
+}
+
+:--oc-form-toggle-row > input,
+:--oc-profile-settings-check-row > td > input {
+  margin: 0;
+}
+
+:--oc-form-choice {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  white-space: nowrap;
+}
+
+/*
+ * Settings pages: no card, one field column. A label sits over its field, a field is 360 px at most, help text sits
+ * 6 px under its field, each group opens with a section label, and Save sits left under the last group.
+ */
+:--oc-form-settings-box {
+  --oc-form-table-field-width: var(--oc-form-settings-field-width);
+
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:--oc-form-settings-heading,
+:--oc-form-settings-waiting {
+  display: none;
+}
+
+:--oc-form-settings-photo-frame {
+  float: none;
+  box-sizing: border-box;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0 0 var(--oc-space-2);
+  border: 0;
+}
+
+/* Two small buttons on one line that end on the photo's two edges */
+:--oc-form-settings-photo-links {
+  display: flex;
+  gap: var(--oc-space-0);
+  margin: var(--oc-space-2) 0 0;
+  white-space: nowrap;
+}
+
+/* The space Codeforces writes between the two takes no room; :nth-child(n) outweighs the small text rule of text.css */
+:--oc-form-settings-photo-links:nth-child(n) {
+  font-size: 0;
+}
+
+:--oc-form-settings-photo-links a {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  box-sizing: border-box;
+  height: var(--oc-button-height-xs);
+  padding: var(--oc-button-padding-xs);
+  border-radius: var(--oc-button-radius-xs);
+  background: var(--oc-button-background);
+  box-shadow: inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color);
+  color: var(--site-text);
+  font: var(--oc-text-small);
+  text-decoration: none;
+}
+
+:--oc-form-settings-photo-links a:hover {
+  background: color-mix(in oklab, var(--site-text) 5%, var(--oc-button-background));
+}
+
+:--oc-form-settings-photo-links a:active {
+  background: color-mix(in oklab, var(--site-text) 9%, var(--oc-button-background));
+}
+
+:--oc-form-settings-photo-links a:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-form-section-label {
+  margin: var(--oc-space-8) 0 var(--oc-space-3);
+  padding: 0;
+  border: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+.oc-form-section-label:first-of-type {
+  margin-top: 0;
+}
+
+:--oc-form-settings-table {
+  --oc-form-table-field-width: var(--oc-form-settings-field-width);
+
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+:--oc-form-settings-row {
+  display: flex;
+  height: auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--oc-field-gap);
+  padding: var(--oc-space-5) 0 0;
+}
+
+/* The section label's own margin parts it from its first field */
+:--oc-form-settings-row-after-label {
+  padding-top: 0;
+}
+
+:--oc-form-settings-help-row {
+  padding-top: var(--oc-field-gap);
+}
+
+:--oc-form-settings-cell {
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  white-space: normal;
+}
+
+:--oc-form-settings-help-spacer {
+  display: none;
+}
+
+:--oc-form-settings-field {
+  max-width: var(--oc-form-settings-field-width);
+}
+
+:--oc-form-settings-date-field {
+  padding-right: calc(var(--oc-size-md) + var(--oc-space-1));
+}
+
+:--oc-form-settings-date-trigger {
+  margin-left: calc(var(--oc-space-2) - var(--oc-size-md) - var(--oc-space-1));
+  vertical-align: middle;
+}
+
+:--oc-form-settings-save-row {
+  display: block;
+  padding: var(--oc-space-6) 0 var(--oc-space-6);
+}
+
+:--oc-form-settings-save-cell {
+  display: flex;
+  gap: var(--oc-space-2);
+  justify-content: flex-start;
+  width: auto;
+  text-align: left;
+}
+
+/*
+ * Wide windows fill the settings column: Account, the two check lists and the photo share one row, and the Social
+ * fields take four columns of two fields that end on the column's edge. Under 1280 px a check list is narrower than its
+ * longest label, so the form stays one column.
+ */
+@media (width >= 1280px) {
+  :--oc-form-settings-two-sections {
+    display: grid;
+    grid-template-columns: var(--oc-form-settings-field-width) minmax(0, 1fr);
+    column-gap: var(--oc-column-gap);
+    align-items: start;
+  }
+
+  :--oc-form-settings-two-sections > .oc-form-section-label {
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  :--oc-form-settings-two-sections > table {
+    grid-row: 2;
+  }
+
+  :--oc-form-settings-two-sections > table:last-of-type {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+
+  /* A check row centres its label in 32 px; the lift puts the first one on the line of the first field label */
+  :--oc-form-settings-check-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--oc-space-6);
+    margin-top: -6px;
+  }
+
+  :--oc-form-settings-social-body {
+    --oc-form-table-field-width: 100%;
+    --oc-form-settings-field-width: 100%;
+
+    columns: 4;
+    column-gap: var(--oc-space-8);
+  }
+
+  :--oc-form-settings-social-row {
+    break-inside: avoid;
+  }
+
+  :--oc-form-settings-social-cell {
+    width: 100%;
+  }
+
+  :--oc-form-settings-help-row {
+    break-before: avoid;
+  }
+
+  :--oc-form-settings-social-column-start {
+    break-before: column;
+    padding-top: 0;
+  }
+
+  /* Holds the room of one help line, so the second fields of all four columns share one line */
+  :--oc-form-settings-social-column-start-without-help {
+    padding-bottom: calc(var(--oc-field-gap) + var(--oc-space-4));
+  }
+
+  :--oc-form-settings-social-save {
+    column-span: all;
+  }
+}
+
+/* The ratings filter bar above the table drives these selects; they stay in the page for Codeforces' own handler. */
+:--oc-form-location-box,
+:--oc-form-location-break {
+  display: none;
+}

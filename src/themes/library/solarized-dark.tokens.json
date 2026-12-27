@@ -1,0 +1,40 @@
+{
+  "$schema": "./theme.schema.json",
+  "$description": "Solarized Dark by Ethan Schoonover, MIT: https://github.com/altercation/solarized",
+  "$extensions": {
+    "io.github.dipankar-kumar-singh.overclock": {
+      "id": "solarized-dark",
+      "name": "Solarized Dark",
+      "kind": "dark",
+      "author": "Ethan Schoonover",
+      "source": "https://github.com/altercation/solarized",
+      "license": "MIT"
+    }
+  },
+  "base": {
+    "$type": "color",
+    "bg": { "$value": { "colorSpace": "srgb", "components": [0, 0.1686, 0.2118], "hex": "#002b36" } },
+    "surface": { "$value": { "colorSpace": "srgb", "components": [0, 0.1686, 0.2118], "hex": "#002b36" } },
+    "text": { "$value": { "colorSpace": "srgb", "components": [0.9333, 0.9098, 0.8353], "hex": "#eee8d5" } },
+    "text2": { "$value": { "colorSpace": "srgb", "components": [0.7412, 0.7608, 0.7216], "hex": "#bdc2b8" } },
+    "text3": { "$value": { "colorSpace": "srgb", "components": [0.549, 0.6078, 0.6078], "hex": "#8c9b9b" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.3451, 0.4314, 0.4588], "hex": "#586e75" } },
+    "accent": { "$value": { "colorSpace": "srgb", "components": [0.1647, 0.6314, 0.5961], "hex": "#2aa198" } },
+    "onAccent": { "$value": { "colorSpace": "srgb", "components": [0, 0.1686, 0.2118], "hex": "#002b36" } },
+    "link": { "$value": { "colorSpace": "srgb", "components": [0.149, 0.5451, 0.8235], "hex": "#268bd2" } },
+    "ok": { "$value": { "colorSpace": "srgb", "components": [0.5216, 0.6, 0], "hex": "#859900" } },
+    "bad": { "$value": { "colorSpace": "srgb", "components": [0.8627, 0.1961, 0.1843], "hex": "#dc322f" } },
+    "warn": { "$value": { "colorSpace": "srgb", "components": [0.7098, 0.5373, 0], "hex": "#b58900" } },
+    "comment": { "$value": { "colorSpace": "srgb", "components": [0.3451, 0.4314, 0.4588], "hex": "#586e75" } },
+    "keyword": { "$value": { "colorSpace": "srgb", "components": [0.5216, 0.6, 0], "hex": "#859900" } },
+    "string": { "$value": { "colorSpace": "srgb", "components": [0.1647, 0.6314, 0.5961], "hex": "#2aa198" } },
+    "number": { "$value": { "colorSpace": "srgb", "components": [0.8275, 0.2118, 0.5098], "hex": "#d33682" } },
+    "function": { "$value": { "colorSpace": "srgb", "components": [0.149, 0.5451, 0.8235], "hex": "#268bd2" } },
+    "type": { "$value": { "colorSpace": "srgb", "components": [0.7098, 0.5373, 0], "hex": "#b58900" } }
+  },
+  "override": {
+    "$type": "color",
+    "surface2": { "$value": { "colorSpace": "srgb", "components": [0.0275, 0.2118, 0.2588], "hex": "#073642" } },
+    "lineStrong": { "$value": { "colorSpace": "srgb", "components": [0.3961, 0.4824, 0.5137], "hex": "#657b83" } }
+  }
+}

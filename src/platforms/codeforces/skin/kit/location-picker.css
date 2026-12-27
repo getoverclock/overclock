@@ -1,0 +1,518 @@
+/*
+ * Ratings location filter: Country, City and Organization pickers in the filter bar above the leaderboard. A picker is
+ * a filter bar trigger that opens a searchable list; the list draws only the rows in view, each row absolutely placed
+ * at its offset. On the page of a chosen place the picker is the title of the page (kit/ratings-places.css).
+ */
+
+.oc-loc-bar-row {
+  width: 100%;
+  min-height: var(--oc-size-lg);
+  margin-bottom: var(--oc-space-4);
+}
+
+.oc-loc-bar-row > .oc-filter-bar__control > .oc-filter-bar__trigger {
+  gap: 6px;
+  height: var(--oc-size-lg);
+  padding: 0 10px 0 var(--oc-space-3);
+}
+
+.oc-loc-bar-row .oc-filter-bar__name::after {
+  content: none;
+}
+
+/* Whom the list holds, or where most people of a rarely used spelling are */
+.oc-loc-scope {
+  flex: 1 1 0;
+  overflow: hidden;
+  min-width: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "Find on this page": an open field at the right end of the bar */
+.oc-list-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  width: 216px;
+  height: var(--oc-input-height);
+  padding: 0 10px;
+  border-radius: var(--oc-input-radius);
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  color: var(--site-text-3);
+  cursor: text;
+}
+
+.oc-list-search:focus-within {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-accent);
+}
+
+.oc-list-search > .oc-ico {
+  flex: none;
+  color: var(--site-text-3);
+}
+
+.oc-list-search > .oc-list-search__field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text);
+  font: var(--oc-input-font);
+}
+
+.oc-list-search__field::placeholder {
+  color: var(--site-text-3);
+}
+
+.oc-list-search__clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--oc-size-xs);
+  height: var(--oc-size-xs);
+  margin: 0 -4px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-xs);
+  background: none;
+  color: var(--site-text-3);
+  cursor: pointer;
+}
+
+.oc-list-search__clear[hidden] {
+  display: none;
+}
+
+.oc-list-search__clear:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-loc-trigger .oc-filter-bar__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oc-loc-value-name {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.oc-loc-trigger > .oc-ico {
+  color: var(--site-text-3);
+}
+
+.oc-loc-control[data-oc-disabled] > .oc-filter-bar__trigger {
+  color: var(--site-text-3);
+  cursor: not-allowed;
+}
+
+.oc-loc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 360px;
+  max-width: 100cqi;
+  padding: var(--oc-menu-padding);
+}
+
+.oc-loc-panel[data-oc-loc='oc-loc-organization'] {
+  width: 460px;
+}
+
+.oc-loc-panel[hidden] {
+  display: none;
+}
+
+.oc-loc-search {
+  box-sizing: border-box;
+  flex: none;
+  width: 100%;
+  height: var(--oc-input-height);
+  margin: 0 0 var(--oc-menu-padding);
+  padding: var(--oc-input-padding);
+  border: 0;
+  border-radius: var(--oc-menu-item-radius);
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  color: var(--site-text);
+  font: var(--oc-input-font);
+}
+
+.oc-loc-search::placeholder {
+  color: var(--site-text-3);
+}
+
+.oc-loc-search:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-accent);
+}
+
+/* The parts of the list; each button takes the room its word needs */
+.oc-loc-panel > .oc-loc-filters {
+  display: flex;
+  flex: none;
+  margin: 0 0 var(--oc-menu-padding);
+}
+
+.oc-loc-list {
+  position: relative;
+  max-height: min(432px, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The counts are on their way: the list has its height already, so the panel does not grow when they come */
+.oc-loc-list[data-oc-waiting] {
+  min-height: min(432px, 60vh);
+}
+
+/* More rows wait below: the last one fades instead of being cut in half */
+.oc-loc-list[data-oc-more] {
+  mask-image: linear-gradient(var(--site-text) calc(100% - 16px), transparent);
+}
+
+.oc-loc-list[hidden] {
+  display: none;
+}
+
+.oc-loc-spacer {
+  position: relative;
+}
+
+/* One step in is a 24 px tile and its gap, so a child's tile starts where its parent's name starts */
+.oc-loc-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  padding: 0 var(--oc-space-2) 0 calc(var(--oc-space-2) + var(--oc-loc-depth, 0) * 32px);
+  border-radius: var(--oc-menu-item-radius);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  white-space: nowrap;
+}
+
+.oc-loc-row--option {
+  cursor: pointer;
+}
+
+.oc-loc-row[data-oc-active] {
+  background: var(--site-hover);
+}
+
+.oc-loc-row[aria-selected='true'] {
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-loc-row[aria-selected='true'] .oc-loc-name {
+  color: var(--site-accent-text);
+}
+
+.oc-loc-row--heading {
+  align-items: flex-end;
+  padding-bottom: var(--oc-space-1);
+  color: var(--site-text-3);
+  font: var(--oc-text-caption);
+  letter-spacing: var(--oc-tracking-caption);
+}
+
+/* A section that shows only its largest groups: the button stands over the counts, on their right edge */
+.oc-loc-row--heading[aria-expanded] {
+  justify-content: space-between;
+  padding-right: 14px;
+  cursor: pointer;
+}
+
+.oc-loc-show-all {
+  color: var(--site-accent-text);
+  font: var(--oc-text-small);
+  letter-spacing: 0;
+}
+
+.oc-loc-row--heading[aria-expanded]:hover > .oc-loc-show-all {
+  text-decoration: underline;
+}
+
+.oc-loc-row--note {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  white-space: normal;
+}
+
+.oc-loc-any {
+  color: var(--site-text-2);
+}
+
+/* Names the column of numbers under it, on their right edge */
+.oc-loc-unit {
+  flex: none;
+  padding-right: 6px;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-loc-flag {
+  flex: none;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--site-text) 12%, transparent);
+}
+
+.oc-loc-flag--row {
+  width: 20px;
+  height: 15px;
+}
+
+.oc-loc-flag--none {
+  background: var(--oc-no-country-ground);
+}
+
+.oc-loc-flag--small {
+  width: 16px;
+  height: 12px;
+}
+
+.oc-loc-flag--head {
+  width: 53px;
+  height: 40px;
+  border-radius: var(--oc-radius-sm);
+}
+
+.oc-loc-name {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.oc-loc-row--option > .oc-loc-name {
+  flex: 1 1 auto;
+}
+
+.oc-loc-note {
+  margin-left: var(--oc-space-2);
+  padding: var(--oc-space-0) 6px;
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-accent-soft);
+  color: var(--site-accent-text);
+  font: var(--oc-text-caption);
+}
+
+.oc-loc-count {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 76px;
+  margin-left: auto;
+  padding: 2px 6px;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* A track under the number, never behind its digits: as wide in every row, so a short share does not read as an underline */
+.oc-loc-bar {
+  position: absolute;
+  inset: auto 6px 0;
+  height: 2px;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--site-text) 8%, transparent);
+  overflow: clip;
+}
+
+.oc-loc-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(var(--oc-loc-share, 0) * 100%);
+  min-width: 2px;
+  background: color-mix(in oklab, var(--site-accent) 45%, transparent);
+}
+
+.oc-loc-lines {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 18px;
+}
+
+.oc-loc-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  min-width: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-loc-row[data-oc-active] .oc-loc-meta,
+.oc-loc-row[data-oc-active] .oc-loc-unit {
+  color: var(--site-text-2);
+}
+
+/* The full name gives way, or the city in a row without one; the number of spellings stays whole */
+.oc-loc-full,
+.oc-loc-city {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.oc-loc-place {
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.oc-loc-full + .oc-loc-place {
+  flex-shrink: 0;
+}
+
+/* A narrow window has room for the place only; the arrow of the row already says that it has other spellings */
+@media (width < 480px) {
+  .oc-loc-full--official,
+  .oc-loc-row .oc-loc-spelling-total {
+    display: none;
+  }
+
+  .oc-loc-full + .oc-loc-place {
+    flex-shrink: 1;
+  }
+}
+
+.oc-loc-meta > .oc-loc-note {
+  flex: none;
+  margin-left: 0;
+  padding-block: 0;
+}
+
+.oc-loc-spelling-total {
+  flex: none;
+}
+
+.oc-loc-expand {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--oc-radius-xs);
+  color: var(--site-text-3);
+}
+
+.oc-loc-expand:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-loc-expand > .oc-ico,
+.oc-loc-chevron > .oc-ico {
+  transition: transform var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-loc-row[aria-expanded='true'] .oc-loc-expand > .oc-ico,
+.oc-loc-row[aria-expanded='true'] .oc-loc-chevron > .oc-ico {
+  transform: rotate(90deg);
+}
+
+.oc-loc-chevron {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--site-text-3);
+}
+
+.oc-loc-row[data-oc-loc-group] .oc-loc-name {
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-loc-empty {
+  padding: var(--oc-space-3) var(--oc-space-2);
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+}
+
+.oc-loc-empty[hidden] {
+  display: none;
+}
+
+/* The other spellings of an organization, in the head of its page */
+.oc-loc-spellings {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: var(--oc-space-1);
+  min-width: 0;
+}
+
+.oc-loc-spellings > .oc-chip,
+.oc-loc-spellings > .oc-button {
+  flex: none;
+}
+
+.oc-loc-spellings > .oc-chip[hidden],
+.oc-loc-spellings > .oc-button[hidden],
+.oc-loc-spellings-label[hidden] {
+  display: none;
+}
+
+.oc-loc-spellings-label {
+  flex: none;
+  margin-right: var(--oc-space-1);
+}
+
+.oc-loc-spelling {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.oc-loc-spelling-count {
+  flex: none;
+  color: var(--site-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spellings that read the same are one chip, with a link for the count of each */
+.oc-loc-spelling-twins > a {
+  display: inline-flex;
+  gap: var(--oc-chip-gap);
+  min-width: 0;
+}
+
+.oc-loc-spelling-twins > a:hover > .oc-loc-spelling-count {
+  color: var(--site-text);
+  text-decoration: underline;
+}
+
+.oc-place-head[data-oc-open] .oc-loc-spellings {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+}
+
+.oc-place-head[data-oc-open] .oc-loc-spellings > .oc-chip {
+  max-width: 100%;
+}

@@ -1,0 +1,17 @@
+/*
+ * Avatars: the user picture boxes of the sidebar user box, talks, the posts of the recent actions list and the profile.
+ * Avatars inside blog comments belong to the comment component.
+ * Parts: image, photo image (the large picture on a profile), link, wrapper (the inner unclassed divs).
+ */
+@custom-selector :--oc-avatar
+  .for-avatar div.avatar,
+  .usertalks div.avatar,
+  #pageContent > div > table:not([class]) div.avatar,
+  .title-photo;
+@custom-selector :--oc-avatar-image
+  .for-avatar .avatar img,
+  .usertalks .avatar img,
+  #pageContent > div > table:not([class]) .avatar img;
+@custom-selector :--oc-avatar-photo-image .title-photo img;
+@custom-selector :--oc-avatar-link .for-avatar .avatar a:not(.rated-user), .usertalks .avatar a:not(.rated-user);
+@custom-selector :--oc-avatar-wrapper .for-avatar .avatar div, .usertalks .avatar div, .title-photo div;

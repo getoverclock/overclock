@@ -1,0 +1,46 @@
+/*
+ * Rating colors: handles, rank titles and numbers colored by rank.
+ * Parts: user (the handle link), cut user (a long handle Codeforces sets smaller), rank (any element that carries a Codeforces rank class), legendary first letter,
+ * problem rating, rating number (a cell of a rating column, marked with its rank by an adapter).
+ * States: one per rank color, admin.
+ * The Friends page: table, head, body, friend (the row of one friend), its cells, number, handle and star cells, the shown star, link (the handle
+ * itself) and mark (the friend star after a handle).
+ */
+@custom-selector :--oc-rating-user a.rated-user, span.rated-user;
+@custom-selector :--oc-rating-handle span[class^='user-'];
+@custom-selector :--oc-rating-user-cut a.rated-user.smaller;
+@custom-selector :--oc-rating-user-legendary .user-legendary;
+@custom-selector :--oc-rating-user-red .user-red;
+@custom-selector :--oc-rating-user-orange .user-orange;
+@custom-selector :--oc-rating-user-violet .user-violet;
+@custom-selector :--oc-rating-user-blue .user-blue;
+@custom-selector :--oc-rating-user-cyan .user-cyan;
+@custom-selector :--oc-rating-user-green .user-green;
+@custom-selector :--oc-rating-user-gray .user-gray;
+@custom-selector :--oc-rating-user-black .user-black;
+@custom-selector :--oc-rating-user-admin .user-admin;
+@custom-selector :--oc-rating-legendary-first-letter .legendary-user-first-letter;
+@custom-selector :--oc-rating-problem span.ProblemRating;
+@custom-selector :--oc-rating-number td[data-oc-rank], span.ProblemRating[data-oc-rank];
+@custom-selector :--oc-rating-number-red td[data-oc-rank='red'], span[data-oc-rank='red'];
+@custom-selector :--oc-rating-number-orange td[data-oc-rank='orange'], span[data-oc-rank='orange'];
+@custom-selector :--oc-rating-number-violet td[data-oc-rank='violet'], span[data-oc-rank='violet'];
+@custom-selector :--oc-rating-number-blue td[data-oc-rank='blue'], span[data-oc-rank='blue'];
+@custom-selector :--oc-rating-number-cyan td[data-oc-rank='cyan'], span[data-oc-rank='cyan'];
+@custom-selector :--oc-rating-number-green td[data-oc-rank='green'], span[data-oc-rank='green'];
+@custom-selector :--oc-rating-number-gray td[data-oc-rank='gray'], span[data-oc-rank='gray'];
+@custom-selector :--oc-friends-table [data-oc-friends-table] table;
+@custom-selector :--oc-friends-head [data-oc-friends-table] thead;
+@custom-selector :--oc-friends-body [data-oc-friends-table] tbody;
+@custom-selector :--oc-friends-friend [data-oc-friends-table] tr[data-oc-friend];
+@custom-selector :--oc-friends-cell [data-oc-friends-table] tr[data-oc-friend] > td;
+@custom-selector :--oc-friends-number [data-oc-friends-table] tr[data-oc-friend] > td:first-child;
+@custom-selector :--oc-friends-handle [data-oc-friends-table] tr[data-oc-friend] > td:nth-child(2);
+@custom-selector :--oc-friends-link [data-oc-friends-table] tr[data-oc-friend] > td:nth-child(2) > a;
+@custom-selector :--oc-friends-mark [data-oc-friends-table] oc-friend-mark;
+@custom-selector :--oc-friends-star [data-oc-friends-table] tr[data-oc-friend] > td:last-child;
+@custom-selector :--oc-friends-star-shown
+  [data-oc-friends-table] tr[data-oc-friend]:hover > td:last-child,
+  [data-oc-friends-table] tr[data-oc-friend] > td:last-child:focus-within;
+@custom-selector :--oc-friends-box-cell [data-oc-friends-table] tr.oc-friends-box > td;
+@custom-selector :--oc-friends-labels-cell [data-oc-friends-table] tr.oc-friends-labels > td;

@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# load: one line on who uses the machine now, for a person or a script. The keys and their order do not change; a new
+# key goes to the end:
+# load=<1-minute load> heavy=<used>/<slots> browsers=<used>/<limit in force> waiting=<browser slots asked for> measure=<pids or none>
+# requests=<commands or workers that wait> largest=<slots of the largest request that waits>
+# oldest_waiting=<its age> oldest_running=<age of the browser slot held longest>
+# limit_from=<heavy: by the heavy jobs that run | load: by the load of the machine | env: OC_LAB_BROWSERS of this shell | file: the shared limits file |
+#   old: commands of worktrees without the live limit are in the pool, which caps it at 6>
+# measures_waiting=<count> measure_reason=<why the next one waits: priority, rest, requests, slot, turn (it looks now), or none>
+# heavy_waiting=<count> heavy_reason=<why the next heavy job waits: slots, cpu, memory, or none>
+# waits=<who waits for the measurement that runs, as browser:12->measure:34,measure:56->measure:34, or none>
+# measure_time=<how long the measurement that runs has run>/<its limit>, or none
+# oldest_holder=<worktree>:<pid>:<browsers> of the browser slot held longest, or none
+set -u
+. "$(dirname "$0")/lib.sh"
+locks=$OC_AGENTS_DIR/locks
+average=$(load_average)
+heavy=$(live_owners "$locks"/heavy/slot* | wc -l | tr -d ' ')
+measure=$(live_owners "$locks"/measure[0-9]* | paste -s -d , -)
+count_browsers
+find_browser_limit "$heavy"
+heavy_waiting=0 heavy_reason=none
+for file in "$locks"/heavy-queue/*; do
+  is_alive "${file##*/}" || continue
+  { read -r _ _ reason <"$file"; } 2>/dev/null
+  heavy_waiting=$((heavy_waiting + 1))
+  [ "$reason" = turn ] || heavy_reason=$reason
+done
+waits=
+for file in "$locks"/browsers/held/*; do
+  pid=${file##*/} pid=${pid#*-} pid=${pid%%-*}
+  [ -n "$measure" ] && is_alive "$pid" && waits=$waits,browser:$pid-\>measure:$measure
+done
+measures_waiting=0 measure_reason=none oldest= measure_time=
+for file in "$locks"/measure-queue/*; do
+  is_alive "${file##*/}" || continue
+  state=
+  { read -r state since reason <"$file"; } 2>/dev/null
+  # A measurement of an older worktree has no limit.
+  [ "$state" = running ] && limit=${reason:+${reason}s} && measure_time=$(($(date +%s) - since))s/${limit:-none}
+  [ "$state" = waiting ] || continue
+  measures_waiting=$((measures_waiting + 1))
+  [ -n "$measure" ] && waits=$waits,measure:${file##*/}-\>measure:$measure
+  if [ -z "$oldest" ] || [ "$since" -lt "$oldest" ] || { [ "$since" -eq "$oldest" ] && [ "$reason" != turn ]; }; then
+    oldest=$since measure_reason=$reason
+  fi
+done
+waits=${waits#,}
+holder= holder_since=
+for file in ${running_files[@]+"${running_files[@]}"}; do
+  at=$(modified_at "$file" 2>/dev/null) || continue
+  [ -z "$holder_since" ] || [ "$at" -lt "$holder_since" ] || continue
+  holder_since=$at rest=${file##*/}
+  rest=${rest#*-}
+  pid=${rest%%-*} rest=${rest#*-}
+  tree=$(ps -ww -o command= -p "$pid" | sed -nE 's#.*/overclock-worktrees/([^/ ]+)/.*#\1#p')
+  holder=${tree:-other}:$pid:${rest%%-*}
+done
+echo "load=$average heavy=$heavy/$(heavy_slots) browsers=$((browsers_running + browsers_measured))/$browser_limit waiting=$browsers_waiting measure=${measure:-none} requests=$requests_waiting largest=$largest_waiting oldest_waiting=$(oldest_age ${waiting_files[@]+"${waiting_files[@]}"})s oldest_running=$(oldest_age ${running_files[@]+"${running_files[@]}"})s limit_from=$limit_from measures_waiting=$measures_waiting measure_reason=$measure_reason heavy_waiting=$heavy_waiting heavy_reason=$heavy_reason waits=${waits:-none} measure_time=${measure_time:-none} oldest_holder=${holder:-none}"

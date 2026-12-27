@@ -1,0 +1,772 @@
+/* Live preview editor. Three classes outrank the base theme CodeMirror injects after the page's styles */
+.oc-note .cm-editor {
+  min-height: 3lh;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-body);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+.oc-note .cm-editor.cm-focused {
+  outline: 0;
+}
+
+.oc-note .cm-editor .cm-scroller {
+  max-height: max(16lh, 60vh);
+  font: inherit;
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-line-strong) transparent;
+}
+
+/* A wide table must not widen the text with it: it has a scroll area of its own */
+.oc-note .cm-editor .cm-content {
+  min-width: 0;
+  padding: 0;
+  caret-color: var(--site-accent);
+}
+
+.oc-note .cm-editor .cm-line {
+  padding: 0;
+}
+
+/* The gap between two blocks: a full empty line stands loose inside the box */
+.oc-note .cm-editor .cm-md-blank {
+  line-height: var(--oc-space-3);
+}
+
+.oc-note .cm-editor .cm-placeholder {
+  color: var(--site-text-3);
+}
+
+.oc-note .cm-editor .cm-md-h1 {
+  padding-top: var(--oc-space-1);
+  font: var(--oc-text-title);
+}
+
+.oc-note .cm-editor .cm-md-h2,
+.oc-note .cm-editor .cm-md-h3 {
+  padding-top: var(--oc-space-1);
+  font: var(--oc-text-title-s);
+}
+
+.oc-note .cm-editor .cm-md-h3 {
+  color: var(--site-text-2);
+}
+
+.oc-note .cm-md-strong {
+  font-weight: 650;
+}
+
+/* The bundled fonts have no italic files and the skin turns synthesis off, so emphasis asks for a slanted face */
+.oc-note .cm-md-em {
+  font-style: italic;
+  font-synthesis-style: auto;
+}
+
+.oc-note .cm-md-strike {
+  text-decoration: line-through;
+}
+
+.oc-note .cm-md-syntax {
+  color: var(--site-text-3);
+}
+
+/*
+ * A list line: its marker sits in a column as wide as the marker needs, and wrapped lines start where the text
+ * starts. --oc-li is the indent of the text; each line's style sets it from the list's depth and widest number.
+ */
+.oc-note .cm-editor .cm-md-li {
+  --oc-li: 24px;
+
+  padding-inline-start: var(--oc-li);
+  line-height: 24px;
+  text-indent: calc(-1 * var(--oc-li));
+}
+
+.oc-note .cm-md-li-mark {
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--oc-li);
+  padding-inline-end: var(--oc-space-2);
+  color: var(--site-text);
+  text-align: end;
+  text-indent: 0;
+}
+
+.oc-note .cm-md-li-number {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* Bullets as strong as the text: a disc, then a ring, then a square, as browsers nest them */
+.oc-note .cm-md-bullet {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 2px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+  vertical-align: 2px;
+}
+
+.oc-note .cm-md-bullet-2 {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px currentcolor;
+}
+
+.oc-note .cm-md-bullet-3 {
+  border-radius: 1px;
+}
+
+/* TeX keeps its own spacing out of the text, so a symbol between two letters gets a little room */
+.oc-note .cm-md-math {
+  font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+}
+
+.oc-note .cm-md-math i {
+  font-style: italic;
+  font-synthesis-style: auto;
+}
+
+.oc-note .cm-md-math sup,
+.oc-note .cm-md-math sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+.oc-note .cm-md-math-source {
+  color: var(--site-accent-text);
+  font-family: var(--oc-font-mono);
+  font-size: 0.93em;
+}
+
+.oc-note .cm-md-mono {
+  font-family: var(--oc-font-mono);
+  font-size: 0.93em;
+}
+
+.oc-note .cm-md-code {
+  padding: 1px var(--oc-space-1);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-pressed);
+}
+
+.oc-note .cm-md-link {
+  color: var(--site-accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentcolor 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+.oc-note .cm-md-link[data-oc-href] {
+  cursor: pointer;
+}
+
+.oc-note .cm-md-task {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  vertical-align: middle;
+  translate: 0 -1px;
+  accent-color: var(--site-accent);
+  cursor: pointer;
+}
+
+.oc-note .cm-md-task-done {
+  color: var(--site-text-3);
+  text-decoration: line-through;
+}
+
+.oc-note .cm-editor .cm-md-quote {
+  padding-left: var(--oc-space-3);
+  border-left: 2px solid var(--site-line-strong);
+  color: var(--site-text-2);
+}
+
+.oc-note .cm-editor .cm-md-hr {
+  background: linear-gradient(var(--site-line-strong), var(--site-line-strong)) center / 100% 1px no-repeat;
+}
+
+/* A fenced code block reads as one panel: each of its lines carries the panel's fill */
+.oc-note .cm-editor .cm-md-codeblock {
+  padding-inline: var(--oc-space-3);
+  background: var(--site-pressed);
+  font: var(--oc-text-mono);
+}
+
+.oc-note .cm-editor .cm-md-codeblock-first {
+  position: relative;
+  padding-top: var(--oc-space-2);
+  border-radius: var(--oc-radius-lg) var(--oc-radius-lg) 0 0;
+}
+
+.oc-note .cm-editor .cm-md-codeblock-last {
+  padding-bottom: var(--oc-space-2);
+  border-radius: 0 0 var(--oc-radius-lg) var(--oc-radius-lg);
+}
+
+/* A hidden fence line keeps only the panel's top or bottom padding */
+.oc-note .cm-editor .cm-md-fence {
+  font-size: 0;
+  line-height: 0;
+}
+
+/* Formatting toolbar: one thin row of quiet icon buttons under the text, above its toggle in the foot */
+.oc-note__toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+  margin-left: calc(-1 * var(--oc-space-2));
+}
+
+.oc-note__toolbar[hidden] {
+  display: none;
+}
+
+.oc-note__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-note__tools-sep {
+  width: 1px;
+  height: 16px;
+  margin-inline: var(--oc-space-1);
+  background: var(--site-line);
+}
+
+/* The tools take two rows here, and a line at the end of a row parts nothing */
+@media (width < 560px) {
+  .oc-note__tools-sep {
+    display: none;
+  }
+}
+
+.oc-note__tools-end {
+  margin-left: auto;
+}
+
+/* The guide: what to type, what it does, and its shortcut, in three aligned columns */
+.oc-note__guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-3);
+  margin-left: var(--oc-space-2);
+  padding: var(--oc-space-3);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  font: var(--oc-text-small);
+  color: var(--site-text-2);
+}
+
+.oc-note__guide[hidden] {
+  display: none;
+}
+
+.oc-note__guide-rows {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  gap: var(--oc-space-1) var(--oc-space-4);
+  align-items: baseline;
+}
+
+.oc-note__guide-row {
+  display: contents;
+}
+
+.oc-note__guide-row small {
+  margin-left: var(--oc-space-2);
+  color: var(--site-text-3);
+  font: inherit;
+}
+
+.oc-note__guide-syntax {
+  color: var(--site-text);
+  font: var(--oc-text-mono-small);
+}
+
+.oc-note__guide-foot {
+  padding-top: var(--oc-space-3);
+  border-top: 1px solid var(--site-line);
+}
+
+.oc-note .oc-note__guide-foot a {
+  color: var(--site-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.oc-note .cm-md-highlight {
+  border-radius: 2px;
+  background: var(--oc-mark);
+}
+
+.oc-note .cm-md-color {
+  color: var(--oc-ink-shown);
+  font-weight: 550;
+}
+
+.oc-note__colors {
+  display: flex;
+  gap: var(--oc-space-1);
+  align-items: center;
+  margin-left: 5px;
+}
+
+.oc-note__colors[hidden] {
+  display: none;
+}
+
+/* An 18 px disc in a 24 px target: the clear border takes the click and the fill stops inside it */
+.oc-note__swatch {
+  box-sizing: border-box;
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: var(--oc-radius-full);
+  background: var(--oc-ink-shown) padding-box;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--site-text) 14%, transparent);
+  cursor: pointer;
+  transition: transform var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-note__swatch:hover {
+  transform: scale(1.15);
+}
+
+.oc-note__swatch--none {
+  background:
+    linear-gradient(135deg, transparent 45%, var(--site-bad) 45% 55%, transparent 55%) padding-box,
+    var(--site-surface) padding-box;
+}
+
+/* The editor's own 16 line scroll area would keep its scroll position from editing, so the preview has none */
+.oc-note--glance .cm-editor .cm-scroller {
+  max-height: none;
+}
+
+/* Copy button in the top right corner of a code block */
+.oc-note .cm-md-copy {
+  position: absolute;
+  top: var(--oc-space-1);
+  right: var(--oc-space-1);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--oc-size-md);
+  height: var(--oc-size-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: transparent;
+  color: var(--site-text-3);
+  cursor: pointer;
+  transition:
+    color var(--oc-dur-1) var(--oc-ease-out),
+    background var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-note .cm-md-copy > svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oc-note .cm-md-copy:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-note .cm-md-copy.is-done {
+  color: var(--site-ok);
+}
+
+/*
+ * A link drawn by its name: a chip inside a line, and a row alone on its line. Both are as wide as their text and
+ * never wider than the note.
+ */
+.oc-note .cm-md-chip,
+.oc-note .cm-md-card {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 0;
+  color: var(--site-text);
+  text-indent: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-note .cm-md-chip {
+  gap: var(--oc-space-1);
+  height: var(--oc-size-xs);
+  padding: 0 6px 0 var(--oc-space-1);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-pressed);
+  font: var(--oc-text-ui);
+  vertical-align: middle;
+}
+
+.oc-note .cm-editor .cm-md-card-line {
+  padding-block: var(--oc-space-1);
+}
+
+.oc-note .cm-md-card {
+  gap: var(--oc-space-2);
+  height: var(--oc-size-lg);
+  padding: 0 var(--oc-space-3);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 1px var(--site-line);
+  font: var(--oc-text-ui);
+  vertical-align: top;
+}
+
+.oc-note .cm-md-chip:hover,
+.oc-note .cm-md-card:hover {
+  background: var(--site-pressed);
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+}
+
+.oc-note .cm-md-card:focus-visible,
+.oc-note .cm-md-video-screen:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-note .cm-md-chip > svg,
+.oc-note .cm-md-card > svg,
+.oc-note .cm-md-video-foot > svg {
+  flex: none;
+  color: var(--site-text-3);
+}
+
+.oc-note .cm-md-card-code {
+  flex: none;
+  color: var(--site-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-note .cm-md-card-name {
+  overflow: hidden;
+  min-width: 0;
+  font-weight: 550;
+  text-overflow: ellipsis;
+}
+
+.oc-note .cm-md-card-after {
+  display: inline-flex;
+  flex: 0 1 auto;
+  overflow: hidden;
+  min-width: 0;
+  color: var(--site-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* YouTube's picture is 4:3 with black bars, which the 16:9 box cuts off. A video: the picture with its play button, and a foot that leads to YouTube */
+.oc-note .cm-md-video {
+  display: inline-flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 320px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 1px var(--site-line);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  text-indent: 0;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.oc-note .cm-md-video-playing {
+  width: 560px;
+}
+
+.oc-note .cm-md-video-screen {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--oc-video-ground);
+  color: var(--oc-video-ink);
+  cursor: pointer;
+}
+
+.oc-note .cm-md-video-screen > img {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  translate: 0 -50%;
+}
+
+.oc-note .cm-md-video-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: auto;
+  border-radius: var(--oc-radius-full);
+  background: var(--oc-video-veil);
+  transition: scale var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-note .cm-md-video-play path {
+  fill: currentcolor;
+}
+
+.oc-note .cm-md-video-screen:hover .cm-md-video-play {
+  scale: 1.08;
+}
+
+.oc-note .cm-md-video-time {
+  position: absolute;
+  right: var(--oc-space-2);
+  bottom: var(--oc-space-2);
+  padding: 2px var(--oc-space-1);
+  border-radius: var(--oc-radius-md);
+  background: var(--oc-video-veil);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-note .cm-md-video-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  height: var(--oc-size-lg);
+  padding: 0 var(--oc-space-3);
+  cursor: pointer;
+}
+
+.oc-note .cm-md-video-foot > .cm-md-card-after {
+  margin-left: auto;
+}
+
+/* A table: every row 32 px, one line between cells, and a scroll area of its own when it is wide */
+.oc-note .cm-md-table {
+  position: relative;
+  margin-block: var(--oc-space-1);
+  cursor: default;
+}
+
+.oc-note .cm-md-table-scroll {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--site-line);
+  border-radius: var(--oc-radius-lg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-line-strong) transparent;
+}
+
+.oc-note .cm-md-table-grid {
+  display: table;
+  width: max-content;
+  border-collapse: collapse;
+  background: var(--site-surface);
+}
+
+.oc-note .cm-md-table-row {
+  display: table-row;
+}
+
+.oc-note .cm-md-table-cell {
+  display: table-cell;
+  box-sizing: border-box;
+  min-width: 80px;
+  height: var(--oc-size-lg);
+  border: 0 solid var(--site-line);
+  vertical-align: top;
+}
+
+.oc-note .cm-md-table-cell + .cm-md-table-cell {
+  border-left-width: 1px;
+}
+
+.oc-note .cm-md-table-row + .cm-md-table-row > .cm-md-table-cell {
+  border-top-width: 1px;
+}
+
+.oc-note .cm-md-table-head {
+  background: var(--site-pressed);
+  font-weight: 600;
+}
+
+.oc-note .cm-md-cell {
+  box-sizing: border-box;
+  min-width: 80px;
+  max-width: 360px;
+  min-height: 31px;
+  padding: 5px var(--oc-space-3) 4px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.oc-note .cm-md-table.is-editable .cm-md-cell {
+  cursor: text;
+}
+
+.oc-note .cm-md-cell:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 2px var(--site-accent);
+}
+
+/* The ring of a corner cell follows the corner of the table */
+.oc-note .cm-md-table-row:first-child > :first-child > .cm-md-cell {
+  border-top-left-radius: calc(var(--oc-radius-lg) - 1px);
+}
+
+.oc-note .cm-md-table-row:first-child > :last-child > .cm-md-cell {
+  border-top-right-radius: calc(var(--oc-radius-lg) - 1px);
+}
+
+.oc-note .cm-md-table-row:last-child > :first-child > .cm-md-cell {
+  border-bottom-left-radius: calc(var(--oc-radius-lg) - 1px);
+}
+
+.oc-note .cm-md-table-row:last-child > :last-child > .cm-md-cell {
+  border-bottom-right-radius: calc(var(--oc-radius-lg) - 1px);
+}
+
+/* The tools take their room only while a cell is written in, so a note without a caret in a table stays calm */
+.oc-note .cm-md-table-tools {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1);
+  margin-left: calc(-1 * var(--oc-space-2));
+  padding-top: var(--oc-space-1);
+}
+
+.oc-note .cm-md-table.is-editable:focus-within > .cm-md-table-tools {
+  display: flex;
+}
+
+/* Layers of the editor. Three classes again: CodeMirror gives every tooltip a border and a fill */
+.oc-note .cm-editor .cm-tooltip {
+  border: 0;
+  background: var(--oc-menu-background);
+  color: var(--site-text);
+  z-index: 3;
+}
+
+.oc-note .cm-editor .cm-md-menu {
+  width: 240px;
+  max-height: calc(9 * var(--oc-menu-item-height) + 2 * var(--oc-menu-padding));
+  margin-top: var(--oc-space-1);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.oc-note .cm-editor .cm-md-linkpop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+  width: 320px;
+  max-width: calc(100vw - 2 * var(--oc-space-6));
+  margin-block: var(--oc-space-1);
+}
+
+.oc-note .cm-md-linkpop label {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  margin: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-note .cm-md-linkpop .oc-input {
+  width: 100%;
+}
+
+.oc-note .cm-md-linkpop-error {
+  margin: 0 0 0 40px;
+  color: var(--site-bad);
+  font: var(--oc-text-small);
+}
+
+.oc-note .cm-md-linkpop-error[hidden] {
+  display: none;
+}
+
+.oc-note .cm-md-linkpop-foot {
+  display: flex;
+  gap: var(--oc-space-1);
+  margin-left: calc(-1 * var(--oc-space-2));
+}
+
+.oc-note .cm-md-linkpop-foot > .oc-button--primary {
+  margin-left: auto;
+}
+
+/* The table size picker: 20 px squares in 24 px targets */
+.oc-note__picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-1);
+  margin-left: 6px;
+}
+
+.oc-note__picker[hidden] {
+  display: none;
+}
+
+.oc-note__picker-grid {
+  display: grid;
+  grid-template-columns: repeat(6, var(--oc-size-sm));
+}
+
+.oc-note__picker-cell {
+  box-sizing: border-box;
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: var(--site-surface) padding-box;
+  box-shadow: inset 0 0 0 1px var(--site-line);
+  background-clip: padding-box;
+  cursor: pointer;
+}
+
+.oc-note__picker-cell.is-in {
+  background-color: color-mix(in oklab, var(--site-accent) 28%, var(--site-surface));
+}
+
+.oc-note__picker-cell:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: -2px;
+}
+
+.oc-note__picker-size {
+  margin-left: 2px;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}

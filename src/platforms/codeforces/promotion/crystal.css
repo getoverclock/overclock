@@ -1,0 +1,324 @@
+/* The buttons of the moment as cut stones. Colours only; the cut itself is drawn in crystal.ts. */
+.oc-gem {
+  --c: #808080;
+  --face: oklch(45% 0 0deg);
+  --hi: oklch(93% 0.005 260deg);
+  --deep: oklch(20% 0 0deg);
+  --glow: oklch(66% 0 0deg);
+  --core: oklch(36% 0 0deg);
+  --tx: #fff;
+  --return: 0.34;
+  --edge: #fff;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 50px;
+  min-width: 148px;
+  padding: 0 26px;
+  border: 0;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+  font:
+    620 16px/20px 'Overclock Geist',
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--tx);
+  cursor: pointer;
+  outline: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.oc-gem:where([data-rank='pupil']) {
+  --c: #049503;
+  --face: oklch(45% 0.148 143deg);
+  --core: oklch(34% 0.118 143deg);
+  --deep: oklch(20% 0.07 143deg);
+  --glow: oklch(72% 0.2 142deg);
+  --hi: oklch(95% 0.07 142deg);
+}
+
+.oc-gem:where([data-rank='specialist']) {
+  --c: #03a89e;
+  --face: oklch(47% 0.087 184deg);
+  --core: oklch(38.8% 0.076 185deg);
+  --deep: oklch(21% 0.04 190deg);
+  --glow: oklch(76% 0.13 182deg);
+  --hi: oklch(97% 0.03 182deg);
+}
+
+.oc-gem:where([data-rank='expert']) {
+  --c: #1c59fe;
+  --face: oklch(48% 0.22 263deg);
+  --core: oklch(37% 0.19 264deg);
+  --deep: oklch(20% 0.11 266deg);
+  --glow: oklch(68% 0.19 255deg);
+  --hi: oklch(95% 0.035 255deg);
+}
+
+.oc-gem:where([data-rank='candidate-master']) {
+  --c: #b413c4;
+  --face: oklch(47% 0.22 322deg);
+  --core: oklch(36% 0.18 321deg);
+  --deep: oklch(20% 0.1 318deg);
+  --glow: oklch(72% 0.23 322deg);
+  --hi: oklch(95% 0.045 322deg);
+}
+
+.oc-gem:where([data-rank='master'], [data-rank='international-master']) {
+  --c: #ff8c00;
+  --face: oklch(73.5% 0.172 57deg);
+  --core: oklch(69% 0.172 52deg);
+  --deep: oklch(36% 0.105 45deg);
+  --glow: oklch(83% 0.165 70deg);
+  --hi: oklch(98% 0.04 85deg);
+  --tx: #1d0d00;
+  --return: 0.4;
+}
+
+.oc-gem:where([data-rank='grandmaster'], [data-rank='international-grandmaster'], [data-rank='legendary-grandmaster']) {
+  --c: #f01818;
+  --face: oklch(50% 0.2 27deg);
+  --core: oklch(38% 0.155 27deg);
+  --deep: oklch(20% 0.08 27deg);
+  --glow: oklch(68% 0.23 27deg);
+  --hi: oklch(95% 0.035 25deg);
+}
+
+.oc-gem:where([data-rank='tourist']) {
+  --c: #ff1a12;
+  --face: oklch(25% 0.006 280deg);
+  --core: oklch(16% 0.004 280deg);
+  --deep: oklch(8% 0 0deg);
+  --glow: oklch(60% 0.24 27deg);
+  --hi: oklch(62% 0.012 280deg);
+  --edge: oklch(66% 0.25 28deg);
+  --return: 0.2;
+}
+
+.oc-gem > span,
+.oc-gem > svg:not(.cut) {
+  position: relative;
+}
+
+.oc-gem > svg:not(.cut) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.oc-gem .cut {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0/35%)) drop-shadow(0 5px 9px color-mix(in oklab, var(--deep) 45%, transparent));
+  transition: filter 0.16s;
+}
+
+.oc-gem .cut .body {
+  fill: var(--face);
+}
+
+.oc-gem .up {
+  fill: color-mix(in oklab, var(--hi) var(--v), var(--face));
+}
+
+.oc-gem .dn {
+  fill: color-mix(in oklab, var(--deep) var(--v), var(--face));
+}
+
+.oc-gem .up.two {
+  fill: color-mix(in oklab, var(--glow) calc(var(--v) * 1.5), var(--face));
+}
+
+.oc-gem .up.in {
+  fill: color-mix(in oklab, var(--glow) var(--v), transparent);
+}
+
+.oc-gem .dn.in {
+  fill: color-mix(in oklab, var(--deep) var(--v), transparent);
+}
+
+.oc-gem .core {
+  stop-color: var(--core);
+}
+
+.oc-gem .mid {
+  stop-color: color-mix(in oklab, var(--core) 55%, var(--face));
+}
+
+.oc-gem .rim {
+  stop-color: var(--face);
+}
+
+.oc-gem .back {
+  stop-color: var(--glow);
+}
+
+.oc-gem .edge {
+  stop-color: var(--edge);
+}
+
+.oc-gem .joint {
+  fill: none;
+  stroke: color-mix(in oklab, var(--deep) 55%, transparent);
+  stroke-width: 0.4;
+}
+
+.oc-gem .beam {
+  stop-color: color-mix(in oklab, var(--glow) 58%, var(--hi));
+}
+
+.oc-gem .run {
+  transform: skewX(-18deg);
+}
+
+@keyframes gem-run {
+  to {
+    transform: translateX(var(--run)) skewX(-18deg);
+  }
+}
+
+.oc-gem:hover .run {
+  animation: gem-run 1.7s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+/* pressed: the stone goes down, and less light comes back out of it */
+.oc-gem:active > * {
+  transform: translateY(1px);
+}
+
+.oc-gem:active .cut {
+  filter: drop-shadow(0 0 1px rgb(0 0 0/40%)) brightness(0.93);
+}
+
+/* the clear stone: the same cut without colour, only a breath of the rank in it */
+.oc-gem.calm {
+  min-width: 118px;
+  padding: 0 20px;
+
+  --tx: var(--calm-tx, #fff);
+  --face: color-mix(in oklab, var(--c) 7%, oklch(27% 0.006 260deg));
+  --core: color-mix(in oklab, var(--c) 5%, oklch(17% 0.005 260deg));
+  --deep: oklch(10% 0.004 260deg);
+  --glow: color-mix(in oklab, var(--c) 18%, oklch(74% 0.01 260deg));
+  --hi: oklch(86% 0.008 260deg);
+  --edge: #fff;
+  --return: 0.42;
+}
+
+.oc-gem.calm[data-rank='tourist'] {
+  --hi: oklch(60% 0.008 260deg);
+  --glow: oklch(50% 0.01 260deg);
+  --return: 0.2;
+  --edge: rgb(255 255 255/62%);
+}
+
+/* clear: the scene shows through it */
+.oc-gem.calm .body {
+  fill-opacity: 0.35;
+}
+
+.oc-gem.calm .core {
+  stop-opacity: 0.35;
+}
+
+.oc-gem.calm .mid {
+  stop-opacity: 0.45;
+}
+
+.oc-gem.calm .rim {
+  stop-opacity: 0.6;
+}
+
+.oc-gem.calm .two {
+  fill-opacity: 0.5;
+}
+
+.light .oc-gem.calm {
+  --calm-tx: color-mix(in oklab, var(--c) 22%, #101014);
+  --face: color-mix(in oklab, var(--c) 13%, oklch(97% 0.004 260deg));
+  --core: color-mix(in oklab, var(--c) 5%, oklch(99% 0.002 260deg));
+  --deep: color-mix(in oklab, var(--c) 18%, oklch(62% 0.012 260deg));
+  --glow: color-mix(in oklab, var(--c) 10%, #fff);
+  --hi: #fff;
+  --edge: color-mix(in oklab, var(--c) 30%, oklch(46% 0.01 260deg));
+}
+
+.light .oc-gem .cut {
+  filter: drop-shadow(0 1px 1px rgb(20 20 40/20%))
+    drop-shadow(0 5px 9px color-mix(in oklab, var(--deep) 26%, transparent));
+}
+
+.oc-gem::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--focus, #fff);
+  opacity: 0;
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.light .oc-gem {
+  --focus: #15151a;
+}
+
+.oc-gem:focus-visible::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-gem .run {
+    animation: none !important;
+  }
+
+  .oc-gem:hover .cut {
+    filter: brightness(1.12);
+  }
+}
+
+@media (forced-colors: active) {
+  .oc-gem {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    border-radius: 4px;
+  }
+
+  .oc-gem .cut,
+  .oc-gem::after {
+    display: none;
+  }
+
+  .oc-gem:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* on white its own shadow would show through the clear stone as grey */
+.light .oc-gem.calm .body,
+.light .oc-gem.calm .two {
+  fill-opacity: 1;
+}
+
+.light .oc-gem.calm :is(.core, .mid, .rim) {
+  stop-opacity: 1;
+}
+
+.light .oc-gem.calm .cut {
+  filter: none;
+}
+
+.light .oc-gem.calm .dn.in {
+  opacity: 0.45;
+}

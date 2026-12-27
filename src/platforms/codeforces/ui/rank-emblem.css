@@ -1,0 +1,53 @@
+/*
+ * Rank emblems, one file for each rank, size and page tone (public/ranks). The browser loads only the file that the
+ * tone of the page names.
+ */
+.oc-emblem {
+  position: relative;
+  display: block;
+  flex: none;
+  height: var(--oc-emblem-height);
+  background-image: var(--oc-emblem-on-light);
+  background-size: 100% 100%;
+}
+
+html[data-oc-mode='dark'] .oc-emblem {
+  background-image: var(--oc-emblem-on-dark);
+}
+
+/* On screens of 2x and up the picture of the 3D model takes the place of the drawing. The browser loads only one. */
+@media (resolution >= 2dppx) {
+  html .oc-emblem[data-oc-emblem-picture] {
+    background-image: none;
+  }
+
+  html .oc-emblem[data-oc-emblem-picture]::before {
+    position: absolute;
+    inset: var(--oc-emblem-picture-inset);
+    background-image: var(--oc-emblem-picture-on-light);
+    background-size: 100% 100%;
+    content: '';
+  }
+
+  html[data-oc-mode='dark'] .oc-emblem[data-oc-emblem-picture]::before {
+    background-image: var(--oc-emblem-picture-on-dark);
+  }
+}
+
+/* Loads the drawing for an emblem that is not on the page yet (requestRankEmblem). */
+.oc-emblem-early {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+.oc-institution-glyph {
+  display: block;
+  flex: none;
+  fill: var(--site-text-2);
+}
+
+.oc-institution-glyph-cut {
+  fill: var(--site-surface-2);
+}

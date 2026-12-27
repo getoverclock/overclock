@@ -1,0 +1,726 @@
+/*
+ * Dialog and toast (the mock's oc-dialog, oc-scrim and oc-toast) for Codeforces' facebox, colorbox and jGrowl.
+ * Their scripts show, hide, place and size the roots, so this file sets no display, position or size on them.
+ * Facebox fades its overlay to 0.2 opacity inline, which would thin the scrim role, so the overlay is cleared and
+ * the card draws the scrim as a spread shadow; it leaves with the card.
+ */
+
+:--oc-dialog-overlay {
+  background: var(--site-scrim);
+}
+
+/* A Codeforces popup (a standings cell's source or test) has its own width: the narrow reading measure stops here. */
+:--oc-dialog {
+  --oc-prose-measure: none;
+  --oc-prose-text-measure: none;
+  --oc-statement-text-measure: none;
+  --oc-statement-measure: none;
+  --oc-comment-body-measure: none;
+  --oc-small-text-measure: none;
+  --oc-editor-card-max-width: none;
+}
+
+:--oc-dialog-overlay-faded {
+  background: transparent;
+}
+
+/*
+ * One place and one size for every popup. Facebox writes a place for the width that the popup had before its content
+ * came, so the card leaves that box: it stands in the middle of the window at the height where facebox opens, is never
+ * wider or taller than the window, and stays there when the content arrives or the window changes.
+ */
+:--oc-dialog-card {
+  position: fixed;
+  inset: var(--oc-dialog-top) 0 auto;
+  width: fit-content;
+  max-width: min(var(--oc-dialog-wide-width), calc(100vw - 2 * var(--oc-dialog-edge)));
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-dialog-radius);
+  background: var(--oc-dialog-background);
+  box-shadow:
+    var(--oc-dialog-shadow),
+    0 0 0 100vmax var(--site-scrim);
+  color: var(--site-text);
+  transition:
+    opacity var(--oc-layer-in-large, var(--oc-dur-3)) var(--oc-ease-out),
+    scale var(--oc-layer-in-large, var(--oc-dur-3)) var(--oc-ease-out);
+}
+
+@starting-style {
+  :--oc-dialog-card {
+    opacity: 0;
+    scale: var(--oc-enter-scale);
+  }
+}
+
+:--oc-dialog-body {
+  display: block;
+  box-sizing: border-box;
+  width: auto;
+  min-width: min(var(--oc-dialog-width), calc(100vw - 2 * var(--oc-dialog-edge)));
+  max-height: var(--oc-dialog-max-height);
+  padding: var(--oc-dialog-padding);
+  border-radius: inherit;
+  background: transparent;
+  color: var(--site-text);
+  font: var(--oc-text-body);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* The room of the cross: the first line runs beside it, and the lines under it have the whole width. */
+:--oc-dialog-body::before {
+  content: '';
+  float: right;
+  width: var(--oc-dialog-close-size);
+  height: calc(var(--oc-dialog-close-size) + var(--oc-space-3) - var(--oc-dialog-padding));
+}
+
+/* Facebox empties the body while it loads and puts nothing in it. */
+:--oc-dialog-loading {
+  display: grid;
+  place-items: center;
+  min-height: var(--oc-dialog-loading-height);
+}
+
+:--oc-dialog-loading::before {
+  content: none;
+}
+
+:--oc-dialog-loading::after {
+  content: '';
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid color-mix(in oklab, var(--site-text-3) 30%, transparent);
+  border-top-color: var(--site-text-2);
+  border-radius: var(--oc-radius-full);
+  animation: oc-spin var(--oc-spinner-turn) linear infinite;
+}
+
+/* The box that the site puts into the body has a size, a border and a room of its own inline. The body is the box. */
+:--oc-dialog-part {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font: var(--oc-text-ui);
+}
+
+:--oc-dialog-sized {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+:--oc-dialog-heading {
+  margin: 0 0 var(--oc-space-4);
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+  text-align: start;
+}
+
+:--oc-dialog-link,
+:--oc-dialog-link:visited {
+  color: var(--site-link);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+:--oc-dialog-link:hover {
+  text-decoration-color: currentcolor;
+}
+
+:--oc-dialog-link:focus-visible {
+  border-radius: var(--oc-radius-xs);
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-dialog-confirm {
+  max-width: calc(var(--oc-dialog-width) - 2 * var(--oc-dialog-padding));
+  margin: 0;
+}
+
+:--oc-dialog-text {
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+  text-wrap: pretty;
+}
+
+:--oc-dialog-rule {
+  height: 0;
+  margin: 0;
+  border: 0;
+}
+
+:--oc-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--oc-space-2);
+  margin-top: var(--oc-dialog-padding);
+  text-align: end;
+}
+
+:--oc-dialog-action {
+  margin: 0;
+}
+
+:--oc-dialog-cancel {
+  order: -1;
+}
+
+:--oc-dialog-close {
+  z-index: 2;
+  inset: var(--oc-space-3) var(--oc-space-3) auto auto;
+  box-sizing: border-box;
+  width: var(--oc-dialog-close-size);
+  height: var(--oc-dialog-close-size);
+  padding: 0;
+  border-radius: var(--oc-button-radius);
+  background: var(--oc-dialog-background);
+  color: var(--site-text-2);
+  font-size: 0;
+  line-height: 0;
+  text-indent: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-dialog-close::before {
+  content: '';
+  display: block;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  margin: calc((var(--oc-dialog-close-size) - var(--oc-icon-size)) / 2);
+  background: currentcolor;
+  mask: var(--oc-icon-x) center / contain no-repeat;
+}
+
+/* The body scrolls under the cross, so its ground stays solid. */
+:--oc-dialog-close:hover {
+  background: linear-gradient(var(--site-hover), var(--site-hover)) var(--oc-dialog-background);
+  color: var(--site-text);
+}
+
+:--oc-dialog-close:active {
+  background: linear-gradient(var(--site-pressed), var(--site-pressed)) var(--oc-dialog-background);
+  color: var(--site-text);
+}
+
+:--oc-dialog-close:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: calc(-1 * var(--oc-focus-width));
+}
+
+:--oc-dialog-close-image {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+:--oc-dialog-edge {
+  background: none;
+}
+
+:--oc-dialog-frame {
+  border-radius: var(--oc-dialog-radius);
+  background: var(--oc-dialog-background);
+  box-shadow: var(--oc-dialog-shadow);
+  color: var(--site-text);
+}
+
+:--oc-dialog-frame-content {
+  color: var(--site-text);
+  font: var(--oc-text-body);
+}
+
+:--oc-dialog-title {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* Toast: drawn as a flow box, because jGrowl writes its display inline while it fades a notice in and out. */
+:--oc-toast-stack {
+  padding: var(--oc-space-4);
+}
+
+:--oc-toast {
+  box-sizing: border-box;
+  width: var(--oc-toast-width);
+  max-width: calc(100vw - 2 * var(--oc-space-4));
+  min-height: var(--oc-toast-min-height);
+  margin: var(--oc-space-2) 0 0;
+  padding: var(--oc-toast-padding);
+  border: 0;
+  border-radius: var(--oc-toast-radius);
+  background: var(--oc-dialog-background);
+  box-shadow: var(--oc-toast-shadow);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  position: relative;
+  opacity: 1;
+  transition: translate var(--oc-layer-in-large, var(--oc-dur-3)) var(--oc-ease-out);
+}
+
+/* Codeforces notices carry no status, so the mark is the mock's neutral one: a quiet disc with a message icon. */
+:--oc-toast::before {
+  content: '';
+  float: left;
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  margin: var(--oc-space-0) var(--oc-space-3) var(--oc-space-0) 0;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-hover);
+}
+
+:--oc-toast::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--oc-toast-mark-top) + var(--oc-space-0) + (var(--oc-size-sm) - var(--oc-icon-size)) / 2);
+  left: calc(var(--oc-toast-mark-left) + (var(--oc-size-sm) - var(--oc-icon-size)) / 2);
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  background: var(--site-text-2);
+  mask: var(--oc-icon-msg) center / contain no-repeat;
+}
+
+@starting-style {
+  :--oc-toast {
+    translate: 0 var(--oc-toast-shift, calc(8px * var(--oc-motion)));
+  }
+}
+
+/* One line as tall as the mark and its margins, so the title centres on the mark; an empty title takes no height */
+:--oc-toast-title {
+  display: flow-root;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  line-height: var(--oc-size-md);
+}
+
+/* A box of its own beside the floated mark, so every line starts on one edge and the first one centres on the mark */
+:--oc-toast-text {
+  display: flow-root;
+  padding: var(--oc-space-1) 0;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  overflow-wrap: anywhere;
+}
+
+:--oc-toast-text-titled {
+  padding-top: 0;
+  color: var(--site-text-2);
+}
+
+:--oc-toast-close {
+  float: right;
+  box-sizing: border-box;
+  width: var(--oc-dialog-close-size);
+  height: var(--oc-dialog-close-size);
+  margin: calc((var(--oc-size-md) - var(--oc-dialog-close-size)) / 2) 0 0 var(--oc-space-2);
+  border-radius: var(--oc-radius-sm);
+  background: transparent;
+  color: var(--site-text-2);
+  font-size: 0;
+  line-height: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-toast-close::before {
+  content: '';
+  display: block;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  margin: calc((var(--oc-dialog-close-size) - var(--oc-icon-size)) / 2);
+  background: currentcolor;
+  mask: var(--oc-icon-x) center / contain no-repeat;
+}
+
+:--oc-toast-close:focus-visible,
+:--oc-toast-close-all:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: calc(-1 * var(--oc-focus-width));
+}
+
+:--oc-toast-close:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-toast-close:active {
+  background: var(--site-pressed);
+  color: var(--site-text);
+}
+
+/* Codeforces gives this box the height of its text without the padding, and the words fell out of it. */
+:--oc-toast-close-all {
+  box-sizing: border-box;
+  width: var(--oc-toast-width);
+  height: auto;
+  min-height: var(--oc-size-lg);
+  max-width: calc(100vw - 2 * var(--oc-space-4));
+  margin: var(--oc-space-2) 0 0;
+  padding: var(--oc-space-2) var(--oc-space-3);
+  border: 0;
+  border-radius: var(--oc-toast-radius);
+  background: var(--oc-dialog-background);
+  box-shadow: var(--oc-toast-shadow);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  text-align: center;
+  opacity: 1;
+  cursor: pointer;
+}
+
+:--oc-toast-close-all:hover {
+  color: var(--site-text);
+}
+
+/*
+ * Codeforces popups (source popup and "source and history" list): the system dialog with the submission page head,
+ * the code block and one panel per test drawn like the failed test sheet. The box scrolls; the head stays in place.
+ */
+:--oc-popup-body {
+  min-width: 0;
+  padding: 0;
+}
+
+:--oc-popup-body::before {
+  content: none;
+}
+
+:--oc-popup-source-box {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  width: min(var(--oc-dialog-wide-width), calc(100vw - 2 * var(--oc-dialog-edge)));
+  max-height: var(--oc-dialog-max-height);
+  margin: 0;
+  padding: 0 var(--oc-dialog-padding) var(--oc-dialog-padding);
+  border-radius: inherit;
+  color: var(--site-text);
+  font: var(--oc-text-body);
+}
+
+:--oc-popup-source-header-replaced,
+:--oc-popup-test-header-replaced,
+:--oc-popup-file-empty {
+  display: none;
+}
+
+.oc-popup-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 calc(-1 * var(--oc-dialog-padding)) var(--oc-space-4);
+  padding: var(--oc-dialog-padding) calc(var(--oc-dialog-close-size) + var(--oc-space-4)) var(--oc-space-4)
+    var(--oc-dialog-padding);
+  background: var(--oc-dialog-background);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+}
+
+.oc-subhead__verdict--warn {
+  background: color-mix(in oklab, var(--site-warn) 14%, transparent);
+  color: var(--site-warn);
+}
+
+:--oc-popup-source-code {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--oc-code-padding);
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-code-radius);
+  background: var(--oc-card-background);
+  box-shadow: none;
+  color: var(--site-text);
+  font: var(--oc-code-font);
+  white-space: pre;
+  overflow: auto;
+}
+
+:--oc-code-source {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+:--oc-popup-tests-label {
+  margin: var(--oc-space-6) 0 var(--oc-space-3);
+  padding: 0;
+  color: var(--site-text-3);
+  font: var(--oc-label-font);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+:--oc-popup-test {
+  margin: 0 0 var(--oc-space-3);
+  padding: var(--oc-space-4);
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-code-radius);
+  background: transparent;
+}
+
+.oc-popup-test-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2) var(--oc-space-3);
+  margin: 0 0 var(--oc-space-3);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-popup-test-head__title {
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-popup-test-files {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--oc-space-3);
+  margin: 0;
+  font: var(--oc-text-small);
+}
+
+:--oc-popup-file {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-code-radius);
+  background: var(--oc-card-background);
+  overflow: clip;
+}
+
+:--oc-popup-file-wide {
+  grid-column: 1 / -1;
+}
+
+:--oc-popup-file-name {
+  display: flex;
+  align-items: center;
+  height: var(--oc-code-head-height);
+  margin: 0;
+  padding: var(--oc-code-head-padding);
+  background: transparent;
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+  color: var(--site-text-3);
+  font: var(--oc-label-font);
+}
+
+:--oc-popup-file-copy {
+  position: absolute;
+  top: calc((var(--oc-code-head-height) - var(--oc-button-height-xs)) / 2);
+  right: var(--oc-space-1);
+  box-sizing: border-box;
+  width: var(--oc-button-height-xs);
+  height: var(--oc-button-height-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-button-radius-xs);
+  background: transparent;
+  color: var(--site-text-3);
+  font-size: 0;
+  line-height: 0;
+  float: none;
+  cursor: pointer;
+}
+
+:--oc-popup-file-copy::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: calc((var(--oc-button-height-xs) - 14px) / 2);
+  background: currentcolor;
+  mask: var(--oc-icon-copy) center / contain no-repeat;
+}
+
+:--oc-popup-file-copy:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-popup-file-copy-text {
+  float: right;
+  height: var(--oc-button-height-xs);
+  margin: calc((var(--oc-code-head-height) - var(--oc-button-height-xs)) / 2) var(--oc-space-1) 0 0;
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-button-radius-xs);
+  background: transparent;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  line-height: var(--oc-button-height-xs);
+  cursor: pointer;
+}
+
+:--oc-popup-file-copy-text:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-popup-file-data {
+  box-sizing: border-box;
+  max-height: 160px;
+  margin: 0;
+  padding: var(--oc-code-padding);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--site-text);
+  font: var(--oc-code-font);
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow: auto;
+}
+
+:--oc-popup-history-box {
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 2 * var(--oc-dialog-edge)));
+  max-height: var(--oc-dialog-max-height);
+  margin: 0;
+  padding: var(--oc-dialog-padding);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+:--oc-popup-history-box::before {
+  content: 'Submissions';
+  display: block;
+  margin: 0 0 var(--oc-space-3);
+  padding: 0 var(--oc-dialog-close-size) 0 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+}
+
+:--oc-popup-history-tabs {
+  margin: 0 0 var(--oc-space-3);
+}
+
+:--oc-popup-history-list {
+  margin: 0;
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-popup-history__row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--oc-space-3);
+  min-height: var(--oc-size-lg);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+}
+
+.oc-popup-history__row:last-child {
+  box-shadow: none;
+}
+
+.oc-popup-history__time {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-popup-history__set {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-popup-history-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--oc-badge-height);
+  padding: var(--oc-badge-padding);
+  border-radius: var(--oc-badge-radius);
+  background: var(--site-hover);
+  color: var(--site-text-2);
+  font: var(--oc-badge-font);
+  white-space: nowrap;
+}
+
+:--oc-popup-history-verdict::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+}
+
+:--oc-popup-history-verdict-ok {
+  background: var(--site-ok-soft);
+  color: var(--site-ok);
+}
+
+:--oc-popup-history-verdict-bad {
+  background: var(--site-bad-soft);
+  color: var(--site-bad);
+}
+
+:--oc-popup-history-source {
+  text-align: center;
+}
+
+:--oc-popup-history-source-holder {
+  margin: 0 0 var(--oc-space-3);
+  text-align: start;
+}
+
+/* Loading: the system spinner in place of indicator.gif and facebox's loading image. */
+:--oc-popup-loading {
+  padding: var(--oc-space-6);
+  background: transparent;
+  text-align: center;
+}
+
+:--oc-popup-loading::before {
+  content: '';
+  display: inline-block;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid color-mix(in oklab, var(--site-text-3) 30%, transparent);
+  border-top-color: var(--site-text-2);
+  border-radius: var(--oc-radius-full);
+  animation: oc-spin var(--oc-spinner-turn) linear infinite;
+}
+
+:--oc-popup-loading-image {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+:--oc-popup-source-copy {
+  text-decoration: none;
+}

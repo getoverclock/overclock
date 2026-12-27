@@ -1,0 +1,799 @@
+/*
+ * Contest, gym and group lists and the contest dashboard aside: the parts specific to contests (the mock's
+ * oc-problem__name, oc-sub, oc-solvers, oc-when, oc-stars, aside rows). The table itself is kit/table.css.
+ */
+
+:--oc-contest-leading-break,
+:--oc-contest-order-row {
+  display: none;
+}
+
+/* Codeforces gives the source box an inline 2em margin; the submission head above it already holds the gap */
+.oc-subview > div {
+  margin-top: 0;
+}
+
+:--oc-contest-group-link,
+:--oc-contest-description-link {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: var(--oc-radius-xs);
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-contest-group-link {
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-table-name-weight);
+}
+
+/* A group row holds two lines (name, description) on the row's middle line, each cut with an ellipsis. */
+:--oc-contest-group-cell {
+  width: 100%;
+  max-width: 0;
+  vertical-align: middle;
+}
+
+:--oc-contest-group-name-line,
+:--oc-contest-group-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* No margin: Codeforces writes this line for a group without a description too, and it would lift the name */
+:--oc-contest-group-description {
+  margin: 0;
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+:--oc-contest-group-star {
+  display: block;
+  line-height: 0;
+}
+
+:--oc-contest-group-link:hover,
+:--oc-contest-description-link:hover {
+  color: var(--site-accent-text);
+}
+
+:--oc-contest-name:focus-visible,
+:--oc-contest-group-link:focus-visible,
+:--oc-contest-description-link:focus-visible,
+:--oc-contest-participants-link:focus-visible,
+:--oc-contest-solvers-link:focus-visible,
+:--oc-contest-materials-link:focus-visible,
+:--oc-contest-box-name:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/*
+ * A row: the name in the text color with the division quiet, then one clipped quiet line (writers or gym facts).
+ * The name wraps, so its full length is the column's preferred width and the table gives it the room the nowrap
+ * columns leave; the second line asks for no width of its own.
+ */
+:--oc-contest-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
+  min-width: calc(clamp(var(--oc-table-name-min), 30vw - 150px, var(--oc-table-name-min-long)) - var(--oc-space-6));
+  text-align: left;
+}
+
+:--oc-contest-name {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--site-text);
+  font: var(--oc-contest-name-font);
+  font-weight: var(--oc-table-name-weight);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-decoration: none;
+  border-radius: var(--oc-radius-xs);
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-contest-name:hover {
+  color: var(--site-accent-text);
+}
+
+:--oc-contest-division {
+  color: var(--site-text-3);
+  font-weight: var(--oc-weight-text);
+}
+
+/* It wraps: the last part of the line of a gym is a link, which nobody can press behind "…" */
+:--oc-contest-sub {
+  width: 0;
+  min-width: 100%;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-contest-sub-fact {
+  display: inline;
+  padding: 0;
+  font: var(--oc-text-small);
+}
+
+:--oc-contest-sub-fact a,
+:--oc-contest-sub-fact a span {
+  font-size: inherit;
+}
+
+:--oc-contest-sub-next::before {
+  content: ' · ';
+  color: var(--site-text-3);
+}
+
+/* Without kerning: a friend star between a name and the comma would end it, and the names behind would move */
+:--oc-contest-sub-writer::before {
+  content: ', ';
+  font-kerning: none;
+  color: var(--site-text-3);
+}
+
+/* Codeforces makes every handle a box of its own, and a line can break before a box: then the comma starts the line */
+:--oc-root:not([data-oc-contest-cards]) :--oc-contest-sub-handle {
+  display: inline;
+  white-space: nowrap;
+}
+
+:--oc-root:not([data-oc-contest-cards]) :--oc-contest-sub-writer::before {
+  white-space: normal;
+}
+
+:--oc-contest-sub-break {
+  display: none;
+}
+
+:--oc-contest-stars {
+  margin: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+:--oc-contest-unrated {
+  padding: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-contest-hidden {
+  display: none;
+}
+
+:--oc-contest-opens {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* In a narrow column the wait reads as two lines, the label over the time, never three */
+@media (width < 1280px) {
+  :--oc-contest-opens-time {
+    display: block;
+  }
+}
+
+/* A running contest: a small ok dot before the time left */
+:--oc-contest-live {
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:--oc-contest-live::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--oc-space-2);
+  border-radius: var(--oc-radius-full);
+  background: var(--site-ok);
+  vertical-align: 1px;
+}
+
+:--oc-contest-list {
+  padding: 0;
+  font: var(--oc-text-ui);
+}
+
+/* The act column of a contest's problems (submit and favourite marks) */
+:--oc-contest-action {
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+:--oc-contest-action:hover {
+  color: var(--site-accent-text);
+}
+
+/* Contest questions and announcements keep the monospace of the site: the jury sets grids and samples in them */
+:--oc-contest-question-text {
+  padding: 0;
+  font: var(--oc-text-mono);
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+
+/* The action end of a row: its buttons on one line, right aligned */
+:--oc-contest-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--oc-space-1);
+  vertical-align: middle;
+}
+
+/* Row actions: the mock's small buttons. Enter of a running contest is the one primary; Register is the outline button */
+:--oc-contest-act-primary,
+:--oc-contest-register,
+:--oc-contest-act-ghost {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--oc-contest-act-height);
+  margin: 0;
+  padding: 0 var(--oc-space-2);
+  border-radius: var(--oc-button-radius);
+  background: var(--oc-button-background);
+  color: var(--site-text);
+  font: var(--oc-button-font);
+  font-size: var(--oc-contest-act-font-size);
+  font-weight: var(--oc-button-weight);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  box-shadow:
+    inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color),
+    var(--oc-button-shadow);
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-contest-register:hover {
+  background: color-mix(in oklab, var(--site-text) 5%, var(--oc-button-background));
+  color: var(--site-text);
+}
+
+:--oc-contest-register:active {
+  background: color-mix(in oklab, var(--site-text) 9%, var(--oc-button-background));
+}
+
+:--oc-contest-count-head {
+  text-align: right;
+}
+
+/* Registered: a check and the label in the ok color, in place of the button */
+:--oc-contest-registered {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  color: var(--site-ok);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  white-space: nowrap;
+}
+
+:--oc-contest-registered::before {
+  content: '✓';
+}
+
+:--oc-contest-act-primary {
+  background: var(--oc-button-primary-background);
+  color: var(--oc-button-primary-color);
+  font-weight: var(--oc-button-weight-primary);
+  box-shadow: var(--oc-button-primary-shadow);
+}
+
+:--oc-contest-act-primary:hover {
+  background: var(--site-accent-hover);
+  color: var(--oc-button-primary-color);
+}
+
+:--oc-contest-act-primary:active {
+  background: var(--site-accent-pressed);
+}
+
+/* Quiet row actions: a faint fill at the second text level, full contrast when the row is hovered or has focus */
+:--oc-contest-act-ghost {
+  background: color-mix(in oklab, var(--site-text) 5%, transparent);
+  color: var(--site-text-2);
+  font-weight: var(--oc-weight-medium);
+  box-shadow: none;
+}
+
+:--oc-table-row:hover :--oc-contest-act-ghost,
+:--oc-table-row:focus-within :--oc-contest-act-ghost {
+  color: var(--site-text);
+}
+
+:--oc-contest-act-ghost:hover {
+  background: color-mix(in oklab, var(--site-text) 10%, transparent);
+  color: var(--site-text);
+}
+
+:--oc-contest-act-ghost:active {
+  background: var(--site-pressed);
+}
+
+:--oc-contest-act-primary:focus-visible,
+:--oc-contest-register:focus-visible,
+:--oc-contest-act-ghost:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* The count link's inner spacer and icon wrapper keep the link's own size */
+:--oc-contest-participants {
+  font-size: inherit;
+}
+
+/* Participant count: a quiet tabular number with the person icon, full text color on hover */
+:--oc-contest-participants-link,
+:--oc-contest-solvers-link {
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--oc-radius-xs);
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-contest-participants-link:hover,
+:--oc-contest-solvers-link:hover {
+  color: var(--site-text);
+}
+
+:--oc-contest-participants-icon {
+  border: 0;
+  max-width: var(--oc-contest-icon-size);
+  max-height: var(--oc-contest-icon-size);
+  filter: var(--oc-bitmap-filter);
+}
+
+:--oc-contest-when {
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:--oc-contest-when-link {
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-decoration: none;
+  border-radius: var(--oc-radius-xs);
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-contest-when-link:hover,
+:--oc-contest-when-link:hover :--oc-contest-when {
+  color: var(--site-accent-text);
+}
+
+:--oc-contest-when-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-contest-when-merged,
+:--oc-contest-when-break {
+  display: none;
+}
+
+/* Difficulty: small neutral stars, never yellow */
+:--oc-contest-gym-stars {
+  max-width: var(--oc-contest-star-size);
+  max-height: var(--oc-contest-star-size);
+  margin-right: 1px;
+  filter: var(--oc-contest-star-filter);
+}
+
+/* Register and Enter links before the row adapter marks them: no underline */
+:--oc-contest-row-action {
+  text-decoration: none;
+}
+
+/* Contest box in the aside, as the mock's notice: the phase, the Practice badge and the star on one row, the name under it */
+:--oc-contest-box {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+:--oc-contest-box-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2) var(--oc-space-2);
+  padding: var(--oc-contest-box-top, var(--oc-space-3)) 0 0;
+}
+
+/* In two columns the sections have no padding: the first row is centred on the title row of the section beside it */
+:--oc-page-shell-full {
+  --oc-contest-box-top: var(--oc-space-0);
+}
+
+@media (width < 1180px) {
+  :--oc-sidebar-outside-reading {
+    --oc-contest-box-top: var(--oc-space-0);
+  }
+}
+
+@media (width < 1000px) {
+  :--oc-sidebar {
+    --oc-contest-box-top: var(--oc-space-0);
+  }
+}
+
+:--oc-contest-box-row {
+  display: contents;
+}
+
+:--oc-contest-box-head,
+:--oc-contest-box-cell {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+:--oc-contest-box-head {
+  order: 1;
+  flex: 1 0 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+:--oc-contest-box-cell {
+  min-width: max-content;
+}
+
+:--oc-contest-box-star-cell {
+  margin-left: auto;
+}
+
+:--oc-contest-box-star {
+  display: block;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  opacity: 0.7;
+  filter: var(--oc-bitmap-filter);
+}
+
+:--oc-contest-box-star:hover {
+  opacity: 1;
+}
+
+:--oc-contest-box-name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+:--oc-contest-box-name:hover {
+  color: var(--site-accent-text);
+}
+
+/* The countdown component draws the phase; here it has the weight of the state in the home page's notice */
+:--oc-contest-box-phase:--oc-countdown-phase {
+  font-weight: var(--oc-weight-medium);
+}
+
+:--oc-contest-box-regular {
+  display: inline-flex;
+  align-items: center;
+  height: var(--oc-badge-height);
+  padding: var(--oc-badge-padding);
+  border-radius: var(--oc-badge-radius);
+  background: var(--site-hover);
+  color: var(--site-text-2);
+  font: var(--oc-badge-font);
+}
+
+/* Contest materials: plain rows, no bullets, no boxes, the language mark quiet at the right */
+:--oc-contest-materials {
+  margin: 0;
+  padding: var(--oc-space-2) var(--oc-space-4);
+  list-style: none;
+}
+
+:--oc-contest-materials-item {
+  margin: 0;
+  padding: var(--oc-space-1) 0;
+  border: 0;
+  background: none;
+  list-style: none;
+}
+
+:--oc-contest-materials-link {
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  text-decoration: none;
+  border-radius: var(--oc-radius-xs);
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-contest-materials-link:hover {
+  color: var(--site-accent-text);
+}
+
+/* A material reads as a document that opens in a new tab: document icon, name, external arrow (D7r) */
+:--oc-contest-materials-link::before,
+:--oc-contest-materials-link::after {
+  display: inline-block;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  background: currentcolor;
+  color: var(--site-text-3);
+  content: '';
+  vertical-align: -3px;
+  mask: var(--oc-icon-document) center / contain no-repeat;
+}
+
+:--oc-contest-materials-link::before {
+  margin-right: var(--oc-space-2);
+}
+
+:--oc-contest-materials-link::after {
+  margin-left: var(--oc-space-1);
+  mask-image: var(--oc-icon-external);
+}
+
+/* Removing a material is an admin action that Codeforces draws as a bare cross; it is not offered here */
+:--oc-contest-materials-remove-slot,
+:--oc-contest-materials-remove {
+  display: none;
+}
+
+:--oc-contest-materials-locale {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* "About Contest" in a gym: the text of the other aside sections, parted by a line as wide as the section */
+:--oc-contest-about-text:--oc-sidebar-small {
+  padding: 0;
+  font: var(--oc-text-ui);
+}
+
+:--oc-contest-about-rule:--oc-text-rule {
+  width: auto;
+  height: 0;
+  margin: var(--oc-space-3) 0;
+  border: 0;
+  border-top: var(--oc-border) solid var(--site-line-soft);
+}
+
+:--oc-contest-gym-search-choice:--oc-sidebar-check-row {
+  margin-top: var(--oc-space-3);
+}
+
+/*
+ * A user's contests: the name takes the spare width, numbers line up on the right, the title change is one line.
+ * Codeforces caps every datatable cell at 20em and forces its width to auto, so widths here go through min-width and
+ * max-width: the name column gets the room, the title change column stays narrow.
+ */
+:--oc-contest-user-name {
+  width: 100%;
+  max-width: var(--oc-contest-name-max);
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* :nth-child(n) outweighs the 240 px floor of a table's name column, which cuts the title change off at 1280 px */
+:--oc-contest-user-name:nth-child(n) {
+  min-width: var(--oc-contest-name-min);
+}
+
+:--oc-contest-user-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:--oc-contest-user-link {
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+:--oc-contest-user-link:hover {
+  color: var(--site-text);
+  text-decoration: underline;
+}
+
+:--oc-contest-user-title {
+  width: 1%;
+  max-width: var(--oc-contest-title-change-max);
+  overflow: hidden;
+  font: var(--oc-text-small);
+  text-overflow: ellipsis;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--site-text-2);
+}
+
+/* The text sits in a block inside the cell, so the block carries the ellipsis and the cell keeps its padding */
+:--oc-contest-user-title > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:--oc-contest-user-handles {
+  display: none;
+}
+
+/* No change of rating keeps this quiet color; a rise and a fall take their role below */
+:--oc-contest-user-change {
+  color: var(--site-text-2);
+  font-weight: var(--oc-weight-medium);
+}
+
+:--oc-contest-user-change-rise {
+  color: var(--site-ok);
+}
+
+:--oc-contest-user-change-fall {
+  color: var(--site-bad);
+}
+
+/*
+ * Contest list rows: the name column takes the spare width and leads; every other column keeps its content width (a
+ * cell's max-width caps its column's preferred width at its shortest fit, so no spare width goes there).
+ * Codeforces caps every cell at 20em, so the name cell lifts the cap. Line one of every column (name, day, numbers,
+ * actions) shares the row's first line; line two (writers, clock, notes) is quieter.
+ */
+tr > :--oc-contest-name-cell {
+  max-width: none;
+  text-align: left;
+}
+
+:--oc-contest-row-start {
+  padding-left: var(--oc-contest-row-edge);
+}
+
+:--oc-contest-row-end {
+  padding-right: var(--oc-contest-row-edge);
+}
+
+tr > :--oc-contest-start-cell,
+tr > :--oc-contest-length-cell,
+tr > :--oc-contest-count-cell,
+tr > :--oc-contest-state-cell,
+tr > :--oc-contest-action-cell {
+  max-width: min-content;
+  white-space: nowrap;
+}
+
+tr > :--oc-contest-start-cell,
+tr > :--oc-contest-start-head {
+  text-align: left;
+}
+
+tr > :--oc-contest-length-cell,
+tr > :--oc-contest-count-cell,
+tr > :--oc-contest-number-head {
+  color: var(--site-text-3);
+  text-align: right;
+}
+
+tr > :--oc-contest-state-cell,
+tr > :--oc-contest-state-head {
+  text-align: center;
+}
+
+:--oc-contest-past-state-cell {
+  min-width: var(--oc-contest-mark-column);
+}
+
+tr > :--oc-contest-action-cell,
+tr > :--oc-contest-action-head {
+  text-align: left;
+}
+
+/* The notes under Register take a small line each, so the column is as narrow as its longest note */
+tr > :--oc-contest-action-cell {
+  font: var(--oc-text-small);
+}
+
+tr > :--oc-contest-state-head {
+  text-align: center;
+}
+
+:--oc-contest-when-day,
+:--oc-contest-when-clock {
+  display: block;
+}
+
+:--oc-contest-when-day {
+  color: var(--site-text-2);
+  line-height: var(--oc-contest-first-line);
+}
+
+:--oc-contest-when-sep {
+  display: none;
+}
+
+:--oc-contest-when-clock {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* When registration closes and the mark of extra registration, on one quiet line under Register */
+:--oc-contest-note {
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-contest-action-cell :--oc-contest-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+/* The signed-in user's solved count: a small fixed mark in its own column, filled when every problem is solved */
+:--oc-contest-solved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  height: var(--oc-badge-height);
+  margin: 0;
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-accent-soft);
+  color: var(--site-accent-text);
+  font: var(--oc-badge-font);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-contest-solved-all {
+  background: var(--site-ok-soft);
+  color: var(--site-ok);
+}
+
+:--oc-contest-solved-all::before {
+  content: '✓';
+}
+
+/* The count link holds the person icon at the column's left edge and the number at its right, so icons line up */
+tr > :--oc-contest-count-cell :--oc-contest-participants-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-1);
+  min-width: var(--oc-contest-count-width);
+}

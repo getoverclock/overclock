@@ -1,0 +1,489 @@
+/*
+ * Select (the mock's oc-select): the input anatomy with a chevron at the right. SumoSelect's caption takes the same
+ * anatomy and its list the menu anatomy (oc-menu): raised surface, 4 px padding, 32 px rows with a hover layer.
+ */
+
+:--oc-select {
+  box-sizing: border-box;
+  height: var(--oc-input-height);
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: var(--oc-input-padding);
+  padding-right: var(--oc-select-padding-right);
+  border: 0;
+  border-radius: var(--oc-input-radius);
+  background: var(--oc-input-background);
+  background-image: var(--oc-select-chevron);
+  background-repeat: no-repeat;
+  background-position: var(--oc-select-chevron-position);
+  background-size: var(--oc-select-chevron-size);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  color: var(--site-text);
+  font: var(--oc-input-font);
+  outline: 0;
+  vertical-align: middle;
+  appearance: none;
+  cursor: pointer;
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-select:hover {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-hover-border);
+}
+
+:--oc-select:focus,
+:--oc-select:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-accent),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-focus-ring);
+  outline: 0;
+}
+
+:--oc-select:disabled {
+  opacity: var(--oc-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:--oc-select option {
+  background: var(--site-raised);
+  color: var(--site-text);
+}
+
+/* A list box shows its rows, so no chevron and no fixed height. */
+:--oc-select-multiple {
+  height: auto;
+  padding: var(--oc-space-1);
+  background-image: none;
+}
+
+/* SumoSelect */
+:--oc-select-custom {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font: var(--oc-input-font);
+  outline: 0;
+}
+
+:--oc-select-custom-caption {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: var(--oc-input-height);
+  min-height: 0;
+  margin: 0;
+  padding: var(--oc-input-padding);
+  padding-right: var(--oc-select-padding-right);
+  border: 0;
+  border-radius: var(--oc-input-radius);
+  background: var(--oc-input-background);
+  background-image: var(--oc-select-chevron);
+  background-repeat: no-repeat;
+  background-position: var(--oc-select-chevron-position);
+  background-size: var(--oc-select-chevron-size);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  color: var(--site-text);
+  font: var(--oc-input-font);
+  cursor: pointer;
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-select-custom-caption span {
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:--oc-select-custom-caption-icon {
+  display: none;
+}
+
+:--oc-select-custom-placeholder {
+  color: var(--site-text-3);
+  font-style: normal;
+}
+
+:--oc-select-custom:hover :--oc-select-custom-caption {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-hover-border);
+}
+
+:--oc-select-custom:focus-visible :--oc-select-custom-caption,
+:--oc-select-custom-open :--oc-select-custom-caption {
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-accent),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-focus-ring);
+}
+
+:--oc-select-custom-list {
+  top: calc(100% + var(--oc-space-1));
+  box-sizing: border-box;
+  min-width: max(100%, var(--oc-menu-min-width));
+  margin: 0;
+  padding: var(--oc-menu-padding);
+  border: 0;
+  border-radius: var(--oc-menu-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-menu-shadow);
+  font: var(--oc-menu-font);
+}
+
+:--oc-select-custom-options {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font: var(--oc-menu-font);
+}
+
+:--oc-select-custom-option {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  min-height: var(--oc-menu-item-height);
+  margin: 0;
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-menu-item-radius);
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-menu-font);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-select-custom-option:hover {
+  background: var(--site-hover);
+}
+
+:--oc-select-custom-option:active {
+  background: var(--site-pressed);
+}
+
+:--oc-select-custom-option label {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The check box of a multiple SumoSelect row: the checkbox anatomy, drawn on its span. */
+:--oc-select-custom-option-check {
+  position: static;
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: var(--oc-checkbox-size);
+  height: var(--oc-checkbox-size);
+  margin: 0;
+  border: 0;
+  border-radius: var(--oc-checkbox-radius);
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+}
+
+:--oc-select-custom-option-check i {
+  display: none;
+}
+
+:--oc-select-custom-option-selected :--oc-select-custom-option-check {
+  background: var(--site-accent);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-accent);
+}
+
+:--oc-select-custom-option-selected :--oc-select-custom-option-check::after {
+  content: '';
+  width: var(--oc-checkbox-mark);
+  height: var(--oc-checkbox-mark);
+  background: var(--site-on-accent);
+  clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 10%, 37% 71%);
+}
+
+/* The chosen row of a single SumoSelect: the check mark of a menu row. */
+:--oc-select-custom-option-chosen::after {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  background: var(--site-accent-text);
+  clip-path: polygon(14% 52%, 4% 62%, 38% 94%, 98% 22%, 88% 12%, 37% 72%);
+}
+
+:--oc-select-custom-controls {
+  margin: var(--oc-menu-padding) calc(-1 * var(--oc-menu-padding)) calc(-1 * var(--oc-menu-padding));
+  padding: var(--oc-menu-padding);
+  border: 0;
+  background: none;
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+/* A select in a label and field table fills the field column instead of its inline width. */
+:--oc-select-in-form {
+  min-width: var(--oc-form-table-field-width);
+}
+
+:--oc-select-status-test-comparison {
+  flex: 0 0 auto;
+  min-width: calc(var(--oc-input-height) * 2);
+}
+
+:--oc-select-in-filter-bar,
+:--oc-select-custom-in-filter-bar {
+  max-width: var(--oc-filter-bar-value-max-width);
+  height: 100%;
+  min-height: 0;
+  padding-left: var(--oc-space-1);
+  background-color: transparent;
+  box-shadow: none;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+:--oc-select-in-filter-bar:hover,
+:--oc-select-in-filter-bar:focus,
+:--oc-select-in-filter-bar:focus-visible {
+  box-shadow: none;
+}
+
+@supports (field-sizing: content) {
+  :--oc-select-in-filter-bar {
+    field-sizing: content;
+  }
+}
+
+/* In a filter bar the list opens under the whole control (its name included), left edges aligned. */
+:--oc-select-custom-box-in-filter-bar {
+  position: static;
+}
+
+:--oc-select-custom-list-in-filter-bar {
+  top: calc(100% + var(--oc-space-1));
+  left: 0;
+}
+
+/*
+ * The open list is the browser's own picker in the menu anatomy (oc-menu): the select stays the form control, with its
+ * keys, its typing and its events. A browser without the customizable select keeps its native list.
+ */
+@supports (appearance: base-select) {
+  :--oc-select-in-use,
+  :--oc-select-in-use::picker(select) {
+    appearance: base-select;
+  }
+
+  :--oc-select-in-use {
+    align-items: center;
+    min-width: var(--oc-select-kept-width, 0);
+  }
+
+  /* The open list holds the focus, and the select then matches neither :focus nor :focus-within. */
+  :--oc-select-in-use:open {
+    box-shadow:
+      inset 0 0 0 var(--oc-input-border-width) var(--site-accent),
+      0 0 0 var(--oc-input-ring-width) var(--oc-input-focus-ring);
+  }
+
+  :--oc-select-in-filter-bar:open {
+    box-shadow: none;
+  }
+
+  :--oc-select-control-with-keys-in-list {
+    outline: var(--oc-focus-ring);
+    outline-offset: var(--oc-focus-offset);
+  }
+
+  :--oc-select-in-use::picker-icon {
+    display: none;
+  }
+
+  :--oc-select-in-use::picker(select) {
+    box-sizing: border-box;
+    min-width: max(anchor-size(width), var(--oc-select-list-min-width));
+    max-width: min(var(--oc-select-list-max-width), calc(100vw - 2 * var(--oc-layer-edge)));
+
+    /* Half a window, so the list always fits on one side of the control and turns to that side. */
+    max-height: min(
+      var(--oc-select-list-max-height),
+      calc(50vh - var(--oc-input-height) / 2 - var(--oc-space-1) - var(--oc-layer-edge))
+    );
+    margin: var(--oc-space-1) 0;
+    padding: var(--oc-menu-padding);
+    border: 0;
+    border-radius: var(--oc-menu-radius);
+    background: var(--oc-menu-background);
+    box-shadow: var(--oc-menu-shadow);
+    color: var(--site-text);
+    font: var(--oc-menu-font);
+    letter-spacing: var(--oc-tracking-ui);
+    text-align: left;
+    overscroll-behavior: contain;
+    position-area: block-end span-inline-end;
+    position-try-order: normal;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    opacity: 0;
+    translate: 0 calc(-1 * var(--oc-enter-shift));
+    transition:
+      opacity var(--oc-layer-out) var(--oc-ease-in),
+      translate var(--oc-layer-out) var(--oc-ease-in),
+      display var(--oc-layer-out) allow-discrete,
+      overlay var(--oc-layer-out) allow-discrete;
+  }
+
+  /* In a filter bar the list opens under the whole control (its name included), as a SumoSelect list does. */
+  :--oc-select-control-in-filter-bar {
+    anchor-name: --oc-select-control;
+    anchor-scope: --oc-select-control;
+  }
+
+  :--oc-select-in-filter-bar::picker(select) {
+    position-anchor: --oc-select-control;
+  }
+
+  :--oc-select-in-use:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--oc-layer-in) var(--oc-ease-out),
+      translate var(--oc-layer-in) var(--oc-ease-out),
+      display var(--oc-layer-in) allow-discrete,
+      overlay var(--oc-layer-in) allow-discrete;
+  }
+
+  @starting-style {
+    :--oc-select-in-use:open::picker(select) {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--oc-enter-shift));
+    }
+  }
+
+  :--oc-select-in-use option {
+    gap: var(--oc-space-1);
+    box-sizing: border-box;
+    min-height: var(--oc-menu-item-height);
+    margin: 0;
+    padding: var(--oc-space-1) var(--oc-space-2);
+    border: 0;
+    border-radius: var(--oc-menu-item-radius);
+    background: none;
+    font: inherit;
+    white-space: normal;
+    outline: 0;
+    cursor: pointer;
+    transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+  }
+
+  :--oc-select-in-use option:hover,
+  :--oc-select-in-use option:focus-visible {
+    background: var(--site-hover);
+  }
+
+  :--oc-select-in-use option:active {
+    background: var(--site-pressed);
+  }
+
+  :--oc-select-in-use option:disabled {
+    background: none;
+    opacity: var(--oc-disabled-opacity);
+    cursor: default;
+  }
+
+  :--oc-select-in-use option::checkmark {
+    content: '';
+    flex: none;
+    order: 1;
+    width: 12px;
+    height: 12px;
+    margin-left: auto;
+    background: var(--site-accent-text);
+    clip-path: polygon(14% 52%, 4% 62%, 38% 94%, 98% 22%, 88% 12%, 37% 72%);
+  }
+
+  /* The browser insets the title by 0.5em; the indent brings it to the left edge of the rows. */
+  :--oc-select-in-use optgroup {
+    padding-top: 6px;
+    color: var(--site-text-2);
+    font: var(--oc-text-caption);
+    letter-spacing: var(--oc-tracking-caption);
+    text-indent: calc(var(--oc-space-2) - 0.5em);
+  }
+
+  :--oc-select-in-use optgroup option {
+    text-indent: 0;
+    font: var(--oc-menu-font);
+    letter-spacing: var(--oc-tracking-ui);
+  }
+}
+
+/*
+ * Suggestions under a field: the menu anatomy. The script writes the place and the width of the box and scrolls its
+ * list by the height of the rows, so the rows stay plain blocks.
+ */
+:--oc-suggestions {
+  box-sizing: border-box;
+  min-width: min(var(--oc-suggestions-min-width), calc(100vw - 2 * var(--oc-layer-edge)));
+  max-width: calc(100vw - 2 * var(--oc-layer-edge));
+  margin: var(--oc-space-1) 0 0;
+  padding: var(--oc-menu-padding);
+  border: 0;
+  border-radius: var(--oc-menu-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-menu-shadow);
+  color: var(--site-text);
+  font: var(--oc-menu-font);
+  text-align: start;
+}
+
+:--oc-suggestions-list {
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+}
+
+:--oc-suggestion {
+  box-sizing: border-box;
+  min-height: var(--oc-menu-item-height);
+  margin: 0;
+  padding: calc((var(--oc-menu-item-height) - var(--oc-suggestion-line)) / 2) var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-menu-item-radius);
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-menu-font);
+  line-height: var(--oc-suggestion-line);
+  list-style: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+:--oc-suggestion:hover,
+:--oc-suggestion-chosen {
+  background: var(--site-hover);
+}
+
+:--oc-suggestion:active {
+  background: var(--site-pressed);
+}
+
+/* The arrow keys choose too, and the field keeps the focus: the bar says which row Enter takes. */
+:--oc-suggestion-chosen {
+  box-shadow: inset 2px 0 0 var(--site-accent);
+}
+
+:--oc-suggestion-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+:--oc-suggestion-match {
+  color: inherit;
+  font-weight: var(--oc-weight-strong);
+}

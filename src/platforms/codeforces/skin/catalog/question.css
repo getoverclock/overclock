@@ -1,0 +1,23 @@
+/*
+ * Contest questions about problems (the question-answer-parts adapter marks the answer parts).
+ * Parts: time cell, answer that the adapter split, its subject line ("Problem F. Name"), the "*****" divider, the
+ * line breaks around them, and the answer text that Codeforces wraps in a code element.
+ */
+@custom-selector :--oc-question-time table.problem-questions-table td[data-oc-col='time'];
+@custom-selector :--oc-question-table table.problem-questions-table, table.problem-questions-table > tbody;
+@custom-selector :--oc-question-head-cell table.problem-questions-table th;
+@custom-selector :--oc-question-row table.problem-questions-table tr;
+@custom-selector :--oc-question-cell table.problem-questions-table td;
+
+/* The answer, and the only cell of a row that says something about the whole table */
+@custom-selector :--oc-question-wide-cell table.problem-questions-table td:is(:nth-child(n + 3), :only-child);
+@custom-selector :--oc-question-short-cell table.problem-questions-table td:not(:nth-child(n + 3), :only-child);
+@custom-selector :--oc-question-head-row table.problem-questions-table tr:first-child;
+@custom-selector :--oc-question-subject span[data-oc-question-subject];
+@custom-selector :--oc-question-divider span[data-oc-question-divider];
+@custom-selector :--oc-question-break div[data-oc-question-split] > br;
+@custom-selector :--oc-question-answer-text div.question-response > code;
+
+/* A question that the jury has hidden from the participants. Only the jury sees it. */
+@custom-selector :--oc-question-hidden-cell table.problem-questions-table tr.highlighted-row > td;
+@custom-selector :--oc-question-hidden-start table.problem-questions-table tr.highlighted-row > td:first-child;

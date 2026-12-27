@@ -1,0 +1,69 @@
+/*
+ * Standings: contest standings tables.
+ * Parts: holder (the div around the table, marked by the standings-rows adapter), table, column head cells (marked
+ * with data-oc-col: rank, who, total, extra, hacks, problem), the hacks column of Codeforces and the line under the
+ * score that shows it, problem letter and max score in the head, result cell (the span
+ * holding points or the verdict sign), time, score cell, rank, overall rank (the "(1331)" of a friends or room view,
+ * on its own line), contestant, team (a contestant of several people), handle (the profile link), total and extra cells, flag, participant
+ * mark (#, *) and the mark before a handle, statistics row and its notice, the Overclock standings card, heading (contest name, "Final standings")
+ * with its title and the double click note.
+ * States: passed, rejected, hacked, unsubmitted, pending (from the cell- classes); own row (Codeforces adds
+ * highlighted-row to the signed-in user's row).
+ */
+@custom-selector :--oc-standings-holder [data-oc-standings-holder];
+@custom-selector :--oc-standings-table table.standings;
+@custom-selector :--oc-standings-col-rank table.standings th[data-oc-col='rank'];
+@custom-selector :--oc-standings-col-who table.standings th[data-oc-col='who'];
+@custom-selector :--oc-standings-col-total table.standings th[data-oc-col='total'];
+@custom-selector :--oc-standings-col-extra table.standings th[data-oc-col='extra'];
+@custom-selector :--oc-standings-hacks-column table.standings [data-oc-col='hacks'];
+@custom-selector :--oc-standings-col-problem table.standings th[data-oc-col='problem'];
+@custom-selector :--oc-standings-problem-letter table.standings th[data-oc-col='problem'] > a;
+@custom-selector :--oc-standings-problem-max table.standings th[data-oc-col='problem'] > span.small;
+@custom-selector :--oc-standings-result span[class^='cell-'];
+@custom-selector :--oc-standings-result-passed
+  span.cell-passed-system-test,
+  span.cell-accepted,
+  span.cell-accepted-locked;
+@custom-selector :--oc-standings-result-rejected span.cell-rejected, span.cell-failed-system-test;
+@custom-selector :--oc-standings-result-hacked span.cell-challenged, span.cell-challenged-locked;
+@custom-selector :--oc-standings-result-unsubmitted span.cell-unsubmitted;
+@custom-selector :--oc-standings-result-pending span.cell-judging, span.cell-partial;
+@custom-selector :--oc-standings-result-time span.cell-time;
+@custom-selector :--oc-standings-row table.standings tr[participantid];
+@custom-selector :--oc-standings-row-own table.standings tr.highlighted-row;
+@custom-selector :--oc-standings-row-own-start
+  table.standings tr.highlighted-row > td:first-child,
+  table.standings tr.highlighted-row > td[data-oc-col-edge~='start'];
+@custom-selector :--oc-standings-score-cell table.standings td[problemid];
+@custom-selector :--oc-standings-rank-cell table.standings tr[participantid] > td[data-oc-col='rank'];
+@custom-selector :--oc-standings-overall-rank table.standings span[data-oc-overall-rank];
+@custom-selector :--oc-standings-contestant td.contestant-cell;
+@custom-selector :--oc-standings-team td.contestant-cell[data-oc-team];
+@custom-selector :--oc-standings-handle td.contestant-cell > a.rated-user;
+@custom-selector :--oc-standings-total-cell table.standings tr[participantid] > td[data-oc-col='total'];
+@custom-selector :--oc-standings-extra-cell table.standings tr[participantid] > td[data-oc-col='extra'];
+@custom-selector :--oc-standings-hacks table.standings tr[participantid] > td[data-oc-col='total'] > .oc-hacks;
+@custom-selector :--oc-standings-hacks-off [data-oc-hidden-cols~='hacks'] .oc-hacks;
+@custom-selector :--oc-standings-flag img.standings-flag;
+@custom-selector :--oc-standings-mark td.contestant-cell > sup, td.contestant-cell > small;
+@custom-selector :--oc-standings-mark-before td.contestant-cell > small:has(+ a);
+@custom-selector :--oc-standings-stats-row table.standings tr.standingsStatisticsRow;
+@custom-selector :--oc-standings-stats-words table.standings tr.standingsStatisticsRow > td[data-oc-col='who'];
+@custom-selector :--oc-standings-stats-notice table.standings tr.standingsStatisticsRow span.notice;
+@custom-selector :--oc-standings-card-delta-up .oc-st-delta.is-up;
+@custom-selector :--oc-standings-card-delta-down .oc-st-delta.is-down;
+@custom-selector :--oc-standings-heading #pageContent > div[data-oc-contest-heading];
+@custom-selector :--oc-standings-heading-break #pageContent > div[data-oc-contest-heading] > br;
+@custom-selector :--oc-standings-heading-title
+  #pageContent > div[data-oc-contest-heading] > div.contest-name:not([data-oc-rest]);
+@custom-selector :--oc-standings-heading-note #pageContent > div[data-oc-standings-note];
+@custom-selector :--oc-standings-heading-note-text #pageContent > div[data-oc-standings-note] > div;
+
+/*
+ * A solution you opened while hacking. Codeforces writes one of three colours on the cell from script: the one you
+ * opened last, one you opened before, and one that was sent again since you looked.
+ */
+@custom-selector :--oc-standings-viewed-last table.standings td[problemid][style*='255, 227, 227'];
+@custom-selector :--oc-standings-viewed table.standings td[problemid][style*='212, 237, 201'];
+@custom-selector :--oc-standings-viewed-outdated table.standings td[problemid][style*='227, 227, 255'];

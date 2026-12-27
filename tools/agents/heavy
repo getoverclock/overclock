@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# heavy <command...>: runs a CPU or memory heavy command (build, test run, type check) when the machine has room, and
+# returns its exit code. When heavy is told to end, the command ends with it.
+#
+# The first OC_HEAVY_ALWAYS jobs (3) start at once. More, up to OC_HEAVY_SLOTS (two for every three cores, at most 8),
+# start while OC_HEAVY_MIN_IDLE percent (20) of the CPU is idle. On a busy machine jobs up to the fifth wait at most
+# OC_HEAVY_PATIENCE seconds (60) for that. Nothing starts while free memory is under OC_HEAVY_MIN_FREE percent (25), but
+# when no heavy job runs, one starts after 300 seconds. stderr says why a job waits.
+#
+# Inside another heavy job, inside a measurement and in CI the command starts at once without a slot of its own, so
+# `pnpm check` can call heavy itself.
+#
+# locks/heavy-queue/<pid> holds "waiting <since> <reason>", for the others and for load.
+# Replace this file with mv, never by writing into it: bash reads a running script from its file as it goes.
+set -u
+. "$(dirname "$0")/lib.sh"
+if [ -n "${CI:-}" ] || is_alive "${OC_HEAVY_PID:-}" || is_alive "${OC_MEASURE_PID:-}"; then exec "$@"; fi
+dir=$OC_AGENTS_DIR/locks/heavy
+queue=$OC_AGENTS_DIR/locks/heavy-queue
+mkdir -p "$dir" "$queue"
+asked=$(date +%s)
+slot=
+trap 'rm -f "$queue/$$" "$queue/.$$"; [ -z "$slot" ] || { rm -f "$slot/pid" "$slot/child"; rmdir "$slot"; }' EXIT
+
+# Sets reason to why this job may not start now; empty when it may.
+find_reason() {
+  local file pid state since jobs newest now
+  now=$(date +%s)
+  waited=$((now - asked))
+  reason=
+  for file in "$queue"/*; do
+    pid=${file##*/}
+    is_alive "$pid" || { rm -f "$file"; continue; }
+    state= since=
+    { read -r state since _ <"$file"; } 2>/dev/null
+    [ "$state" = waiting ] && [ "$pid" != $$ ] || continue
+    # A waiting job renews its file at every look. An old file belongs to a dead one whose id was reused.
+    [ $((now - $(modified_at "$file" 2>/dev/null || echo 0))) -lt 30 ] || continue
+    if [ "$since" -lt "$asked" ] || { [ "$since" -eq "$asked" ] && [ "$pid" -lt $$ ]; }; then
+      reason=turn
+      return
+    fi
+  done
+  jobs=$(live_owners "$dir"/slot* | wc -l)
+  if [ "$jobs" -ge "$slots" ]; then
+    reason=slots
+  elif [ "$(free_memory_percent)" -lt "${OC_HEAVY_MIN_FREE:-25}" ] 2>/dev/null; then
+    [ "$jobs" -eq 0 ] && [ "$waited" -ge 300 ] || reason=memory
+  elif [ "$jobs" -ge "${OC_HEAVY_ALWAYS:-3}" ]; then
+    [ "$jobs" -lt 5 ] && [ "$waited" -ge "${OC_HEAVY_PATIENCE:-60}" ] && return
+    # A job that just started does not use its cores yet.
+    newest=$(ls -td "$dir"/slot* 2>/dev/null | head -1)
+    if [ $((now - $(modified_at "$newest" 2>/dev/null || echo 0))) -lt 4 ] ||
+      [ "$(idle_cpu_percent)" -lt "${OC_HEAVY_MIN_IDLE:-20}" ]; then
+      reason=cpu
+    fi
+  fi
+}
+
+take_slot() {
+  local i
+  for ((i = 1; i <= slots; i++)); do
+    if mkdir "$dir/slot$i" 2>/dev/null; then
+      slot=$dir/slot$i
+      echo $$ >"$slot/pid"
+      return
+    fi
+  done
+}
+
+said=0
+while :; do
+  clear_dead_heavy_slots
+  slots=$(heavy_slots)
+  find_reason
+  if [ -z "$reason" ]; then
+    take_slot
+    [ -n "$slot" ] && break
+    reason=slots
+  fi
+  echo "waiting $asked $reason" >"$queue/.$$" && mv -f "$queue/.$$" "$queue/$$"
+  if [ "$waited" -ge $((said + 15)) ]; then
+    echo "heavy: waiting for $waited s ($reason), $(live_owners "$dir"/slot* | wc -l | tr -d ' ') heavy jobs run" >&2
+    said=$((waited + 45))
+  fi
+  sleep 1
+done
+rm -f "$queue/$$"
+export OC_HEAVY_PID=$$
+run_with_me "$slot/child" "$@"

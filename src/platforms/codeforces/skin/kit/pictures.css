@@ -1,0 +1,185 @@
+/*
+ * Pictures that are not in the package: what stands in their place, and the offer to download
+ * them. Only a build that leaves a pack out has this file. `data-oc-picture` is `loading` while a stored picture is on
+ * its way, `missing` without one, and `new` when it came after the first paint.
+ */
+
+/* A stored logo is here in a few milliseconds, so the plate waits empty and no letters flash */
+.oc-org-tile[data-oc-picture='loading'],
+.oc-palette__item .oc-palette__tile.oc-pic[data-oc-picture='loading'] {
+  color: transparent;
+}
+
+.oc-place-tile[data-oc-picture='loading'] > svg,
+.oc-institute-mark[data-oc-picture='loading'] > svg {
+  visibility: hidden;
+}
+
+/*
+ * The flag as a cloth at the end of the place of the photo. It keeps its shape: stretched to the width of the head, a
+ * circle would be an ellipse, and cut to it, a flag of three stripes would show one.
+ */
+.oc-place-picture > .oc-place-picture__photo[data-oc-picture='loading'],
+.oc-place-picture > .oc-place-picture__photo[data-oc-picture='missing'] {
+  background: var(--site-surface-2);
+}
+
+.oc-place-picture > .oc-place-picture__photo[data-oc-picture='missing'] {
+  position: relative;
+  overflow: hidden;
+}
+
+.oc-place-picture > .oc-place-picture__photo[data-oc-picture='missing']::before {
+  --oc-fold-shade: light-dark(var(--site-text), var(--site-bg));
+  --oc-fold-light: light-dark(var(--site-bg), var(--site-text));
+
+  content: '';
+  position: absolute;
+  inset: -34% -12px auto auto;
+  height: 168%;
+  aspect-ratio: 3 / 2;
+  background:
+    linear-gradient(
+      100deg,
+      transparent 8%,
+      color-mix(in srgb, var(--oc-fold-shade) 34%, transparent) 17%,
+      transparent 27%,
+      color-mix(in srgb, var(--oc-fold-light) 16%, transparent) 34%,
+      transparent 42%,
+      color-mix(in srgb, var(--oc-fold-shade) 38%, transparent) 53%,
+      transparent 64%,
+      color-mix(in srgb, var(--oc-fold-light) 18%, transparent) 71%,
+      transparent 78%,
+      color-mix(in srgb, var(--oc-fold-shade) 36%, transparent) 92%
+    ),
+    linear-gradient(light-dark(transparent, color-mix(in srgb, var(--site-bg) 34%, transparent)) 0 100%),
+    var(--oc-place-flag) center / 100% 100% no-repeat;
+  filter: blur(2px);
+  mask: linear-gradient(to right, transparent 4%, var(--site-text) 52%);
+  transform: skewY(-3deg);
+}
+
+.oc-place-picture__stored {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.oc-place-picture:disabled {
+  cursor: default;
+}
+
+.oc-place-picture > .oc-place-picture__photo[data-oc-picture='new'] {
+  animation: oc-picture-in calc(var(--oc-motion, 1) * 320ms) var(--oc-ease-out);
+}
+
+@keyframes oc-picture-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * The offer stands at the end of the head, over the wash. Its box has the size of the photo, and only the card in it
+ * takes the pointer. It is not over the head as a whole, where the list of countries opens.
+ */
+.oc-picture-offer {
+  container-type: inline-size;
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  align-items: flex-end;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  padding: var(--oc-space-2);
+  pointer-events: none;
+}
+
+.oc-picture-offer[hidden] {
+  display: none;
+}
+
+.oc-place-head--side > .oc-place-head__picture {
+  position: relative;
+}
+
+.oc-picture-offer__card {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  gap: var(--oc-space-3);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--oc-space-2) var(--oc-space-2) var(--oc-space-2) var(--oc-space-3);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface);
+  box-shadow: var(--oc-shadow-1);
+  color: var(--site-text);
+  pointer-events: auto;
+}
+
+.oc-picture-offer__card .oc-picture-packs__text {
+  width: 264px;
+}
+
+.oc-picture-offer__card small {
+  text-wrap: balance;
+}
+
+.oc-picture-offer__card .oc-picture-packs__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The progress runs along the lower edge and the button keeps its width, so the card has one size in every state */
+.oc-picture-offer__card progress {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 3px;
+  margin: 0;
+  border-radius: 0;
+}
+
+.oc-picture-offer__card .oc-button {
+  min-width: 88px;
+}
+
+.oc-picture-offer__close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0 0 0 calc(-1 * var(--oc-space-1));
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text-2);
+  font: 18px/24px var(--oc-font-sans);
+  cursor: pointer;
+}
+
+.oc-picture-offer__close:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-picture-offer__close:focus-visible {
+  outline: var(--oc-focus-ring);
+}
+
+@media (width < 640px) {
+  .oc-picture-offer {
+    align-items: flex-start;
+  }
+
+  .oc-picture-packs__lead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}

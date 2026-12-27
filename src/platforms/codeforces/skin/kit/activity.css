@@ -1,0 +1,403 @@
+/*
+ * The activity of a profile: the colour a person picked, the button and the panel that change it, and the year list.
+ * The grid of the look "Boxes" is in kit/profile.css.
+ */
+
+/* Every element with a colour gets the four levels for areas (fill) and for thin lines and small shapes (line). */
+[data-oc-activity-colour] {
+  --oc-activity-colour: var(--site-ok);
+  --oc-activity-1: color-mix(in oklab, var(--oc-activity-colour) var(--activity-fill-1), var(--activity-ground));
+  --oc-activity-2: color-mix(in oklab, var(--oc-activity-colour) var(--activity-fill-2), var(--activity-ground));
+  --oc-activity-3: color-mix(in oklab, var(--oc-activity-colour) var(--activity-fill-3), var(--activity-ground));
+  --oc-activity-4: var(--oc-activity-colour);
+  --oc-activity-line-1: color-mix(in oklab, var(--oc-activity-colour) var(--activity-mark-1), var(--activity-ground));
+  --oc-activity-line-2: color-mix(in oklab, var(--oc-activity-colour) var(--activity-mark-2), var(--activity-ground));
+  --oc-activity-line-3: color-mix(in oklab, var(--oc-activity-colour) var(--activity-mark-3), var(--activity-ground));
+}
+
+/* Green keeps the shades the heatmap had before there were other colours */
+[data-oc-activity-colour='green'] {
+  --oc-activity-1: color-mix(in oklab, var(--site-ok) 28%, var(--site-surface));
+  --oc-activity-2: color-mix(in oklab, var(--site-ok) 50%, var(--site-surface));
+  --oc-activity-3: color-mix(in oklab, var(--site-ok) 74%, var(--site-surface));
+}
+
+[data-oc-activity-colour='teal'] {
+  --oc-activity-colour: var(--activity-teal);
+}
+
+[data-oc-activity-colour='blue'] {
+  --oc-activity-colour: var(--activity-blue);
+}
+
+[data-oc-activity-colour='violet'] {
+  --oc-activity-colour: var(--activity-violet);
+}
+
+[data-oc-activity-colour='pink'] {
+  --oc-activity-colour: var(--activity-pink);
+}
+
+[data-oc-activity-colour='red'] {
+  --oc-activity-colour: var(--activity-red);
+}
+
+[data-oc-activity-colour='orange'] {
+  --oc-activity-colour: var(--activity-orange);
+}
+
+[data-oc-activity-colour='yellow'] {
+  --oc-activity-colour: var(--activity-yellow);
+}
+
+[data-oc-activity-colour='grey'] {
+  --oc-activity-colour: var(--activity-grey);
+}
+
+[data-oc-activity-colour='theme'] {
+  --oc-activity-colour: var(--site-accent-text);
+}
+
+[data-oc-activity-colour='rank'] {
+  --oc-activity-colour: var(--rank-black);
+}
+
+[data-oc-activity-colour='rank'][data-oc-activity-rank='gray'] {
+  --oc-activity-colour: var(--rank-gray);
+}
+
+[data-oc-activity-colour='rank'][data-oc-activity-rank='green'] {
+  --oc-activity-colour: var(--rank-green);
+}
+
+[data-oc-activity-colour='rank'][data-oc-activity-rank='cyan'] {
+  --oc-activity-colour: var(--rank-cyan);
+}
+
+[data-oc-activity-colour='rank'][data-oc-activity-rank='blue'] {
+  --oc-activity-colour: var(--rank-blue);
+}
+
+[data-oc-activity-colour='rank'][data-oc-activity-rank='violet'] {
+  --oc-activity-colour: var(--rank-violet);
+}
+
+[data-oc-activity-colour='rank'][data-oc-activity-rank='orange'] {
+  --oc-activity-colour: var(--rank-orange);
+}
+
+[data-oc-activity-colour='rank'][data-oc-activity-rank='red'] {
+  --oc-activity-colour: var(--rank-red);
+}
+
+.oc-activity-fill-0 {
+  fill: var(--oc-heat-empty);
+}
+
+.oc-activity-fill-1 {
+  fill: var(--oc-activity-1);
+}
+
+.oc-activity-fill-2 {
+  fill: var(--oc-activity-2);
+}
+
+.oc-activity-fill-3 {
+  fill: var(--oc-activity-3);
+}
+
+.oc-activity-fill-4 {
+  fill: var(--oc-activity-4);
+}
+
+.oc-activity-line-1 {
+  fill: var(--oc-activity-line-1);
+}
+
+.oc-activity-line-2 {
+  fill: var(--oc-activity-line-2);
+}
+
+.oc-activity-line-3 {
+  fill: var(--oc-activity-line-3);
+}
+
+.oc-activity-line-4 {
+  fill: var(--oc-activity-4);
+}
+
+/* The drawing itself takes the pointer, so the tooltip does not leave between two marks */
+.oc-activity-drawing {
+  display: block;
+  overflow: visible;
+}
+
+.oc-activity-drawing path,
+.oc-activity-drawing text {
+  pointer-events: none;
+}
+
+/* The space of the grid of boxes is kept only until another look is drawn */
+.oc-heat:has(> .oc-activity-drawing) {
+  min-height: 0;
+}
+
+.oc-activity-label {
+  fill: var(--chart-axis);
+  font: var(--oc-chart-label-font);
+}
+
+.oc-activity-outline {
+  fill: none;
+  stroke: var(--site-text-2);
+}
+
+.oc-activity-key {
+  display: block;
+  margin-inline: var(--oc-space-1);
+}
+
+.oc-activity-paper {
+  fill: none;
+  stroke: var(--site-line-soft);
+}
+
+.oc-activity-paper-month {
+  fill: none;
+  stroke: var(--site-line-strong);
+  stroke-width: 1.25;
+}
+
+.oc-activity-stem,
+.oc-activity-twig {
+  fill: none;
+  stroke: var(--oc-activity-line-1);
+  stroke-width: 1.4;
+}
+
+.oc-activity-twig {
+  stroke-width: 0.7;
+  opacity: 0.8;
+}
+
+.oc-activity-ground {
+  fill: none;
+  stroke: var(--site-line);
+}
+
+.oc-activity-post {
+  fill: none;
+  stroke: var(--site-line-strong);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.oc-activity-gap {
+  fill: var(--site-bg);
+}
+
+.oc-activity-number,
+.oc-activity-block-number {
+  fill: var(--site-text);
+  font: 600 11px/14px var(--oc-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-activity-block-number--1 {
+  --oc-activity-block: var(--oc-activity-1);
+}
+
+.oc-activity-block-number--2 {
+  --oc-activity-block: var(--oc-activity-2);
+}
+
+.oc-activity-block-number--3 {
+  --oc-activity-block: var(--oc-activity-3);
+}
+
+.oc-activity-block-number--4 {
+  --oc-activity-block: var(--oc-activity-4);
+}
+
+/* Black or white, whichever is stronger on the block: they are equal, at 4.58:1, on a luminance of 0.179 */
+.oc-activity-block-number {
+  --oc-activity-block-light: clamp(0, (0.179 - y) * 10000, 1);
+
+  /* stylelint-disable-next-line function-disallowed-list -- No role can hold it: it follows the colour of the block. */
+  fill: color(
+    from var(--oc-activity-block) xyz-d65 calc(0.9505 * var(--oc-activity-block-light)) var(--oc-activity-block-light)
+      calc(1.089 * var(--oc-activity-block-light))
+  );
+}
+
+/* As tall as the year list beside it; the negative margin keeps both inside the 28 px title row */
+.oc-activity-button {
+  display: inline-flex;
+  order: 1;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: var(--oc-input-height);
+  margin: -2px 0;
+  padding: 0 10px;
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-input-radius);
+  background: var(--site-surface);
+  color: var(--site-text-2);
+  cursor: pointer;
+}
+
+.oc-activity-button:hover,
+.oc-activity-button[aria-expanded='true'] {
+  border-color: var(--site-line-strong);
+  color: var(--site-text);
+}
+
+.oc-activity-button:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 1px;
+}
+
+.oc-activity-button-mark,
+.oc-activity-button-mark > svg {
+  display: block;
+}
+
+/* Four looks in a row, two on a phone */
+.oc-popover.oc-profile-sheet#oc-activity-style {
+  width: min(620px, calc(100vw - 2 * var(--oc-space-4)));
+}
+
+#oc-activity-style .oc-profile-sheet__options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#oc-activity-style .oc-profile-sheet__swatches {
+  grid-template-columns: repeat(11, 46px);
+}
+
+@media (width < 640px) {
+  #oc-activity-style .oc-profile-sheet__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #oc-activity-style .oc-profile-sheet__swatches {
+    grid-template-columns: repeat(auto-fill, 46px);
+  }
+}
+
+/* On a phone the title and both controls share the first row, and the days get a row of their own, as at the graph */
+@media (width < 720px) {
+  :--oc-profile-activity-head > .oc-heat-head {
+    display: contents;
+  }
+
+  .oc-heat-head-title {
+    flex: 1;
+  }
+
+  .oc-heat-head-sub {
+    flex: 0 0 100%;
+    order: 2;
+  }
+
+  .oc-heat-scale:has(> .oc-activity-sentence) {
+    flex: 1;
+    margin-left: 0;
+    line-height: 16px;
+  }
+
+  /* The key and the privacy choice of the owner have no room side by side */
+  :--oc-profile-activity-frame > :--oc-profile-activity-box-of-owner {
+    padding-bottom: calc(var(--oc-input-height) + var(--oc-space-3));
+  }
+
+  :--oc-profile-activity-privacy {
+    right: 0;
+  }
+
+  :--oc-profile-activity-privacy-label {
+    flex: 1;
+    text-align: left;
+  }
+}
+
+.oc-activity-swatch {
+  display: flex;
+  gap: 2px;
+}
+
+.oc-activity-swatch > i {
+  width: 8px;
+  height: 18px;
+  border-radius: 2px;
+}
+
+.oc-activity-swatch > i[data-level='1'] {
+  background: var(--oc-activity-1);
+}
+
+.oc-activity-swatch > i[data-level='2'] {
+  background: var(--oc-activity-2);
+}
+
+.oc-activity-swatch > i[data-level='3'] {
+  background: var(--oc-activity-3);
+}
+
+.oc-activity-swatch > i[data-level='4'] {
+  background: var(--oc-activity-4);
+}
+
+/* The year list: the year, a bar with the share of active days, their number. Only a customizable select draws it. */
+@supports (appearance: base-select) {
+  :--oc-profile-activity-frame :--oc-select-activity-years-in-use::picker(select) {
+    width: 320px;
+    max-width: calc(100vw - 56px);
+    position-area: block-end span-inline-start;
+  }
+
+  :--oc-profile-activity-frame :--oc-select-activity-years-in-use option {
+    gap: var(--oc-space-2);
+    min-height: 44px;
+  }
+
+  .oc-activity-year {
+    display: grid;
+    flex: 1;
+    grid-template-columns: max-content minmax(0, 1fr) 54px;
+    align-items: center;
+    gap: var(--oc-space-2);
+    line-height: 16px;
+  }
+
+  .oc-activity-year::after {
+    content: attr(data-days);
+    grid-column: 3;
+    color: var(--site-text-2);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* As wide as "Last 12 months", so every bar starts on one line */
+  .oc-activity-year-name {
+    width: 92px;
+    white-space: nowrap;
+  }
+
+  .oc-activity-year-bar {
+    height: 10px;
+    border-radius: var(--oc-radius-full);
+    background: var(--oc-heat-empty);
+  }
+
+  .oc-activity-year-bar::before {
+    content: '';
+    display: block;
+    width: max(10px, var(--oc-activity-share));
+    height: 100%;
+    border-radius: inherit;
+    background: var(--oc-activity-4);
+  }
+}

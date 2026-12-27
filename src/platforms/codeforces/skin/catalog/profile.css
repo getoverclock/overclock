@@ -1,0 +1,57 @@
+/*
+ * Profile: the user page and the personal sidebar box.
+ * Parts: personal box, property links, nav links, activity counter.
+ */
+@custom-selector :--oc-profile-personal .personal-sidebar, .for-avatar;
+@custom-selector :--oc-profile-property-links .propertyLinks, .propertyLinks li;
+@custom-selector :--oc-profile-nav-links .nav-links, .nav-links li;
+@custom-selector :--oc-profile-activity [class^='_UserActivityFrame_'];
+@custom-selector :--oc-profile-subscription-row tr.subscription-row, tr.social-profile-row;
+@custom-selector :--oc-profile-userbox div.userbox, .userbox .info;
+
+/* Profile extras: the rank line, the badge, the right frame of the user box and the talks page. */
+@custom-selector :--oc-profile-main div.main-info;
+@custom-selector :--oc-profile-rank div.user-rank;
+@custom-selector :--oc-profile-badge .info div.badge;
+@custom-selector :--oc-profile-side div.right-frame;
+@custom-selector :--oc-profile-talks div.usertalks;
+
+/*
+ * Profile sections on the page in palette themes: the box around the user box, the one around the rating graph and the activity frame, its
+ * header (year select), footer and counter rows. The graph's box is also known by its place after the user box,
+ * because the browser can paint it before its placeholder is parsed.
+ */
+@custom-selector :--oc-profile-userbox-frame div.roundbox:has(> div.userbox);
+@custom-selector :--oc-profile-rating-box
+  div.roundbox:has(> #usersRatingGraphPlaceholder),
+  div.roundbox:has(> div.userbox) ~ div.roundbox;
+@custom-selector :--oc-profile-page-content div#pageContent;
+@custom-selector :--oc-profile-activity-frame div._UserActivityFrame_frame;
+@custom-selector :--oc-profile-activity-box div.userActivityRoundBox;
+@custom-selector :--oc-profile-activity-box-of-owner div.userActivityRoundBox:has(#showPrivateActivity);
+@custom-selector :--oc-profile-activity-head div._UserActivityFrame_header;
+@custom-selector :--oc-profile-activity-selector div._UserActivityFrame_selector;
+@custom-selector :--oc-profile-activity-foot div._UserActivityFrame_footer;
+@custom-selector :--oc-profile-activity-privacy div._UserActivityFrame_selector:has(> #showPrivateActivity);
+@custom-selector :--oc-profile-activity-privacy-label
+  div._UserActivityFrame_selector > label[for='showPrivateActivity'];
+@custom-selector :--oc-profile-activity-counters div._UserActivityFrame_countersRow;
+
+/* A Codeforces profile section the user switched off in Customize profile (rating graph box or activity frame). */
+@custom-selector :--oc-profile-section-off div[data-oc-profile-off];
+
+/* The user box of the settings pages: framed (it holds the photo frame), its facts and the photo image. */
+@custom-selector :--oc-profile-userbox-framed div.userbox[data-oc-userbox-framed];
+@custom-selector :--oc-profile-userbox-framed-info div.userbox[data-oc-userbox-framed] > div.info;
+@custom-selector :--oc-profile-userbox-photo .userbox > .right-frame .title-photo img;
+
+/* Settings check lists: each row puts its box before its label. */
+@custom-selector :--oc-profile-settings-checks table.subformContainer, table.subformContainer > tbody;
+@custom-selector :--oc-profile-settings-check-row table.subformContainer tr;
+@custom-selector :--oc-profile-settings-check-cell table.subformContainer td;
+
+/* Friends and lists pages: the friend star and its shown state, the list name cell. */
+@custom-selector :--oc-profile-friend-star td > img.friendStar;
+@custom-selector :--oc-profile-friend-star-shown tr:hover > td > img.friendStar, td:focus-within > img.friendStar;
+@custom-selector :--oc-profile-list-name td[data-oc-list-name];
+@custom-selector :--oc-profile-list-name-head table[data-oc-list-table] th[data-oc-col='1'];

@@ -1,0 +1,13 @@
+/* Avatar: a photo with a hairline, round in lists and comments, rounded on a profile. */
+
+:--oc-avatar-image,
+:--oc-avatar-photo-image {
+  border-radius: var(--oc-avatar-radius);
+  background: var(--site-surface-2);
+  box-shadow: 0 0 0 var(--oc-border) var(--site-line);
+  object-fit: cover;
+}
+
+:--oc-avatar-photo-image {
+  border-radius: var(--oc-avatar-photo-radius);
+}

@@ -1,0 +1,229 @@
+/*
+ * The body of a blog post, in a feed and on its own page. The prose component draws every element from the tokens
+ * set here; the rules hold only what a token cannot say. Every selector starts at the topic prose name, so comments
+ * and statements keep the prose component's look, and a tag or a second name after it outweighs that component.
+ */
+
+:--oc-blog-topic-prose {
+  --oc-prose-font: var(--oc-post-body-font);
+  --oc-prose-gap: var(--oc-space-4);
+  --oc-prose-text-measure: var(--oc-post-text-measure);
+  --oc-prose-heading-font: var(--oc-text-title);
+  --oc-prose-heading-margin: var(--oc-space-8) 0 var(--oc-space-2);
+  --oc-prose-heading-small-font: 600 17px/28px var(--oc-font-sans);
+  --oc-prose-list-indent: var(--oc-space-6);
+  --oc-prose-list-indent-ordered: var(--oc-space-6);
+  --oc-prose-table-font: var(--oc-text-body);
+  --oc-prose-table-cell-padding: var(--oc-space-2) var(--oc-space-3);
+  --oc-prose-image-radius: var(--oc-post-block-radius);
+  --oc-table-head-font: 500 13px/20px var(--oc-font-sans);
+  --oc-table-head-height: auto;
+  --oc-table-head-background: none;
+  --oc-code-radius: var(--oc-post-block-radius);
+  --oc-code-padding: var(--oc-space-3) var(--oc-space-4);
+}
+
+:--oc-blog-topic-prose h4,
+:--oc-blog-topic-prose h5,
+:--oc-blog-topic-prose h6 {
+  margin: var(--oc-space-6) 0 var(--oc-space-1);
+}
+
+:--oc-blog-topic-prose strong,
+:--oc-blog-topic-prose b {
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-blog-topic-prose :--oc-blog-body-center {
+  text-align: start;
+}
+
+:--oc-blog-topic-prose blockquote {
+  padding: 0 0 0 var(--oc-space-4);
+  box-shadow: inset 2px 0 0 var(--site-line-strong);
+}
+
+:--oc-blog-topic-prose blockquote > p:last-child {
+  margin-bottom: 0;
+}
+
+:--oc-blog-topic-prose hr {
+  max-width: var(--oc-prose-text-measure);
+}
+
+/* The indent is part of the line's 600 px, so a list ends where the paragraphs end. */
+:--oc-blog-topic-prose ul,
+:--oc-blog-topic-prose ol,
+:--oc-blog-topic-prose blockquote {
+  box-sizing: border-box;
+}
+
+/* In a line of text a handle is text: a long one may break, and the comma after it stays on its line. */
+:--oc-blog-topic-prose :--oc-blog-body-handle {
+  display: inline;
+  font-weight: var(--oc-weight-medium);
+}
+
+:--oc-blog-topic-prose :--oc-prose-spoiler-title {
+  border-radius: var(--oc-post-block-radius);
+}
+
+/* The indent of an open spoiler is part of the line, so its text ends where the paragraphs around it end. */
+:--oc-blog-topic-prose :--oc-prose-spoiler-content {
+  --oc-prose-text-measure: calc(var(--oc-post-text-measure) - var(--oc-space-4));
+}
+
+:--oc-blog-topic-prose :--oc-prose-spoiler-content :--oc-prose-spoiler-content {
+  --oc-prose-text-measure: calc(var(--oc-post-text-measure) - var(--oc-space-8));
+}
+
+/* A link in running text is seen without the pointer; a table cell of links is a list, where color is enough. */
+:--oc-blog-topic-prose a {
+  text-decoration-color: color-mix(in oklab, var(--site-link) 45%, transparent);
+}
+
+:--oc-blog-topic-prose td a {
+  text-decoration-color: transparent;
+}
+
+:--oc-blog-topic-prose a:hover,
+:--oc-blog-topic-prose a:focus-visible,
+:--oc-blog-topic-prose td a:hover,
+:--oc-blog-topic-prose td a:focus-visible {
+  text-decoration-color: currentcolor;
+}
+
+/* The start of a round is the fact a reader looks for. Its zone stays inline: an inline block could break off its time. */
+:--oc-blog-topic-prose :--oc-blog-body-time {
+  font-weight: var(--oc-weight-medium);
+}
+
+:--oc-blog-topic-prose :--oc-blog-body-zone {
+  display: inline;
+  top: 0;
+  margin-left: var(--oc-space-1);
+  font: var(--oc-text-ui);
+  vertical-align: baseline;
+  color: var(--site-text-3);
+}
+
+/* An author's button links, whatever sizes and colors they were given: one neutral control. */
+:--oc-blog-topic-prose :--oc-blog-body-button {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--oc-size-lg);
+  margin: 0 var(--oc-space-2) var(--oc-space-2) 0;
+  padding: 0 var(--oc-space-3);
+  border: var(--oc-border) solid var(--site-line-strong);
+  border-radius: var(--oc-button-radius-lg);
+  background: var(--site-surface);
+  box-shadow: none;
+  color: var(--site-text);
+  font: 500 13px/30px var(--oc-font-sans);
+  letter-spacing: var(--oc-tracking-ui);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  vertical-align: top;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-blog-topic-prose :--oc-blog-body-button:hover {
+  background: var(--site-surface-2);
+}
+
+/* The author's own button that is not a link: it does nothing, so it stays quiet. */
+:--oc-blog-topic-prose :--oc-blog-body-button-inactive,
+:--oc-blog-topic-prose :--oc-blog-body-button-inactive:hover {
+  border-color: var(--site-line);
+  background: none;
+  color: var(--site-text-3);
+}
+
+:--oc-blog-topic-prose :--oc-blog-body-button-label {
+  font: inherit;
+  color: inherit;
+}
+
+:--oc-blog-topic-prose :--oc-blog-body-button-row {
+  clear: none;
+  margin: var(--oc-space-4) 0 var(--oc-space-2);
+  text-align: start;
+}
+
+/*
+ * A size the author set keeps its room while the picture loads, and the picture is never stretched into it. The light
+ * tile of a dark ink picture comes after the load: inside the width, its padding does not move the text beside it.
+ */
+:--oc-blog-topic-prose img {
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/*
+ * A float stays a float, capped so the text beside it keeps a readable line. No photo hairline: an inline height stays
+ * when the cap narrows the picture, and the hairline would frame the empty part under it. A larger margin under a
+ * float cuts one more line of text short.
+ */
+:--oc-root :--oc-blog-topic-prose :--oc-blog-body-float {
+  max-width: min(40%, 280px);
+  margin: var(--oc-space-1) 0 var(--oc-space-1) var(--oc-space-6);
+  box-shadow: none;
+  object-position: right top;
+}
+
+:--oc-root :--oc-blog-topic-prose :--oc-blog-body-float-left {
+  margin: var(--oc-space-1) var(--oc-space-6) var(--oc-space-1) 0;
+  object-position: left top;
+}
+
+:--oc-blog-topic-prose iframe,
+:--oc-blog-topic-prose video {
+  max-width: 100%;
+  border: 0;
+  border-radius: var(--oc-post-block-radius);
+}
+
+/* A table is a card as wide as its content, and a wide one scrolls inside itself. */
+:--oc-blog-topic-prose table {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 0;
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-post-block-radius);
+  box-shadow: none;
+  font-variant-numeric: normal;
+  overflow: auto;
+}
+
+:--oc-blog-topic-prose th {
+  padding: 6px var(--oc-space-3);
+}
+
+:--oc-blog-topic-prose td {
+  text-align: left;
+}
+
+/* A formula has no place to break: on a phone a wide one scrolls with its text, and the page stays still. */
+@media (width < 600px) {
+  :--oc-root :--oc-blog-topic-prose {
+    overflow: auto hidden;
+  }
+}
+
+/* A float beside text on a phone would leave under 20 characters a line. */
+@media (width < 600px) {
+  :--oc-root :--oc-blog-topic-prose :--oc-blog-body-float,
+  :--oc-root :--oc-blog-topic-prose :--oc-blog-body-float-left {
+    float: none;
+    display: block;
+    max-width: 100%;
+    max-height: 220px;
+    margin: 0 0 var(--oc-prose-gap);
+    object-position: left top;
+  }
+}

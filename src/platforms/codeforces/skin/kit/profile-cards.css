@@ -1,0 +1,1050 @@
+/*
+ * The profile cards other than Standard. Each block starts from the parts of profile.css and changes the layout only.
+ * Every selector names its card, so a rule of one card never reaches another.
+ */
+
+/*
+ * Compact: one row of 106 px whatever the values, so the rating graph stays above the fold. Every text is one line
+ * that ends in an ellipsis; of the facts under the name the organization gives way first.
+ */
+.oc-profile-hero[data-oc-pc='compact'] {
+  padding: var(--oc-space-4) var(--oc-space-5);
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-profile-card {
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas: none;
+  align-items: center;
+  gap: var(--oc-space-3) var(--oc-space-5);
+  min-height: 72px;
+}
+
+.oc-profile-hero[data-oc-pc='compact'].oc-profile-hero-no-photo .oc-profile-card {
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-picture {
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface-2);
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-picture img,
+.oc-profile-hero[data-oc-pc='player'] .oc-card-picture img,
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-handle {
+  overflow: hidden;
+  font: 700 26px/30px var(--oc-font-display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-name[data-oc-length='longest'] > .oc-profile-hero-handle {
+  font: 700 22px/30px var(--oc-font-display);
+}
+
+/* A wbr breaks a line that may not wrap */
+.oc-profile-hero[data-oc-pc='compact'] wbr {
+  display: none;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-badges {
+  flex: none;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-badge {
+  width: 18px;
+  height: 18px;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-who {
+  flex-wrap: nowrap;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-item {
+  flex: 0 1 auto;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-organization-item {
+  flex-shrink: 1000;
+  min-width: 33px;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-real-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-place,
+.oc-profile-hero[data-oc-pc='player'] .oc-card-place,
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+/* Beside text of 12 px; the flag of 20 by 14 px goes with 13 px and up */
+.oc-profile-hero[data-oc-pc='player'] .oc-profile-hero-flag {
+  width: 16px;
+  height: 12px;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-organization {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-institute-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--oc-radius-xs);
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-rank,
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-numbers {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 0 0 var(--oc-space-5);
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-rank::before,
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-numbers::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--oc-border);
+  height: 40px;
+  margin: auto 0;
+  background: var(--site-line);
+  content: '';
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-rank {
+  gap: var(--oc-space-3);
+  min-height: 68px;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-rank-text {
+  min-width: 0;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-numbers {
+  gap: var(--oc-space-5);
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-rank-figure {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-rank-hero-rating {
+  font: 700 32px/32px var(--oc-font-display);
+  letter-spacing: -0.03em;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-rank-change {
+  min-width: 44px;
+  padding: 0;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-rank-change-chip {
+  height: 22px;
+  padding: 0 var(--oc-space-2);
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-rank-change-age {
+  display: none;
+}
+
+/* Bold from 18.66 px counts as large type, so the title takes the shade of the rating above it */
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-rank-title {
+  color: var(--oc-rank-type);
+  font: 700 19px/20px var(--oc-font-display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-unrated {
+  color: var(--site-text-2);
+  font: 700 22px/28px var(--oc-font-display);
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-rank-note {
+  overflow: hidden;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-rank-note .oc-rank-hero-number,
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-rank-note .oc-rank-hero-next-rank {
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-number {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-number-value {
+  margin: 0;
+  color: var(--site-text);
+  font: 650 18px/22px var(--oc-font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-card-number-label {
+  margin: 0;
+  color: var(--site-text-3);
+  font: var(--oc-label-font);
+  white-space: nowrap;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-actions {
+  flex-wrap: nowrap;
+  align-self: center;
+  margin: 0;
+}
+
+/* Message and Follow are icons here; their names are the tooltips */
+.oc-profile-hero[data-oc-pc='compact'] .oc-pc-btn {
+  justify-content: center;
+  width: var(--oc-size-lg);
+  padding: 0;
+}
+
+.oc-profile-hero[data-oc-pc='compact'] .oc-pc-btn-label {
+  display: none;
+}
+
+/* Message and Follow leave no room for three facts: the place and the organization stay, a name that no longer fits wraps
+   to a second line that is cut */
+@container oc-profile-card (1120px <= width < 1240px) {
+  .oc-profile-hero[data-oc-pc='compact']:has(.oc-pc-btn:not(.oc-pc-style))
+    .oc-profile-hero-who:has(.oc-card-organization-item) {
+    flex-wrap: wrap;
+    row-gap: var(--oc-space-2);
+    height: 1lh;
+    clip-path: inset(-4px -4px 0 13px);
+  }
+
+  .oc-profile-hero[data-oc-pc='compact']:has(.oc-pc-btn:not(.oc-pc-style)) .oc-profile-hero-item:has(.oc-card-place) {
+    max-width: 55%;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact']:has(.oc-pc-btn:not(.oc-pc-style))
+    .oc-profile-hero-item:has(.oc-card-place)
+    + .oc-card-organization-item {
+    max-width: 45%;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact']:has(.oc-pc-btn:not(.oc-pc-style))
+    .oc-profile-hero-item:has(> .oc-profile-hero-real-name) {
+    order: 1;
+  }
+}
+
+@container oc-profile-card (width < 1120px) {
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'].oc-profile-hero-no-photo .oc-profile-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-card-rank,
+  .oc-profile-hero[data-oc-pc='compact'] .oc-card-numbers {
+    grid-row: 2;
+    grid-column: 1 / -2;
+    padding: 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-card-numbers {
+    grid-column: -2 / -1;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-card-rank::before,
+  .oc-profile-hero[data-oc-pc='compact'] .oc-card-numbers::before {
+    display: none;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-actions {
+    grid-row: 1;
+    grid-column: -2 / -1;
+    justify-self: end;
+  }
+}
+
+/* A phone: the name, the picture with one line for each fact beside it, the buttons, the rank, the numbers */
+@container oc-profile-card (width < 640px) {
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas:
+      'name name'
+      'picture who'
+      'actions actions'
+      'rank rank'
+      'numbers numbers';
+    column-gap: var(--oc-space-3);
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'].oc-profile-hero-no-photo .oc-profile-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'name'
+      'who'
+      'actions'
+      'rank'
+      'numbers';
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-card-who {
+    display: contents;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-name {
+    grid-area: name;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-handle {
+    font: 700 24px/28px var(--oc-font-display);
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-name[data-oc-length='long'] > .oc-profile-hero-handle {
+    font: 700 20px/28px var(--oc-font-display);
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-name[data-oc-length='longest'] > .oc-profile-hero-handle {
+    font: 700 18px/28px var(--oc-font-display);
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-who {
+    grid-area: who;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+    min-width: 0;
+    height: 56px;
+    margin: 0;
+    clip-path: none;
+    line-height: 18px;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-item {
+    flex: none;
+    padding: 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-card-picture {
+    grid-area: picture;
+    width: 56px;
+    height: 56px;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-card-rank {
+    grid-area: rank;
+  }
+
+  /* The longest title needs the room the wings of its emblem take */
+  .oc-profile-hero[data-oc-pc='compact'][data-oc-band='legendary-grandmaster'] .oc-card-rank {
+    gap: var(--oc-space-2);
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'][data-oc-band='legendary-grandmaster'] .oc-card-rank .oc-emblem {
+    width: auto;
+    height: 42px;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-card-numbers {
+    grid-area: numbers;
+  }
+
+  .oc-profile-hero[data-oc-pc='compact'] .oc-profile-hero-actions {
+    grid-area: actions;
+  }
+}
+
+/* Player: the emblem in a glow, the rank as a title, the rating in its colour and the way to the next rank */
+.oc-profile-hero[data-oc-pc='player'] {
+  --oc-card-emblem: var(--site-text-3);
+
+  padding: 0;
+  border-color: color-mix(in oklab, var(--oc-card-emblem) 45%, var(--site-line));
+  background: radial-gradient(
+    120% 140% at 0 0,
+    var(--oc-card-glow, color-mix(in oklab, var(--oc-card-emblem) 22%, var(--site-surface))) 0,
+    var(--site-surface) 58%
+  );
+}
+
+.oc-profile-hero[data-oc-pc='player'][data-oc-rank='gray'] {
+  --oc-card-emblem: var(--oc-emblem-gray);
+  --oc-card-glow: var(--oc-rank-gray-glow);
+}
+
+.oc-profile-hero[data-oc-pc='player'][data-oc-rank='green'] {
+  --oc-card-emblem: var(--oc-emblem-green);
+  --oc-card-glow: var(--oc-rank-green-glow);
+}
+
+.oc-profile-hero[data-oc-pc='player'][data-oc-rank='cyan'] {
+  --oc-card-emblem: var(--oc-emblem-cyan);
+  --oc-card-glow: var(--oc-rank-cyan-glow);
+}
+
+.oc-profile-hero[data-oc-pc='player'][data-oc-rank='blue'] {
+  --oc-card-emblem: var(--oc-emblem-blue);
+  --oc-card-glow: var(--oc-rank-blue-glow);
+}
+
+.oc-profile-hero[data-oc-pc='player'][data-oc-rank='violet'] {
+  --oc-card-emblem: var(--oc-emblem-violet);
+  --oc-card-glow: var(--oc-rank-violet-glow);
+}
+
+.oc-profile-hero[data-oc-pc='player'][data-oc-rank='orange'] {
+  --oc-card-emblem: var(--oc-emblem-orange);
+  --oc-card-glow: var(--oc-rank-orange-glow);
+}
+
+.oc-profile-hero[data-oc-pc='player'][data-oc-rank='red'] {
+  --oc-card-emblem: var(--oc-emblem-red);
+  --oc-card-glow: var(--oc-rank-red-glow);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-profile-card {
+  grid-template-columns: 300px minmax(0, 1fr) 340px;
+  grid-template-areas: none;
+  align-items: stretch;
+  gap: 0;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-medal::before {
+  position: absolute;
+  inset: 0;
+  width: min(250px, calc(100% - 28px));
+  aspect-ratio: 1;
+  margin: auto;
+  box-sizing: border-box;
+  border: var(--oc-border) solid color-mix(in oklab, var(--oc-card-emblem) 55%, transparent);
+  border-radius: var(--oc-radius-full);
+  background: radial-gradient(
+    105px 105px at center,
+    color-mix(in oklab, var(--oc-band, transparent) 60%, transparent) 0,
+    transparent 68%
+  );
+  content: '';
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-medal .oc-emblem {
+  position: relative;
+  filter: drop-shadow(0 12px 18px color-mix(in oklab, var(--oc-card-emblem) 35%, transparent));
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--oc-space-6) var(--oc-space-6) var(--oc-space-6) var(--oc-space-2);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-title {
+  color: var(--oc-rank-type);
+  font: 800 30px/34px var(--oc-font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.oc-profile-hero[data-oc-pc='player']:not([data-oc-band]) .oc-card-title {
+  color: var(--site-text-2);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 var(--oc-space-3);
+  margin: 2px 0 0;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-rank-hero-rating {
+  font: 800 84px/84px var(--oc-font-display);
+  letter-spacing: -0.045em;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-name {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--oc-space-3);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 56px;
+  margin: 10px 0 0;
+  padding: 3px 20px;
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: 28px;
+
+  /* Not a raised surface: the name in the rank's color has little over 3:1 on some themes */
+  background: var(--site-surface);
+}
+
+.oc-profile-hero[data-oc-pc='player']:not(.oc-profile-hero-no-photo) .oc-card-name {
+  padding-left: 3px;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-name-text {
+  min-width: 0;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-picture {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: var(--oc-radius-full);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-profile-hero-handle {
+  font: 700 28px/30px var(--oc-font-display);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-profile-hero-real-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-progress {
+  margin: 18px 0 0;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-progress-bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--oc-radius-full);
+  background: var(--oc-profile-inset);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-progress-fill {
+  display: block;
+  width: var(--oc-card-progress);
+  height: 100%;
+  border-radius: var(--oc-radius-full);
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--oc-card-emblem) 72%, var(--oc-emblem-deep)),
+    var(--oc-card-emblem)
+  );
+}
+
+@media (forced-colors: active) {
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-progress-bar {
+    outline: 1px solid CanvasText;
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-progress-fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-progress-text {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  margin: 6px 0 0;
+  color: var(--site-text-2);
+  font: var(--oc-label-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-progress-text .oc-rank-hero-number {
+  font: 600 12px/16px var(--oc-font-sans);
+  letter-spacing: normal;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-progress-text .oc-rank-hero-next-rank {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-side {
+  display: grid;
+  align-content: start;
+  gap: var(--oc-space-2);
+  min-width: 0;
+  padding: var(--oc-space-6);
+  border-left: var(--oc-border) solid color-mix(in oklab, var(--site-line) 70%, transparent);
+  border-radius: 0 var(--oc-radius-xl) var(--oc-radius-xl) 0;
+  background: color-mix(in oklab, var(--site-surface-2) 55%, transparent);
+}
+
+/* Four buttons in 292 px, the content width of the panel */
+.oc-profile-hero[data-oc-pc='player'] .oc-profile-hero-actions {
+  grid-row: auto;
+  flex-wrap: wrap;
+  align-self: auto;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-pc-btn {
+  padding: 0 10px;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-profile-hero-badge {
+  width: 18px;
+  height: 18px;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-stats {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--oc-space-2);
+  margin: 0;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--oc-space-1);
+  min-width: 0;
+  padding: 10px var(--oc-space-2);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-stat-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-profile-stat-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-stat-value > .oc-ico {
+  flex: none;
+  color: var(--site-text-3);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-stat-label {
+  margin: 0;
+  color: var(--site-text-3);
+  font: var(--oc-label-font);
+  white-space: nowrap;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: var(--oc-space-2) 10px;
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-row-text {
+  min-width: 0;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-peak-label {
+  color: var(--site-text-3);
+  font: var(--oc-label-font);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-peak-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--oc-space-2);
+  color: var(--site-text-2);
+  font: 450 13px/24px var(--oc-font-sans);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-peak-value > .oc-rank-hero-number {
+  color: var(--oc-rank-type);
+  font: 700 20px/24px var(--oc-font-display);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-row-title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--site-text);
+  font: 600 13px/18px var(--oc-font-sans);
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.oc-profile-hero[data-oc-pc='player'] a.oc-card-row-title:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-row-note {
+  display: flex;
+  gap: 0 var(--oc-space-1);
+  white-space: nowrap;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-institute-mark,
+.oc-profile-hero[data-oc-pc='player'] .oc-card-row-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--oc-radius-md);
+  color: var(--site-text-2);
+}
+
+.oc-profile-hero[data-oc-pc='player'] .oc-card-row-icon {
+  background: var(--oc-profile-inset);
+}
+
+@container oc-profile-card (width < 1040px) {
+  .oc-profile-hero[data-oc-pc='player'] .oc-profile-card {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-side {
+    grid-column: 1 / -1;
+    border-top: var(--oc-border) solid color-mix(in oklab, var(--site-line) 70%, transparent);
+    border-left: 0;
+    border-radius: 0 0 var(--oc-radius-xl) var(--oc-radius-xl);
+  }
+}
+
+@container oc-profile-card (width < 640px) {
+  .oc-profile-hero[data-oc-pc='player'] .oc-profile-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-medal {
+    min-height: 248px;
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-medal::before {
+    width: min(220px, calc(100% - 28px));
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-main {
+    padding: 0 var(--oc-space-5) var(--oc-space-6);
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-title {
+    font: 800 24px/28px var(--oc-font-display);
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-name {
+    border-radius: var(--oc-radius-lg);
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-picture {
+    border-radius: var(--oc-radius-md);
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-profile-hero-name {
+    flex-wrap: wrap;
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-rank-hero-rating {
+    font: 800 64px/64px var(--oc-font-display);
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-side {
+    padding: var(--oc-space-5);
+  }
+}
+
+@container oc-profile-card (width < 520px) {
+  .oc-profile-hero[data-oc-pc='player'] .oc-profile-hero-handle {
+    font: 700 24px/28px var(--oc-font-display);
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-stat {
+    padding: 10px 6px;
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-stat-value {
+    gap: var(--oc-space-1);
+  }
+
+  .oc-profile-hero[data-oc-pc='player'] .oc-card-stat-label {
+    font: var(--oc-text-caption);
+  }
+}
+
+/* Quiet: one label and value grid on hairlines */
+.oc-profile-hero[data-oc-pc='quiet'] .oc-profile-card {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+  gap: var(--oc-space-5);
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-profile-card-head {
+  display: flex;
+  grid-area: auto;
+  align-items: center;
+  gap: var(--oc-space-4);
+  min-height: 0;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-profile-card-who {
+  display: block;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-picture {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface-2);
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-profile-hero-handle {
+  font: 700 30px/34px var(--oc-font-display);
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-profile-hero-who {
+  margin-top: 0;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-profile-hero-actions {
+  align-self: center;
+  margin: 0 0 0 auto;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  overflow: hidden;
+  border-top: var(--oc-border) solid var(--site-line);
+}
+
+/* Five columns would leave one cell alone in the last row */
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cells-six {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell {
+  position: relative;
+  min-width: 0;
+  padding: 14px var(--oc-space-4) 14px 0;
+}
+
+/* The line runs on past the last cell, so a short last row still ends on a full line */
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200vw;
+  height: var(--oc-border);
+  background: var(--site-line);
+  content: '';
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-wide {
+  grid-column: span 2;
+}
+
+/* "Friend of" and "My friends" share one cell on the own profile */
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-pair > .oc-card-cell {
+  padding-right: var(--oc-space-2);
+}
+
+@container oc-profile-card (width < 440px) or (720px <= width < 1040px) {
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-pair {
+    grid-column: span 2;
+  }
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-label {
+  margin: 0;
+  color: var(--site-text-3);
+  font: var(--oc-label-font);
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--oc-space-2);
+  margin: var(--oc-space-1) 0 0;
+  color: var(--site-text);
+  font: 550 15px/22px var(--oc-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-rating .oc-card-cell-value {
+  align-items: center;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-rating .oc-emblem {
+  height: 28px;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-organization {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--oc-space-2);
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-institute-mark {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0;
+  border-radius: var(--oc-radius-xs);
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-rank-hero-rating {
+  font: 700 28px/32px var(--oc-font-display);
+  letter-spacing: -0.02em;
+}
+
+/* In the colour of the text: 15 px needs a lighter shade of the rank, a second red beside the rating */
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-rank {
+  color: var(--site-text);
+  font: 600 15px/22px var(--oc-font-sans);
+}
+
+.oc-profile-hero[data-oc-pc='quiet']:not([data-oc-band]) .oc-card-cell-rank {
+  color: var(--site-text-2);
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-profile-hero-place-name {
+  white-space: normal;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-profile-hero-flag {
+  align-self: flex-start;
+  margin: 4px 0 0;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-note {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  white-space: pre;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-rank-change {
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 0 var(--oc-space-2);
+  min-width: 0;
+  padding: 0;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-rank-change > .oc-rank-change-chip {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--site-text);
+  font: inherit;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-rank-change[data-oc-tone='up'] > .oc-rank-change-chip {
+  color: var(--site-ok);
+  font-weight: 600;
+}
+
+.oc-profile-hero[data-oc-pc='quiet'] .oc-rank-ladder {
+  margin: 0;
+}
+
+@container oc-profile-card (width < 720px) {
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-card-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-place {
+    grid-column: 1 / -1;
+  }
+
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-profile-card-head {
+    flex-flow: row wrap;
+  }
+
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-profile-card-who {
+    flex: 1 1 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-card-picture {
+    align-self: flex-start;
+  }
+
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-profile-hero-name {
+    flex-wrap: wrap;
+  }
+
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-profile-hero-actions {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}
+
+@container oc-profile-card (width < 520px) {
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-card-cell-rating {
+    grid-column: 1 / -1;
+  }
+}
+
+@container oc-profile-card (width < 480px) {
+  /* As in the Standard card: a cell keeps its height when the late texts arrive */
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-late-note {
+    flex-basis: 100%;
+  }
+}

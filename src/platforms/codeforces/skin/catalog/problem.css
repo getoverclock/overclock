@@ -1,0 +1,70 @@
+/*
+ * Problem: the statement holder, its change notifier and the statement's own parts.
+ * Parts: holder, frames, diff notifier, diff close, view changes link, diff popup, statement, header, title,
+ * limit (time, memory, input, output), the time, memory and input limit on their own (they carry an icon), limit label,
+ * limit label the icon already says (time, memory, and input when both streams are standard), output limit folded into
+ * the input limit (both standard), input limit that stands for both streams, section (input, output, interaction, note),
+ * section title, sample group, sample, sample input, sample input head (carries the example number), sample output,
+ * sample head, sample data, sample line, sample copy button, footnote (the starred definitions under the legend).
+ * States: copied (set by the copy-feedback feature for a moment after a click).
+ */
+@custom-selector :--oc-problem-holder div.problemindexholder, .problem-frames > div;
+@custom-selector :--oc-problem-holder-next div.problemindexholder + div.problemindexholder, .problem-frames > div + div;
+
+/* Codeforces gives this wrapper a top margin of its own, which would put the statement lower than the aside. */
+@custom-selector :--oc-problem-typography
+  .problemindexholder > div.ttypography,
+  .problem-frames > div > div.ttypography;
+@custom-selector :--oc-problem-footnote .problem-statement div.statement-footnote;
+@custom-selector :--oc-problem-diff .diff-notifier, .diff-notifier div, .diff-popup;
+@custom-selector :--oc-problem-diff-link a.view-changes;
+@custom-selector :--oc-problem-diff-box div.diff-notifier;
+@custom-selector :--oc-problem-diff-text div.diff-notifier > div;
+@custom-selector :--oc-problem-statement div.problem-statement;
+@custom-selector :--oc-problem-header .problem-statement > div.header;
+@custom-selector :--oc-problem-title .problem-statement > .header > div.title;
+@custom-selector :--oc-problem-title-with-tools
+  .problem-statement > .header > div.title:has(> [data-oc-head-slot='title']);
+@custom-selector :--oc-problem-limit
+  .header > div.time-limit,
+  .header > div.memory-limit,
+  .header > div.input-file,
+  .header > div.output-file;
+@custom-selector :--oc-problem-limit-time .header > div.time-limit;
+@custom-selector :--oc-problem-limit-memory .header > div.memory-limit;
+@custom-selector :--oc-problem-limit-input .header > div.input-file;
+@custom-selector :--oc-problem-limit-label .header div.property-title;
+@custom-selector :--oc-problem-limit-label-implied
+  .header > div.time-limit > div.property-title,
+  .header > div.memory-limit > div.property-title,
+  .header:has(> div.output-standard) > div.input-standard > div.property-title;
+@custom-selector :--oc-problem-limit-output-folded .header:has(> div.input-standard) > div.output-standard;
+@custom-selector :--oc-problem-limit-input-both .header:has(> div.output-standard) > div.input-standard;
+@custom-selector :--oc-problem-section
+  .problem-statement > div.input-specification,
+  .problem-statement > div.output-specification,
+  .problem-statement > div.interaction-specification,
+  .problem-statement > div.note;
+@custom-selector :--oc-problem-section-title .problem-statement div.section-title;
+@custom-selector :--oc-problem-samples div.sample-tests;
+@custom-selector :--oc-problem-sample div.sample-test;
+@custom-selector :--oc-problem-sample-input .sample-test > div.input;
+@custom-selector :--oc-problem-sample-input-head .sample-test > div.input > div.title;
+@custom-selector :--oc-problem-sample-output .sample-test > div.output;
+@custom-selector :--oc-problem-sample-head .sample-test > div > div.title;
+@custom-selector :--oc-problem-sample-data .sample-test > div > pre;
+@custom-selector :--oc-problem-sample-line .sample-test div.test-example-line;
+
+/*
+ * Samples with one line class per test: the data block of such a sample, its lines, every other test, the lines of
+ * the test under the pointer or focus (marked by the sample-test-groups adapter), the first of them on each side, and
+ * Codeforces' own floating test number.
+ */
+@custom-selector :--oc-problem-sample-data-per-test .sample-test pre:has(> div.test-example-line-1);
+@custom-selector :--oc-problem-sample-test-line .sample-test pre:has(> div.test-example-line-1) > div.test-example-line;
+@custom-selector :--oc-problem-sample-line-odd .sample-test div.test-example-line-odd;
+@custom-selector :--oc-problem-sample-line-active .sample-test div.test-example-line[data-oc-sample-active];
+@custom-selector :--oc-problem-sample-line-lead .sample-test div.test-example-line[data-oc-sample-lead];
+@custom-selector :--oc-problem-sample-marker div.testCaseMarker;
+@custom-selector :--oc-problem-sample-copy div.input-output-copier;
+@custom-selector :--oc-problem-sample-copy-done div.input-output-copier[data-oc-copied];

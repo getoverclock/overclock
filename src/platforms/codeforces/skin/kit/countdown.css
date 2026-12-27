@@ -1,0 +1,36 @@
+/* Countdown: tabular digits that never wrap; the phase label is quiet text. */
+
+:--oc-countdown,
+:--oc-countdown-digits {
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:--oc-countdown-phase {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+}
+
+/* The block over the chosen contests reads as the time of the next contest on the contest list: a quiet line, then the
+ * time in large digits, on the left edge of the table. */
+:--oc-countdown-block-phase {
+  margin: 0 0 var(--oc-space-1);
+  padding: 0;
+  font: var(--oc-text-ui);
+  color: var(--site-text-2);
+  text-align: left;
+}
+
+:--oc-countdown-block-time {
+  margin: 0 0 var(--oc-space-5);
+  padding: 0;
+  font: 600 28px/34px var(--oc-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: var(--site-text);
+  text-align: left;
+  white-space: nowrap;
+}

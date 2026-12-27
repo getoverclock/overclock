@@ -1,0 +1,61 @@
+/*
+ * Code: source listings (pretty printed) and preformatted blocks outside prose.
+ * Parts: block, line list, line, token, and one name per token role (keyword, string, number, comment, type,
+ * function), block inside a card (flush), source popup, editor, copy button.
+ * States: copied (set by the copy-feedback feature for a moment after a click).
+ */
+@custom-selector :--oc-code #pageContent pre:not(.sample-test > div > pre), pre.prettyprint;
+@custom-selector :--oc-code-lines .prettyprint ol, ol.linenums;
+@custom-selector :--oc-code-line .prettyprint li, ol.linenums li;
+@custom-selector :--oc-code-token .prettyprint > span, .linenums > li > span;
+@custom-selector :--oc-code-token-keyword
+  .prettyprint > span.kwd,
+  .linenums > li > span.kwd,
+  .prettyprint > span.dec,
+  .linenums > li > span.dec;
+@custom-selector :--oc-code-token-string
+  .prettyprint > span.str,
+  .linenums > li > span.str,
+  .prettyprint > span.atv,
+  .linenums > li > span.atv;
+@custom-selector :--oc-code-token-number .prettyprint > span.lit, .linenums > li > span.lit;
+@custom-selector :--oc-code-token-comment .prettyprint > span.com, .linenums > li > span.com;
+@custom-selector :--oc-code-token-type
+  .prettyprint > span.typ,
+  .linenums > li > span.typ,
+  .prettyprint > span.tag,
+  .linenums > li > span.tag;
+@custom-selector :--oc-code-token-function
+  .prettyprint > span.atn,
+  .linenums > li > span.atn,
+  .prettyprint > span.fun,
+  .linenums > li > span.fun;
+@custom-selector :--oc-code-flush .roundbox > pre;
+@custom-selector :--oc-code-source code.source-popup-source;
+
+/* Code editor: the Ace editor box and the table row that holds it. The editor's inside is themed from the syntax roles. */
+@custom-selector :--oc-code-editor div.ace_editor;
+@custom-selector :--oc-code-editor-focus div.ace_editor.ace_focus;
+@custom-selector :--oc-code-editor-row tr.programSourceTr;
+@custom-selector :--oc-code-editor-cell td.aceEditorTd;
+@custom-selector :--oc-code-copy div.source-copier;
+@custom-selector :--oc-code-copy-done div.source-copier[data-oc-copied];
+
+/*
+ * Submission view: the wrapper the submission-view-columns adapter puts around the source box and the tests.
+ * Parts: wrapper with test results loaded, tests column, test data block.
+ */
+@custom-selector :--oc-code-subview-with-tests
+  div.oc-subview:has(.tests-placeholder .roundbox:not(.testResultBoxPrototype));
+@custom-selector :--oc-code-subview-tests div.oc-subview > div.tests-placeholder;
+@custom-selector :--oc-code-subview-test-data .oc-subview .tests-placeholder pre;
+
+/* Custom test history: the source and run history panes. */
+@custom-selector :--oc-code-history div.history-div, div.source-and-history-div;
+@custom-selector :--oc-code-history-part
+  .source-and-history-div .menu,
+  .source-and-history-div .source,
+  .source-and-history-div .history,
+  .source-and-history-div .holder,
+  .history-div .indicator,
+  .source-and-history-div .indicator;

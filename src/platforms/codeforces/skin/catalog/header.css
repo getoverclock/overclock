@@ -1,0 +1,25 @@
+/*
+ * Header: Codeforces' top band with the logo, the language chooser and the user links. Palette themes replace it
+ * with the bar (oc-bar), so the band is only the room the bar lies over.
+ * Parts: language chooser, link, image, wrapper.
+ * The notification bell moves into the bar's tools. Parts there: bell, image, count, and the panel with its rows (each
+ * a thumbnail, a text and a time), the line for no news and the History link. The second bell that Codeforces shows at
+ * the window edge after scrolling is not needed next to a bar that stays in view.
+ */
+@custom-selector :--oc-header #header;
+@custom-selector :--oc-header-lang-chooser #header .lang-chooser;
+@custom-selector :--oc-header-wrapper #header div, #header span, #header form;
+@custom-selector :--oc-header-link #header a;
+@custom-selector :--oc-header-image #header img;
+@custom-selector :--oc-header-bell .oc-tools .header-bell;
+@custom-selector :--oc-header-bell-image .oc-tools .header-bell__img;
+@custom-selector :--oc-header-bell-count .oc-tools .header-bell__count;
+@custom-selector :--oc-header-bell-panel .oc-tools .bell-details;
+@custom-selector :--oc-header-bell-panel-link .oc-tools .bell-details a;
+@custom-selector :--oc-header-bell-panel-row .oc-tools .bell-details__row;
+@custom-selector :--oc-header-bell-panel-picture .oc-tools .bell-details__row img;
+@custom-selector :--oc-header-bell-panel-time .oc-tools .bell-details__time;
+@custom-selector :--oc-header-bell-panel-none .oc-tools .bell-details__no-new;
+@custom-selector :--oc-header-bell-panel-history .oc-tools .bell-details__recent-link;
+@custom-selector :--oc-header-bell-panel-history-link .oc-tools .bell-details__recent-link a;
+@custom-selector :--oc-header-edge-bell div.side-bell;

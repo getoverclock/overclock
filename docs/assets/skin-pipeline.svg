@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 250" width="976" height="250" role="img" aria-labelledby="t d">
+  <title id="t">Skin engine pipeline</title>
+  <desc id="d">Codeforces markup passes five stages: the catalog names each element, adapters fix what a stylesheet cannot, the kit draws each component, the design system sets shape, type, density and motion tokens, and the theme sets color roles. The compiler turns the catalog, kit and systems into kit.css and one ds file per design system at build time.</desc>
+  <style>
+    svg { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --box: #f6f8fa; --acc: #0969da; --build: #8250df; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --box: #151b23; --acc: #4493f8; --build: #ab7df8; }
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: var(--fg); font-size: 12.5px; }
+    .h { font-weight: 600; font-size: 14px; }
+    .n { fill: var(--acc); font-weight: 700; font-size: 13px; }
+    .s { fill: var(--muted); font-size: 12px; }
+    .k { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: var(--muted); }
+    .frame { fill: var(--bg); stroke: var(--line); }
+    .card { fill: var(--box); stroke: var(--line); }
+    .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#a); }
+    .build { fill: none; stroke: var(--build); stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--muted)" />
+    </marker>
+  </defs>
+  <rect class="frame" x="0.5" y="0.5" width="975" height="249" rx="12" />
+  <rect class="build" x="164" y="14" width="160" height="168" rx="10" />
+  <rect class="build" x="508" y="14" width="320" height="168" rx="10" />
+  <text class="k" x="172" y="198">compiled at build time</text>
+  <text class="k" x="516" y="198">compiled into kit.css and ds-&lt;id&gt;.css</text>
+
+  <rect class="card" x="16" y="40" width="132" height="126" rx="8" />
+  <text class="h" x="28" y="64">Codeforces</text>
+  <text class="h" x="28" y="82">markup</text>
+  <text class="s" x="28" y="106">Classes and ids</text>
+  <text class="s" x="28" y="124">the site owns</text>
+
+  <rect class="card" x="176" y="40" width="136" height="126" rx="8" />
+  <text class="n" x="188" y="64">1</text><text class="h" x="204" y="64">Catalog</text>
+  <text class="s" x="188" y="88">One name per part</text>
+  <text class="s" x="188" y="106">and state</text>
+  <text class="k" x="188" y="132">:--oc-table-cell</text>
+  <text class="k" x="188" y="150">skin/catalog/</text>
+
+  <rect class="card" x="344" y="40" width="148" height="126" rx="8" />
+  <text class="n" x="356" y="64">2</text><text class="h" x="372" y="64">Adapters</text>
+  <text class="s" x="356" y="88">Scripts for what CSS</text>
+  <text class="s" x="356" y="106">cannot reach</text>
+  <text class="k" x="356" y="132">one observer</text>
+  <text class="k" x="356" y="150">skin/adapters/</text>
+
+  <rect class="card" x="520" y="40" width="136" height="126" rx="8" />
+  <text class="n" x="532" y="64">3</text><text class="h" x="548" y="64">Kit</text>
+  <text class="s" x="532" y="88">Anatomy per</text>
+  <text class="s" x="532" y="106">component</text>
+  <text class="k" x="532" y="132">names + tokens</text>
+  <text class="k" x="532" y="150">skin/kit/</text>
+
+  <rect class="card" x="680" y="40" width="136" height="126" rx="8" />
+  <text class="n" x="692" y="64">4</text><text class="h" x="708" y="64">Design system</text>
+  <text class="s" x="692" y="88">Shape, type,</text>
+  <text class="s" x="692" y="106">density, motion</text>
+  <text class="k" x="692" y="132">--oc-* values</text>
+  <text class="k" x="692" y="150">skin/systems/</text>
+
+  <rect class="card" x="844" y="40" width="118" height="126" rx="8" />
+  <text class="n" x="856" y="64">5</text><text class="h" x="872" y="64">Theme</text>
+  <text class="s" x="856" y="88">Color roles</text>
+  <text class="s" x="856" y="106">only</text>
+  <text class="k" x="856" y="132">--site-*</text>
+  <text class="k" x="856" y="150">themes/library/</text>
+
+  <path class="arrow" d="M148 103 H 174" />
+  <path class="arrow" d="M312 103 H 342" />
+  <path class="arrow" d="M492 103 H 518" />
+  <path class="arrow" d="M656 103 H 678" />
+  <path class="arrow" d="M816 103 H 842" />
+
+  <text class="s" x="16" y="230">Classic loads no compiled skin; only adapters marked for every look run there. A theme is data: a new theme changes no stylesheet.</text>
+</svg>

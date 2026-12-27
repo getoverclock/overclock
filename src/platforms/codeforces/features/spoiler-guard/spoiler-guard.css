@@ -1,0 +1,67 @@
+/*
+ * Hidden ratings and tags: classes on the root element hide Codeforces' own rating and tag boxes in the sidebar and
+ * in problem lists, in every look. A hidden rating has no way to reveal it; a masked tag reveals on click. In the
+ * color mode a chip after each native rating takes its place.
+ */
+html.oc-hide-rating:not(.oc-show-rating) #sidebar .roundbox[data-oc-difficulty-box] {
+  display: none !important;
+}
+
+html.oc-hide-tags:not(.oc-show-tags) #sidebar .roundbox[data-oc-tag-list-box] {
+  display: none !important;
+}
+
+html:is(.oc-hide-rating, .oc-color-rating):not(.oc-show-rating) #sidebar .oc-foreign-rating {
+  display: none !important;
+}
+
+html.oc-hide-rating.oc-hide-tags:not(.oc-show-rating, .oc-show-tags) #sidebar .oc-tagsbox {
+  display: none !important;
+}
+
+html.oc-hide-rating:not(.oc-reveal-solved) table.problems .ProblemRating,
+html.oc-hide-rating table.problems tr:not(.accepted-problem) .ProblemRating {
+  display: none !important;
+}
+
+.oc-native-rating-hidden {
+  display: flex;
+  justify-content: center;
+}
+
+html.oc-color-rating:not(.oc-show-rating) #sidebar .tag-box[data-oc-rating-tag],
+html.oc-color-rating:not(.oc-reveal-solved) table.problems .ProblemRating,
+html.oc-color-rating table.problems tr:not(.accepted-problem) .ProblemRating {
+  display: none !important;
+}
+
+html.oc-show-rating #sidebar .oc-native-rating-level {
+  display: none;
+}
+
+/* A block, so the chip is centred in its cell and not set on the baseline of an empty line of text */
+.oc-native-rating-level {
+  display: flex;
+  margin-inline: auto;
+}
+
+html.oc-hide-tags table.problems tr:not(.oc-reveal-tags) td > div[data-oc-row-tags] {
+  filter: blur(5px);
+  opacity: 0.55;
+  cursor: pointer;
+  user-select: none;
+}
+
+html.oc-hide-tags table.problems tr:not(.oc-reveal-tags) td > div[data-oc-row-tags] a {
+  color: var(--site-text-3) !important;
+}
+
+html.oc-hide-tags table.problems tr td > div.oc-tags-pilled {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html.oc-reveal-solved table.problems tr.accepted-problem td > div[data-oc-row-tags] {
+  filter: none !important;
+  opacity: 1 !important;
+}

@@ -1,0 +1,46 @@
+/*
+ * Blog catalog (/catalog): a tree of folders and blog entries, a filter row, and the history list in the aside.
+ * Parts: caption (repeats the page title), tree, node, folder, entry, row (name), top level folder row, the first of them, row icon, row body, folder title, entry link, entry title, entry author,
+ * entry time, entry note, children list, child item, filter row, action icon (Hide Posts, Show Posts, Filter by
+ * Time), time menu, time list, history list, history item, history
+ * time holder, history name, history value, code in history, change marks (removed, added), edit form parts.
+ */
+@custom-selector :--oc-blog-catalog-tree div._CatalogViewFrame_catalog;
+@custom-selector :--oc-blog-catalog-node div._catalogNode;
+@custom-selector :--oc-blog-catalog-folder div._catalogFolder;
+@custom-selector :--oc-blog-catalog-entry div._catalogBlogEntry;
+@custom-selector :--oc-blog-catalog-row div._name;
+@custom-selector :--oc-blog-catalog-folder-row ._catalogFolder > div._name;
+@custom-selector :--oc-blog-catalog-top-folder-row
+  ._CatalogViewFrame_catalog > ._catalogNode > ._catalogFolder > ._name;
+@custom-selector :--oc-blog-catalog-first-folder-row
+  ._CatalogViewFrame_catalog > :first-child > ._catalogFolder > ._name;
+@custom-selector :--oc-blog-catalog-row-icon div._name > i;
+@custom-selector :--oc-blog-catalog-caption #pageContent ._CatalogViewFrame_title_actions + div.caption;
+@custom-selector :--oc-blog-catalog-entry-row ._catalogBlogEntry > div._name;
+@custom-selector :--oc-blog-catalog-row-body div._nameBody;
+@custom-selector :--oc-blog-catalog-folder-title span._catalogFolderName;
+@custom-selector :--oc-blog-catalog-entry-link ._catalogBlogEntry ._nameBody > a:not(.rated-user);
+@custom-selector :--oc-blog-catalog-entry-title ._catalogBlogEntry ._nameBody > a > span._nameContent;
+@custom-selector :--oc-blog-catalog-entry-author ._catalogBlogEntry ._nameBody > a.rated-user;
+@custom-selector :--oc-blog-catalog-entry-note ._catalogBlogEntry ._nameBody > small;
+@custom-selector :--oc-blog-catalog-folder-note ._catalogFolder > ._name > ._nameBody small;
+@custom-selector :--oc-blog-catalog-children ul._children;
+@custom-selector :--oc-blog-catalog-child ul._children > li;
+@custom-selector :--oc-blog-catalog-filter div._CatalogViewFrame_title_actions;
+@custom-selector :--oc-blog-catalog-filter-input input._CatalogViewFrame_filter;
+@custom-selector :--oc-blog-catalog-action i._CatalogViewFrame_catalog-action-icon;
+@custom-selector :--oc-blog-catalog-action-expand i._CatalogViewFrame_expand-folders;
+@custom-selector :--oc-blog-catalog-action-time i._CatalogViewFrame_filter-time;
+@custom-selector :--oc-blog-catalog-time-menu span._CatalogViewFrame_choose-time;
+@custom-selector :--oc-blog-catalog-time-list ._CatalogViewFrame_choose-time ul;
+@custom-selector :--oc-blog-catalog-time-option ._CatalogViewFrame_choose-time li;
+@custom-selector :--oc-blog-catalog-history-list div._CatalogHistorySidebarFrame_historyDiv;
+@custom-selector :--oc-blog-catalog-history div._CatalogHistorySidebarFrame_item;
+@custom-selector :--oc-blog-catalog-history-time ._CatalogHistorySidebarFrame_item > b;
+@custom-selector :--oc-blog-catalog-history-name span._CatalogHistorySidebarFrame_name;
+@custom-selector :--oc-blog-catalog-history-value span._CatalogHistorySidebarFrame_value;
+@custom-selector :--oc-blog-catalog-history-code ._CatalogHistorySidebarFrame_item code;
+@custom-selector :--oc-blog-catalog-change-removed ._CatalogHistorySidebarFrame_item del;
+@custom-selector :--oc-blog-catalog-change-added ._CatalogHistorySidebarFrame_item ins;
+@custom-selector :--oc-blog-catalog-edit div._CatalogViewFrame_blogEntryIdDiv, div._CatalogViewFrame_blogEntryTextDiv;

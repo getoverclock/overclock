@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# empty <folder>...: deletes what is inside a run folder and keeps the folder. It exists because an `rm` with a variable or
+# a pattern in its path waits for a person's answer, and an agent at night hangs on it (docs/agents.md, "Never hang").
+# A run folder is given by its full path and lies below a `scratchpad` folder, below TMPDIR, or below the `.output` or
+# `.local/tmp` folder of a worktree. Every argument is checked before the first one is emptied.
+set -eu
+[ $# -gt 0 ] || { echo 'usage: empty <folder>...' >&2; exit 2; }
+refuse() {
+  echo "empty: $1: $2" >&2
+  exit 2
+}
+temporary=
+[ -z "${TMPDIR:-}" ] || temporary=$(cd "$TMPDIR" 2>/dev/null && pwd -P) || temporary=
+folders=()
+for given; do
+  [ "${given:0:1}" = / ] || refuse "$given" 'not a full path'
+  [ -e "$given" ] || [ -L "$given" ] || continue
+  [ -d "$given" ] && [ ! -L "$given" ] || refuse "$given" 'not a folder'
+  # Without links and `..`, so the rules below judge the place that is really emptied.
+  folder=$(cd "$given" && pwd -P)
+  allowed=
+  case "$folder" in
+  */scratchpad/?* | */.output/?* | */.local/tmp/?*) allowed=1 ;;
+  esac
+  if [ -n "$temporary" ]; then
+    case "$folder" in "$temporary"/?*) allowed=1 ;; esac
+  fi
+  [ -n "$allowed" ] || refuse "$given" 'not a run folder'
+  [ ! -e "$folder/.git" ] || refuse "$given" 'a worktree or a repository'
+  folders+=("$folder")
+done
+for folder in ${folders[@]+"${folders[@]}"}; do
+  find "$folder" -mindepth 1 -delete
+done

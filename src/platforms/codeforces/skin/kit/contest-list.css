@@ -1,0 +1,827 @@
+/*
+ * The contest list as rows (Lineup), or with cards for the upcoming contests (Board). Codeforces' own table stays in the page, so its row filter,
+ * countdowns and links keep working; only its boxes become a grid. The root attributes come from contests-layout.ts,
+ * and only the contest list has them. The third choice, Table, is kit/contest.css alone.
+ */
+:--oc-root[data-oc-contest-cards] {
+  --oc-contest-act-height: var(--oc-size-md);
+  --oc-contest-act-font-size: 13px;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-table {
+  display: block;
+}
+
+/* The page of chosen contests has no words over its list: the page title says them, and the count takes their place */
+:--oc-root[data-oc-contest-cards] :--oc-table-caption-repeat + .oc-contest-total {
+  margin-right: auto;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+/* Table has no count, so the words stay */
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-list :--oc-table-caption-repeat {
+  display: block;
+}
+
+/* Not drawn until the card of the next contest stands over it; see contestListWaits */
+:--oc-contest-upcoming-list-waiting {
+  visibility: hidden;
+}
+
+/* ---------- Both layouts: the parts of a row ---------- */
+:--oc-root[data-oc-contest-cards] :--oc-contest-cell {
+  display: block;
+  align-self: center;
+  box-sizing: border-box;
+  overflow: visible;
+  height: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-row:hover > td,
+:--oc-root[data-oc-contest-cards] :--oc-contest-row:focus-within > td,
+:--oc-root[data-oc-contest-cards] :--oc-contest-row.oc-row-focus > td {
+  background: transparent;
+  box-shadow: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-row.oc-row-focus {
+  box-shadow: inset 3px 0 0 var(--site-accent);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-name-cell {
+  display: contents;
+}
+
+/* An inline link, so a long list of handles ends with an ellipsis inside a handle and not before it */
+:--oc-root[data-oc-contest-cards] :--oc-contest-sub-handle {
+  display: inline;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-meta-link {
+  color: inherit;
+  font: inherit;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-meta-link:hover {
+  color: var(--site-text);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-name {
+  display: block;
+  min-width: 0;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-sub {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+
+  /* Shows a late friend star, which hangs over the end of the last name */
+  margin-inline-end: -8px;
+  padding-inline-end: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-when-year {
+  display: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-when-day {
+  color: var(--site-text);
+  line-height: 20px;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-when-clock {
+  line-height: 20px;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-when-far::before {
+  content: attr(data-oc-when-far) ' · ';
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-length-cell {
+  color: var(--site-text);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-count-cell :--oc-contest-participants-link {
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 0;
+  color: var(--site-text-2);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-participants-icon-box {
+  display: inline-flex;
+  align-items: center;
+  color: var(--site-text-3);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-participants-drawn-icon {
+  max-width: 14px;
+  max-height: 14px;
+}
+
+/* State: the countdown over what it counts to, or the phase over its time left */
+:--oc-root[data-oc-contest-cards] :--oc-contest-state-cell {
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--oc-text-ui);
+  text-align: left;
+  white-space: nowrap;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-state-upcoming {
+  flex-direction: column;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-state-upcoming .oc-contest-left {
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-state-upcoming::after {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  content: 'until start';
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-state-running::after,
+:--oc-root[data-oc-contest-cards] :--oc-contest-state-testing::after,
+:--oc-root[data-oc-contest-cards] :--oc-contest-state-said::after {
+  content: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-running-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  margin: 0;
+  padding: 0 0 0 3px;
+  color: var(--site-ok);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-running-label::before {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentcolor 22%, transparent);
+  content: '';
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-live {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-live::before {
+  content: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-live::after {
+  content: ' left';
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-state-said :--oc-contest-live::after,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-said::after {
+  content: none;
+}
+
+/* A handle that does not fit joins the count, so none is cut */
+:--oc-root[data-oc-contest-cards] :--oc-contest-row :--oc-contest-sub-writer-cut {
+  display: none;
+}
+
+/* Codeforces' solved count stands only where the user's stored submissions say nothing yet */
+:--oc-root[data-oc-contest-cards] :--oc-contest-solved {
+  display: inline;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-solved::before {
+  content: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-solved::after {
+  content: ' solved';
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-solved-beside-result {
+  display: none;
+}
+
+/* Actions: one per row before the start, Standings and Virtual after it */
+:--oc-root[data-oc-contest-cards] :--oc-contest-action-cell {
+  text-align: right;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-action-break {
+  display: none;
+}
+
+/* When registration closes, and that a contest has extra registration */
+:--oc-root[data-oc-contest-cards] :--oc-contest-note,
+:--oc-root[data-oc-contest-cards] :--oc-contest-opens {
+  display: block;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* The mark of extra registration stands before the words, so every line under a button ends where the button does */
+:--oc-root[data-oc-contest-cards] :--oc-contest-action-cell-upcoming {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 var(--oc-space-1);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-action-cell-upcoming :--oc-contest-actions {
+  flex: 0 0 100%;
+  order: -2;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-note-with-help {
+  order: -1;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-note-help {
+  top: 0;
+  margin: 0;
+}
+
+/* Standings stand before Enter; what still can be done about registration is the line under both */
+:--oc-root[data-oc-contest-cards] :--oc-contest-standings-while-running {
+  order: -1;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-act-primary,
+:--oc-root[data-oc-contest-cards] :--oc-contest-register,
+:--oc-root[data-oc-contest-cards] :--oc-contest-act-ghost {
+  padding: 0 10px;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-action-cell :--oc-contest-actions {
+  justify-content: flex-end;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-action-cell :--oc-contest-actions-running {
+  flex-flow: row wrap;
+  gap: 0 var(--oc-space-1);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-registered {
+  gap: 6px;
+  height: var(--oc-size-md);
+}
+
+/* A person who can still register is not in this contest: Enter stays an outline button */
+:--oc-root[data-oc-contest-cards] :--oc-contest-act-enter-unregistered {
+  background: var(--oc-button-background);
+  color: var(--site-text);
+  box-shadow:
+    inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color),
+    var(--oc-button-shadow);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-act-enter-unregistered:hover {
+  background: color-mix(in oklab, var(--site-text) 5%, var(--oc-button-background));
+  color: var(--site-text);
+}
+
+/* ---------- Rows: both lists of Lineup, the past list of Board ---------- */
+
+/* On the table, where the order of the tracks is written: table-column-moves.ts */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-table {
+  --oc-track-name: 40px minmax(0, 1fr);
+  --oc-track-start: 84px;
+  --oc-track-length: 52px;
+  --oc-track-writers: 64px;
+
+  /* Eight letters fit */
+  --oc-track-state: 160px;
+  --oc-track-action: 136px;
+}
+
+/* Without the names the actions take the spare width */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-table-without-name {
+  --oc-track-action: minmax(136px, 1fr);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-table-body {
+  display: block;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-head-row,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row {
+  display: grid;
+  grid-template-columns: var(
+    --oc-table-tracks,
+    var(--oc-track-name) var(--oc-track-start) var(--oc-track-length) var(--oc-track-writers) var(--oc-track-state)
+      var(--oc-track-action)
+  );
+  align-items: center;
+  box-sizing: border-box;
+  column-gap: var(--oc-space-4);
+  padding: 0 var(--oc-space-4);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row {
+  min-height: 64px;
+  padding-block: var(--oc-space-2);
+  border-top: var(--oc-table-divider-width) solid var(--oc-table-divider-color);
+}
+
+/* The rows in the hero leave the list; contest-cards.ts clears the inline display the site's row filter writes */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row-in-hero {
+  display: none;
+}
+
+/* The hero has every contest of the page, so nothing is left for the list under it */
+:--oc-root[data-oc-contests-layout] :--oc-contest-list-in-hero {
+  display: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-words-after-round {
+  display: none;
+}
+
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-words-after-round {
+  font: var(--oc-text-small);
+}
+
+/* Large cards stand for a list of one to three contests; Table keeps its rows, with more air (D251) */
+:--oc-root[data-oc-contest-cards] :--oc-contest-short-list,
+:--oc-root[data-oc-contests-layout] :--oc-contest-to-all {
+  display: none;
+}
+
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-short-cell {
+  padding-block: var(--oc-space-4);
+}
+
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-empty-state {
+  display: none;
+}
+
+/* The side box says nothing that the list, with the next contest over it, does not say */
+:--oc-root[data-oc-contests-layout] :--oc-contest-repeated-box,
+:--oc-root[data-oc-contests-layout]:not([data-oc-contests-read]) :--oc-contest-attention-box {
+  display: none;
+}
+
+/* The box after it then leads the aside, so it has no line over it, as in kit/sidebar.css */
+:--oc-root[data-oc-contests-layout] :--oc-contest-aside-lead,
+:--oc-root[data-oc-contests-layout]:not([data-oc-contests-read]) :--oc-contest-aside-lead-unread,
+:--oc-root:not(.oc-aside-all)[data-oc-contests-layout] :--oc-contest-focused-lead,
+:--oc-root:not(.oc-aside-all)[data-oc-contests-layout]:not([data-oc-contests-read]) :--oc-contest-focused-lead-unread {
+  --oc-aside-section-top: var(--oc-space-1);
+
+  border-top: 0;
+}
+
+/* Behind "Show N more" in every layout */
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-row-later,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row-later {
+  display: none;
+}
+
+/*
+ * Every cell starts on the first line of the title, however far the title wraps, and its second line is 24 px under the
+ * first, as the writers line is under the title. The 3 px bring a 20 px line to the baseline of the 22 px title.
+ */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-cell {
+  align-self: start;
+  margin-top: 3px;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-start-cell,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-length-cell,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-count-cell,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-cell {
+  line-height: 20px;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-when-clock {
+  margin-top: var(--oc-space-1);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines .oc-contest-emblem {
+  grid-column: var(--oc-at-name, auto);
+  align-self: start;
+  margin-top: 3px;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-cell {
+  row-gap: var(--oc-space-1);
+}
+
+/* As high as the row, so letters or a result alone stand in its middle */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-past-state-cell {
+  align-self: stretch;
+  align-content: flex-start;
+}
+
+/* The head row says "Starts in" */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-upcoming::after {
+  content: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-count-cell :--oc-contest-participants-link {
+  height: 20px;
+  vertical-align: top;
+}
+
+/* "Unrated allowed" is wider than the column, so its two words stand under each other */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-unrated {
+  line-height: 16px;
+  text-align: end;
+  white-space: normal;
+}
+
+/* A 28 px action stands on the first line too: its text shares the baseline of the date */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-actions {
+  min-height: var(--oc-size-md);
+  margin-top: -4px;
+}
+
+/* Without a fill the last word ends the row, so it takes the column's edge; its fill grows into the row's padding */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-actions-past {
+  margin-right: -10px;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-solved,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-live {
+  line-height: 20px;
+}
+
+/* Standings and Virtual stay text until the row is used, so the own result is the loudest part of a past row */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-act-ghost {
+  background: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row:hover :--oc-contest-act-ghost,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row:focus-within :--oc-contest-act-ghost {
+  background: color-mix(in oklab, var(--site-text) 5%, transparent);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row :--oc-contest-act-ghost:hover {
+  background: color-mix(in oklab, var(--site-text) 10%, transparent);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row:hover {
+  background: color-mix(in oklab, var(--site-text) 2.5%, transparent);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-head-cell {
+  display: block;
+  height: var(--oc-table-head-height);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: var(--oc-table-head-height);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-name-head {
+  grid-column: calc(var(--oc-at-name, 1) + 1);
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-head {
+  text-align: left;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-action-head {
+  text-align: right;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-title {
+  flex-flow: row wrap;
+
+  /* Named, because a row further down has no emblem before it until it comes near */
+  grid-column: calc(var(--oc-at-name, 1) + 1);
+  align-self: start;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--oc-space-1) var(--oc-space-2);
+  min-width: 0;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-title > .oc-contest-writers,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-title > .oc-contest-meta {
+  flex: 0 0 100%;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-sub-writer-after-3 {
+  display: none;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines .oc-contest-meta {
+  display: none;
+}
+
+/* The line under the button while a contest runs: registration is still open */
+:--oc-root[data-oc-contest-cards] :--oc-contest-register-while-running {
+  display: block;
+  flex: 0 0 100%;
+  height: 20px;
+  padding: 0;
+  background: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  line-height: 20px;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-register-while-running:hover {
+  background: none;
+  color: var(--site-text);
+}
+
+/* Table has the two buttons first too, then what Codeforces says about registration */
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-words-while-running,
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-words-beside-results,
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-register-while-running {
+  order: 1;
+}
+
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-register-while-running {
+  display: inline;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  line-height: 20px;
+}
+
+:--oc-root[data-oc-contests-layout='table'] :--oc-contest-register-while-running:hover {
+  color: var(--site-text);
+}
+
+/*
+ * Every contest is one row with 12 px over, under and beside its tile (D251), and its cells stand in the middle of it. An
+ * upcoming one has its button beside the words about registration, and its last two tracks are together as wide as those
+ * of a past row, so the columns of both lists stand under each other.
+ */
+@container oc-main (width >= 560px) {
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-table-upcoming {
+    --oc-track-state: 96px;
+    --oc-track-action: 200px;
+  }
+
+  /* The words and the two buttons of a running contest, beside the letters of a past one */
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-table-mixed {
+    --oc-track-action: 200px;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-head-row,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row {
+    padding-left: var(--oc-space-3);
+  }
+
+  /* High enough for the letters over the rating change, so a row does not grow when they arrive */
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row {
+    min-height: 67px;
+    padding-block: var(--oc-space-3);
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines .oc-contest-emblem {
+    place-self: center center;
+    margin-top: 0;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-title {
+    align-self: center;
+    row-gap: 0;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-cell {
+    align-self: center;
+    margin-top: 0;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-when-clock {
+    margin-top: 0;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-cell {
+    row-gap: 0;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-actions {
+    margin-top: 0;
+  }
+
+  /* The words stand before the button, and under it where the two have no room side by side */
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-action-cell-upcoming {
+    flex-wrap: wrap-reverse;
+    gap: 0 var(--oc-space-2);
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-action-cell-upcoming :--oc-contest-actions {
+    flex: none;
+    order: 1;
+    margin-top: 0;
+  }
+}
+
+/* A running contest has two buttons, and the way to register is the line under them */
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-action-cell-running {
+  flex-wrap: wrap;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-action-cell-running :--oc-contest-actions {
+  display: contents;
+}
+
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-action-cell-running::before {
+  flex: 0 0 100%;
+  order: 1;
+  content: '';
+}
+
+:--oc-root[data-oc-contest-cards]
+  :--oc-contest-lines
+  :--oc-contest-action-cell-running
+  :--oc-contest-register-while-running,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-words-while-running,
+:--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-note-running {
+  flex: none;
+  order: 2;
+  height: auto;
+  line-height: 16px;
+}
+
+@container oc-main (width < 860px) {
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-head-row,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row {
+    grid-template-columns: var(--oc-table-tracks, var(--oc-track-name) var(--oc-track-state) var(--oc-track-action));
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-start-cell,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-length-cell,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-count-cell,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-start-head,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-number-head {
+    display: none;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines .oc-contest-meta {
+    display: block;
+  }
+}
+
+/* One letter less, and no rank */
+@container oc-main (width < 700px) {
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-table {
+    --oc-track-state: 138px;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-head-row,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row {
+    column-gap: var(--oc-space-3);
+  }
+}
+
+@container oc-main (width < 560px) {
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-head-row {
+    display: none;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--oc-space-2) var(--oc-space-3);
+    padding: var(--oc-space-3);
+  }
+
+  /* Two lines of text, then the state at the left of its action */
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-cell {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row > :--oc-contest-state-cell {
+    margin-top: 0;
+  }
+
+  /* Narrower actions leave the letters of the row the room of seven */
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-act-ghost {
+    padding: 0 6px;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-actions-past {
+    margin-right: -6px;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-row > :--oc-contest-action-cell {
+    grid-row: 2;
+    grid-column: 3;
+    margin-top: 0;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-title {
+    grid-row: 1;
+    grid-column: 2 / -1;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines .oc-contest-emblem {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-name {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+  }
+
+  /* The second line: the photos of the writers, that the contest is unrated, and when it is */
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines .oc-contest-chips {
+    display: contents;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines .oc-contest-round,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines .oc-contest-chip:not([data-chip='unrated']),
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines .oc-contest-more,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-sub {
+    display: none;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-title > .oc-contest-writers {
+    flex: none;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-title > .oc-contest-meta {
+    display: flex;
+    flex: 1 1 var(--oc-size-xl);
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-solved::before,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-solved::after {
+    content: none;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-actions {
+    margin-top: 0;
+  }
+
+  /*
+   * The result stands beside Standings and Virtual, whose height keeps its place, so a late result moves nothing. It
+   * starts at the edge of the emblem, or the letters of a usual round would not fit there.
+   */
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-past-state-cell {
+    grid-column: 1 / 3;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--oc-space-2);
+    min-height: var(--oc-size-md);
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-upcoming::after {
+    content: 'until start';
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-running::after,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-testing::after,
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-said::after {
+    content: none;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-state-upcoming {
+    gap: 0;
+  }
+
+  :--oc-root[data-oc-contest-cards] :--oc-contest-lines :--oc-contest-live {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Cards: Board draws the upcoming contests over their rows (contest-mosaic.ts) ---------- */
+:--oc-root[data-oc-contests-layout='board'] :--oc-contest-upcoming-holder {
+  display: none;
+}
+
+/* The page of chosen contests has one list, which starts where the upcoming one does on the page of all contests */
+:--oc-root[data-oc-contests-layout] :--oc-contest-past-block-alone {
+  margin-top: 0;
+}

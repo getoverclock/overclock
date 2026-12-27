@@ -1,0 +1,148 @@
+/*
+ * The card for code that came from VS Code. It is a sibling of the submit box's own card and takes that card's
+ * tokens; the accent edge says that it waits for an answer.
+ */
+.oc-from-editor {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  scroll-margin: calc(2 * var(--oc-space-10)) 0 var(--oc-space-4);
+  border: var(--oc-card-border-width) solid var(--site-accent-line);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  box-shadow: var(--oc-card-shadow);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+/* The card takes the focus by itself when code comes, never by Tab, so its own edge shows the focus and no ring lies
+   around it. The ids of :not() match nothing: without them the kit's ring and corners for every [tabindex] win. */
+.oc-from-editor:focus:not(#_#_#_#_#_) {
+  outline: none !important;
+  border-color: var(--oc-focus-color);
+  border-radius: var(--oc-card-radius) !important;
+}
+
+.oc-from-editor__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  min-height: var(--oc-card-head-height);
+  padding: 0 var(--oc-card-padding);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+}
+
+.oc-from-editor__title {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  font: var(--oc-card-title-font);
+  letter-spacing: var(--oc-tracking-ui);
+  color: var(--site-text);
+}
+
+.oc-from-editor__key {
+  flex: none;
+  font: var(--oc-text-mono-small);
+  color: var(--site-text-3);
+}
+
+.oc-from-editor__name {
+  min-width: 0;
+  color: var(--site-text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.oc-from-editor__size {
+  flex: none;
+  margin-left: auto;
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text-3);
+}
+
+.oc-from-editor__note {
+  flex: none;
+  margin: 0;
+  padding: var(--oc-space-3) var(--oc-card-padding) 0;
+  color: var(--site-warn);
+  text-wrap: pretty;
+}
+
+/* Empty, it stays rendered, because a screen reader announces only changes of a live region it already knows */
+.oc-from-editor__note:empty {
+  position: absolute;
+  padding: 0;
+}
+
+.oc-from-editor__code {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 320px;
+  margin: 0;
+  padding: var(--oc-space-3) var(--oc-card-padding);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+  color: var(--site-text);
+  font: var(--oc-code-font);
+  font-variant-ligatures: none;
+  line-height: 20px;
+  white-space: pre;
+  tab-size: 4;
+  overflow: auto;
+}
+
+.oc-from-editor__code[hidden] {
+  display: none;
+}
+
+.oc-from-editor__code:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: calc(-1 * var(--oc-focus-offset));
+}
+
+.oc-from-editor__foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding: var(--oc-editor-card-foot-padding);
+}
+
+.oc-from-editor__answers {
+  display: flex;
+  gap: var(--oc-space-2);
+  margin-left: auto;
+}
+
+/* Desk and Bench: the box has a fixed height, so the card lies on its top and moves nothing */
+html[data-oc-ds][data-oc-problem-layout]:not([data-oc-zen], [data-oc-problem-layout='column']) .oc-from-editor {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: start;
+  max-height: 100%;
+  box-shadow: var(--oc-shadow-pop);
+}
+
+/* Zen: over the strip */
+html[data-oc-zen~='strip'] .oc-from-editor {
+  box-shadow: var(--oc-shadow-pop);
+}
+
+@media (width <= 480px) {
+  .oc-from-editor__name {
+    display: none;
+  }
+
+  .oc-from-editor__answers {
+    flex: 1 0 100%;
+    justify-content: end;
+  }
+}

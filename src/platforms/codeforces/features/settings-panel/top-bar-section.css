@@ -1,0 +1,353 @@
+/*
+ * The Top bar group of Customize Overclock (top-bar-section.ts). A preview is the whole bar in one style, drawn by the
+ * skin at under half its size, so a card in one of two columns holds the site's name, some tabs and every tool. The
+ * rules here only keep it still and inside its card.
+ */
+
+/* ---------- The lights on the current tab ---------- */
+.oc-lights-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--oc-space-2);
+}
+
+.oc-lights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: var(--oc-space-2);
+}
+
+.oc-light {
+  min-width: 0;
+  margin: 0;
+  padding: 6px 6px var(--oc-space-1);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+
+  &:hover {
+    box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+    color: var(--site-text);
+  }
+
+  &:active {
+    background: var(--site-pressed);
+  }
+
+  &[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 2px var(--site-accent);
+    color: var(--site-text);
+    font-weight: var(--oc-weight-medium);
+  }
+
+  &:focus-visible {
+    outline: var(--oc-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.oc-light__preview {
+  display: block;
+  margin-bottom: var(--oc-space-1);
+  padding-bottom: 6px;
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-bg);
+  overflow: clip;
+}
+
+/* A piece out of the middle of the bar: its two ends lie outside the preview. */
+html .oc-light__preview > .oc-bar-wrap {
+  --oc-page-pad: 0px;
+
+  display: block !important;
+  position: relative !important;
+  zoom: 0.8;
+}
+
+html .oc-light__preview .oc-bar {
+  --oc-bar-padding: 0;
+  --oc-bar-radius: 0;
+
+  justify-content: center;
+  view-transition-name: none !important;
+}
+
+/*
+ * ---------- The home mark ----------
+ * One grid of tiles, each a piece of the bar with one mark in the middle. The panel has it before the picker is loaded
+ * (home-mark-picker.css), so its size is set here and nothing moves then.
+ */
+.oc-home-mark-setting {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--oc-space-2);
+}
+
+.oc-home-mark-region {
+  container: oc-home-marks / inline-size;
+}
+
+.oc-home-mark-grid {
+  --oc-home-mark-focus-ring: var(--oc-focus-ring);
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px var(--oc-space-2);
+}
+
+.oc-home-mark-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--site-text-2);
+  text-align: left;
+}
+
+/*
+ * The ring stands around the piece of the bar, not around its name too. The rule of the kit for every control
+ * (kit/page.css) is important, so only its token takes the ring off the tile.
+ */
+.oc-home-mark-tile:focus-visible {
+  --oc-focus-ring: none;
+}
+
+.oc-home-mark-tile:focus-visible > .oc-home-mark-tile__bar {
+  outline: var(--oc-home-mark-focus-ring);
+  outline-offset: 2px;
+}
+
+.oc-home-mark-tile__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 6px;
+  border-radius: var(--oc-radius-lg);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  background: linear-gradient(var(--site-bar), var(--site-bar)), var(--site-bg);
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-home-mark-tile__name {
+  padding: 0 2px;
+  font: var(--oc-text-small);
+  text-wrap: balance;
+}
+
+/* A mark that is wider than its tile gets smaller: its box is set by its height, and the drawing keeps its shape in it. */
+.oc-home-mark-tile__bar .oc-home-mark,
+.oc-home-mark-tile__bar .oc-home-mark__full {
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+
+/* A drawing may stand on a board that is wider than itself: Neon on light themes. */
+.oc-home-mark-tile__bar .oc-home-mark__full > svg {
+  max-width: calc(100% - 2 * var(--oc-mark-side, 0px));
+}
+
+@container oc-home-marks (width < 560px) {
+  .oc-home-mark-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Two marks beside each other keep the size they have on the bar; three would be drawn at two thirds of it. */
+@container oc-home-marks (width < 420px) {
+  .oc-home-mark-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+ * The forms and the colours of the saved mark under the grid. The row holds their place with unseen ones until the
+ * picker brings its own, so what sets their size is here and only their look is in the sheet of the picker.
+ */
+.oc-home-mark-choices-room {
+  visibility: hidden;
+}
+
+.oc-home-mark-choices__label {
+  margin: var(--oc-space-4) 0 var(--oc-space-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-home-mark-picker__hint {
+  margin: var(--oc-space-2) 0 0;
+  font: var(--oc-text-small);
+  text-wrap: pretty;
+}
+
+.oc-home-mark-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oc-home-mark-choice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-sizing: border-box;
+  height: 30px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  font: var(--oc-text-small);
+}
+
+/* The band of a colour stands closer to the edge than a word does. */
+.oc-home-mark-choice:has(> .oc-home-mark-color__swatch) {
+  padding-left: 7px;
+}
+
+.oc-home-mark-color__swatch {
+  display: flex;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  padding: 3px;
+  overflow: clip;
+
+  &[data-wide] {
+    width: 36px;
+  }
+}
+
+/* The text under the title names the tried mark; on one line, no name moves the marks. */
+.oc-home-mark-setting .oc-home-mark-setting__hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- The styles ---------- */
+.oc-bar-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+  margin-top: var(--oc-space-2);
+}
+
+.oc-bar-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--oc-space-3);
+}
+
+.oc-bar-card {
+  position: relative;
+  min-width: 0;
+  padding: 6px 6px var(--oc-space-2);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+
+  &:hover {
+    box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+  }
+
+  &:has(> [aria-pressed='true']) {
+    box-shadow: inset 0 0 0 2px var(--site-accent);
+  }
+}
+
+.oc-bar-card__preview {
+  padding-bottom: 4px;
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-bg);
+  overflow: clip;
+}
+
+/*
+ * The page's own rules place the real bar at the top of the window, hide it in Zen mode and name it for the
+ * transition into Zen mode. Two parts with one name would cancel that transition.
+ */
+html .oc-bar-card .oc-bar-card__preview > .oc-bar-wrap {
+  --oc-page-pad: 8px;
+
+  display: block !important;
+  position: relative !important;
+  zoom: 0.45;
+}
+
+html .oc-bar-card .oc-bar-card__preview .oc-bar {
+  view-transition-name: none !important;
+}
+
+.oc-bar-card__pick {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+  margin: 0;
+  padding: var(--oc-space-2) 2px 0;
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  cursor: pointer;
+
+  /* The whole card is the target, so the preview is never a dead area. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--oc-radius-md);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: var(--oc-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed='true'] > .oc-bar-card__name {
+    font-weight: var(--oc-weight-medium);
+  }
+}
+
+.oc-bar-card__note {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-bar-note {
+  margin: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-wrap: pretty;
+}
+
+.oc-bar-actions {
+  flex-wrap: wrap;
+
+  /* The icon of the first ghost button stands under the labels of the options, not its empty edge. */
+  margin: var(--oc-space-2) 0 0 -10px;
+
+  /* The button component sets its own display, which would beat the attribute. */
+  & > [hidden] {
+    display: none !important;
+  }
+}

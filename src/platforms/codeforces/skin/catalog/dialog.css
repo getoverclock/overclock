@@ -1,0 +1,115 @@
+/*
+ * Dialogs: colorbox and facebox popups (Codeforces.confirm and Codeforces.alert use facebox).
+ * Parts: overlay, card, body, text, rule, foot, cancel, close, close image, edge, title, holder.
+ * The roots are shown and hidden by scripts: the kit never sets their display.
+ */
+@custom-selector :--oc-dialog #colorbox, #facebox;
+@custom-selector :--oc-dialog-overlay #cboxOverlay, #facebox_overlay;
+
+/* The facebox overlay: its script fades it to 0.2 opacity inline. */
+@custom-selector :--oc-dialog-overlay-faded div#facebox_overlay;
+@custom-selector :--oc-dialog-holder .userListsFacebox, .userListsFacebox div;
+@custom-selector :--oc-dialog-test-header div.test-header, .test-header span;
+@custom-selector :--oc-dialog-file div.file, .file .name, div.copier-small, div.interactionLog;
+@custom-selector :--oc-dialog-source-header span.source-popup-header;
+
+/* Facebox: the drawn card, its padded body, the message, the rule above the buttons, the button row. */
+@custom-selector :--oc-dialog-card #facebox div.popup;
+@custom-selector :--oc-dialog-body #facebox div.content;
+@custom-selector :--oc-dialog-loading #facebox div.content:empty;
+
+/* What the site puts into the body: its box, parts with a width inline, the title and plain links. */
+@custom-selector :--oc-dialog-part #facebox div.content > div;
+@custom-selector :--oc-dialog-sized #facebox div.content [style*='width'];
+@custom-selector :--oc-dialog-heading
+  #facebox div.content > div > h3,
+  #facebox div.content > div > h4,
+  #facebox div.content > div > h5,
+  #facebox div.change-virtual-contest-start-time-form > div:first-child;
+@custom-selector :--oc-dialog-link #facebox div.content a:not([class]), #facebox div.history-div a.showSource;
+@custom-selector :--oc-dialog-confirm #facebox div.confirm-proto;
+@custom-selector :--oc-dialog-text #facebox div.confirm-dialog-text;
+@custom-selector :--oc-dialog-rule #facebox div.content hr;
+@custom-selector :--oc-dialog-foot #facebox div.confirm-proto hr + div;
+@custom-selector :--oc-dialog-cancel #facebox input.cancel;
+
+/* The buttons of the row; the button kit draws them, the dialog only clears the margin facebox gives them. */
+@custom-selector :--oc-dialog-action #facebox div.confirm-proto input;
+@custom-selector :--oc-dialog-close #facebox a.close, #cboxClose;
+@custom-selector :--oc-dialog-close-image #facebox img.close_image;
+
+/* Colorbox: the frame is sized by its script; only paint changes. Edges are the image border pieces. */
+@custom-selector :--oc-dialog-frame #cboxContent;
+@custom-selector :--oc-dialog-frame-content #cboxLoadedContent;
+@custom-selector :--oc-dialog-edge
+  #cboxTopLeft,
+  #cboxTopCenter,
+  #cboxTopRight,
+  #cboxMiddleLeft,
+  #cboxMiddleRight,
+  #cboxBottomLeft,
+  #cboxBottomCenter,
+  #cboxBottomRight;
+@custom-selector :--oc-dialog-title #cboxTitle, #cboxCurrent;
+
+/*
+ * Toasts: jGrowl notices (Codeforces.showMessage). The stack keeps its own corner and position.
+ * Parts: stack, toast, close, title, text, text under a title, close all. The empty placeholder notice is never drawn.
+ */
+@custom-selector :--oc-toast-stack div#jGrowl;
+@custom-selector :--oc-toast #jGrowl div.jGrowl-notification:not(:empty);
+@custom-selector :--oc-toast-close #jGrowl div.jGrowl-notification div.close;
+@custom-selector :--oc-toast-title #jGrowl div.jGrowl-notification div.header;
+@custom-selector :--oc-toast-text #jGrowl div.jGrowl-notification div.message;
+@custom-selector :--oc-toast-text-titled #jGrowl div.jGrowl-notification div.header:not(:empty) + div.message;
+@custom-selector :--oc-toast-close-all #jGrowl div.jGrowl-closer;
+
+/*
+ * Codeforces popups inside facebox: the source popup (submission id) and the "source and history" list (double click
+ * on a standings cell). Parts: source box, replaced header, code block, tests label, test, test files, file, wide
+ * file, file name, file copy, file copy with text, file data, empty file, history box, history list, history verdict
+ * (ok, bad, waiting), history tabs, hack row, loading, loading image. The popup-* adapters set the hidden header, the
+ * empty marks and Overclock's own head and rows.
+ */
+@custom-selector :--oc-popup-source-box #facebox div.source-popup;
+@custom-selector :--oc-popup-source-header-replaced #facebox span.source-popup-header[hidden];
+@custom-selector :--oc-popup-source-code #facebox div.source-popup > pre;
+@custom-selector :--oc-popup-tests-label #facebox div.source-popup > h4;
+@custom-selector :--oc-popup-test #facebox div.test-for-popup;
+@custom-selector :--oc-popup-test-header-replaced #facebox div.test-for-popup > div.test-header[hidden];
+@custom-selector :--oc-popup-test-files #facebox div.test-for-popup > div:last-child;
+@custom-selector :--oc-popup-file #facebox div.test-for-popup div.file;
+@custom-selector :--oc-popup-file-wide
+  #facebox div.popup-checker-div,
+  #facebox div.popup-diagnostics-div,
+  #facebox div.popup-interaction-log-div,
+  #facebox div.popup-model-solution-interaction-log-div;
+@custom-selector :--oc-popup-file-name #facebox div.file > div.name;
+@custom-selector :--oc-popup-file-copy #facebox div.file > div.copier-small[title];
+@custom-selector :--oc-popup-file-copy-text #facebox div.file > div.copy-in, #facebox div.file > div.copy-out;
+@custom-selector :--oc-popup-file-data #facebox div.file > pre, #facebox div.file > div.interactionLog;
+@custom-selector :--oc-popup-file-empty #facebox div.file[data-oc-empty];
+@custom-selector :--oc-popup-history-box #facebox div.source-and-history-div;
+@custom-selector :--oc-popup-history-list #facebox div.source-and-history-div > div.history;
+@custom-selector :--oc-popup-history-verdict
+  #facebox div.history span.verdict-accepted,
+  #facebox div.history span.verdict-rejected,
+  #facebox div.history span.verdict-waiting,
+  #facebox div.history-div span.verdict-accepted,
+  #facebox div.history-div span.verdict-rejected,
+  #facebox div.history-div span.verdict-waiting;
+@custom-selector :--oc-popup-history-verdict-ok
+  #facebox div.history span.verdict-accepted,
+  #facebox div.history-div span.verdict-accepted;
+@custom-selector :--oc-popup-history-verdict-bad
+  #facebox div.history span.verdict-rejected,
+  #facebox div.history-div span.verdict-rejected;
+@custom-selector :--oc-popup-history-tabs #facebox div.source-and-history-div > div.menu;
+@custom-selector :--oc-popup-history-source #facebox div.source-and-history-div > div.source;
+@custom-selector :--oc-popup-history-source-holder #facebox div.source-and-history-div div.holder;
+@custom-selector :--oc-popup-loading #facebox div.indicator, #facebox div.loading;
+@custom-selector :--oc-popup-loading-image #facebox div.indicator > img, #facebox div.loading > img;
+@custom-selector :--oc-popup-body
+  #facebox div.content:has(> div.source-popup),
+  #facebox div.content:has(> div.source-and-history-div);
+@custom-selector :--oc-popup-source-copy span#program-source-text-copy;

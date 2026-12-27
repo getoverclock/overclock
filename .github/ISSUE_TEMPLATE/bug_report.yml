@@ -1,0 +1,35 @@
+name: Bug report
+description: Something on a page looks or works wrong.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      description: The Codeforces page where it happens.
+      placeholder: https://codeforces.com/problemset/problem/1932/C
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  # "Report a problem" in Overclock fills in `setup` and `version` (src/platforms/codeforces/support-links.ts).
+  - type: input
+    id: setup
+    attributes:
+      label: Look
+      description: Classic, a light look or a dark look, and the design you chose. "Report a problem" in Overclock fills it in.
+      placeholder: dark look, overclock design
+  - type: input
+    id: version
+    attributes:
+      label: Overclock and browser version
+      description: The version is at the foot of the toolbar popup. Say also if you use the store build or the GitHub build.
+      placeholder: Overclock 1.0.0 (store), Chrome 143
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or console errors

@@ -1,0 +1,192 @@
+/*
+ * The lights on the current tab of the top bar, one block per row of TAB_LIGHTS (src/themes/bar-styles.ts). A style
+ * that takes a light sets none of these tokens itself: `<html>` and every preview name the light beside the style.
+ * A light has no straight side, so its edge never reads as a line (pnpm lab bar-light). It reaches past its tab by a
+ * fixed length and ends before the next label. Everything is mixed from the roles --site-lit and --site-text: in a
+ * light theme the light is the white of the surface on the tinted bar, and its thin line is ink.
+ *
+ * The parts: ::before of the mark is the light, ::after its line. Both keep their own width while the mark travels
+ * (ui/bar-row.ts), so a part that must never be stretched belongs into ::after, with a width in px.
+ */
+
+:--oc-root {
+  --oc-light-82: color-mix(in oklab, var(--site-lit) 82%, transparent);
+  --oc-light-62: color-mix(in oklab, var(--site-lit) 62%, transparent);
+  --oc-light-45: color-mix(in oklab, var(--site-lit) 45%, transparent);
+  --oc-light-30: color-mix(in oklab, var(--site-lit) 30%, transparent);
+  --oc-light-17: color-mix(in oklab, var(--site-lit) 17%, transparent);
+  --oc-light-8: color-mix(in oklab, var(--site-lit) 8%, transparent);
+  --oc-light-line: light-dark(
+    color-mix(in oklab, var(--site-text) 34%, transparent),
+    color-mix(in oklab, var(--site-text) 62%, transparent)
+  );
+  --oc-light-line-soft: light-dark(
+    color-mix(in oklab, var(--site-text) 11%, transparent),
+    color-mix(in oklab, var(--site-text) 20%, transparent)
+  );
+  --oc-light-ember: light-dark(
+    color-mix(in oklab, var(--site-text) 13%, transparent),
+    color-mix(in oklab, var(--site-text) 18%, transparent)
+  );
+}
+
+/* What the lights share: no hover fill, and a small light under the pointer in its place. */
+:--oc-root[data-oc-bar-light],
+[data-oc-bar-preview][data-oc-bar-light] {
+  --oc-nav-item-hover-background: none;
+  --oc-nav-marker-radius: 0;
+  --oc-nav-glow-opacity: 1;
+}
+
+/* Spot: a lamp in the upper edge of the bar and its cone. Each side leans 25 degrees, a fixed way from its end. */
+:--oc-root[data-oc-bar-light='spot'],
+[data-oc-bar-preview][data-oc-bar-light='spot'] {
+  --oc-light-side:
+    transparent 22px, color-mix(in srgb, var(--site-text) 14%, transparent) 26px,
+    color-mix(in srgb, var(--site-text) 50%, transparent) 31px,
+    color-mix(in srgb, var(--site-text) 86%, transparent) 36px, var(--site-text) 40px;
+  --oc-nav-marker-inset: 0 -26px;
+  --oc-nav-marker-fill:
+    radial-gradient(40% 22px at 50% 0, var(--oc-light-62), transparent),
+    linear-gradient(to bottom, var(--site-lit), var(--oc-light-62) 46%, var(--oc-light-30));
+  --oc-nav-marker-mask: linear-gradient(115deg, var(--oc-light-side)), linear-gradient(245deg, var(--oc-light-side));
+  --oc-nav-edge-bottom: calc(100% - 1px);
+  --oc-nav-edge-width: calc(100% - 26px);
+  --oc-nav-edge-height: 1px;
+  --oc-nav-edge-color: linear-gradient(
+    to right,
+    transparent,
+    var(--oc-light-line) 30%,
+    var(--oc-light-line) 70%,
+    transparent
+  );
+  --oc-nav-glow-size: 38px 34px;
+  --oc-nav-glow-size-pressed: 28px 30px;
+  --oc-nav-glow-y: 0%;
+}
+
+/* Dawn: a sun on the lower edge of the bar, two domes above it and a thin horizon. The three add up there: with more
+   light the name of the tab falls under 4.5:1 in the paler dark themes (tools/skin/bar-lights.test.ts). */
+:--oc-root[data-oc-bar-light='dawn'],
+[data-oc-bar-preview][data-oc-bar-light='dawn'] {
+  --oc-nav-marker-inset: 0 -20px;
+  --oc-nav-marker-fill:
+    radial-gradient(
+      30px 18px at 50% 100%,
+      var(--oc-light-45),
+      var(--oc-light-30) 40%,
+      var(--oc-light-8) 75%,
+      transparent
+    ),
+    radial-gradient(
+      38% 34px at 50% 100%,
+      var(--oc-light-45),
+      var(--oc-light-30) 45%,
+      var(--oc-light-8) 80%,
+      transparent
+    ),
+    radial-gradient(
+      50% 58px at 50% 100%,
+      var(--site-lit),
+      var(--oc-light-82) 20%,
+      var(--oc-light-62) 38%,
+      var(--oc-light-30) 58%,
+      var(--oc-light-8) 80%,
+      transparent
+    );
+  --oc-nav-edge-width: calc(100% + 28px);
+  --oc-nav-edge-height: 1px;
+  --oc-nav-edge-color: linear-gradient(
+    to right,
+    transparent,
+    var(--oc-light-line-soft) 22%,
+    var(--oc-light-line) 50%,
+    var(--oc-light-line-soft) 78%,
+    transparent
+  );
+  --oc-nav-glow-size: 40px 30px;
+  --oc-nav-glow-size-pressed: 30px 26px;
+  --oc-nav-glow-y: 100%;
+}
+
+/* Halo: a soft ellipse behind the label. In a light theme a faint shade under it lifts it off the bar. */
+:--oc-root[data-oc-bar-light='halo'],
+[data-oc-bar-preview][data-oc-bar-light='halo'] {
+  --oc-nav-marker-inset: 0 -30px;
+  --oc-nav-marker-fill:
+    radial-gradient(34% 16px at 50% 50%, var(--oc-light-62), var(--oc-light-17) 60%, transparent),
+    radial-gradient(
+      50% 30px at 50% 50%,
+      var(--site-lit),
+      var(--oc-light-82) 18%,
+      var(--oc-light-45) 40%,
+      var(--oc-light-17) 62%,
+      color-mix(in oklab, var(--site-lit) 3%, transparent) 84%,
+      transparent
+    ),
+    radial-gradient(
+      36% 9px at 50% 100%,
+      light-dark(color-mix(in oklab, var(--site-text) 6%, transparent), transparent),
+      transparent
+    );
+  --oc-nav-glow-size: 46px 26px;
+  --oc-nav-glow-size-pressed: 34px 22px;
+}
+
+/* Limb: the rim of a sun that is just coming up. The rim is part of one circle of 120 px on every tab. */
+:--oc-root[data-oc-bar-light='limb'],
+[data-oc-bar-preview][data-oc-bar-light='limb'] {
+  --oc-light-rim: circle 124px at 50% calc(100% + 112px);
+  --oc-nav-marker-inset: 0 -26px;
+  --oc-nav-marker-fill: radial-gradient(
+    50% 34px at 50% calc(100% - 7px),
+    var(--oc-light-82),
+    var(--oc-light-45) 34%,
+    var(--oc-light-17) 64%,
+    transparent
+  );
+  --oc-nav-edge-width: 120px;
+  --oc-nav-edge-height: 10px;
+  --oc-nav-edge-color:
+    radial-gradient(
+      var(--oc-light-rim),
+      transparent 119.3px,
+      var(--oc-light-line) 120px,
+      var(--oc-light-line) 120.5px,
+      transparent 121.2px
+    ),
+    radial-gradient(var(--oc-light-rim), var(--oc-light-62) 119.6px, transparent 120.4px);
+  --oc-nav-edge-mask: linear-gradient(
+    to right,
+    transparent 5%,
+    color-mix(in srgb, var(--site-text) 30%, transparent) 20%,
+    var(--site-text) 38%,
+    var(--site-text) 62%,
+    color-mix(in srgb, var(--site-text) 30%, transparent) 80%,
+    transparent 95%
+  );
+  --oc-nav-glow-size: 40px 26px;
+  --oc-nav-glow-size-pressed: 30px 22px;
+  --oc-nav-glow-y: 100%;
+}
+
+/* Ember: a short ember under the label and what it throws on the bar: light in a dark theme, a shade in a light one. */
+:--oc-root[data-oc-bar-light='ember'],
+[data-oc-bar-preview][data-oc-bar-light='ember'] {
+  --oc-nav-marker-inset: 0 -12px;
+  --oc-nav-marker-fill: radial-gradient(
+    50% 13px at 50% 38px,
+    var(--oc-light-ember),
+    color-mix(in oklab, var(--oc-light-ember) 45%, transparent) 40%,
+    color-mix(in oklab, var(--oc-light-ember) 8%, transparent) 76%,
+    transparent
+  );
+  --oc-nav-edge-bottom: 9px;
+  --oc-nav-edge-width: 16px;
+  --oc-nav-edge-height: 2px;
+  --oc-nav-edge-color: var(--site-text);
+  --oc-nav-edge-glow: 0 0 10px light-dark(transparent, color-mix(in oklab, var(--site-text) 30%, transparent));
+  --oc-nav-glow-size: 30px 12px;
+  --oc-nav-glow-size-pressed: 24px 11px;
+  --oc-nav-glow-y: 38px;
+}

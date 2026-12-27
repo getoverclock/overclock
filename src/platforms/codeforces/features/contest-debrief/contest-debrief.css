@@ -1,0 +1,456 @@
+.oc-debrief {
+  container-type: inline-size;
+  margin: var(--oc-space-4) 0 0;
+  overflow: clip;
+  border: var(--oc-card-border-width, var(--oc-border)) solid var(--oc-card-border-color, var(--site-line));
+  border-radius: var(--oc-card-radius, var(--oc-radius-lg));
+  background: var(--oc-card-background, var(--site-surface));
+  box-shadow: var(--oc-card-shadow, var(--oc-shadow-xs));
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+.oc-debrief__head {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-card-head-height, var(--oc-size-xl));
+  padding: 0 var(--oc-space-2) 0 var(--oc-card-padding, var(--oc-space-4));
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+}
+
+.oc-debrief__title {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-card-title-font, var(--oc-text-ui));
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-debrief__sub {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.oc-debrief__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-1);
+  margin-left: auto;
+}
+
+.oc-debrief__move {
+  margin-right: var(--oc-space-1);
+  color: var(--site-text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-debrief__table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(4, max-content);
+  font: var(--oc-table-font, var(--oc-text-ui));
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-debrief__row {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: var(--oc-table-row-height, var(--oc-size-xl));
+  box-shadow: inset 0 calc(-1 * var(--oc-table-divider-width, var(--oc-border))) 0
+    var(--oc-table-divider-color, var(--site-line-soft));
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-debrief__row:last-child {
+  box-shadow: none;
+}
+
+.oc-debrief__row[role='row']:not(.oc-debrief__colheads):hover {
+  background: var(--site-hover);
+}
+
+.oc-debrief__row[role='row']:not(.oc-debrief__colheads):active {
+  background: var(--site-pressed);
+}
+
+.oc-debrief__colheads {
+  min-height: var(--oc-table-head-height, var(--oc-size-lg));
+  box-shadow: inset 0 calc(-1 * var(--oc-table-divider-width, var(--oc-border))) 0 var(--site-line);
+  color: var(--oc-table-head-color, var(--site-text-3));
+  font: var(--oc-table-head-font, var(--oc-text-small));
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-debrief__cell {
+  min-width: 0;
+  padding: var(--oc-table-cell-padding, 0 var(--oc-space-3));
+  white-space: nowrap;
+}
+
+.oc-debrief__num {
+  text-align: right;
+}
+
+.oc-debrief__meta {
+  color: var(--site-text-2);
+}
+
+.oc-debrief__problem {
+  display: flex;
+  align-items: baseline;
+  gap: var(--oc-space-1);
+  color: var(--site-text);
+}
+
+.oc-debrief__index {
+  flex: none;
+  min-width: 1ch;
+  color: var(--site-text-3);
+}
+
+.oc-debrief__name {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--oc-table-name-weight, var(--oc-weight-medium));
+  text-overflow: ellipsis;
+  transition: color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-debrief__name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.oc-debrief .oc-debrief__name:hover {
+  color: var(--site-accent-text);
+}
+
+.oc-debrief__rating {
+  font: var(--oc-rating-font, var(--oc-text-ui));
+  font-weight: var(--oc-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The sign of an estimate stands on the chip's centre line, in the text color: the chip alone carries the rank */
+.oc-debrief__rating--level {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  color: var(--site-text-2);
+}
+
+.oc-debrief__rating[data-rank='gray'] {
+  color: var(--oc-rank-gray);
+}
+
+.oc-debrief__rating[data-rank='green'] {
+  color: var(--oc-rank-green);
+}
+
+.oc-debrief__rating[data-rank='cyan'] {
+  color: var(--oc-rank-cyan);
+}
+
+.oc-debrief__rating[data-rank='blue'] {
+  color: var(--oc-rank-blue);
+}
+
+.oc-debrief__rating[data-rank='violet'] {
+  color: var(--oc-rank-violet);
+}
+
+.oc-debrief__rating[data-rank='orange'] {
+  color: var(--oc-rank-orange);
+}
+
+.oc-debrief__rating[data-rank='red'] {
+  color: var(--oc-rank-red);
+}
+
+.oc-debrief__rating[data-rank='legendary'] {
+  color: var(--oc-rank-legendary);
+}
+
+.oc-debrief__verdict {
+  display: inline-flex;
+  vertical-align: top;
+  align-items: center;
+  gap: 6px;
+  font: var(--oc-verdict-font, var(--oc-text-ui));
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-debrief__verdict::before {
+  content: '';
+  flex: none;
+  width: var(--oc-verdict-dot, 6px);
+  height: var(--oc-verdict-dot, 6px);
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+}
+
+.oc-debrief__verdict--ok {
+  color: var(--site-ok);
+}
+
+.oc-debrief__verdict--warn {
+  color: var(--site-warn);
+}
+
+.oc-debrief__verdict--up {
+  color: var(--site-accent-text);
+}
+
+/* On a filled row (D250) the button on its own surface has the ink of the page again, and a rating stands on a plate */
+html[data-oc-problem-rows='filled'] tr:is(.accepted-problem, .rejected-problem) .oc-debrief__upsolve {
+  --site-text: var(--oc-row-page-text);
+}
+
+html[data-oc-problem-rows='filled']
+  tr:is(.accepted-problem, .rejected-problem)
+  .oc-debrief__rating:not(.oc-debrief__rating--hidden) {
+  margin-inline: -6px;
+  padding: var(--oc-space-0) 6px;
+  border-radius: var(--oc-badge-radius);
+  background: var(--site-surface);
+}
+
+/* In the narrow list a cell of 46 px holds the rating and cuts what reaches past it */
+@container oc-main (width < 640px) {
+  html[data-oc-problem-rows='filled']
+    tr:is(.accepted-problem, .rejected-problem)
+    .oc-debrief__rating:not(.oc-debrief__rating--hidden) {
+    margin-inline: 0;
+    padding-inline: 3px;
+  }
+}
+
+.oc-debrief__result {
+  color: var(--site-text-2);
+}
+
+.oc-debrief__tries {
+  margin-left: var(--oc-space-1);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-debrief__upsolve {
+  z-index: 1;
+}
+
+.oc-debrief .oc-skeleton {
+  display: block;
+  width: 6em;
+}
+
+.oc-debrief .oc-debrief__skel--name {
+  width: 40%;
+}
+
+.oc-debrief .oc-debrief__skel--num {
+  width: 3em;
+  margin-left: auto;
+}
+
+.oc-debrief[data-oc-folded] > .oc-debrief__table,
+.oc-debrief[data-oc-folded] > .oc-debrief__foot {
+  display: none;
+}
+
+/* A paragraph of the foot while it loads: as many lines as it had on the last visit */
+.oc-debrief__skel--lines {
+  overflow: hidden;
+  height: calc(var(--oc-debrief-lines) * 1lh);
+}
+
+.oc-debrief__skel--lines > .oc-skeleton {
+  width: 40%;
+}
+
+.oc-debrief__message {
+  margin: 0;
+  padding: var(--oc-space-4) var(--oc-card-padding, var(--oc-space-4));
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-debrief__foot {
+  display: grid;
+  align-content: start;
+  gap: var(--oc-space-1);
+  padding: 10px var(--oc-card-padding, var(--oc-space-4));
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-debrief__foot > .oc-debrief__summary,
+.oc-debrief__foot > .oc-debrief__note {
+  margin: 0;
+}
+
+.oc-debrief__summary {
+  color: var(--site-text-2);
+}
+
+/* The actions get a line of their own, in the loading shape too, so neither a label nor the height changes */
+@container (width < 480px) {
+  .oc-debrief__head {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: var(--oc-space-2);
+  }
+
+  .oc-debrief__head > .oc-debrief__sub {
+    flex: 1;
+  }
+
+  .oc-debrief__head > .oc-debrief__tools {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@container (width < 640px) {
+  .oc-debrief__table {
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+  }
+
+  .oc-debrief__row > .oc-debrief__cell:nth-child(3),
+  .oc-debrief__row > .oc-debrief__cell:nth-child(5) {
+    display: none;
+  }
+}
+
+table.problems[data-oc-debrief] td.oc-pcol > .oc-cchance {
+  display: none;
+}
+
+.oc-dchance {
+  color: var(--site-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-debrief-caption {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  height: var(--oc-card-head-height, var(--oc-size-xl));
+  padding: 0 var(--oc-space-2) 0 var(--oc-card-padding, var(--oc-space-4));
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+.oc-debrief-foot {
+  display: grid;
+  align-content: start;
+  gap: var(--oc-space-1);
+  padding: 10px var(--oc-card-padding, var(--oc-space-4));
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-debrief-foot > p {
+  margin: 0;
+}
+
+@media (width < 480px) {
+  .oc-debrief-caption {
+    flex-wrap: wrap;
+    row-gap: 0;
+    height: auto;
+    padding-block: var(--oc-space-2);
+  }
+
+  .oc-debrief-caption > .oc-debrief__sub {
+    flex: 1;
+  }
+
+  .oc-debrief-caption > .oc-debrief__tools {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.oc-debrief-caption ~ table.problems .oc-debrief__result {
+  white-space: nowrap;
+}
+
+/*
+ * In a narrow window a row is a line that wraps, so the rating holds its width before it comes: it must not add a line.
+ * 46 px holds a rating and lets every fact stand on one line from 416 px on, where the count stops having its own line
+ * (problem-lists.css).
+ */
+@container oc-main (width < 640px) {
+  .oc-pcol[data-oc-problem-col='rating'] {
+    flex: 0 0 46px;
+  }
+}
+
+.oc-debrief__held {
+  visibility: hidden;
+}
+
+.oc-debrief-pace {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-debrief-pace:empty {
+  display: none;
+}
+
+/*
+ * From its third line on a phone row wraps between its parts (skin/kit/table.css): the verdict, the tries, the pace or
+ * the button, and the solves during the round. At 11 px the two longest of them share a line of 238 px.
+ */
+@media (width < 768px) {
+  @container oc-main (width < 640px) {
+    .oc-debrief-caption ~ table.problems .oc-debrief__result {
+      display: contents;
+    }
+
+    .oc-debrief-caption ~ table.problems .oc-debrief__result > span,
+    .oc-debrief-caption ~ table.problems .oc-debrief-pace {
+      order: 4;
+    }
+
+    .oc-debrief-caption ~ table.problems .oc-debrief__tries {
+      margin-left: 0;
+      font-size: 11px;
+    }
+
+    .oc-debrief-pace__words {
+      font-size: 11px;
+    }
+  }
+}
+
+/* In the table the Upsolve control is as tall as the line it sits on, so its row keeps the height of the others */
+.oc-debrief-pace > .oc-button.oc-debrief__upsolve {
+  --oc-button-h: 1lh;
+
+  height: 1lh;
+  min-height: 0;
+  padding: 0 var(--oc-space-2);
+  font: inherit;
+  vertical-align: top;
+}

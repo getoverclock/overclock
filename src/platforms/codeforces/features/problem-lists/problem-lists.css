@@ -1,0 +1,358 @@
+.oc-crow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+  margin: 0;
+  float: right;
+  min-width: 52px;
+  justify-content: flex-end;
+}
+
+.oc-crow .oc-badge {
+  height: 20px;
+  min-width: 40px;
+  font-size: 11px;
+  cursor: default;
+}
+
+.oc-row-tools {
+  display: contents;
+}
+
+.oc-psbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin: 0 0 var(--oc-space-3);
+}
+
+.oc-psbar .oc-switch {
+  margin-left: auto;
+}
+
+.oc-psbar-range {
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-psbar-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rank, var(--site-text-3));
+}
+
+.oc-segmented > .oc-psbar-menu-button {
+  display: none;
+  anchor-name: --oc-psbar-rating;
+}
+
+.oc-psbar-menu-button > svg {
+  margin-inline-end: -2px;
+}
+
+.oc-psbar-menu {
+  position-anchor: --oc-psbar-rating;
+  inset: auto;
+  top: anchor(bottom);
+  left: anchor(left);
+  margin: var(--oc-space-1) 0 0;
+}
+
+html.oc-ps-hide-solved table.problems tr.accepted-problem {
+  display: none;
+}
+
+table.problems .oc-badge.oc-crating {
+  height: var(--site-control-h-compact);
+  border: 0;
+  border-radius: var(--oc-badge-radius);
+}
+
+/* The rank color stays unmixed; the tint under it is low enough on light surfaces that every rank keeps 4.5:1 */
+.oc-crating {
+  cursor: default;
+  font: inherit;
+  border: 0;
+  background: light-dark(
+    color-mix(in srgb, var(--rank) 4%, transparent),
+    color-mix(in srgb, var(--rank) 14%, transparent)
+  );
+  color: var(--rank);
+}
+
+.oc-crating[hidden] {
+  display: none !important;
+}
+
+table.problems .oc-crow {
+  float: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 8px;
+  vertical-align: middle;
+  width: auto !important;
+  min-width: 0;
+  justify-content: flex-start !important;
+}
+
+table.problems .oc-crow .oc-badge {
+  width: auto;
+  min-width: 0;
+  height: var(--site-control-h-compact);
+  padding: 0 8px;
+  justify-content: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-cchance {
+  width: 30px;
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  cursor: help;
+}
+
+.oc-cchance:empty {
+  display: none;
+}
+
+.oc-cchance.is-high {
+  color: var(--site-ok);
+}
+
+.oc-cchance.is-mid {
+  color: var(--site-warn);
+}
+
+.oc-cchance.is-low,
+.oc-cchance.is-vague {
+  color: var(--site-text-3);
+}
+
+html[data-oc-mode='dark'] .oc-cchance.is-high {
+  color: var(--site-ok);
+}
+
+html[data-oc-mode='dark'] .oc-cchance.is-mid {
+  color: var(--site-warn);
+}
+
+html[data-oc-mode='dark'] .oc-cchance.is-low,
+html[data-oc-mode='dark'] .oc-cchance.is-vague {
+  color: var(--site-text-3);
+}
+
+.oc-tagpill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+  color: var(--site-text-2);
+  font: var(--site-text-small);
+  cursor: pointer;
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.oc-tagpill i {
+  display: none;
+}
+
+.oc-tagpill:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+table.problems .oc-crow > * {
+  flex: none;
+}
+
+table.problems .oc-cchance {
+  display: inline-block;
+}
+
+table.problems .oc-cchance:empty {
+  display: none;
+}
+
+/* On tinted solved and failed rows a rating badge keeps the table surface behind it, so rank colors stay readable */
+tr:is(.accepted-problem, .rejected-problem) .oc-crating {
+  background: light-dark(
+    color-mix(in srgb, var(--rank) 4%, var(--site-surface)),
+    color-mix(in srgb, var(--rank) 14%, var(--site-surface))
+  ) !important;
+}
+
+html:not([data-oc-mode='dark']) .oc-cchance.is-vague {
+  color: var(--site-text-3);
+}
+
+.oc-incontest {
+  display: grid;
+  justify-content: end;
+  margin-top: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  cursor: help;
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-incontest-line,
+.oc-incontest-end {
+  display: flex;
+  column-gap: 4px;
+  justify-content: flex-end;
+}
+
+/*
+ * The widest text this line can get, unseen under it: a row keeps its width, and in a narrow window its lines. Not in
+ * Classic, where room for a wider text than the row shows would push the count under a name it fits beside.
+ */
+html[data-oc-ds] .oc-incontest::before {
+  content: attr(data-oc-room);
+  font-weight: 650;
+  word-spacing: 2px;
+  visibility: hidden;
+}
+
+html[data-oc-ds] .oc-incontest::before,
+.oc-incontest > .oc-incontest-line {
+  grid-area: 1 / 1;
+}
+
+.oc-incontest--none {
+  display: none;
+}
+
+.oc-incontest b {
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.oc-solvers {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The label is trimmed to its cap height and padded evenly, so the digits sit on the chip's optical centre */
+td.oc-pcol > .oc-crating {
+  display: inline-block;
+  min-width: 48px;
+  height: auto;
+  padding: calc((var(--site-control-h-compact) - 1cap) / 2) 8px;
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+td.oc-pcol > .oc-cchance {
+  display: inline;
+  width: auto;
+  font-size: 12px;
+}
+
+/* In the color mode the badge draws no box of its own: its chip stands in the row, as wide and tall as a number badge */
+table.problems .oc-badge.oc-crating--level {
+  display: contents;
+}
+
+table.problems .oc-crating--level > .oc-rating-level {
+  width: var(--oc-rating-level-width);
+  height: var(--site-control-h-compact);
+  padding: 0;
+  vertical-align: middle;
+}
+
+td.oc-pcol > .oc-crating--level > .oc-rating-level {
+  min-width: 48px;
+}
+
+table.problems .oc-badge.oc-crating--hidden {
+  background: none !important;
+}
+
+td.oc-pcol > .oc-crating--hidden {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--site-control-h-compact);
+  padding: 0;
+  text-box: normal;
+  vertical-align: middle;
+}
+
+table.problems .oc-rating-hidden {
+  color: var(--site-text-3);
+}
+
+/* Classic puts the rating after the name, where a missing one leaves no blank cell to explain */
+.oc-crow > .oc-crating--hidden {
+  display: none;
+}
+
+/* The share of contestants who solved a problem says nearly as much as its rating */
+html.oc-hide-rating table.problems tr:not(.accepted-problem) .oc-incontest {
+  display: none;
+}
+
+/* In the narrow list the facts stand from the name's edge (skin/kit/table.css), so the count starts there too */
+@container oc-main (width < 640px) {
+  table.problems[data-oc-problem-columns] .oc-incontest,
+  table.problems[data-oc-problem-columns] .oc-incontest-line {
+    justify-content: flex-start;
+  }
+
+  /* A row that wraps would lose a line with it, so here a line without a count keeps its room */
+  table.problems[data-oc-problem-columns] .oc-incontest--none,
+  html.oc-hide-rating table.problems[data-oc-problem-columns] tr:not(.accepted-problem) .oc-incontest {
+    display: grid;
+    visibility: hidden;
+  }
+}
+
+/* In a narrow window this line ends the third line of a row (skin/kit/table.css) */
+@media (width < 768px) {
+  @container oc-main (width < 640px) {
+    table.problems[data-oc-problem-columns] .oc-incontest {
+      order: 5;
+      justify-content: flex-end;
+      margin-left: auto;
+    }
+
+    table.problems[data-oc-problem-columns] .oc-incontest-line,
+    table.problems[data-oc-problem-columns] .oc-incontest-end {
+      column-gap: 3px;
+      justify-content: flex-end;
+    }
+
+    /* The room of the line, close to its real width: 9 px more would push it under a short result */
+    html[data-oc-ds] table.problems[data-oc-problem-columns] .oc-incontest::before {
+      font-weight: 500;
+      word-spacing: 0;
+    }
+
+    /* What a hidden rating hides needs no room beside "Upsolve" */
+    html.oc-hide-rating table.problems[data-oc-problem-columns] tr:not(.accepted-problem) .oc-incontest {
+      display: none;
+    }
+  }
+}

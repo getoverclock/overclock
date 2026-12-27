@@ -1,0 +1,26 @@
+[
+  {
+    "selector": ".MathJax, .MathJax *, .MathJax_Display, .MathJax_Display *, .MathJax_Preview, .MJX_Assistive_MathML, .MJX_Assistive_MathML *, [id^='MathJax'], [id^='MathJax'] *",
+    "reason": "Formulas: MathJax measures and positions every node itself. The math component styles the container and the formula takes its color by inheritance; the inner nodes are not styled one by one."
+  },
+  {
+    "selector": "svg *",
+    "reason": "The inside of a drawing: the chart and icon components style the svg element and pass roles in through currentColor and custom properties."
+  },
+  {
+    "selector": ".ace_editor *",
+    "reason": "The Ace code editor positions every node from script. The code component styles the editor box; the inside gets a generated Ace theme built from the syntax roles."
+  },
+  {
+    "selector": "option, optgroup",
+    "reason": "The browser draws option lists; they take the select's colors through color-scheme."
+  },
+  {
+    "selector": "input[type='hidden']",
+    "reason": "Hidden form inputs are never drawn."
+  },
+  {
+    "selector": "#colorbox *",
+    "reason": "Colorbox positions its frame parts from script; the skin styles only the box and the overlay."
+  }
+]

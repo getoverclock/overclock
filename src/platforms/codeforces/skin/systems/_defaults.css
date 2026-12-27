@@ -1,0 +1,497 @@
+/*
+ * The token contract: every value a design system can set, with the value it falls back to. This file compiles
+ * into the kit; a design system is one file next to it that overrides what it changes (overclock.css, rail.css).
+ * The names and values are those of the design mock (ds-overclock.css, part 2). tools/skin/contract-check.ts
+ * fails when the mock's kit reads a token that is missing here. The top bar's tokens are a contract of their own,
+ * in ../bars/_contract.css, because the user picks the bar's style apart from the design system.
+ *
+ * Two tiers. System tokens are the DNA: type, space, shape, density, borders, elevation, focus, motion and
+ * layout. Component tokens default to system tokens, so a design system names a component token only where that
+ * component truly differs.
+ *
+ * Colors come only from theme roles (--site-*, --syn-*, --rank-*, --topic-*, --shadow-*), so every design system
+ * works with every theme. A fixed neutral (scrim, tooltip, shadow ink) is a role too: color-roles.generated.css.
+ */
+
+:--oc-root {
+  /* Kit owned: 1, or 0 for reduced motion. A design system never sets it. */
+  --oc-motion: 1;
+
+  /* Type */
+  --oc-font-sans: 'Overclock Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', system-ui, sans-serif;
+  --oc-font-mono: 'Overclock Mono', ui-monospace, 'SF Mono', menlo, monospace;
+
+  /* STIX Two Text first: STIX Two Math has no italic face, so variables would render upright */
+  --oc-font-math: 'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+  --oc-weight-regular: 400;
+  --oc-weight-text: 450;
+  --oc-weight-medium: 500;
+  --oc-weight-strong: 600;
+  --oc-text-caption: 500 11px/16px var(--oc-font-sans);
+  --oc-text-small: 450 12px/16px var(--oc-font-sans);
+  --oc-text-ui: 450 13px/20px var(--oc-font-sans);
+  --oc-text-body: 400 14px/22px var(--oc-font-sans);
+  --oc-text-read-size: 17px;
+  --oc-text-read: 400 var(--oc-text-read-size)/28px var(--oc-font-sans);
+  --oc-text-title-s: 600 15px/22px var(--oc-font-sans);
+  --oc-text-title: 600 20px/28px var(--oc-font-sans);
+  --oc-text-display: 600 28px/34px var(--oc-font-sans);
+  --oc-text-mono: 400 13px/20px var(--oc-font-mono);
+  --oc-text-mono-small: 450 12px/16px var(--oc-font-mono);
+  --oc-tracking-caption: 0.01em;
+  --oc-tracking-ui: -0.003em;
+  --oc-tracking-read: -0.005em;
+  --oc-tracking-title: -0.015em;
+  --oc-tracking-display: -0.025em;
+
+  /* Space: 4 px grid */
+  --oc-space-0: 2px;
+  --oc-space-1: 4px;
+  --oc-space-2: 8px;
+  --oc-space-3: 12px;
+  --oc-space-4: 16px;
+  --oc-space-5: 20px;
+  --oc-space-6: 24px;
+  --oc-space-8: 32px;
+  --oc-space-10: 40px;
+
+  /* Shape. A row of controls uses one radius. Inner radius = outer radius minus the gap between them */
+  --oc-radius-xs: 4px;
+  --oc-radius-sm: 6px;
+  --oc-radius-md: 8px;
+  --oc-radius-lg: 12px;
+  --oc-radius-xl: 16px;
+  --oc-radius-full: 999px;
+
+  /*
+   * The shape of every rounded corner: the build adds `corner-shape: var(--oc-corner-shape)` after each radius
+   * that is not a pill or a circle. Round here; continuous curvature below where the browser draws it.
+   */
+  --oc-corner-shape: round;
+
+  /* Density: control heights */
+  --oc-size-xs: 20px;
+  --oc-size-sm: 24px;
+  --oc-size-md: 28px;
+  --oc-size-lg: 32px;
+  --oc-size-xl: 40px;
+
+  /* Borders and elevation */
+  --oc-border: 1px;
+  --oc-shadow-xs: 0 1px 2px -1px var(--shadow-ink), 0 1px 1px var(--shadow-ink);
+  --oc-shadow-bar: 0 1px 2px -1px var(--shadow-ink), 0 10px 28px -16px var(--shadow-ink);
+  --oc-shadow-pop:
+    0 0 0 1px var(--shadow-ring), 0 2px 4px -1px var(--shadow-ink), 0 12px 28px -8px var(--shadow-ink),
+    0 24px 48px -16px var(--shadow-ink);
+  --oc-shadow-modal:
+    0 0 0 1px var(--shadow-ring), 0 8px 16px -4px var(--shadow-ink), 0 32px 64px -16px var(--shadow-ink),
+    0 48px 96px -24px var(--shadow-ink);
+  --oc-top-light: inset 0 1px 0 var(--site-shine);
+  --oc-focus-width: 2px;
+  --oc-focus-offset: 2px;
+  --oc-focus-color: var(--site-accent);
+  --oc-focus-ring: var(--oc-focus-width) solid var(--oc-focus-color);
+  --oc-icon-size: 16px;
+  --oc-icon-stroke: 1.5;
+
+  /* Motion. Every duration is multiplied by --oc-motion, which kit/page.css sets to 0 for reduced motion. */
+  --oc-dur-1: calc(90ms * var(--oc-motion));
+  --oc-dur-2: calc(150ms * var(--oc-motion));
+  --oc-dur-3: calc(220ms * var(--oc-motion));
+  --oc-dur-4: calc(380ms * var(--oc-motion));
+  --oc-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --oc-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --oc-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --oc-ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
+  --oc-ease-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+  --oc-enter-shift: calc(4px * var(--oc-motion));
+  --oc-enter-scale: calc(1 - 0.02 * var(--oc-motion));
+
+  /* ---------- Layout DNA: where the regions sit ---------- */
+  --oc-page-max: 1320px;
+  --oc-page-pad: 24px;
+  --oc-read-measure: 720px;
+
+  /* Text lines are counted in characters of running text in the sans face. 1ch is the 0 glyph, 0.66em in Geist, so
+     68ch would hold about 100 characters; the average advance of running text is 0.44em. */
+  --oc-measure-char-ratio: 0.44;
+  --oc-measure-char: calc(var(--oc-measure-char-ratio) * 1em);
+  --oc-measure-statement: calc(76 * var(--oc-measure-char));
+  --oc-page-max-wide: var(--oc-page-max);
+  --oc-page-bottom: var(--oc-space-10);
+  --oc-footer-font: 500 11px/24px var(--oc-font-sans);
+
+  /* Reading pages: 720 + 56 + 312 = 1088 px of content, centred under the bar. One measure for prose and blocks */
+  --oc-read-max: calc(1088px + 2 * var(--oc-page-pad));
+  --oc-aside-width: 296px;
+  --oc-aside-width-read: 312px;
+  --oc-aside-width-home: 336px;
+  --oc-column-gap: 40px;
+  --oc-column-gap-read: 56px;
+  --oc-app-display: block;
+  --oc-app-columns: minmax(0, 1fr);
+  --oc-app-areas: 'bar' 'shell' 'footer';
+  --oc-shell-areas: 'head head' 'main aside';
+  --oc-shell-areas-wide: 'head' 'main';
+  --oc-head-margin: 28px;
+  --oc-head-pull: 0px;
+  --oc-head-gap: var(--oc-space-6);
+
+  /* Settings form */
+  --oc-form-label-width: 280px;
+  --oc-form-field-width: 560px;
+
+  /* Standings cell */
+  --oc-table-stick-2: 56px;
+  --oc-score-width: 48px;
+  --oc-score-font: 500 13px/16px var(--oc-font-sans);
+  --oc-score-sub-font: 500 11px/13px var(--oc-font-sans);
+
+  /* States */
+  --oc-disabled-opacity: 0.45;
+  --oc-radio-dot: 6px;
+  --oc-spinner-size: 14px;
+  --oc-spinner-stroke: 1.5px;
+  --oc-spinner-turn: 700ms;
+  --oc-skeleton-delay: 300ms;
+  --oc-account-ring-gap: 1.5px;
+  --oc-account-ring-width: 1.5px;
+
+  /* Aside. A sticky aside clears the stuck top bar by one gap, whatever the bar's style is. */
+  --oc-aside-top: calc(var(--oc-bar-stuck-height) + var(--oc-space-4));
+  --oc-aside-font: var(--oc-text-ui);
+  --oc-aside-section-padding: var(--oc-space-4) 0 var(--oc-space-5);
+  --oc-aside-divider-width: var(--oc-border);
+  --oc-aside-section-background: transparent;
+  --oc-aside-section-radius: 0px;
+  --oc-aside-title-font: 600 12px/20px var(--oc-font-sans);
+  --oc-aside-title-color: var(--site-text-2);
+  --oc-aside-title-tracking: 0.01em;
+
+  /* Home: one gap between two boxes, and the first column of its lists, a 16 px mark and 12 px of space */
+  --oc-aside-gap: var(--oc-space-8);
+  --oc-aside-mark-column: 28px;
+
+  /* The countdown of the next contest */
+  --oc-aside-count-font: 600 24px/30px var(--oc-font-mono);
+
+  /* ---------- Component tokens ---------- */
+  --oc-button-height: var(--oc-size-lg);
+  --oc-button-height-sm: var(--oc-size-md);
+  --oc-button-height-xs: var(--oc-size-sm);
+  --oc-button-height-lg: var(--oc-size-xl);
+  --oc-button-padding: 0 12px;
+  --oc-button-padding-sm: 0 10px;
+  --oc-button-padding-xs: 0 8px;
+  --oc-button-padding-lg: 0 18px;
+  --oc-button-radius: var(--oc-radius-md);
+  --oc-button-radius-xs: var(--oc-radius-sm);
+  --oc-button-radius-lg: var(--oc-radius-md);
+  --oc-button-gap: 6px;
+  --oc-button-font: var(--oc-text-ui);
+  --oc-button-font-size-sm: 13px;
+  --oc-button-font-size-xs: 12px;
+  --oc-button-font-size-lg: 14px;
+  --oc-button-weight: 500;
+  --oc-button-weight-primary: 600;
+  --oc-button-background: var(--site-raised);
+  --oc-button-border-width: var(--oc-border);
+  --oc-button-border-color: var(--site-line-strong);
+  --oc-button-shadow: var(--oc-shadow-xs), var(--oc-top-light);
+  --oc-button-primary-background: var(--site-accent);
+  --oc-button-primary-color: var(--site-on-accent);
+  --oc-button-primary-shadow:
+    inset 0 1px 0 var(--site-accent-shine), inset 0 0 0 1px var(--site-accent-rim), var(--oc-shadow-xs);
+  --oc-button-press-scale: 1;
+  --oc-button-text-transform: none;
+  --oc-input-height: var(--oc-size-lg);
+  --oc-input-height-sm: var(--oc-size-md);
+  --oc-input-padding: 0 10px;
+  --oc-input-radius: var(--oc-radius-md);
+  --oc-input-font: var(--oc-text-ui);
+  --oc-input-background: var(--site-well);
+  --oc-input-border-width: var(--oc-border);
+  --oc-input-border-color: var(--site-line-strong);
+  --oc-input-ring-width: 3px;
+  --oc-label-font: 500 12px/16px var(--oc-font-sans);
+  --oc-checkbox-size: 16px;
+  --oc-checkbox-radius: var(--oc-radius-xs);
+  --oc-switch-width: 30px;
+  --oc-switch-height: 18px;
+  --oc-switch-knob: 14px;
+  --oc-switch-radius: var(--oc-radius-full);
+  --oc-segmented-height: var(--oc-size-lg);
+  --oc-segmented-height-sm: var(--oc-size-md);
+  --oc-segmented-padding: 2px;
+  --oc-segmented-radius: var(--oc-radius-md);
+  --oc-segmented-item-radius: var(--oc-radius-sm);
+  --oc-segmented-item-padding: 0 10px;
+  --oc-segmented-track: var(--site-hover);
+  --oc-segmented-thumb: var(--site-raised);
+  --oc-segmented-thumb-shadow: 0 0 0 1px var(--shadow-ring), var(--oc-shadow-xs), var(--oc-top-light);
+  --oc-segmented-font: var(--oc-text-ui);
+  --oc-chip-height: var(--oc-size-md);
+  --oc-chip-padding: 0 10px 0 8px;
+  --oc-chip-radius: var(--oc-radius-md);
+  --oc-chip-font: 500 12px/20px var(--oc-font-sans);
+  --oc-chip-background: var(--site-hover);
+  --oc-chip-border-width: 0px;
+  --oc-chip-gap: 6px;
+
+  /* Tags: text with a topic dot. No outline, no fill until hover */
+  --oc-tag-height: var(--oc-size-xs);
+  --oc-tag-padding: 0;
+  --oc-tag-radius: var(--oc-radius-sm);
+  --oc-tag-font: 450 12px/16px var(--oc-font-sans);
+  --oc-tag-color: var(--site-text-2);
+  --oc-tag-gap: 5px;
+  --oc-tag-dot-size: 5px;
+  --oc-tag-dot-color: color-mix(in oklab, var(--topic, var(--topic-other)) 72%, var(--site-surface));
+  --oc-tag-dot-radius: 2px;
+  --oc-tag-background: transparent;
+  --oc-tag-border-width: 0px;
+  --oc-tags-gap: 14px;
+
+  /* Hidden rating or tags (spoiler settings): a quiet redaction that reveals on click */
+  --oc-veil-dot-size: 4px;
+  --oc-veil-dot-gap: 3px;
+  --oc-veil-tag-gap: 5px;
+  --oc-veil-color: color-mix(in oklab, var(--site-text) 24%, transparent);
+  --oc-badge-height: var(--oc-size-xs);
+  --oc-badge-padding: 0 6px;
+  --oc-badge-radius: var(--oc-radius-sm);
+  --oc-badge-font: 500 12px/16px var(--oc-font-sans);
+  --oc-rating-font: 600 13px/16px var(--oc-font-sans);
+  --oc-rating-min-width: 42px;
+  --oc-rating-level-width: 48px;
+  --oc-rating-tint: 13%;
+  --oc-verdict-font: 500 13px/20px var(--oc-font-sans);
+  --oc-verdict-dot: 6px;
+  --oc-kbd-size: 20px;
+  --oc-kbd-radius: var(--oc-radius-xs);
+  --oc-kbd-font: 500 11px/1 var(--oc-font-sans);
+  --oc-avatar-size: 24px;
+  --oc-avatar-radius: var(--oc-radius-full);
+  --oc-table-font: var(--oc-text-ui);
+  --oc-table-row-height: 40px;
+  --oc-table-row-height-dense: 34px;
+  --oc-table-head-height: 34px;
+  --oc-table-head-font: 500 12px/16px var(--oc-font-sans);
+  --oc-table-head-background: var(--site-surface);
+  --oc-table-head-color: var(--site-text-3);
+  --oc-table-head-transform: none;
+  --oc-table-cell-padding: 0 12px;
+  --oc-table-cell-padding-dense: 0 10px;
+  --oc-table-cell-pad-y: var(--oc-space-2);
+  --oc-table-cell-pad-y-dense: 6px;
+  --oc-table-divider-width: var(--oc-border);
+  --oc-table-divider-color: var(--site-line-soft);
+  --oc-table-stripe: transparent;
+  --oc-table-marker-width: 2px;
+  --oc-table-name-weight: 500;
+  --oc-card-radius: var(--oc-radius-lg);
+  --oc-card-background: var(--site-surface);
+  --oc-card-border-width: var(--oc-border);
+  --oc-card-border-color: var(--site-line);
+  --oc-card-shadow: 0 0 transparent;
+  --oc-card-padding: 16px;
+  --oc-card-head-height: 44px;
+  --oc-card-title-font: 600 13px/20px var(--oc-font-sans);
+  --oc-menu-min-width: 200px;
+  --oc-menu-padding: 4px;
+  --oc-menu-radius: var(--oc-radius-lg);
+  --oc-menu-background: var(--site-raised);
+  --oc-menu-shadow: var(--oc-shadow-pop);
+  --oc-menu-item-height: var(--oc-size-lg);
+  --oc-menu-item-radius: var(--oc-radius-md);
+  --oc-menu-font: var(--oc-text-ui);
+  --oc-tooltip-height: 26px;
+  --oc-tooltip-radius: var(--oc-radius-sm);
+  --oc-tooltip-font: 500 12px/16px var(--oc-font-sans);
+  --oc-hovercard-width: 320px;
+  --oc-hovercard-padding: 16px;
+  --oc-hovercard-radius: var(--oc-radius-lg);
+  --oc-hovercard-shadow: var(--oc-shadow-pop);
+  --oc-hovercard-delay: 350ms;
+  --oc-pagination-size: var(--oc-size-lg);
+  --oc-pagination-radius: var(--oc-radius-md);
+  --oc-pagination-gap: var(--oc-space-1);
+  --oc-toast-width: 340px;
+  --oc-toast-radius: var(--oc-radius-lg);
+  --oc-toast-padding: 12px 12px 12px 16px;
+  --oc-toast-shadow: var(--oc-shadow-pop);
+  --oc-dialog-width: 420px;
+  --oc-dialog-padding: 20px;
+  --oc-dialog-radius: var(--oc-radius-xl);
+  --oc-dialog-shadow: var(--oc-shadow-modal);
+
+  /* Not the raised colour of a menu: a theme promises 4.5:1 for its small text on the surface only. */
+  --oc-dialog-background: var(--site-surface);
+  --oc-sheet-width: 420px;
+  --oc-palette-width: 720px;
+  --oc-palette-input-height: 56px;
+  --oc-palette-kinds-height: 58px;
+
+  /* One colour for each kind of thing the palette finds. A part of the text colour keeps them readable everywhere */
+  --oc-kind-people: color-mix(in oklab, var(--oc-rank-cyan) 82%, var(--site-text));
+  --oc-kind-problems: color-mix(in oklab, var(--oc-rank-blue) 82%, var(--site-text));
+  --oc-kind-contests: color-mix(in oklab, var(--oc-rank-orange) 82%, var(--site-text));
+  --oc-kind-organizations: color-mix(in oklab, var(--oc-rank-red) 82%, var(--site-text));
+  --oc-kind-places: color-mix(in oklab, var(--oc-rank-green) 82%, var(--site-text));
+  --oc-kind-settings: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--oc-rank-violet), var(--oc-rank-blue)) 82%,
+    var(--site-text)
+  );
+  --oc-kind-pages: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--oc-rank-violet) 70%, var(--oc-rank-red)) 82%,
+    var(--site-text)
+  );
+  --oc-kind-notes: color-mix(in oklab, var(--site-warn) 82%, var(--site-text));
+  --oc-palette-item-height: 40px;
+  --oc-code-radius: var(--oc-radius-lg);
+  --oc-code-font: var(--oc-text-mono);
+  --oc-code-padding: 12px 16px;
+  --oc-code-head-height: 36px;
+  --oc-prose-font: var(--oc-text-read);
+  --oc-prose-measure: none;
+  --oc-prose-gap: 14px;
+  --oc-prose-heading-font: 600 17px/24px var(--oc-font-sans);
+  --oc-problem-title-font: var(--oc-text-display);
+  --oc-comment-font: 400 14px/22px var(--oc-font-sans);
+  --oc-skeleton-radius: var(--oc-radius-sm);
+  --oc-stat-font: 600 20px/28px var(--oc-font-sans);
+
+  /* Profile: activity heat map and the insights panels */
+  --oc-heat-cell: 11px;
+  --oc-heat-gap: 3px;
+  --oc-heat-empty: var(--site-line-soft);
+  --oc-insights-columns: minmax(0, 7fr) minmax(0, 5fr);
+  --oc-insight-title-font: 600 13px/20px var(--oc-font-sans);
+  --oc-heat-cell-max: 14px;
+  --oc-pagestate-offset: calc(var(--oc-space-8) * 3);
+  --oc-subview-tests-width: 400px;
+  --oc-page-max-grow: var(--oc-page-max);
+  --oc-tag-sep-size: 2px;
+  --oc-tag-sep-color: var(--site-text-3);
+  --oc-tag-more-gap: 8px;
+  --oc-tag-name-gap: 16px;
+  --oc-tag-hover-inset: 2px -5px;
+  --oc-tag-color-core: var(--site-text);
+  --oc-tag-weight-core: 500;
+  --oc-tag-color-support: var(--site-text-3);
+  --oc-table-fit: 448px;
+  --oc-table-name-min: 22ch;
+  --oc-table-name-min-long: 32ch;
+  --oc-table-who-min: 180px;
+  --oc-table-who-max: 240px;
+  --oc-standings-total: 72px;
+  --oc-standings-delta: 96px;
+  --oc-standings-fixed: calc(var(--oc-table-stick-2) + var(--oc-standings-total) + var(--oc-standings-delta));
+  --oc-score-min: 64px;
+  --oc-score-pitch: 96px;
+
+  /*
+   * Floating layers: menu, popover, hover card, tooltip, toast, dialog, palette and sheet. A layer still fades
+   * for --oc-layer-fade under reduced motion, where every --oc-dur-* is 0; its shift is 0 there.
+   */
+  --oc-layer-fade: 90ms;
+  --oc-layer-in: calc(var(--oc-dur-2) + var(--oc-layer-fade) * (1 - var(--oc-motion)));
+  --oc-layer-in-large: calc(var(--oc-dur-3) + var(--oc-layer-fade) * (1 - var(--oc-motion)));
+  --oc-layer-out: calc(var(--oc-dur-1) + var(--oc-layer-fade) * (1 - var(--oc-motion)));
+  --oc-layer-gap: 6px;
+  --oc-layer-edge: var(--oc-space-2);
+  --oc-layer-z: 80;
+  --oc-tooltip-shift: calc(2px * var(--oc-motion));
+  --oc-toast-shift: calc(8px * var(--oc-motion));
+  --oc-sheet-shift: calc(32px * var(--oc-motion));
+  --oc-sheet-inset: var(--oc-space-3);
+  --oc-palette-top: 12vh;
+
+  /* Appearance control: the theme lists of the popup and the command palette */
+  --oc-theme-row-height: 32px;
+  --oc-themes-max-height: 296px;
+  --oc-themes-max-height-inline: 184px;
+  --oc-swatch-width: 36px;
+  --oc-swatch-height: 22px;
+  --oc-swatch-radius: var(--oc-radius-sm);
+
+  /*
+   * Legacy: tokens that only kit/card.css and kit/table.css read, from before the mock. The card and table ports
+   * delete each line when they stop reading it.
+   */
+  --oc-table-radius: var(--oc-radius-lg);
+  --oc-table-border-width: var(--oc-border);
+  --oc-table-title-padding: var(--oc-space-3) var(--oc-space-4);
+  --oc-table-title-font: var(--oc-card-title-font);
+  --oc-table-edge-padding: var(--oc-space-3);
+  --oc-table-font-size: 13px;
+  --oc-table-head-tracking: normal;
+  --oc-table-cell-padding-legacy: 0.4em;
+  --oc-card-title-padding: var(--oc-space-3) var(--oc-space-4);
+  --oc-card-title-tracking: normal;
+  --oc-card-title-transform: none;
+
+  /* Codeforces draws some icons as dark bitmaps and icon fonts; this filter makes them one neutral tone. */
+  --oc-bitmap-filter: grayscale(1);
+
+  /* A third party frame (Google Calendar) draws itself light; dark mode inverts it with its hues kept. */
+  --oc-embed-filter: none;
+}
+
+/* mode: a dark bitmap icon cannot take a color role, so dark mode inverts it to keep it visible. */
+:--oc-root[data-oc-mode='dark'] {
+  --oc-bitmap-filter: grayscale(1) invert(1);
+  --oc-embed-filter: invert(0.9) hue-rotate(180deg);
+}
+
+/*
+ * Continuous-curvature corners, as on Apple's platforms, where the browser draws them (Chrome 139 and later). A
+ * superellipse eases out of the straight edge instead of meeting it with a sudden circular arc. Each radius grows
+ * by 1.35, so the corner's deepest point stays where the round corner had it and the curve runs longer.
+ */
+@supports (corner-shape: superellipse(1.5)) {
+  :--oc-root {
+    --oc-corner-shape: superellipse(1.5);
+    --oc-radius-xs: 5px;
+    --oc-radius-sm: 8px;
+    --oc-radius-md: 11px;
+    --oc-radius-lg: 16px;
+    --oc-radius-xl: 22px;
+  }
+}
+
+/* Wide screens: only a table with more columns than the page shows (grow, wide) uses the room. */
+@media (width >= 1600px) {
+  :--oc-root {
+    --oc-page-max-grow: min(100vw - 96px, 1560px);
+    --oc-page-max-wide: min(100vw - 48px, 1680px);
+  }
+}

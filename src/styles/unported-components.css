@@ -1,0 +1,303 @@
+/*
+ * Rules of Overclock features that are not ported to the design mock yet: the problem page tools, the profile
+ * panels, the code viewer and the settings that hide ratings and tags. They read the older short names (--ink,
+ * --surface, --line), which tokens.css maps to color roles. A feature moves its rules to its own stylesheet when
+ * it is ported, and this file goes when it is empty.
+ */
+
+.oc-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  margin-right: 4px;
+}
+
+.oc-select {
+  appearance: none;
+  font: 500 13px/1 var(--oc-font);
+  color: var(--ink);
+  height: 32px;
+  padding: 0 28px 0 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b95a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 10px center;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+
+.oc-select:hover {
+  border-color: var(--site-line-strong);
+}
+
+.oc-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-accent) 15%, transparent);
+}
+
+@keyframes oc-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.oc-link {
+  color: var(--accent) !important;
+  font-weight: 550;
+  font-size: 13px;
+}
+
+.oc-link:hover {
+  text-decoration: underline !important;
+}
+
+@keyframes oc-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oc-pop {
+  from {
+    transform: translateY(8px) scale(0.985);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes oc-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.oc-lang-ico {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  vertical-align: -2px;
+  object-fit: contain;
+}
+
+.oc-lang-ico.is-lg {
+  width: 18px;
+  height: 18px;
+}
+
+html[data-oc-mode='dark'] .oc-lang-ico[data-lang='rust'],
+html[data-oc-mode='dark'] .oc-lang-ico[data-lang='go'] {
+  filter: invert(1) hue-rotate(180deg) brightness(1.2);
+}
+
+.oc-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100002;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.oc-skip-link:focus {
+  transform: none;
+}
+
+/* Above Codeforces' `a:link` color, which is dark blue in every theme */
+a.oc-skip-link:is(:link, :visited) {
+  color: var(--site-link);
+}
+
+.oc-sheet__body .problem-statement {
+  margin: 0 !important;
+}
+
+.oc-sheet__body .header {
+  margin-bottom: 12px;
+  color: var(--ink-3);
+}
+
+.oc-sheet__body .sample-test pre {
+  max-height: 220px;
+  overflow: auto;
+}
+
+.oc-rating-hidden {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-style: normal;
+  color: var(--ink-2);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.oc-rating-hidden .oc-ico {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.oc .oc-palette__keys kbd.oc-kbd-quote {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Codeforces rank classes on Overclock's own elements use the rank tokens, over any theme's own rank rules */
+/* stylelint-disable-next-line overclock/cheap-selectors */
+:root .oc .user-gray,
+:root [class*='oc-'].user-gray {
+  color: var(--oc-rank-gray) !important;
+}
+
+/* stylelint-disable-next-line overclock/cheap-selectors */
+:root .oc .user-green,
+:root [class*='oc-'].user-green {
+  color: var(--oc-rank-green) !important;
+}
+
+/* stylelint-disable-next-line overclock/cheap-selectors */
+:root .oc .user-cyan,
+:root [class*='oc-'].user-cyan {
+  color: var(--oc-rank-cyan) !important;
+}
+
+/* stylelint-disable-next-line overclock/cheap-selectors */
+:root .oc .user-blue,
+:root [class*='oc-'].user-blue {
+  color: var(--oc-rank-blue) !important;
+}
+
+/* stylelint-disable-next-line overclock/cheap-selectors */
+:root .oc .user-violet,
+:root [class*='oc-'].user-violet {
+  color: var(--oc-rank-violet) !important;
+}
+
+/* stylelint-disable-next-line overclock/cheap-selectors */
+:root .oc .user-orange,
+:root [class*='oc-'].user-orange {
+  color: var(--oc-rank-orange) !important;
+}
+
+/* stylelint-disable-next-line overclock/cheap-selectors */
+:root .oc .user-red,
+:root [class*='oc-'].user-red,
+:root .oc .user-legendary,
+:root [class*='oc-'].user-legendary {
+  color: var(--oc-rank-red) !important;
+}
+
+/* Codeforces draws an unrated or admin handle in black, which no dark look can show: skinned looks use the text color */
+/* stylelint-disable-next-line overclock/cheap-selectors */
+html[data-oc-ds] .oc .user-black,
+html[data-oc-ds] [class*='oc-'].user-black,
+html[data-oc-ds] .oc .user-admin,
+html[data-oc-ds] [class*='oc-'].user-admin {
+  color: var(--site-text) !important;
+}
+
+/* Another account signed in in another tab: what is personal goes until the page is loaded again */
+html[data-oc-other-account] .oc-live-pill,
+html[data-oc-other-account] .oc-hovercard,
+html[data-oc-other-account] .oc-contest-line,
+html[data-oc-other-account] .oc-friend-mark,
+html[data-oc-other-account] .oc-debrief,
+html[data-oc-other-account] .oc-debrief-caption,
+html[data-oc-other-account] .oc-account,
+html[data-oc-other-account] .oc-st,
+html[data-oc-other-account] .oc-friends-bar,
+html[data-oc-other-account] .oc-contest-grid {
+  display: none !important;
+}
+
+/* Shown in a tab whose script lost the extension after a reload or update */
+.oc-reload-notice {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 24px;
+  z-index: 100001;
+  width: max-content;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--site-shadow-color) 8%, transparent),
+    0 12px 32px color-mix(in srgb, var(--site-shadow-color) 18%, transparent);
+  animation: oc-in 0.2s var(--ease);
+}
+
+.oc-reload-notice > span {
+  margin-right: 4px;
+}
+
+/* A control of ours that needs the extension, in a page from before an update. A press on it says why. */
+.oc-off[aria-disabled='true'] {
+  opacity: var(--oc-disabled-opacity);
+  cursor: default;
+  pointer-events: auto !important;
+}
+
+/* In an open dialog it is a row under the content, so it covers no text of the person */
+dialog > .oc-reload-notice {
+  position: static;
+  flex: none;
+  width: auto;
+  max-width: none;
+  margin: var(--oc-space-3);
+  box-shadow: none;
+  animation: none;
+}
+
+dialog > .oc-reload-notice > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.oc-reload-notice-close {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+  font-size: 18px;
+}

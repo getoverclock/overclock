@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Overclock engineering overview</title>
+    <style>
+      :root {
+        --bg: #fbfbfa;
+        --panel: #ffffff;
+        --inset: #f3f3f1;
+        --ink: #191919;
+        --ink-2: #555555;
+        --ink-3: #6b6b6b;
+        --rule: #e3e3df;
+        --rule-strong: #c9c9c4;
+        --accent: #1b64be;
+        --off: #a3a3a3;
+        --classic: #257de0;
+        --dark: #f47230;
+        --good: #0a7d24;
+        --bad: #c4282a;
+        --page-world: #6a4ce2;
+        --store: #008a6f;
+        --cf: #b35a00;
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --panel: #191919;
+          --inset: #222222;
+          --ink: #efefef;
+          --ink-2: #b8b8b8;
+          --ink-3: #9c9c9c;
+          --rule: #2e2e2e;
+          --rule-strong: #444444;
+          --accent: #6aabf1;
+          --off: #6f6f6f;
+          --classic: #338ced;
+          --dark: #e76624;
+          --good: #3fb950;
+          --bad: #f26b6b;
+          --page-world: #9887ef;
+          --store: #00a888;
+          --cf: #e08a3c;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.55 var(--sans);
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 48px 32px 96px;
+      }
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: end;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--rule-strong);
+      }
+      h1 {
+        margin: 0;
+        font-size: 44px;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      .lede {
+        margin: 12px 0 0;
+        max-width: 60ch;
+        color: var(--ink-2);
+        font-size: 17px;
+      }
+      .stamp {
+        font: 12px/1.6 var(--mono);
+        color: var(--ink-3);
+        text-align: right;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 32px;
+        padding: 40px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .label {
+        font: 12px/1.5 var(--mono);
+        color: var(--ink-3);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .label b {
+        display: block;
+        margin-top: 6px;
+        font: 600 20px/1.25 var(--sans);
+        color: var(--ink);
+        text-transform: none;
+        letter-spacing: -0.01em;
+      }
+      .label p {
+        margin: 10px 0 0;
+        font: 13px/1.5 var(--sans);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      code {
+        font: 0.88em var(--mono);
+      }
+      a {
+        color: var(--accent);
+      }
+
+      /* Architecture */
+      .arch {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr 1fr;
+        gap: 14px;
+      }
+      .col {
+        display: grid;
+        gap: 10px;
+        align-content: start;
+      }
+      .col h3 {
+        margin: 0 0 2px;
+        font: 12px/1.4 var(--mono);
+        color: var(--ink-3);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .box {
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .box strong {
+        display: block;
+        font-size: 14px;
+      }
+      .box span {
+        display: block;
+        color: var(--ink-2);
+        font-size: 13px;
+      }
+      .box code {
+        display: block;
+        margin-top: 4px;
+        color: var(--ink-3);
+        font-size: 11.5px;
+        overflow-wrap: anywhere;
+      }
+      .tab {
+        border: 1.5px solid var(--accent);
+        border-radius: 12px;
+        padding: 12px;
+        display: grid;
+        gap: 10px;
+      }
+      .steps {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: s;
+        font-size: 13px;
+      }
+      .steps li {
+        counter-increment: s;
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        padding: 3px 0;
+      }
+      .steps li::before {
+        content: counter(s);
+        font: 600 12px/1.6 var(--mono);
+        color: var(--accent);
+      }
+      .box.page-world {
+        border-color: var(--page-world);
+      }
+      .box.store {
+        border-left: 3px solid var(--store);
+      }
+      .cf {
+        grid-column: 1 / -1;
+        border-left: 3px solid var(--cf);
+      }
+
+      /* Pipeline */
+      .pipe {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0;
+        counter-reset: stage;
+      }
+      .stage {
+        position: relative;
+        padding: 14px 18px 14px 14px;
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        border-right: 0;
+      }
+      .stage:first-child {
+        border-radius: 8px 0 0 8px;
+        background: var(--inset);
+      }
+      .stage:last-child {
+        border-right: 1px solid var(--rule);
+        border-radius: 0 8px 8px 0;
+      }
+      .stage + .stage::before {
+        content: '';
+        position: absolute;
+        left: -7px;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        margin-top: -6px;
+        background: var(--panel);
+        border-top: 1px solid var(--rule-strong);
+        border-right: 1px solid var(--rule-strong);
+        transform: rotate(45deg);
+      }
+      .stage .n {
+        font: 600 12px var(--mono);
+        color: var(--accent);
+      }
+      .stage strong {
+        display: block;
+        margin-top: 2px;
+        font-size: 15px;
+      }
+      .stage span {
+        display: block;
+        margin-top: 4px;
+        color: var(--ink-2);
+        font-size: 13px;
+      }
+      .stage code {
+        display: block;
+        margin-top: 8px;
+        color: var(--ink-3);
+        font-size: 11px;
+      }
+      .note {
+        margin: 14px 0 0;
+        color: var(--ink-2);
+        font-size: 13px;
+      }
+
+      /* Charts */
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        margin: 0 0 14px;
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+      .key {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .key i {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+      }
+      .bars {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 10px 14px;
+        align-items: center;
+      }
+      .bars .page {
+        font: 12.5px var(--mono);
+        color: var(--ink-2);
+        text-align: right;
+      }
+      .trio {
+        display: grid;
+        gap: 2px;
+        background-image: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 10));
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 9px;
+      }
+      .bar i {
+        display: block;
+        height: 9px;
+        border-radius: 0 4px 4px 0;
+        width: calc(var(--v) / 100 * 100%);
+        min-width: 2px;
+      }
+      .bar.off i {
+        background: var(--off);
+      }
+      .bar.classic i {
+        background: var(--classic);
+      }
+      .bar.dark i {
+        background: var(--dark);
+      }
+      .bar b {
+        font: 500 11px var(--mono);
+        color: var(--ink-2);
+      }
+      .axis {
+        display: flex;
+        justify-content: space-between;
+        font: 11px var(--mono);
+        color: var(--ink-3);
+        margin-top: 6px;
+      }
+      .chart-foot {
+        margin-top: 10px;
+        font: 12px/1.5 var(--mono);
+        color: var(--ink-3);
+      }
+      .budgets {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 28px;
+      }
+      .budget {
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .budget .v {
+        font: 600 22px/1.2 var(--sans);
+        letter-spacing: -0.02em;
+      }
+      .budget .lim {
+        color: var(--ink-3);
+        font-size: 12.5px;
+      }
+      .budget .what {
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+      .state {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 6px;
+        font: 600 12px var(--sans);
+      }
+      .state.ok {
+        color: var(--good);
+      }
+      .state.no {
+        color: var(--bad);
+      }
+      details {
+        margin-top: 18px;
+        font-size: 13px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 13px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--rule);
+      }
+      td.num,
+      th.num {
+        text-align: right;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+
+      /* Invariants */
+      .rules {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 28px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: r;
+      }
+      .rules li {
+        counter-increment: r;
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        padding: 11px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .rules li::before {
+        content: counter(r, lower-alpha);
+        font: 600 13px/1.5 var(--mono);
+        color: var(--accent);
+      }
+      .rules strong {
+        display: block;
+        font-size: 14px;
+      }
+      .rules span {
+        display: block;
+        color: var(--ink-3);
+        font: 11.5px/1.5 var(--mono);
+        overflow-wrap: anywhere;
+      }
+
+      /* Docs map */
+      .docs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .docs a {
+        display: block;
+        padding: 12px 14px;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .docs a:hover {
+        border-color: var(--accent);
+      }
+      .docs b {
+        display: block;
+        font: 600 13px var(--mono);
+        color: var(--accent);
+      }
+      .docs span {
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+
+      @media (max-width: 900px) {
+        main {
+          padding: 28px 18px 64px;
+        }
+        header {
+          grid-template-columns: 1fr;
+        }
+        .stamp {
+          text-align: left;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        section {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding: 28px 0;
+        }
+        .arch {
+          grid-template-columns: 1fr;
+        }
+        .pipe {
+          grid-template-columns: 1fr;
+        }
+        .stage,
+        .stage:first-child,
+        .stage:last-child {
+          border: 1px solid var(--rule);
+          border-bottom: 0;
+          border-radius: 0;
+        }
+        .stage:first-child {
+          border-radius: 8px 8px 0 0;
+        }
+        .stage:last-child {
+          border-bottom: 1px solid var(--rule);
+          border-radius: 0 0 8px 8px;
+        }
+        .stage + .stage::before {
+          left: 50%;
+          top: -7px;
+          margin: 0 0 0 -6px;
+          transform: rotate(135deg);
+        }
+        .bars {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .bars .page {
+          text-align: left;
+          margin-top: 8px;
+        }
+        .budgets,
+        .docs,
+        .rules {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Overclock</h1>
+          <p class="lede">
+            A Chrome extension that redesigns Codeforces and adds practice tools. This page shows how it is built, what
+            it costs, and the rules that must not break.
+          </p>
+        </div>
+        <div class="stamp">
+          Numbers: lab build of 8259c76<br />
+          2026-12-20 UTC, Apple M3 Pro<br />
+          Headless Chromium 161
+        </div>
+      </header>
+
+      <section>
+        <div class="label">
+          01<b>Architecture</b>
+          <p>
+            Almost all code runs as a content script in the Codeforces tab. The service worker and the popup are small.
+          </p>
+        </div>
+        <div class="arch">
+          <div class="col">
+            <h3>Extension</h3>
+            <div class="box">
+              <strong>Popup</strong><span>Settings screen and user theme files</span><code>entrypoints/popup/</code>
+            </div>
+            <div class="box">
+              <strong>Service worker</strong
+              ><span
+                >Registers the skin stylesheets, drives the verdict badge and notifications, reloads Codeforces tabs
+                after an unpacked update</span
+              ><code>entrypoints/background.ts</code>
+            </div>
+          </div>
+          <div class="tab">
+            <h3 class="label" style="margin: 0">codeforces.com tab</h3>
+            <div class="box">
+              <strong>Stylesheets at document_start</strong
+              ><span>Own UI and theme roles; in a palette theme also kit.css and ds-&lt;id&gt;.css</span>
+            </div>
+            <div class="box">
+              <strong>Content script, isolated world</strong><code>entrypoints/codeforces.content/index.ts</code>
+              <ol class="steps">
+                <li>Watch the extension context</li>
+                <li>Theme controller sets data-oc-theme from a local copy</li>
+                <li>Design system controller sets data-oc-ds</li>
+                <li>Skin adapters run from one MutationObserver</li>
+                <li>Contrast guard, palette themes only, in idle time</li>
+                <li>Features whose matches(url) is true, in registry order</li>
+              </ol>
+            </div>
+            <div class="box page-world">
+              <strong>Page world (MAIN)</strong
+              ><span>MathJax for inserted statements; the rating graph on profiles</span>
+            </div>
+          </div>
+          <div class="col">
+            <h3>Browser storage</h3>
+            <div class="box store"><strong>storage.sync</strong><span>Settings, one key, read once per page</span></div>
+            <div class="box store">
+              <strong>storage.local</strong
+              ><span>Notes, timers, drafts, user themes; API cache with a time to live</span>
+            </div>
+            <div class="box store">
+              <strong>Page localStorage</strong><span>Copy of the theme choice, so the first paint is right</span>
+            </div>
+          </div>
+          <div class="box cf">
+            <strong>Codeforces</strong
+            ><span
+              >Public API through one queue per tab, one call per 2.1 s, no cookies, cached for 5 minutes to 24 hours.
+              Pages with the user's session only one at a time, for the page in view; submission reads capped at 40 per
+              hour.</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="label">
+          02<b>Skin engine</b>
+          <p>Palette themes redraw Codeforces' own markup. Classic never loads it.</p>
+        </div>
+        <div>
+          <div class="pipe">
+            <div class="stage"><strong>Codeforces markup</strong><span>Classes and ids the site owns</span></div>
+            <div class="stage">
+              <span class="n">1</span><strong>Catalog</strong><span>One name per part and state</span
+              ><code>:--oc-table-cell</code>
+            </div>
+            <div class="stage">
+              <span class="n">2</span><strong>Adapters</strong><span>Scripts for what CSS cannot reach</span
+              ><code>one observer</code>
+            </div>
+            <div class="stage">
+              <span class="n">3</span><strong>Kit</strong><span>Anatomy of each component</span
+              ><code>names + tokens</code>
+            </div>
+            <div class="stage">
+              <span class="n">4</span><strong>Design system</strong><span>Shape, type, density, motion</span
+              ><code>--oc-*</code>
+            </div>
+            <div class="stage">
+              <span class="n">5</span><strong>Theme</strong><span>Color roles only, from one JSON file</span
+              ><code>--site-*</code>
+            </div>
+          </div>
+          <p class="note">
+            The compiler turns the catalog, kit and systems into <code>kit.css</code> and one
+            <code>ds-&lt;id&gt;.css</code> at build time. It refuses raw Codeforces classes outside the catalog, color
+            literals, theme names and costly selector shapes. A new theme changes no stylesheet.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="label">
+          03<b>Performance</b>
+          <p>
+            Style recalculation at load, median of 5 loads per bar.
+            <code>pnpm lab perf-sweep --build p3final --runs 5</code>
+          </p>
+        </div>
+        <div>
+          <div class="legend" aria-hidden="true">
+            <span class="key"><i style="background: var(--off)"></i>Extension off</span>
+            <span class="key"><i style="background: var(--classic)"></i>Classic</span>
+            <span class="key"><i style="background: var(--dark)"></i>Overclock Dark</span>
+          </div>
+          <div
+            class="bars"
+            role="img"
+            aria-label="Style recalculation in milliseconds per page, extension off, Classic and Overclock Dark. The table below holds the values."
+          >
+            <div class="page">home</div>
+            <div class="trio">
+              <div class="bar off" title="home, off: 10.2 ms"><i style="--v: 10.2"></i><b>10.2</b></div>
+              <div class="bar classic" title="home, Classic: 16.6 ms"><i style="--v: 16.6"></i><b>16.6</b></div>
+              <div class="bar dark" title="home, Dark: 30.6 ms"><i style="--v: 30.6"></i><b>30.6</b></div>
+            </div>
+            <div class="page">problemset</div>
+            <div class="trio">
+              <div class="bar off" title="problemset, off: 15.2 ms"><i style="--v: 15.2"></i><b>15.2</b></div>
+              <div class="bar classic" title="problemset, Classic: 22.1 ms"><i style="--v: 22.1"></i><b>22.1</b></div>
+              <div class="bar dark" title="problemset, Dark: 51.5 ms"><i style="--v: 51.5"></i><b>51.5</b></div>
+            </div>
+            <div class="page">problem</div>
+            <div class="trio">
+              <div class="bar off" title="problem, off: 17.4 ms"><i style="--v: 17.4"></i><b>17.4</b></div>
+              <div class="bar classic" title="problem, Classic: 25.2 ms"><i style="--v: 25.2"></i><b>25.2</b></div>
+              <div class="bar dark" title="problem, Dark: 29.7 ms"><i style="--v: 29.7"></i><b>29.7</b></div>
+            </div>
+            <div class="page">contest-standings</div>
+            <div class="trio">
+              <div class="bar off" title="contest-standings, off: 16.1 ms"><i style="--v: 16.1"></i><b>16.1</b></div>
+              <div class="bar classic" title="contest-standings, Classic: 27.8 ms">
+                <i style="--v: 27.8"></i><b>27.8</b>
+              </div>
+              <div class="bar dark" title="contest-standings, Dark: 50 ms"><i style="--v: 50"></i><b>50</b></div>
+            </div>
+            <div class="page">blog-entry</div>
+            <div class="trio">
+              <div class="bar off" title="blog-entry, off: 21.2 ms"><i style="--v: 21.2"></i><b>21.2</b></div>
+              <div class="bar classic" title="blog-entry, Classic: 30.3 ms"><i style="--v: 30.3"></i><b>30.3</b></div>
+              <div class="bar dark" title="blog-entry, Dark: 61.2 ms"><i style="--v: 61.2"></i><b>61.2</b></div>
+            </div>
+            <div class="page">profile</div>
+            <div class="trio">
+              <div class="bar off" title="profile, off: 9 ms"><i style="--v: 9"></i><b>9</b></div>
+              <div class="bar classic" title="profile, Classic: 18.4 ms"><i style="--v: 18.4"></i><b>18.4</b></div>
+              <div class="bar dark" title="profile, Dark: 30.2 ms"><i style="--v: 30.2"></i><b>30.2</b></div>
+            </div>
+            <div class="page">problemset-status</div>
+            <div class="trio">
+              <div class="bar off" title="problemset-status, off: 6.5 ms"><i style="--v: 6.5"></i><b>6.5</b></div>
+              <div class="bar classic" title="problemset-status, Classic: 11.6 ms">
+                <i style="--v: 11.6"></i><b>11.6</b>
+              </div>
+              <div class="bar dark" title="problemset-status, Dark: 24.4 ms"><i style="--v: 24.4"></i><b>24.4</b></div>
+            </div>
+            <div class="page">submission</div>
+            <div class="trio">
+              <div class="bar off" title="submission, off: 4.5 ms"><i style="--v: 4.5"></i><b>4.5</b></div>
+              <div class="bar classic" title="submission, Classic: 8.8 ms"><i style="--v: 8.8"></i><b>8.8</b></div>
+              <div class="bar dark" title="submission, Dark: 12.4 ms"><i style="--v: 12.4"></i><b>12.4</b></div>
+            </div>
+            <div></div>
+            <div class="axis"><span>0</span><span>50</span><span>100 ms</span></div>
+          </div>
+
+          <div class="budgets">
+            <div class="budget">
+              <div class="what">Settings reads per page</div>
+              <div class="v">1</div>
+              <div class="lim">limit 1, all 24 page and theme pairs</div>
+              <div class="state ok">✓ Holds</div>
+            </div>
+            <div class="budget">
+              <div class="what">Contrast guard work at load</div>
+              <div class="v">30.1 ms</div>
+              <div class="lim">limit 50 ms, worst: problem in dark</div>
+              <div class="state ok">✓ Holds</div>
+            </div>
+            <div class="budget">
+              <div class="what">Contrast guard wakes, 3 idle s</div>
+              <div class="v">2</div>
+              <div class="lim">limit 2, worst: profile</div>
+              <div class="state ok">✓ Holds</div>
+            </div>
+            <div class="budget">
+              <div class="what">Layout shift, any page</div>
+              <div class="v">0.162</div>
+              <div class="lim">limit 0.2, worst: contest-standings in dark</div>
+              <div class="state ok">✓ Holds</div>
+            </div>
+            <div class="budget">
+              <div class="what">Style recalculation over off</div>
+              <div class="v">+40.6 ms</div>
+              <div class="lim">
+                limit +40 ms, worst: problemset in tokyo-night, 0.6 ms over and inside the noise; was +47.1 ms
+              </div>
+              <div class="state no">✕ Broken</div>
+            </div>
+            <div class="budget">
+              <div class="what">Layout shift, problem page</div>
+              <div class="v">0.0475</div>
+              <div class="lim">limit 0.05, worst: dark</div>
+              <div class="state ok">✓ Holds</div>
+            </div>
+            <div class="budget">
+              <div class="what">Script time over off</div>
+              <div class="v">+91.9 ms</div>
+              <div class="lim">limit +115 ms, worst: blog-entry in dark</div>
+              <div class="state ok">✓ Holds</div>
+            </div>
+          </div>
+
+          <details>
+            <summary>Table view of the chart</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Page</th>
+                    <th class="num">Off ms</th>
+                    <th class="num">Classic ms</th>
+                    <th class="num">Dark ms</th>
+                    <th class="num">Dark layout shift</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>home</td>
+                    <td class="num">10.2</td>
+                    <td class="num">16.6</td>
+                    <td class="num">30.6</td>
+                    <td class="num">0.0539</td>
+                  </tr>
+                  <tr>
+                    <td>problemset</td>
+                    <td class="num">15.2</td>
+                    <td class="num">22.1</td>
+                    <td class="num">51.5</td>
+                    <td class="num">0.0172</td>
+                  </tr>
+                  <tr>
+                    <td>problem</td>
+                    <td class="num">17.4</td>
+                    <td class="num">25.2</td>
+                    <td class="num">29.7</td>
+                    <td class="num">0.0475</td>
+                  </tr>
+                  <tr>
+                    <td>contest-standings</td>
+                    <td class="num">16.1</td>
+                    <td class="num">27.8</td>
+                    <td class="num">50</td>
+                    <td class="num">0.162</td>
+                  </tr>
+                  <tr>
+                    <td>blog-entry</td>
+                    <td class="num">21.2</td>
+                    <td class="num">30.3</td>
+                    <td class="num">61.2</td>
+                    <td class="num">0.0045</td>
+                  </tr>
+                  <tr>
+                    <td>profile</td>
+                    <td class="num">9</td>
+                    <td class="num">18.4</td>
+                    <td class="num">30.2</td>
+                    <td class="num">0.0009</td>
+                  </tr>
+                  <tr>
+                    <td>problemset-status</td>
+                    <td class="num">6.5</td>
+                    <td class="num">11.6</td>
+                    <td class="num">24.4</td>
+                    <td class="num">0.0276</td>
+                  </tr>
+                  <tr>
+                    <td>submission</td>
+                    <td class="num">4.5</td>
+                    <td class="num">8.8</td>
+                    <td class="num">12.4</td>
+                    <td class="num">0.0002</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p class="chart-foot">
+            Lab build of 8259c76, headless Chromium 161, Apple M3 Pro, 2026-12-20 UTC. Offline fixtures, fresh profile
+            per load.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="label">
+          04<b>What must not break</b>
+          <p>Each rule has a decision or incident behind it and a check that enforces it.</p>
+        </div>
+        <ol class="rules">
+          <li>
+            <div><strong>Classic is native</strong><span>classic-native.test.ts · lab classic-native</span></div>
+          </li>
+          <li>
+            <div>
+              <strong>Never move a native node Codeforces scripts bind to</strong><span>site-bound-nodes.test.ts</span>
+            </div>
+          </li>
+          <li>
+            <div><strong>Data colors stay vivid in every theme</strong><span>rating-graph/colors.test.ts</span></div>
+          </li>
+          <li>
+            <div><strong>Text colors never point at surface roles</strong><span>text-color-roles.test.ts</span></div>
+          </li>
+          <li>
+            <div>
+              <strong>Colors only through role tokens</strong><span>no-color-literals.test.ts · Stylelint</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>No bulk reads; no session for bulk reads</strong
+              ><span>submission-source.test.ts · client.test.ts</span>
+            </div>
+          </li>
+          <li>
+            <div><strong>The lab stays offline and read only</strong><span>tools/lab/server.ts · browser.ts</span></div>
+          </li>
+          <li>
+            <div><strong>No account-changing action by tools or tests</strong><span>lab structure · review</span></div>
+          </li>
+          <li>
+            <div>
+              <strong>One skin engine; themes are config</strong
+              ><span>skin-only-restyling.test.ts · compile.test.ts</span>
+            </div>
+          </li>
+          <li>
+            <div><strong>Proper fixes with a regression guard</strong><span>review</span></div>
+          </li>
+          <li>
+            <div><strong>Performance budgets</strong><span>lab perf-sweep</span></div>
+          </li>
+          <li>
+            <div><strong>No expensive selector shapes</strong><span>overclock/cheap-selectors</span></div>
+          </li>
+          <li>
+            <div><strong>Structure markers are data attributes</strong><span>structure-markers.test.ts</span></div>
+          </li>
+          <li>
+            <div><strong>Open tabs survive an extension reload</strong><span>extension-context.test.ts</span></div>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <div class="label">
+          05<b>Docs map</b>
+          <p>Each page answers one question. Start with the README.</p>
+        </div>
+        <nav class="docs">
+          <a href="../README.md"><b>README.md</b><span>What it is, install, quick start</span></a>
+          <a href="architecture.md"><b>architecture.md</b><span>What runs where, one page load, storage</span></a>
+          <a href="skin-engine.md"><b>skin-engine.md</b><span>How palette themes redraw Codeforces</span></a>
+          <a href="design-system.md"><b>design-system.md</b><span>Tokens, roles, looks, adding a theme</span></a>
+          <a href="features.md"><b>features.md</b><span>Every feature and its setting</span></a>
+          <a href="performance.md"><b>performance.md</b><span>Numbers, optimizations, profiling, budgets</span></a>
+          <a href="testing.md"><b>testing.md</b><span>Unit tests, guard tests, lab gates</span></a>
+          <a href="privacy.md"><b>privacy.md</b><span>Storage, requests, permissions</span></a>
+          <a href="decisions/invariants.md"><b>decisions/invariants.md</b><span>The rules above, in full</span></a>
+          <a href="decisions/decision-log.md"
+            ><b>decisions/decision-log.md</b><span>Every decision and where it lives</span></a
+          >
+          <a href="lab.md"><b>lab.md</b><span>Every lab command</span></a>
+          <a href="telemetry.md"><b>telemetry.md</b><span>Usage counts: what is sent and when</span></a>
+          <a href="agents.md"><b>agents.md</b><span>Work with coding agents</span></a>
+          <a href="roadmap.md"><b>roadmap.md</b><span>Planned work and ideas</span></a>
+        </nav>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+/* The tools and panels over the rich text editor of Codeforces. Their place belongs to the form around it. */
+
+.oc-rich-editor__icon {
+  display: block;
+  flex: none;
+  background: currentcolor;
+  mask: center / contain no-repeat;
+}
+
+.oc-rich-editor__tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.oc-rich-editor__tool {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.oc-rich-editor__tool--words {
+  padding: 0 7px;
+}
+
+.oc-rich-editor__tool:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-rich-editor__tool[aria-pressed='true'],
+.oc-rich-editor__tool[aria-expanded='true'] {
+  background: var(--site-accent-soft);
+  color: var(--site-text);
+}
+
+.oc-rich-editor__tool[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.oc-rich-editor__tool:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: -1px;
+}
+
+.oc-rich-editor__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-3);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface-2);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-rich-editor__field {
+  display: grid;
+  flex: 1 1 160px;
+  gap: var(--oc-space-1);
+  min-width: 0;
+  color: var(--site-text-2);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-rich-editor__panel .oc-rich-editor__field > .oc-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  color: var(--site-text);
+}
+
+.oc-rich-editor__panel-note {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--site-bad);
+  font: var(--oc-text-ui);
+}
+
+.oc-rich-editor__panel-note:empty {
+  display: none;
+}
+
+@media (width < 600px), (height < 640px) {
+  /* A phone or a short window has no room for all tools and a panel over the text */
+  .oc-rich-editor__tools:has(+ .oc-rich-editor__panel) > #oc-rich-more-tools {
+    display: none;
+  }
+}
+
+@media (width < 600px) {
+  .oc-rich-editor__tool {
+    min-width: 40px;
+    height: 40px;
+  }
+}

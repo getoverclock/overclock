@@ -1,0 +1,116 @@
+/*
+ * Links outside prose: titles, names, breadcrumbs and table cells read as text. The link color is for prose only
+ * (kit/prose.css), so here a link is the text color at rest and shows an underline under the pointer.
+ * A component whose links are names (a table, a list) puts its own name in front.
+ */
+
+:--oc-link {
+  border-radius: var(--oc-radius-xs);
+  background: none;
+  color: var(--site-text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--oc-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-link:visited {
+  color: var(--site-text);
+}
+
+:--oc-link:hover,
+:--oc-link:active {
+  color: var(--site-text);
+  text-decoration-color: currentcolor;
+}
+
+:--oc-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-link-danger {
+  background: none;
+  color: var(--site-bad);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--oc-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-link-danger:hover,
+:--oc-link-danger:active {
+  text-decoration-color: currentcolor;
+}
+
+:--oc-link-danger:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* Action links on contest pages ("Ask a question", "Click to see test details") read as quiet links, not as boxes. */
+:--oc-link-action {
+  color: var(--site-text-2);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition:
+    color var(--oc-dur-2) var(--oc-ease-out),
+    text-decoration-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-link-action:hover,
+:--oc-link-action:active {
+  color: var(--site-text);
+  text-decoration-color: currentcolor;
+}
+
+:--oc-link-action:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-link-create-button {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--oc-button-height-sm);
+  padding: var(--oc-button-padding-sm);
+  border-radius: var(--oc-button-radius);
+  background: var(--oc-button-background);
+  box-shadow: inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color);
+  color: var(--site-text);
+  font: var(--oc-button-font);
+  font-size: var(--oc-button-font-size-sm);
+  font-weight: var(--oc-button-weight);
+  letter-spacing: var(--oc-tracking-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-link-create-button:hover {
+  background: color-mix(in oklab, var(--site-text) 5%, var(--oc-button-background));
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+:--oc-link-create-button:active {
+  background: color-mix(in oklab, var(--site-text) 9%, var(--oc-button-background));
+}
+
+/* The Lists page: the create button takes no row of its own, it ends the first section's title row before the search */
+:--oc-link-lists-action {
+  z-index: 1;
+  max-height: 0;
+}
+
+:--oc-link-lists-action > div {
+  margin: calc(-1 * var(--oc-space-0)) calc(var(--oc-size-sm) + var(--oc-space-2)) 0 0;
+}
+
+:--oc-link-lists-action-icon {
+  display: none;
+}

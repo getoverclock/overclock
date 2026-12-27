@@ -1,0 +1,80 @@
+/*
+ * Page: the body, the shell that holds the page width, the columns (main and aside) and the bare
+ * layout wrappers inside known containers.
+ * Parts: body, shell, columns, content, break, wrapper (unclassed div, span, table rows inside page content),
+ * utility (hidden script holders), scroll-top button and its icon.
+ * States of the shell, set by the page-shell adapter: read (a reading page), wide (a standings page), full (status,
+ * my submissions and one submission: the table takes the whole width). Set by the aside-shape adapter: aside empty
+ * (the Focused aside hides every box, so the main column takes the whole width). Set by the site header feature:
+ * headless (the page has neither a section title nor tabs, so it gets no head row).
+ */
+@custom-selector :--oc-page-body body;
+@custom-selector :--oc-page-shell #body;
+@custom-selector :--oc-page-shell-read #body[data-oc-shell='read'];
+@custom-selector :--oc-page-shell-wide #body[data-oc-shell='wide'];
+@custom-selector :--oc-page-shell-full #body[data-oc-shell='full'];
+@custom-selector :--oc-page-shell-full-aside-empty #body[data-oc-shell='full'][data-oc-aside-empty];
+@custom-selector :--oc-page-columns #body > div:not([class]):not([id]);
+@custom-selector :--oc-page-columns-headless #body > div[data-oc-no-head]:not([class]):not([id]);
+@custom-selector :--oc-page-columns-outside-reading #body:not([data-oc-shell='read']) > div:not([class]):not([id]);
+@custom-selector :--oc-page-columns-full #body[data-oc-shell='full'] > div:not([class]):not([id]);
+@custom-selector :--oc-page-columns-aside-empty #body[data-oc-aside-empty] > div:not([class]):not([id]);
+@custom-selector :--oc-page-aside-empty [data-oc-aside-empty] > div > #sidebar;
+
+/* The favourites pages wrap their table in a block with a 1em margin of its own over the head gap. */
+@custom-selector :--oc-page-table-wrapper #pageContent > div > div[style^='margin: 1em 0 1em 0']:has(> .datatable);
+@custom-selector :--oc-page-columns-read #body[data-oc-shell='read'] > div:not([class]):not([id]);
+@custom-selector :--oc-page-columns-read-aside-empty
+  #body[data-oc-shell='read'][data-oc-aside-empty] > div:not([class]):not([id]);
+@custom-selector :--oc-page-content #pageContent;
+@custom-selector :--oc-page-content-read [data-oc-shell='read'] #pageContent;
+@custom-selector :--oc-page-content-read-statement [data-oc-read-block='statement'] #pageContent;
+@custom-selector :--oc-page-content-full #pageContent:not(.content-with-sidebar);
+@custom-selector :--oc-page-break #body > br;
+
+/* The server's bare message (the 404 page) once the site header feature has put a page state in its place. */
+@custom-selector :--oc-page-replaced-message
+  body[data-oc-page-state] > h3[data-oc-repeated],
+  body[data-oc-page-state] > hr;
+@custom-selector :--oc-page-wrapper
+  #pageContent div:not([class]),
+  #pageContent span:not([class]),
+  #pageContent br,
+  #pageContent nobr;
+@custom-selector :--oc-page-table
+  #pageContent table:not([class]),
+  #pageContent thead,
+  #pageContent tbody,
+  #pageContent tr:not([class]),
+  #pageContent td:not([class]),
+  #pageContent th:not([class]);
+@custom-selector :--oc-page-utility span.csrf-token, div.notificationTextCleaner, div.verdictPrototypeDiv;
+@custom-selector :--oc-page-scroll-top div.button-up;
+@custom-selector :--oc-page-scroll-top-icon .button-up i;
+@custom-selector :--oc-page-holder body > div:not([class]):not([id]);
+@custom-selector :--oc-page-table-section #body thead, #body tbody;
+
+/*
+ * Unnamed blocks that hold a caption or a title directly inside a page wrapper. Not the title of a problem
+ * statement or the head of a sample (the reading components own them), and not the title of a post or the
+ * heading of the comments (the blog components own them).
+ */
+@custom-selector :--oc-page-caption
+  div > div.caption,
+  div:not(.header, .input, .output, .topic) > div.title:not(.comments *);
+
+/* All problems of a contest on one page: a narrow frame of its own with a centred title and a rule under it. */
+@custom-selector :--oc-page-compact #body > .compact-problemset;
+@custom-selector :--oc-page-compact-title .compact-problemset > div.caption;
+@custom-selector :--oc-page-compact-title-link .compact-problemset > div.caption > a;
+@custom-selector :--oc-page-compact-rule .compact-problemset > div[style^='border-top'];
+
+/*
+ * A centred heading at the top of the content. It stays hidden, as most repeat the head row, until the page-heading
+ * adapter marks it a label, so the page does not move when it goes.
+ */
+@custom-selector :--oc-page-heading-repeat
+  #pageContent > div[style^='margin: 0 auto; text-align: center']:not([data-oc-heading='label']),
+  #pageContent > div[data-oc-heading='repeat'];
+@custom-selector :--oc-page-heading-label #pageContent > div[data-oc-heading='label'];
+@custom-selector :--oc-page-loose-image div:not([class], [id]) > img:not([class], [id]);

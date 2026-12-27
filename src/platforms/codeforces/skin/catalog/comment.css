@@ -1,0 +1,139 @@
+/*
+ * Comments: the threaded comment list under blog posts. Codeforces draws each comment as a table; the
+ * comment-layout adapter moves the handle into the head and the vote into the foot.
+ * Parts: block, block title, list of replies (indented, flat past three levels), reply item, comment, next root
+ * comment, table, table body, left (avatar) and right columns, left column of a collapsed comment (carries the chevron), indent marker, avatar, avatar image, default avatar image, avatar name
+ * holder, head (info), handle, time, head item, head tool, head separator, favourite, head tools of a hovered or focused comment, vote holder, vote, vote button (up, down),
+ * vote image, rating (positive, negative), content, foot (reply row), reply arrow, reply link, show toggle (hide is
+ * a head tool).
+ * States: shown, collapsed (hidden-comment), new (highlighted by Codeforces).
+ */
+@custom-selector :--oc-comment-block div.comments;
+@custom-selector :--oc-comment-block-title .comments .title;
+@custom-selector :--oc-comment-block-title-link .comments .title > a;
+@custom-selector :--oc-comment-block-title-image .comments .title > img;
+@custom-selector :--oc-comment-list ul.comment-children;
+@custom-selector :--oc-comment-list-flat .comment-children .comment-children .comment-children ul.comment-children;
+@custom-selector :--oc-comment-item ul.comment-children > li;
+@custom-selector :--oc-comment div.comment;
+@custom-selector :--oc-comment-root-next .comments > div.comment + div.comment;
+@custom-selector :--oc-comment-shown .comment .shown-comment;
+@custom-selector :--oc-comment-hidden .comment .hidden-comment;
+@custom-selector :--oc-comment-table table.comment-table;
+@custom-selector :--oc-comment-table-new table.comment-table.highlight-blue;
+
+/* Only the rows of the comment itself: the form to answer and a table that somebody wrote are tables inside it. */
+@custom-selector :--oc-comment-table-body .comment-table > tbody, .comment-table > tbody > tr;
+@custom-selector :--oc-comment-left .comment-table > tbody > tr > td.left;
+@custom-selector :--oc-comment-right .comment-table > tbody > tr > td.right;
+@custom-selector :--oc-comment-hidden-left .hidden-comment > .comment-table > tbody > tr > td.left;
+@custom-selector :--oc-comment-indent .comment-indent-holder, .comment-no-indent, .comment-no-indent span;
+@custom-selector :--oc-comment-avatar .comment-table div.avatar;
+@custom-selector :--oc-comment-avatar-link .comment-table .avatar > a;
+@custom-selector :--oc-comment-avatar-image .comment-table .avatar img;
+@custom-selector :--oc-comment-avatar-default .comment-table .avatar img[src*='no-avatar'];
+@custom-selector :--oc-comment-avatar-name .comment-table .avatar > div;
+@custom-selector :--oc-comment-meta .comment-table div.info:not(.reply);
+@custom-selector :--oc-comment-handle .comment-table .info > a.rated-user;
+@custom-selector :--oc-comment-time .comment-table span.format-humantime;
+@custom-selector :--oc-comment-meta-item .comment-table .info span.item;
+@custom-selector :--oc-comment-meta-tool .comment-table .info .item > a;
+@custom-selector :--oc-comment-favourite .comment-table .info > span:not(.item, .oc-comment__to);
+@custom-selector :--oc-comment-tools-revealed
+  .comment-table:hover .info .item > a,
+  .comment-table:focus-within .info .item > a,
+  .comment-table:hover .info > span:not(.item, .oc-comment__to),
+  .comment-table:focus-within .info > span:not(.item, .oc-comment__to);
+
+/* What follows the time in a head: the tools and their separator; the same of a comment in use. */
+@custom-selector :--oc-comment-meta-quiet
+  .comment-table .info > span.item ~ span.item,
+  .comment-table .info > span:not(.item, .oc-comment__to);
+@custom-selector :--oc-comment-meta-quiet-used
+  .comment-table:hover span.item ~ span.item,
+  .info:focus-within > span.item ~ span.item,
+  .comment-table:hover .info > span:not(.item, .oc-comment__to),
+  .comment-table .info:focus-within > span:not(.item, .oc-comment__to);
+@custom-selector :--oc-comment-vote-holder
+  .comment-table .commentVoteFrameHolder,
+  .comment-table .info > div:not([style*='padding:0.5em']);
+@custom-selector :--oc-comment-head-end .comment-table .info > div[style*='right:0'];
+@custom-selector :--oc-comment-revisions .comment-table .info span[revisioncount];
+@custom-selector :--oc-comment-revision-next .comment-table .info a.rightRevision;
+@custom-selector :--oc-comment-vote span.CommentVoteFrame;
+@custom-selector :--oc-comment-vote-button a.vote-for-comment;
+@custom-selector :--oc-comment-vote-up a.vote-for-comment[voteDirection='1'];
+@custom-selector :--oc-comment-vote-down a.vote-for-comment[voteDirection='-1'];
+@custom-selector :--oc-comment-vote-image .vote-for-comment img;
+@custom-selector :--oc-comment-rating span.commentRating, .commentRating span;
+@custom-selector :--oc-comment-rating-positive .commentRating span[style*='green'];
+@custom-selector :--oc-comment-rating-negative .commentRating span[style*='red'];
+@custom-selector :--oc-comment-content .comment-content, .comment-content .moveup;
+@custom-selector :--oc-comment-reply div.info.reply;
+@custom-selector :--oc-comment-reply-arrow .info.reply > a:first-of-type:not(:last-of-type), .info.reply span.arrow;
+@custom-selector :--oc-comment-reply-link .info.reply > a:last-of-type;
+@custom-selector :--oc-comment-toggle a.showComment;
+@custom-selector :--oc-comment-toggle-count .showComment .hidden-children;
+
+/* Comment tools: the actions row above a thread, the reply preview, the editor error line and the new-comments jumper. */
+@custom-selector :--oc-comment-tools div.comments-actions-div;
+@custom-selector :--oc-comment-tools-link a.new-root-comment;
+@custom-selector :--oc-comment-tools-separator .comments-actions-div span.separator;
+@custom-selector :--oc-comment-preview div.previewBody:not([data-oc-editor-part]);
+@custom-selector :--oc-comment-locale div.commentLocale;
+@custom-selector :--oc-comment-editor-error div.error.error__content;
+@custom-selector :--oc-comment-jumper div.new-comments-box;
+@custom-selector :--oc-comment-jumper-arrow .new-comments-box .dir;
+@custom-selector :--oc-comment-jumper-info .new-comments-box .info;
+
+/* Codeforces' own editor (the markItUp script) in that form: its frame, separators, tools with a dark bitmap, and menus. */
+@custom-selector :--oc-comment-editor-frame div.markItUpContainer;
+@custom-selector :--oc-comment-editor-separator .markItUpHeader li.markItUpSeparator;
+@custom-selector :--oc-comment-editor-tool .markItUpHeader > ul > li > a;
+@custom-selector :--oc-comment-editor-header .markItUpContainer > .markItUpHeader;
+@custom-selector :--oc-comment-editor-tools .markItUpHeader > ul;
+@custom-selector :--oc-comment-editor-tool-cell .markItUpHeader > ul > li.markItUpButton;
+@custom-selector :--oc-comment-editor-field .markItUpContainer > textarea.markItUpEditor:not([data-oc-editor-part]);
+
+/* The tools that our icons stand for; a tool that the site adds later keeps its own picture. */
+@custom-selector :--oc-comment-editor-known-tool
+  .markItUpHeader > ul > li > a[title^='Bold'],
+  .markItUpHeader > ul > li > a[title^='Italic'],
+  .markItUpHeader > ul > li > a[title^='Bulleted List'],
+  .markItUpHeader > ul > li > a[title^='Numeric List'],
+  .markItUpHeader > ul > li > a[title^='Picture'],
+  .markItUpHeader > ul > li > a[title^='Link'],
+  .markItUpHeader > ul > li > a[title^='Source Code'],
+  .markItUpHeader > ul > li > a[title^='First Level Heading'],
+  .markItUpHeader > ul > li > a[title^='Second Level Heading'],
+  .markItUpHeader > ul > li > a[title^='Heading 3'],
+  .markItUpHeader > ul > li > a[title^='Heading 4'],
+  .markItUpHeader > ul > li > a[title^='Codeforces Tags'];
+@custom-selector :--oc-comment-editor-tool-bold .markItUpHeader > ul > li > a[title^='Bold'];
+@custom-selector :--oc-comment-editor-tool-italic .markItUpHeader > ul > li > a[title^='Italic'];
+@custom-selector :--oc-comment-editor-tool-bullet-list .markItUpHeader > ul > li > a[title^='Bulleted List'];
+@custom-selector :--oc-comment-editor-tool-number-list .markItUpHeader > ul > li > a[title^='Numeric List'];
+@custom-selector :--oc-comment-editor-tool-picture .markItUpHeader > ul > li > a[title^='Picture'];
+@custom-selector :--oc-comment-editor-tool-link .markItUpHeader > ul > li > a[title^='Link'];
+@custom-selector :--oc-comment-editor-tool-code .markItUpHeader > ul > li > a[title^='Source Code'];
+@custom-selector :--oc-comment-editor-tool-h1 .markItUpHeader > ul > li > a[title^='First Level Heading'];
+@custom-selector :--oc-comment-editor-tool-h2 .markItUpHeader > ul > li > a[title^='Second Level Heading'];
+@custom-selector :--oc-comment-editor-tool-h3 .markItUpHeader > ul > li > a[title^='Heading 3'];
+@custom-selector :--oc-comment-editor-tool-h4 .markItUpHeader > ul > li > a[title^='Heading 4'];
+@custom-selector :--oc-comment-editor-tool-tags .markItUpHeader > ul > li > a[title^='Codeforces Tags'];
+@custom-selector :--oc-comment-editor-menu .markItUpHeader ul ul;
+@custom-selector :--oc-comment-editor-menu-item .markItUpHeader ul ul > li;
+@custom-selector :--oc-comment-editor-menu-link .markItUpHeader ul ul a;
+
+/*
+ * Codeforces' rich text editor on any form but the one of Talks, with our tools on it (rich-editor/rich-form.ts).
+ * Parts: card, the card while the source shows, native tools, our tools, a panel under them, frame, source.
+ */
+@custom-selector :--oc-rich-form div.wysiwyg[data-oc-rich-form];
+@custom-selector :--oc-rich-form-focus div.wysiwyg[data-oc-rich-form]:focus-within;
+@custom-selector :--oc-rich-form-source-card div.wysiwyg[data-oc-rich-form='source'];
+@custom-selector :--oc-rich-form-native-tools div.wysiwyg[data-oc-rich-form] > ul.toolbar;
+@custom-selector :--oc-rich-form-tools div.wysiwyg[data-oc-rich-form] > .oc-rich-editor__tools;
+@custom-selector :--oc-rich-form-panel div.wysiwyg[data-oc-rich-form] > .oc-rich-editor__panel;
+@custom-selector :--oc-rich-form-frame div.wysiwyg[data-oc-rich-form] > iframe;
+@custom-selector :--oc-rich-form-source textarea[data-oc-rich-source];

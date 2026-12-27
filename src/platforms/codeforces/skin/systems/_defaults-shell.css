@@ -1,0 +1,25 @@
+/*
+ * Tokens of the shell package (page frame, navigation, head row) that the mock writes as literals. The bar's own are
+ * in ../bars/_contract.css.
+ */
+
+:--oc-root {
+  --oc-bar-layer: 20; /* Over the page that scrolls (3 at most), under its lists and panels (30 and up). */
+  --oc-avatar-font: 600 11px/1 var(--oc-font-sans);
+  --oc-bell-count-font: 600 10px/14px var(--oc-font-sans);
+  --oc-bell-panel-width: 360px;
+  --oc-menu-head-padding: var(--oc-space-2);
+  --oc-head-sep-height: 16px;
+  --oc-pagestate-max: 520px;
+  --oc-scroll-top-size: var(--oc-size-lg);
+  --oc-scroll-top-edge: var(--oc-space-6);
+
+  /*
+   * Reading pages: the main column takes all the width the aside leaves, as on a list page, at both reading widths, so
+   * the aside never moves when the width switches. The narrow width centers its block inside the main column (kit).
+   */
+  --oc-read-column: 1fr;
+  --oc-read-columns: minmax(0, 1fr) var(--oc-aside-width);
+  --oc-read-column-gap: var(--oc-column-gap);
+  --oc-shell-areas-read: 'head head' 'main aside';
+}

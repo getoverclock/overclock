@@ -1,0 +1,99 @@
+/*
+ * EDU: the course pages (class names start with _Edu).
+ * Parts: frame part (any _Edu classed element), link, inner element.
+ */
+@custom-selector :--oc-edu [class^='_Edu'];
+@custom-selector :--oc-edu-link [class^='_Edu'] a;
+@custom-selector :--oc-edu-inner [class^='_Edu'] span, [class^='_Edu'] div, [class^='_Edu'] li, [class^='_Edu'] img;
+
+/*
+ * How far the page is parsed (the edu-content-read adapter): the shell while the course or the list still comes, and
+ * while anything of the page does.
+ */
+@custom-selector :--oc-edu-content-unread #body[data-oc-edu]:not([data-oc-edu-read]);
+@custom-selector :--oc-edu-page-unread #body[data-oc-edu]:not([data-oc-edu-read='page']);
+
+/* EDU extras: the logo tile and the course path. */
+@custom-selector :--oc-edu-logo div._logo_div;
+@custom-selector :--oc-edu-path div.eduBreadcrumb, a.eduCoursePath;
+
+/*
+ * Course list (/edu/courses): the name cell of a course row holds its title, the Enter link and a description.
+ * Parts: course title, enter link, description.
+ */
+@custom-selector :--oc-edu-course-title td._EduCoursesViewPage_name > h5;
+@custom-selector :--oc-edu-course-enter a._EduCoursesViewPage_enter-red-link;
+@custom-selector :--oc-edu-course-description div._EduCoursesViewPage_description;
+@custom-selector :--oc-edu-course-description-paragraph div._EduCoursesViewPage_description > p;
+
+/*
+ * Course list table and its parts: the table, the shell of its page, the fact columns (Created, Students) with their head cells, and the link to the students.
+ */
+@custom-selector :--oc-edu-courses-table table._EduCoursesViewPage_courses;
+@custom-selector :--oc-edu-courses-shell #body[data-oc-edu='courses'];
+@custom-selector :--oc-edu-course-fact-text
+  table._EduCoursesViewPage_courses td[data-oc-col='created'] > a,
+  table._EduCoursesViewPage_courses td[data-oc-col='created'] > span,
+  table._EduCoursesViewPage_courses td[data-oc-col='students'] > a,
+  table._EduCoursesViewPage_courses td[data-oc-col='students'] > span;
+@custom-selector :--oc-edu-course-fact-link
+  table._EduCoursesViewPage_courses td[data-oc-col='created'] > a,
+  table._EduCoursesViewPage_courses td[data-oc-col='students'] > a;
+@custom-selector :--oc-edu-course-fact
+  table._EduCoursesViewPage_courses td[data-oc-col='created'],
+  table._EduCoursesViewPage_courses th[data-oc-col='created'],
+  table._EduCoursesViewPage_courses td[data-oc-col='students'],
+  table._EduCoursesViewPage_courses th[data-oc-col='students'];
+
+/*
+ * Course page (/edu/course/N, marked on the shell by the page-shell adapter): the course path over the page, the
+ * intro, the "Course Content" title, the lesson cards (the aside "Go to" box repeats them), each lesson with its steps.
+ * Parts: shell, path row, path link, intro and its paragraphs, contents title, lessons, lesson, lesson title, lesson
+ * link, steps, step, step detail (the links and the solved count), results row and link (Practice results).
+ */
+@custom-selector :--oc-edu-course-shell #body[data-oc-edu='course'];
+@custom-selector :--oc-edu-path-row-course #body[data-oc-edu='course'] div.eduBreadcrumb:not(:has(> a + *));
+@custom-selector :--oc-edu-intro div._EduCourseLandingPage_description > div.ttypography;
+@custom-selector :--oc-edu-intro-paragraph div._EduCourseLandingPage_description > div.ttypography > p;
+@custom-selector :--oc-edu-path-row div.eduBreadcrumb;
+@custom-selector :--oc-edu-path-link a.eduCoursePath;
+@custom-selector :--oc-edu-contents-title div._EduCourseLandingPage_content;
+@custom-selector :--oc-edu-lessons ul._EduCourseContentsStudyFrame_contests;
+@custom-selector :--oc-edu-go-to-box #sidebar div.sidebox:has(ul._EduCourseContentsStudyFrame_contests);
+@custom-selector :--oc-edu-lesson ul._EduCourseContentsStudyFrame_contests > li;
+@custom-selector :--oc-edu-lesson-title span._EduCourseContentsStudyFrame_eduLesson;
+@custom-selector :--oc-edu-lesson-link span._EduCourseContentsStudyFrame_eduLesson > a;
+@custom-selector :--oc-edu-steps ul._EduCourseContentsStudyFrame_progresses;
+@custom-selector :--oc-edu-step ul._EduCourseContentsStudyFrame_progresses > li;
+@custom-selector :--oc-edu-step-detail span._EduCourseContentsStudyFrame_theoryAndPracticeLinks;
+@custom-selector :--oc-edu-step-success
+  ul._EduCourseContentsStudyFrame_progresses span._EduCourseContentsStudyFrame_success;
+@custom-selector :--oc-edu-results-row li[data-oc-edu-results];
+@custom-selector :--oc-edu-results-link a._EduCourseContentsStudyFrame_practiceResultsLink;
+
+/*
+ * Course page as lesson cards (the edu-course-steps adapter marks the text parts of a step, edu-lesson-total adds the
+ * total of a lesson): the course text without its card, the total and its done state, the step number and
+ * its done state, the punctuation between the links, the solved count and its states, the theory and practice
+ * links one by one, and the like count of the course in the aside.
+ */
+@custom-selector :--oc-edu-lesson-total span[data-oc-edu-lesson-total];
+@custom-selector :--oc-edu-lesson-total-done span[data-oc-edu-lesson-total='done'];
+@custom-selector :--oc-edu-step-name-done span[data-oc-edu-step-name='done'];
+@custom-selector :--oc-edu-step-progress-started span[data-oc-edu-step-progress='some'];
+@custom-selector :--oc-edu-description div._EduCourseLandingPage_description;
+@custom-selector :--oc-edu-step-name span[data-oc-edu-step-name];
+@custom-selector :--oc-edu-step-punctuation span[data-oc-edu-step-punctuation];
+@custom-selector :--oc-edu-step-progress span[data-oc-edu-step-progress];
+@custom-selector :--oc-edu-step-progress-done span[data-oc-edu-step-progress='done'];
+@custom-selector :--oc-edu-step-theory a._EduCourseContentsStudyFrame_theoryLink;
+@custom-selector :--oc-edu-step-practice a._EduCourseContentsStudyFrame_practiceLink;
+@custom-selector :--oc-edu-about-like-count div._EduCourseAboutSidebarFrame_name span.likeCount;
+
+/* EDU aside: the course name with its like count, the logo image, a recent action entry and its text. */
+@custom-selector :--oc-edu-about-name div._EduCourseAboutSidebarFrame_name;
+@custom-selector :--oc-edu-logo-image div._logo_div > img;
+@custom-selector :--oc-edu-logo-failed div._logo_div[data-oc-image-failed];
+@custom-selector :--oc-edu-logo-image-failed div._logo_div > img[data-oc-image-failed];
+@custom-selector :--oc-edu-recent-entry div._EduRecentActionsSidebarFrame_entry;
+@custom-selector :--oc-edu-recent-text div._EduRecentActionCommentEntryFrame_comment;

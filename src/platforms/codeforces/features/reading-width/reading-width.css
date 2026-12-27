@@ -1,0 +1,41 @@
+/* The control sits at the right end of the byline and is one byline line tall, so the byline keeps its height */
+.oc-post-tools {
+  display: flex;
+  float: right;
+  align-items: center;
+  height: 1lh;
+  font: var(--oc-byline-font, var(--oc-text-ui));
+}
+
+html:not([data-oc-ds]) .oc-post-tools {
+  display: none;
+}
+
+/* Said after the W key or a palette command changes the saved width, where no reading width control is in view */
+.oc-reading-notice {
+  position: fixed;
+  bottom: var(--oc-space-4);
+  left: 50%;
+  z-index: var(--oc-overlay-z);
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-2) var(--oc-space-4);
+  border-radius: var(--oc-radius-full);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-toast-shadow);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.oc-reading-notice[hidden] {
+  display: none;
+}
+
+/* Zen draws the submit strip at the bottom edge, so the notice sits above it */
+html[data-oc-zen~='strip'] .oc-reading-notice {
+  bottom: calc(var(--oc-zen-strip-top) + var(--oc-space-3));
+}

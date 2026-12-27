@@ -1,0 +1,635 @@
+<!doctype html>
+<!--
+  The one source of Overclock's privacy policy, dated 27 December 2026. The public site must carry exactly this text:
+  copy this file to privacy.html of the website before a release that changes it, and keep the effective date below.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overclock privacy policy</title>
+    <meta
+      name="description"
+      content="What the Overclock browser extension stores, what it reads, and what it never does."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: light-dark(#17181b, #eceef0);
+        --soft: light-dark(#585d65, #a4a9b0);
+        --line: light-dark(#e3e4e7, #2c2f33);
+        --bg: light-dark(#fbfbfa, #111214);
+        --card: light-dark(#fff, #191a1d);
+        --accent: light-dark(#0f766e, #5eead4);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Inter,
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 56px 24px 96px;
+      }
+      h1 {
+        font-size: 32px;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin: 0 0 6px;
+      }
+      .meta {
+        color: var(--soft);
+        font-size: 14px;
+        margin: 0 0 28px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 40px 0 8px;
+        letter-spacing: -0.01em;
+      }
+      .summary {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+      .summary p {
+        margin: 0;
+      }
+      ul {
+        padding-left: 22px;
+        margin: 8px 0;
+      }
+      li {
+        margin: 6px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        margin: 10px 0;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 12.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--soft);
+        font-weight: 600;
+      }
+      a {
+        color: var(--accent);
+      }
+      .fine {
+        color: var(--soft);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Overclock privacy policy</h1>
+      <p class="meta">
+        Effective 27 December 2026. Overclock is an unofficial browser extension for codeforces.com. It is not
+        affiliated with or endorsed by Codeforces.
+      </p>
+
+      <div class="summary">
+        <p>
+          Overclock has no account. Notes stay in your browser. So do settings and the record of your highest rank,
+          unless Chrome sync copies them to your other browsers. Everything else it saves stays in your browser too. It
+          sends requests to codeforces.com, and loads profile pictures from Codeforces' picture host
+          userpic.codeforces.org, to show you Codeforces data or to do what you clicked. Every few hours it also reads a
+          small public file on overclock.page that says which of its own parts are switched off because they are broken.
+          Only if you agree, it also sends anonymous usage counts to Overclock's own server once a day. If you put a
+          YouTube link in a note, the open note loads that video's picture from YouTube.
+        </p>
+      </div>
+
+      <h2>What Overclock stores in your browser</h2>
+      <table>
+        <tr>
+          <th>Data</th>
+          <th>Why</th>
+          <th>How long</th>
+        </tr>
+        <tr>
+          <td>Your settings and the last language you submitted in</td>
+          <td>
+            Your choices of theme, hidden ratings and tags, tabs and other options. If Chrome sync is on, Chrome copies
+            them to your other signed-in browsers.
+          </td>
+          <td>Until you remove Overclock.</td>
+        </tr>
+        <tr>
+          <td>
+            What you chose last in the share window of a new rank: the place, the shape, the kind of card, its colour
+            and what you took off it. For each of your accounts alone: whether the card shows its real name and its
+            place in the contest
+          </td>
+          <td>
+            So the window opens the same way next time. The card itself, its photo and its text are made in your
+            browser. Overclock keeps none of them and uploads nothing: you copy or save the picture yourself.
+          </td>
+          <td>Until you remove Overclock.</td>
+        </tr>
+        <tr>
+          <td>
+            For each handle you signed in with: the highest rank reached and when Overclock first saw the handle. For
+            your last promotion: old and new rank and rating, the name and time of the contest, when it was shown,
+            whether you watched it again and whether with sound
+          </td>
+          <td>
+            So Overclock celebrates a new rank once and can show it again when you ask. Overclock never sends it
+            anywhere. If Chrome sync is on, Chrome copies it to your other signed-in browsers, so they do not show it a
+            second time.
+          </td>
+          <td>
+            The button that plays it again goes after 3 days. The data stays until your next promotion replaces it, you
+            press Clear cached data or you remove Overclock.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Notes and when you last reviewed each, practice timers, problems you skipped or plan to retry (each kept 90
+            days), code drafts with your handle and language, also of accepted submissions (kept until you clear them),
+            a note about a submit without an answer (your handle, the problem, the time, whether the code had left your
+            browser, and the submission number once Codeforces lists it, never the code; deleted by the daily cleanup
+            after a day), kept test cases, custom themes
+          </td>
+          <td>
+            The things you write or make with Overclock, kept so they are there the next time you open the problem.
+          </td>
+          <td>Until you delete them or remove Overclock.</td>
+        </tr>
+        <tr>
+          <td>
+            What you wrote in a popup of Codeforces and did not send, such as a question in a contest: the text, your
+            handle, the address of the page and the kind of the popup. Never a password, a file or a private message
+          </td>
+          <td>So the text is there again when you open the same popup in the same tab.</td>
+          <td>
+            Until the text is sent, you empty it or the tab closes. It is in codeforces.com's site storage of that tab,
+            where a script of the page could read it.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Comments, replies and edits of your comments that you wrote and did not post: the text, its language, your
+            handle, the page and place it belongs to, and the time. For a text that was sent and got no answer also a
+            fingerprint of it (its length and two hashes, at most 10 for one place) and the numbers of your own comments
+            at that place, or the version of the comment you edited, to tell whether it arrived. Never the text of a
+            talk (private message)
+          </td>
+          <td>So a text is not lost when you press Cancel, answer another comment or close the tab.</td>
+          <td>
+            30 days, or until you post the comment, empty it or delete it. Older versions of a text: the last 20, for at
+            most 30 days. They stay on this computer: not part of Chrome sync or of Export, and Overclock never sends
+            them anywhere.
+          </td>
+        </tr>
+        <tr>
+          <td>The 20 problem pages you opened last (address, title, rating and time)</td>
+          <td>Shown in the command palette so you can return to them quickly.</td>
+          <td>Until 20 newer pages replace them.</td>
+        </tr>
+        <tr>
+          <td>
+            Cached Codeforces data: the problem list, contests, public account details, rating histories, submission
+            summaries, solve counts, top solutions, the real names, highest ratings and organizations that users show on
+            their public profiles and the year they joined Codeforces, for the rating lists, the names and problems of
+            contests you opened, and which problems you saved as favourites
+          </td>
+          <td>So pages load fast and Overclock sends fewer requests to Codeforces.</td>
+          <td>
+            Read again when it is older than a set time, from 1 minute to 7 days by kind. Never used later than 7 days
+            after it was read, and deleted by a daily cleanup. Solve counts of a finished contest: 30 days. The problem
+            list of a contest and the first screen of My practice: 90 days.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Public profile data for finding people and organizations in the command palette: handle, real name, rating
+            and picture address of your friends, of profiles you opened (with the time of your last visit, the newest
+            2,000) and of people who showed in the palette (the newest 500). With people search on, also those of the
+            people of your organization and of well-known users, with the year they joined Codeforces; small pictures of
+            your friends; and the list of organizations with 10 or more people
+          </td>
+          <td>So the palette finds people by handle or name as you type, and lists the people of your organization.</td>
+          <td>
+            Replaced when another account signs in. Deleted when you turn off the command palette or clear cached data,
+            and by the daily cleanup after 30 days without a refresh or a visit. When you turn off people search, what
+            it brought is deleted.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Public profile data of the contest writers named on the Contests page: handle, real name, rating and picture
+            address
+          </td>
+          <td>So the Contests page shows who wrote each contest.</td>
+          <td>
+            Read again when it is older than 7 days, unless you turn off Writer photos. Deleted when you clear cached
+            data, and by the daily cleanup 30 days after it was read.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Public profile data of the people you follow, and of yourself: handle, real name, rating, organization,
+            country, picture address and time of the last visit to Codeforces; and which groups you closed on the
+            Friends page
+          </td>
+          <td>So the Friends page shows your friends as people, in groups and in the order you choose.</td>
+          <td>
+            Read again when you open the Friends page and it is older than 6 hours. The profile data is deleted when you
+            clear cached data, and by the daily cleanup 30 days after it was read.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            For the Ratings page: your organization, country and city from your public profile, the number of people of
+            each country, names of cities, and for the 20 places you opened last the nearby organizations and, after
+            "Find my row", the place of your row
+          </td>
+          <td>So the page shows your places as tabs and draws its sidebar at once.</td>
+          <td>
+            Replaced when you open the page again, or a place is no longer one of the last 20. The place of your row
+            counts for one day. It is in codeforces.com's site storage in this browser, and goes when you clear the site
+            data of codeforces.com.
+          </td>
+        </tr>
+        <tr>
+          <td>The ids of the last 50 posts the home page showed, and when that page was last on your screen</td>
+          <td>
+            So the home page can mark the first post that was there on your last visit ("Here on your last visit"), or
+            say that nothing is new. A visit ends once the page was off your screen for 30 minutes. Saved only once the
+            page was on screen.
+          </td>
+          <td>
+            Until 50 newer posts replace them, or you clear cached data. Nothing is saved while you turn off "Mark new
+            posts on home". Part of Export and Import.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            When the home page was last on your screen and when the visit before that one ended; and, for the posts of
+            the newest 100 public actions on Codeforces, the time of the last action and of each comment by somebody
+            else, without any text or name
+          </td>
+          <td>
+            So Recent actions on the home page can show when each post was last active and how many comments are new.
+          </td>
+          <td>
+            The two times are replaced on each visit, the posts when they are older than 2 minutes. Both are deleted
+            when you clear cached data. Not part of Export.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Working records: submissions being judged and your last failed one, a skill estimate for each profile whose
+            insights you opened, today's practice suggestions, when you opened solutions, which sounds and hints already
+            played, when old cached data was cleaned up, and your usage counts
+          </td>
+          <td>For live verdicts, solve chances, the reading limit below and the daily counts.</td>
+          <td>Replaced as you use Overclock. Removed with Overclock.</td>
+        </tr>
+        <tr>
+          <td>
+            Small preferences and copies in codeforces.com's own site storage: theme, custom themes, reading width, the
+            text size of the code editor, panel and Zen mode state, the layout of pages, a mark that the command palette
+            is off, your handle and rating, for 3 days after a new rank the time when its replay button leaves your
+            profile, a mark that a skill estimate of yours exists, a copy of your friend list, when Overclock last sent
+            a request to Codeforces and when Codeforces last refused one, the contests you registered for, the address
+            of the page for a new blog entry of yours, the length of the contests ahead and when their registration
+            opens, the last contest you opened, when a running contest or your own virtual contest ends, your handle and
+            result for each contest whose debrief you saw, which contests have no problem ratings, how long Overclock is
+            paused, which parts of it are switched off, the filters you picked on the Contests page and whether you
+            closed its legend, and, until you close the tab, your place in My practice, your rank in a running contest
+            whose standings you opened, and which comment you just posted
+          </td>
+          <td>So the page looks right before the extension has started.</td>
+          <td>Until you clear codeforces.com's site data in your browser.</td>
+        </tr>
+        <tr>
+          <td>
+            Code, a note or an unposted comment that you write in a page that was open while Overclock was updated or
+            turned off
+          </td>
+          <td>So it is there again after you reload the page. Never a private message.</td>
+          <td>
+            Until the page is loaded again or the tab closes. It is in codeforces.com's site storage of that tab, where
+            a script of the page could read it.
+          </td>
+        </tr>
+      </table>
+      <p>
+        The data is not encrypted on your disk. It is protected as the rest of your browser profile is. While a note or
+        a code draft is open for editing on a Codeforces page, a script on that page can read it or type into it. The
+        Overclock package also holds a built-in list of about 140 well-known Codeforces users with the handle and rating
+        of their public profiles, and no real names, so people search works from the first day.
+      </p>
+      <p>
+        Overclock never stores your password, and never stores your Codeforces session cookie or security token. The
+        browser sends your session with requests to codeforces.com, as it does for any Codeforces page, and Overclock
+        copies the page's security token only into Codeforces' own requests.
+      </p>
+
+      <h2>What Overclock reads from Codeforces</h2>
+      <ul>
+        <li>
+          <b>The public Codeforces API,</b> without your session, for profiles, ratings, problems and contests, and for
+          the newest 100 actions on posts when you open the home page in an Overclock theme. When you press Share after
+          a new rank, it also reads your public profile and your rating history.
+        </li>
+        <li>
+          <b>Codeforces pages, with your session,</b> to show them to you inside the page you are on: contest standings,
+          a contest's problem list, a problem preview, your friends' submissions for a problem, your friends page (at
+          most once every 6 hours), and the source and tests of a solution when you open it, or once after a submit that
+          got no answer, to see if a new submission holds the same code (together at most 40 an hour).
+        </li>
+        <li>
+          <b>The page you are on, once more, with your session,</b> only when Codeforces gave no answer after you posted
+          a comment and you press "Look for it in the thread", "Look again" or Post. Each press reads the page once, to
+          see if your comment arrived.
+        </li>
+        <li>
+          <b>Pages of a rating list, with your session, only when you press "Find my row".</b> The button shows on the
+          rating of your own organization, city or country when your row is on another page. Each press reads at most 4
+          pages of that list, at least 3 seconds apart, and you can cancel it. Overclock keeps the page and your place
+          for the day in codeforces.com's site storage in this browser.
+        </li>
+        <li>
+          <b>Your friend list,</b> from your friends page: the handles of the people you follow. Overclock reads it at
+          most once every 6 hours, or once an hour after a read that failed, to put a star next to your friends' names
+          and to find them in the command palette. The copy is kept in codeforces.com's site storage in this browser,
+          and it changes at once when you add or remove a friend. Overclock never sends the list to its own server or to
+          anyone else. It only asks the public Codeforces API for the public profiles of these handles.
+        </li>
+        <li>
+          <b
+            >The profile page of a person, with your session, when you press Add friend or Remove friend on their
+            card.</b
+          >
+          Codeforces needs a number from that page for the change.
+        </li>
+        <li>
+          <b>Codeforces' own handle search, with your session,</b> while you type 3 or more characters of a handle in
+          the command palette. The text you type goes to codeforces.com.
+        </li>
+        <li>
+          <b>Profile pictures from userpic.codeforces.org,</b> Codeforces' picture host, without your session: your own,
+          also for the card in the share window of a new rank, those of people whose card you open or who show in the
+          command palette, those of your friends, and those of the contest writers on the Contests page, unless you turn
+          off "Writer photos" in Overclock's settings. The Friends page loads none while "Friend photos" is off. The
+          small pictures of friends that people search keeps are read from codeforces.com, which has the same files,
+          also without your session.
+        </li>
+        <li>
+          <b>The people you see in the command palette,</b> from the public Codeforces API and without your session: the
+          name, rating and picture of people who match what you typed, in one request after you stop typing; and those
+          of your friends about once a day, while a Codeforces page is open and never while a Codeforces round is
+          running. Turning off "Search with Ctrl+K" ("Search with ⌘K" on a Mac) in Overclock's settings stops both.
+        </li>
+        <li>
+          <b>People search, in the background, only after you turn it on.</b> It is off when you install Overclock. Once
+          on, while you are signed in and have a Codeforces page open, Overclock reads your public profile and up to 30
+          public rating pages of your organization, about once a week. It also reads the public details of the people on
+          those pages and of the well-known users about once a week, with one download for each new picture of a friend.
+          The profile and rating pages are read with your session, because Codeforces refuses them without its cookies;
+          the other reads are not. If Codeforces does not answer with the page, Overclock keeps what it has and tries
+          again the next day. It waits at least 3 seconds after each answer before the next request, and longer after a
+          request that failed. It stops while a Codeforces round is running or a contest of yours counts down in this
+          browser. You turn it on in the command palette or with "Find people of my organization" in Overclock's
+          settings, and off again in those settings.
+        </li>
+      </ul>
+
+      <h2>Your private messages (Talks)</h2>
+      <p>
+        In an Overclock theme the message window of Talks shows your private messages on the page. Overclock never
+        stores their text, times or ids, and never sends them to us. Codeforces' own form sends a message when you press
+        Send, and saves drafts in your Codeforces account while you write, as it does without Overclock. If you point at
+        or focus a person's name, there as on every page, Overclock asks Codeforces for that public profile and keeps
+        the answer in this browser for up to 7 days.
+      </p>
+      <h2>YouTube videos in your notes</h2>
+      <p>
+        A note with a YouTube link loads that video's picture from YouTube when the note is open; the video itself loads
+        only after a click. YouTube then receives the ID of the video and what every website receives, such as your IP
+        address. When you play the video, YouTube also learns that you watch it on codeforces.com, but not on which
+        page. Google's privacy policy covers what YouTube does with this. Without a YouTube link in a note, Overclock
+        asks YouTube for nothing. Nothing else in a note makes a request.
+      </p>
+
+      <h2>What Overclock does on your behalf</h2>
+      <p>Only when you click or press the key for it:</p>
+      <ul>
+        <li>submit your code, when you press Submit in the Overclock submit box;</li>
+        <li>
+          run the sample tests through Codeforces' custom test page, when you press Run, or as part of Submit when you
+          turned on "Run samples before submit" and the code changed since the last run;
+        </li>
+        <li>
+          post a comment or a reply, or show its preview, when you press Post or Preview. Codeforces' own form sends it.
+          That form also saves drafts in your Codeforces account while you write, as it does without Overclock;
+        </li>
+        <li>add a user to your Codeforces friends or remove one;</li>
+        <li>save a problem to your Codeforces favourites or remove it.</li>
+      </ul>
+
+      <h2 id="github-version">The GitHub version</h2>
+      <p>
+        The version from GitHub has one more part, "Submit from VS Code". It is off until you turn it on, and the
+        version in the Chrome Web Store does not have it. If you turn it on, Overclock connects to the cph-ng extension
+        on your own computer while a Codeforces tab is open. It sends nothing about you there. Your code goes only to
+        Codeforces, after you press Submit. Code that waits for you is kept for at most 10 minutes. The GitHub version
+        sends no usage counts.
+      </p>
+
+      <h2>Parts that are switched off because they are broken</h2>
+      <p>
+        Overclock can ask one public file, at most once every 3 hours, which of its own parts are switched off because
+        they are broken. The request holds no cookie, no handle, nothing about the page you are on and no number that
+        identifies you. The server that holds the file receives what every website receives, such as your IP address,
+        your browser version and its language, and the address of the extension, which is the same for everyone. The
+        file holds only names of parts and one sentence that the popup shows.
+      </p>
+
+      <h2>When you report a problem or remove Overclock</h2>
+      <p>
+        "Report a problem" opens a form on GitHub with five facts filled in: the version of Overclock, the main version
+        of your browser, a light, dark or Classic look, the design, and the kind of page, such as "problem". The facts
+        are in the address of the form, so GitHub receives them when the form opens. You see them there, and nothing is
+        published before you send the form. Overclock adds nothing about you and not the address of the page. After you
+        remove Overclock, the browser opens one page on overclock.page that asks why. The address of that page holds the
+        version of Overclock, and nothing about you.
+      </p>
+
+      <h2>Anonymous usage counts</h2>
+      <p>
+        Once a day when you have Codeforces open, Overclock sends its developer which of its features you used and how
+        many times, with your rating band, theme, main settings, Overclock and Chrome version, install week and reports
+        of its own errors. This shows which features are used and what breaks. For example, it counts how many times you
+        opened the command palette. The rating band is wide, such as 1600 to 1899. The daily report also says whether it
+        is your first one ever, of the week and of the month. A report of an error holds the feature, the name of the
+        error, a shortened message, the place in Overclock's code and how many times it happened.
+      </p>
+      <p>
+        The daily report leaves on days when you have Codeforces open with Overclock, even if you used none of its
+        features. So the server learns that one more browser used Overclock that day, but not how many pages were open.
+      </p>
+      <p>
+        The daily report has no ID and no handle. It never has your code, your notes, problem or contest ids, or the
+        addresses of the pages you open. It does count clicks on Overclock's own menu tabs. It carries the install week,
+        theme, rating band and main settings: while Overclock has few users, this combination could link one browser's
+        reports to each other.
+      </p>
+      <p>
+        The server does not store your IP address or the user agent line your browser sends. It uses your IP address for
+        a limit on requests that counts for 60 seconds. It stores the main version number of Chrome, and the day of a
+        report but not the time. It stores no location for the reports of the extension. Cloudflare, which runs the
+        server, handles your IP address to deliver the request, as every web host does.
+      </p>
+      <p>
+        The counts are used only to improve Overclock and keep it working. Single reports, also those of errors, are
+        deleted after 90 days. Daily totals, such as the number of active users, are kept. Published numbers are totals
+        of 10 or more.
+      </p>
+      <p>
+        Overclock asks on its welcome page, which opens once after the install, whether it may send these counts.
+        Without an answer there it asks on the home page, the problem list or a profile. It counts nothing before you
+        agree, and nothing is sent in the 24 hours after. Your answer is one of the settings that Chrome sync copies to
+        your other browsers. A browser that gets your yes this way does not ask again and sends nothing in its first 24
+        hours. A no reaches every browser too. Without an answer nothing is counted, and Overclock asks at most 3 times,
+        a week or more apart. You can change your answer in Overclock settings ("Send anonymous usage counts"). While
+        they are off, no daily report is sent. "See what Overclock sends" in settings shows the exact data and the
+        address of the server.
+      </p>
+
+      <h2>What Overclock never does</h2>
+      <ul>
+        <li>
+          It never sends your code, notes, drafts, unposted comments, private messages, Codeforces content or the
+          addresses of the pages you open to any server other than codeforces.com. The one exception is the ID of a
+          YouTube video that you linked in a note, which goes to YouTube as described above. It never sends your handle
+          to Overclock's server.
+        </li>
+        <li>It never sells or rents your data, never shows ads, and never tracks you across websites.</li>
+        <li>It never uses your data for anything other than what this policy describes.</li>
+        <li>
+          It never submits code, posts a comment, registers for a contest, sends a message or changes your account by
+          itself.
+        </li>
+      </ul>
+
+      <h2>Limited Use</h2>
+      <p>
+        Overclock's use of information received from Chrome and browser APIs complies with the
+        <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use"
+          >Chrome Web Store User Data Policy, including the Limited Use requirements</a
+        >. The data is used only to provide and improve Overclock's features on codeforces.com. Usage counts go to
+        Overclock's own server, which Cloudflare runs for the developer. Nothing is sold, and nothing is given to anyone
+        else.
+      </p>
+
+      <h2>Your control</h2>
+      <ul>
+        <li>
+          <b>Send anonymous usage counts</b> in Overclock's settings turns the counts on or off.
+          <b>See what Overclock sends</b> shows the exact data.
+        </li>
+        <li>
+          <b>Find people of my organization</b> is off until you turn it on. Turning it off stops the reads of your
+          organization and deletes the people they brought.
+        </li>
+        <li>
+          <b>Export and Import</b> in Overclock's settings save your settings, notes with their review times, practice
+          timers, code drafts, kept test cases, custom themes, the problems you skipped or plan to retry and the ids of
+          the posts you saw on the home page to a file on your computer and read it back. The file holds nothing else,
+          also not your unposted comments, and goes nowhere else.
+        </li>
+        <li>
+          <b>Clear cached data</b> (the Clear button under Storage, in the popup under All settings and in Customize
+          Overclock) deletes the cached Codeforces data, the saved people, the saved contest writers, the ids of the
+          posts you saw on the home page and your highest rank with your last promotion at once.
+        </li>
+        <li>
+          <b>Unposted comments</b> (the Delete all button under Storage) deletes the comments, replies and edits that
+          Overclock kept, at once.
+        </li>
+        <li>
+          <b>Removing Overclock</b> deletes everything it stored in the extension. The small preferences in
+          codeforces.com's site storage are removed when you clear that site's data in your browser.
+        </li>
+      </ul>
+
+      <h2>Permissions</h2>
+      <table>
+        <tr>
+          <th>Permission</th>
+          <th>Why</th>
+        </tr>
+        <tr>
+          <td>Access to codeforces.com</td>
+          <td>Overclock runs only on Codeforces pages.</td>
+        </tr>
+        <tr>
+          <td>Storage, unlimited storage</td>
+          <td>
+            Saves the data listed above. The problem list alone is about 1.7 MB and a very active account about 1 MB, so
+            the cache can pass the browser's default 10 MB limit.
+          </td>
+        </tr>
+        <tr>
+          <td>Scripting</td>
+          <td>
+            Adds Overclock's own packaged styles to Codeforces pages, and loads packaged parts of Overclock, such as the
+            note editor or the message window of Talks, into a tab when they are first needed. Tells open Codeforces
+            tabs when you pause Overclock or turn it on.
+          </td>
+        </tr>
+        <tr>
+          <td>Alarms</td>
+          <td>
+            Clears the verdict on the toolbar icon a short time after judging ends, runs the daily cleanup of old cached
+            data, times the daily usage counts and the check for switched-off parts, and ends a pause you set for 3
+            hours.
+          </td>
+        </tr>
+        <tr>
+          <td>Notifications (optional)</td>
+          <td>Shows a verdict as a system notification. Asked for only when you turn it on.</td>
+        </tr>
+      </table>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Overclock is made by Dipankar Kumar Singh. For questions about this policy or your data, write to
+        <a href="mailto:hello@overclock.page">hello@overclock.page</a>. The legal ground for the usage counts is your
+        consent, and you can take it back at any time. You can complain to your data protection authority.
+      </p>
+      <p class="fine">Codeforces is a trademark of its owner. Overclock is an independent project.</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,859 @@
+/*
+ * The own half of the comment editor: head, tools, panels, preview head, messages and foot. They are children of
+ * Codeforces' form; the card itself, the text and the drawn preview are in skin/kit/comment-editor.css.
+ */
+
+.oc-comment-editor__icon {
+  display: block;
+  flex: none;
+  background: currentcolor;
+  mask: center / contain no-repeat;
+}
+
+.oc-comment-editor__top {
+  position: sticky;
+  top: var(--oc-editor-bar-top, 0);
+  z-index: 5;
+  order: 1;
+  border-bottom: var(--oc-border) solid var(--site-line);
+  border-radius: calc(var(--oc-radius-lg) - var(--oc-border)) calc(var(--oc-radius-lg) - var(--oc-border)) 0 0;
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-comment-editor__who {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2) var(--oc-space-3);
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: var(--oc-space-2) var(--oc-space-2) var(--oc-space-1) var(--oc-space-3);
+  color: var(--site-text-2);
+}
+
+/* The cross of the popup stands at the end of the first row. */
+[data-oc-editor-place='popup'] .oc-comment-editor__who {
+  min-height: 56px;
+  padding: var(--oc-space-3) 56px var(--oc-space-1) var(--oc-space-4);
+}
+
+.oc-comment-editor__who > strong {
+  overflow: hidden;
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-comment-editor__avatar {
+  flex: none;
+  width: var(--oc-comment-avatar-size, 28px);
+  height: var(--oc-comment-avatar-size, 28px);
+  border-radius: var(--oc-radius-full);
+  object-fit: cover;
+}
+
+.oc-comment-editor__to {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  height: 32px;
+  margin: 0 -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.oc-comment-editor__to > .oc-comment-editor__icon {
+  flex: none;
+  color: var(--site-text-2);
+  transition: rotate var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-comment-editor__to > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oc-comment-editor__to[aria-expanded='true'] > .oc-comment-editor__icon {
+  rotate: 180deg;
+}
+
+.oc-comment-editor__peek {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  opacity: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-comment-editor__top[data-oc-away] .oc-comment-editor__peek {
+  opacity: 1;
+}
+
+.oc-comment-editor__same {
+  padding-right: var(--oc-space-1);
+  white-space: nowrap;
+}
+
+.oc-comment-editor__above {
+  position: absolute;
+  inset: 44px var(--oc-space-3) auto var(--oc-editor-edge, 12px);
+  z-index: 9;
+  overflow: auto;
+  max-height: min(320px, 46vh);
+  padding: var(--oc-space-3) var(--oc-space-4);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-raised);
+  box-shadow: var(--oc-shadow-pop);
+}
+
+.oc-comment-editor__languages {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.oc-comment-editor__language {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  height: 32px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.oc-comment-editor__language::before {
+  content: '';
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--site-text-3);
+  border-radius: var(--oc-radius-full);
+}
+
+.oc-comment-editor__language[aria-checked='true'] {
+  color: var(--site-text);
+}
+
+.oc-comment-editor__language[aria-checked='true']::before {
+  border: 4.5px solid var(--site-accent);
+}
+
+/* ---------- Tools ---------- */
+
+.oc-comment-editor__tools {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--oc-space-2) 7px;
+}
+
+.oc-comment-editor__tool-group {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.oc-comment-editor__tool-group + .oc-comment-editor__tool-group {
+  margin-left: 6px;
+  padding-left: 6px;
+  background: linear-gradient(var(--site-line-strong), var(--site-line-strong)) left center / 1px 18px no-repeat;
+}
+
+.oc-comment-editor__tools > .oc-comment-editor__tool-group:last-child {
+  margin-left: auto;
+  background: none;
+}
+
+.oc-comment-editor__tool {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.oc-comment-editor__tool--words {
+  padding: 0 7px;
+  color: var(--site-text);
+}
+
+.oc-comment-editor__tool[data-tool='more'] {
+  display: none;
+}
+
+.oc-comment-editor__tool:hover,
+.oc-comment-editor__to:hover,
+.oc-comment-editor__language:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-comment-editor__tool[aria-expanded='true'] {
+  background: var(--site-accent-soft);
+  color: var(--site-text);
+}
+
+.oc-comment-editor__tool:focus-visible,
+.oc-comment-editor__to:focus-visible,
+.oc-comment-editor__language:focus-visible,
+.oc-comment-editor__panel:focus-visible,
+.oc-comment-editor__above:focus-visible,
+.oc-comment-waits:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: -1px;
+}
+
+/* ---------- Panels ---------- */
+
+.oc-comment-editor__panel {
+  padding: var(--oc-space-3) var(--oc-space-3) 14px var(--oc-editor-edge, 12px);
+  border-top: var(--oc-border) solid var(--site-line);
+  background: var(--site-surface-2);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-comment-editor__panel--low {
+  overflow: auto;
+  max-height: min(420px, 52vh);
+}
+
+.oc-comment-editor__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.oc-comment-editor__field {
+  display: grid;
+  flex: 1 1 180px;
+  gap: var(--oc-space-1);
+  min-width: 0;
+  color: var(--site-text-2);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-comment-editor__field > .oc-input {
+  width: 100%;
+}
+
+.oc-comment-editor__note {
+  margin: 10px 0 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-comment-editor__note--bad {
+  color: var(--site-bad);
+}
+
+.oc-comment-editor__kinds,
+.oc-comment-editor__people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0 0 10px -10px;
+}
+
+.oc-comment-editor__people {
+  margin: var(--oc-space-2) 0 0 -10px;
+}
+
+.oc-comment-editor__people > .oc-button {
+  background: var(--site-surface);
+}
+
+.oc-comment-editor__people:empty {
+  display: none;
+}
+
+.oc-comment-editor__kinds > [aria-pressed='true'] {
+  background: var(--site-accent-soft);
+}
+
+.oc-comment-editor__panel strong {
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-comment-editor__panel p {
+  margin-inline: 0;
+}
+
+.oc-comment-editor__panel strong + p {
+  margin: 0 0 var(--oc-space-1);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-comment-editor__drafts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oc-comment-editor__drafts > li,
+.oc-comment-editor__account {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  margin: 0;
+  padding: var(--oc-space-2) 0;
+}
+
+.oc-comment-editor__drafts > li + li {
+  border-top: var(--oc-border) solid var(--site-line);
+}
+
+.oc-comment-editor__drafts > li > div,
+.oc-comment-editor__account > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.oc-comment-editor__drafts p {
+  overflow: hidden;
+  margin: 0;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-comment-editor__drafts small {
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-comment-editor__account {
+  margin-top: 6px;
+}
+
+.oc-comment-editor__keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--oc-space-1) var(--oc-space-6);
+  margin: 0;
+}
+
+.oc-comment-editor__keys > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+}
+
+.oc-comment-editor__keys dt {
+  display: flex;
+  flex: 0 0 112px;
+  gap: var(--oc-space-2);
+}
+
+.oc-comment-editor__keys dd {
+  margin: 0;
+  color: var(--site-text-2);
+}
+
+.oc-comment-editor__chord {
+  display: inline-flex;
+  gap: 2px;
+}
+
+/* ---------- The handles after @ ---------- */
+
+.oc-comment-people {
+  position: absolute;
+  z-index: 6;
+  min-width: 180px;
+  max-width: calc(100% - 8px);
+  box-sizing: border-box;
+  padding: var(--oc-space-1);
+  border: var(--oc-border) solid var(--site-line-strong);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface);
+  box-shadow: var(--oc-shadow-pop);
+  font: var(--oc-text-ui);
+}
+
+.oc-comment-people > [role='option'] {
+  overflow: hidden;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 0 var(--oc-space-2);
+  border-radius: var(--oc-radius-sm);
+  font-weight: var(--oc-weight-strong);
+  line-height: 32px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The colours of the ranks reach 4.5:1 on the page and on a surface only, so a line and no fill marks a row. */
+.oc-comment-people > [role='option']:hover {
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+}
+
+.oc-comment-people > [aria-selected='true'],
+.oc-comment-people > [aria-selected='true']:hover {
+  box-shadow: inset 0 0 0 1.5px var(--site-accent);
+}
+
+.oc-comment-people[hidden],
+.oc-comment-people > [hidden] {
+  display: none;
+}
+
+/* ---------- Preview ---------- */
+
+.oc-comment-editor__preview {
+  order: 3;
+  border-top: var(--oc-border) solid var(--site-line);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-comment-editor__preview[hidden] {
+  display: none;
+}
+
+.oc-comment-editor__preview-head {
+  display: flex;
+  align-items: center;
+  gap: 0 10px;
+  padding: var(--oc-space-2) var(--oc-space-2) 2px var(--oc-space-3);
+}
+
+.oc-comment-editor__preview-head > strong {
+  flex: none;
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-comment-editor__preview-head > small {
+  flex: 1;
+  min-width: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+[data-oc-preview-old] .oc-comment-editor__preview-head > small {
+  color: var(--site-warn);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-comment-editor__preview .oc-comment-editor__say {
+  margin: var(--oc-space-1) var(--oc-space-2) 10px;
+}
+
+.oc-comment-editor__waiting {
+  padding: 6px var(--oc-space-3) var(--oc-space-5) var(--oc-editor-edge, 12px);
+  color: var(--site-text-2);
+}
+
+/* ---------- Messages ---------- */
+
+.oc-comment-editor__talk {
+  display: grid;
+  overflow: auto;
+  max-height: 44vh;
+  padding: 10px var(--oc-space-2) 0;
+}
+
+.oc-comment-editor__talk[hidden] {
+  display: none;
+}
+
+.oc-comment-editor__say {
+  --oc-say-ink: var(--site-link);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2) var(--oc-space-3);
+  padding: 9px 10px 9px var(--oc-space-3);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-accent-soft);
+  color: var(--site-text);
+}
+
+.oc-comment-editor__say--ok {
+  --oc-say-ink: var(--site-ok);
+
+  background: var(--site-ok-soft);
+}
+
+.oc-comment-editor__say--warn {
+  --oc-say-ink: var(--site-warn);
+
+  background: var(--site-warn-soft);
+}
+
+.oc-comment-editor__say--bad {
+  --oc-say-ink: var(--site-bad);
+
+  background: var(--site-bad-soft);
+}
+
+.oc-comment-editor__say > .oc-comment-editor__icon {
+  flex: none;
+  color: var(--oc-say-ink);
+}
+
+.oc-comment-editor__say-text {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.oc-comment-editor__say-text > strong {
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-comment-editor__say-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oc-comment-editor__say + .oc-comment-editor__say {
+  margin-top: 2px;
+}
+
+/* ---------- Foot ---------- */
+
+.oc-comment-editor__foot {
+  position: sticky;
+  bottom: var(--oc-editor-keyboard, 0);
+  z-index: 4;
+  order: 5;
+  border-top: var(--oc-border) solid var(--site-line);
+  border-radius: 0 0 calc(var(--oc-radius-lg) - var(--oc-border)) calc(var(--oc-radius-lg) - var(--oc-border));
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-comment-editor__last {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-2);
+}
+
+.oc-comment-editor__saved {
+  min-width: 0;
+  color: var(--site-text-2);
+}
+
+.oc-comment-editor__saved[data-kind='warn'] {
+  color: var(--site-warn);
+}
+
+.oc-comment-editor__saved[data-kind='bad'] {
+  color: var(--site-bad);
+}
+
+.oc-comment-editor__hint {
+  flex: 1;
+  min-width: 0;
+  padding-left: var(--oc-space-2);
+  color: var(--site-text-2);
+}
+
+.oc-comment-editor__go {
+  display: flex;
+  gap: var(--oc-space-2);
+  margin-left: auto;
+}
+
+.oc-comment-editor__live {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The grey of a key cap is under 4.5:1 in one theme. */
+.oc-comment-editor__keys .oc-kbd,
+.oc-comment-editor__foot .oc-button:not(.oc-button--primary) .oc-kbd {
+  color: var(--site-text);
+}
+
+/* ---------- Texts that wait in the thread ---------- */
+
+.oc-comment-waiting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2) var(--oc-space-3);
+  margin: var(--oc-space-2) 0 var(--oc-space-3);
+  padding: 10px var(--oc-space-2) 10px 18px;
+  border: var(--oc-border) dashed color-mix(in oklab, var(--site-text) 26%, var(--site-line));
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  list-style: none;
+}
+
+.oc-comment-waiting > .oc-comment-editor__icon {
+  flex: none;
+  color: var(--site-text-2);
+}
+
+.oc-comment-waiting > div {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.oc-comment-waiting strong {
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-comment-waiting p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-comment-waiting > span {
+  display: flex;
+  gap: 6px;
+}
+
+.oc-comment-waits {
+  margin: 0 var(--oc-space-3) 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-warn);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  cursor: pointer;
+}
+
+.oc-button.oc-comment-quote {
+  position: absolute;
+  z-index: 20;
+  background: var(--site-raised);
+  box-shadow: var(--oc-shadow-pop);
+}
+
+.oc-button.oc-comment-quote[hidden] {
+  display: none;
+}
+
+/* ---------- Narrow cards and phones ---------- */
+
+/* The four links to a part of the site stand behind one button, so the tools of a reply stay in one row. */
+@container oc-comment-editor (width < 870px) {
+  .oc-comment-editor__tool:is(
+    [data-tool='submission'],
+    [data-tool='problem'],
+    [data-tool='contest'],
+    [data-tool='standings']
+  ) {
+    display: none;
+  }
+
+  .oc-comment-editor__tool[data-tool='more'] {
+    display: flex;
+  }
+}
+
+@container oc-comment-editor (width < 690px) {
+  .oc-comment-editor__tools {
+    flex-wrap: wrap;
+  }
+
+  .oc-comment-editor__tools > .oc-comment-editor__tool-group:last-child {
+    position: absolute;
+    top: 48px;
+    right: var(--oc-space-2);
+  }
+}
+
+@container oc-comment-editor (560px <= width < 690px) {
+  .oc-comment-editor__tool-group:nth-child(6) {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 0;
+    background: none;
+  }
+}
+
+@container oc-comment-editor (width < 720px) {
+  .oc-comment-editor__same > span,
+  .oc-comment-editor__peek {
+    display: none;
+  }
+
+  .oc-comment-editor__same,
+  .oc-comment-editor__languages {
+    margin-left: auto;
+  }
+}
+
+@media (width < 760px) {
+  /* The tools stay on the screen, the line over them does not: a phone has no room for both. */
+  .oc-comment-editor__top {
+    top: calc(var(--oc-editor-bar-top, 0px) - 49px);
+  }
+
+  .oc-comment-editor__who {
+    gap: 6px;
+    height: 49px;
+  }
+
+  .oc-comment-editor__avatar,
+  .oc-comment-editor__peek,
+  .oc-comment-editor__hint {
+    display: none;
+  }
+
+  .oc-comment-editor__language,
+  .oc-comment-editor__to,
+  .oc-comment-editor__who .oc-button {
+    height: 40px;
+  }
+
+  .oc-comment-editor__tools {
+    padding: 0 2px 2px;
+  }
+
+  .oc-comment-editor__tool-group,
+  .oc-comment-editor__tools > .oc-comment-editor__tool-group:nth-child(6) {
+    display: contents;
+  }
+
+  .oc-comment-editor__tools > .oc-comment-editor__tool-group:last-child {
+    display: none;
+  }
+
+  .oc-comment-editor__tool {
+    flex: 1 0 12.4%;
+    min-width: 36px;
+    height: 40px;
+  }
+
+  .oc-comment-editor__tool--words {
+    flex: 1 0 auto;
+    order: 2;
+    padding: 0 6px;
+  }
+
+  .oc-comment-people > [role='option'] {
+    min-height: 40px;
+    line-height: 40px;
+  }
+
+  .oc-comment-editor__above {
+    inset-inline: var(--oc-space-2);
+  }
+
+  .oc-comment-editor__panel--low {
+    max-height: 38vh;
+  }
+
+  .oc-comment-editor__panel .oc-input {
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .oc-comment-editor__foot .oc-button,
+  .oc-comment-editor__panel .oc-button,
+  .oc-comment-waiting .oc-button {
+    height: 40px;
+  }
+
+  .oc-comment-editor__last {
+    gap: var(--oc-space-1) var(--oc-space-2);
+    padding: var(--oc-space-1) var(--oc-space-2) var(--oc-space-2);
+  }
+
+  .oc-comment-editor__saved {
+    flex: 1;
+  }
+
+  .oc-comment-editor__go {
+    width: 100%;
+  }
+
+  .oc-comment-editor__go > .oc-button {
+    flex: 1;
+  }
+
+  .oc-comment-editor__go > .oc-button--ghost {
+    box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+  }
+
+  .oc-comment-editor__go > .oc-button:first-child {
+    flex: 1.5;
+  }
+
+  .oc-comment-editor__foot .oc-kbd {
+    display: none;
+  }
+
+  [data-oc-keyboard] .oc-comment-editor__last > .oc-button,
+  [data-oc-keyboard] .oc-comment-editor__saved:not([data-kind='warn'], [data-kind='bad']) {
+    display: none;
+  }
+
+  .oc-comment-editor__preview-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .oc-comment-editor__preview-head > small {
+    grid-row: 2;
+  }
+
+  .oc-comment-editor__preview-head > .oc-button {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+}

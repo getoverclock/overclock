@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# stale [seconds] [name-prefix]: prints every agent that is not DONE and sent no heartbeat for that long (420),
+# and exits 0 when it found one, 1 when none. A parent waits on it without spending model turns.
+set -u
+. "$(dirname "$0")/lib.sh"
+limit=${1:-420}
+now=$(date +%s)
+found=1
+for f in "$OC_AGENTS_DIR/beats/${2:-}"*; do
+  [ -f "$f" ] || continue
+  case "$(cut -f2- "$f")" in DONE*) continue ;; esac
+  age=$((now - $(modified_at "$f")))
+  if [ "$age" -gt "$limit" ]; then
+    echo "STALE $(basename "$f") ${age}s: $(cut -f2- "$f" | cut -c1-100)"
+    found=0
+  fi
+done
+exit $found

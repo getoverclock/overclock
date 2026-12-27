@@ -1,0 +1,347 @@
+/* Solutions section in the problem page sidebar, and the solution code viewer it opens. */
+
+.oc-solutions {
+  margin: var(--oc-space-4) 0;
+}
+
+/* In a palette look the box is one more aside section: the same hairline, padding and edges as the boxes around it */
+html[data-oc-ds] .oc-solutions {
+  margin: 0;
+  padding: var(--oc-aside-section-padding, var(--oc-space-4) 0 var(--oc-space-5));
+  border-top: var(--oc-aside-divider-width, var(--oc-border)) solid var(--site-line);
+}
+
+.oc-solutions__title {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-sm);
+  margin: 0 0 var(--oc-space-2);
+  padding: 0;
+  font: var(--oc-aside-title-font, var(--oc-text-small));
+  letter-spacing: var(--oc-aside-title-tracking, normal);
+  color: var(--oc-aside-title-color, var(--site-text-2));
+}
+
+.oc-solutions__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 calc(-1 * var(--oc-space-2));
+}
+
+/* The element names give the rule the weight to beat the skin's link rule, so link rows and button rows look the same */
+.oc-solutions :is(a, button).oc-solutions__row {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--oc-size-lg);
+  margin: 0;
+  padding: var(--oc-space-1) var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+
+  & > .oc-ico {
+    flex: none;
+    color: var(--site-text-3);
+  }
+
+  &[aria-expanded='true'] .oc-solutions__meta .oc-ico {
+    rotate: 90deg;
+  }
+}
+
+.oc-solutions :is(a, button).oc-solutions__row:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+.oc-solutions :is(a, button).oc-solutions__row:active {
+  background: var(--site-pressed);
+}
+
+.oc-solutions :is(a, button).oc-solutions__row[aria-disabled='true'] {
+  cursor: default;
+}
+
+.oc-solutions :is(a, button).oc-solutions__row[aria-disabled='true']:is(:hover, :active) {
+  background: none;
+}
+
+.oc-solutions__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-solutions__meta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  color: var(--site-text-3);
+
+  & .oc-ico {
+    transition: rotate var(--oc-dur-2) var(--oc-ease-out);
+  }
+}
+
+.oc-solutions__note {
+  margin: var(--oc-space-2) 0 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+
+  & .oc-button {
+    display: flex;
+    margin: var(--oc-space-1) 0 0 calc(-1 * var(--oc-space-2));
+  }
+}
+
+.oc-solutions__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-1);
+  padding: var(--oc-space-1) 0 var(--oc-space-2);
+}
+
+.oc-solutions__switch {
+  margin-left: var(--oc-space-2);
+}
+
+.oc-solutions__items {
+  max-height: 360px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-line-strong) transparent;
+
+  & .oc-empty {
+    align-items: flex-start;
+    gap: 0;
+    padding: var(--oc-space-1) var(--oc-space-2) var(--oc-space-1) calc(14px + 2 * var(--oc-space-2));
+    font: var(--oc-text-small);
+    text-align: left;
+  }
+
+  & .oc-empty .oc-button {
+    margin-top: var(--oc-space-2);
+  }
+}
+
+.oc-solutions__skeleton {
+  height: 30px;
+  margin: var(--oc-space-1) 0;
+}
+
+.oc-solutions__item {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px var(--oc-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--oc-space-1) var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+
+  &:hover:not(:disabled) {
+    background: var(--site-hover);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--site-pressed);
+  }
+
+  &:disabled {
+    cursor: default;
+    color: var(--site-text-3);
+  }
+
+  & .oc-sol-dot {
+    grid-row: 1 / span 2;
+    justify-self: center;
+  }
+}
+
+.oc-solutions__who {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-width: 0;
+}
+
+.oc-solutions__handle,
+.oc-solview__handle {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--oc-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-solutions__details {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  overflow: hidden;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  & .oc-lang-ico {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.oc-solutions__more {
+  display: grid;
+  place-items: center;
+  padding: var(--oc-space-2);
+  color: var(--site-text-3);
+}
+
+.oc-sol-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-line-strong);
+
+  &.is-ok {
+    background: var(--site-ok);
+  }
+
+  &.is-bad {
+    background: var(--site-bad);
+  }
+}
+
+:is(.oc-solutions, .oc-solview) .user-legendary::first-letter,
+:is(.oc-solutions, .oc-solview) .legendary-user-first-letter {
+  color: var(--site-text) !important;
+}
+
+dialog.oc-solview {
+  width: min(1100px, 100vw - 2 * var(--oc-space-6));
+  max-height: 88vh;
+  padding: 0;
+  overflow: hidden;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.oc-solview__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  padding: var(--oc-space-2) var(--oc-space-2) var(--oc-space-2) var(--oc-space-4);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+}
+
+.oc-solview__who {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-width: 0;
+}
+
+.oc-solview .oc-solview__handle {
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.oc-solview__meta,
+.oc-solview__count {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-solview__count {
+  padding: 0 var(--oc-space-1);
+}
+
+.oc-solview__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-solview__code {
+  flex: 1 1 auto;
+  min-height: 120px;
+  margin: 0;
+  padding: var(--oc-space-3) 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-code-font, var(--oc-text-mono));
+  tab-size: 4;
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-line-strong) transparent;
+
+  & .oc-line {
+    display: block;
+    padding-right: var(--oc-space-4);
+  }
+
+  & .oc-line:hover {
+    background: var(--site-hover);
+  }
+
+  & .oc-ln {
+    display: inline-block;
+    width: 40px;
+    margin-right: var(--oc-space-3);
+    text-align: right;
+    color: var(--site-text-3);
+    user-select: none;
+  }
+
+  & .oc-lc {
+    white-space: pre;
+  }
+
+  & .oc-empty {
+    padding: var(--oc-space-6);
+  }
+}
+
+.oc-solview__skeleton {
+  height: 320px;
+  margin: 0 var(--oc-space-4);
+}

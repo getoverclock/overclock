@@ -1,0 +1,150 @@
+.oc-stand {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+
+  /* The card keeps its loading height, and what it says can be shorter */
+  align-content: center;
+  gap: var(--oc-space-6);
+  margin: 0 0 var(--oc-space-6);
+  padding: var(--oc-space-4);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+/* Lies over the invisible lines that give the loading card its height, masked into a label and two lines */
+.oc-stand-skeleton {
+  position: absolute;
+  inset: var(--oc-space-4);
+  border-radius: 0;
+  mask-image: linear-gradient(currentcolor 0 0), linear-gradient(currentcolor 0 0), linear-gradient(currentcolor 0 0);
+  mask-position:
+    0 2px,
+    0 24px,
+    0 54px;
+  mask-size:
+    64px 10px,
+    280px 18px,
+    180px 12px;
+  mask-repeat: no-repeat;
+}
+
+.oc-st-friend-list--loading {
+  flex-direction: column;
+}
+
+.oc-st-actions--loading {
+  visibility: hidden;
+}
+
+tr.oc-flash td {
+  animation: oc-flash calc(5 * var(--oc-dur-4)) var(--oc-ease-out);
+}
+
+.oc-st-label {
+  margin-bottom: var(--oc-space-1);
+  color: var(--site-text-3);
+  font: var(--oc-text-caption);
+  letter-spacing: var(--oc-tracking-caption);
+}
+
+.oc-st-me {
+  min-width: 200px;
+  padding-right: var(--oc-space-6);
+  box-shadow: inset calc(-1 * var(--oc-border)) 0 0 var(--site-line-soft);
+}
+
+.oc-st-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--oc-space-2);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-st-main strong {
+  color: var(--site-text);
+  font: var(--oc-text-title);
+  letter-spacing: var(--oc-tracking-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-st-probs {
+  color: var(--site-text);
+  font: var(--oc-text-mono-small);
+}
+
+.oc-st-note {
+  margin-top: var(--oc-space-1);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-st-link {
+  color: var(--site-link);
+}
+
+.oc-st-friends {
+  min-width: 0;
+}
+
+.oc-st-failed {
+  grid-column: 1 / -2;
+}
+
+.oc-st-friend-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-4);
+}
+
+.oc-st-friend {
+  display: inline-flex;
+  min-height: var(--oc-size-sm);
+  align-items: baseline;
+  gap: var(--oc-space-1);
+  font: var(--oc-text-ui);
+}
+
+.oc-st-friend-name {
+  font-weight: var(--oc-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.oc-st-friend-name:hover {
+  text-decoration: underline;
+}
+
+.oc-st-friend-rank {
+  color: var(--site-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-st-actions {
+  display: flex;
+  gap: var(--oc-space-2);
+}
+
+@media (width <= 1100px) {
+  .oc-stand {
+    grid-template-columns: 1fr;
+  }
+
+  .oc-st-me {
+    padding-right: 0;
+    box-shadow: none;
+  }
+}
+
+@keyframes oc-flash {
+  0%,
+  40% {
+    background-color: var(--site-warn-soft);
+  }
+}

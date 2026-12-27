@@ -1,0 +1,470 @@
+/*
+ * What opens from the bar: the menus of the bar and of the head row, Codeforces' notification panel and the tab
+ * editor. All of them are one layer, oc-barmenu: a popover that ui/bar-menu.ts places one gap under the bar. They
+ * follow the mock's oc-menu and its layer motion; a top bar style shapes them through the --oc-barmenu-* tokens.
+ */
+.oc-barmenu {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  min-width: var(--oc-menu-min-width);
+  max-width: calc(100vw - 2 * var(--oc-layer-edge));
+  max-height: var(--oc-barmenu-room, calc(100vh - 2 * var(--oc-layer-edge)));
+  margin: var(--oc-layer-gap) 0 0;
+  padding: var(--oc-menu-padding);
+  border: 0;
+  border-radius: var(--oc-barmenu-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-menu-shadow);
+  color: var(--site-text);
+  font: var(--oc-barmenu-font);
+  letter-spacing: var(--oc-tracking-ui);
+  opacity: 0;
+  overflow-y: auto;
+  translate: 0 calc(-1 * var(--oc-enter-shift));
+  transition:
+    opacity var(--oc-layer-out) var(--oc-ease-in),
+    translate var(--oc-layer-out) var(--oc-ease-in),
+    display var(--oc-layer-out) allow-discrete,
+    overlay var(--oc-layer-out) allow-discrete;
+}
+
+.oc-barmenu:popover-open {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--oc-layer-in) var(--oc-ease-out),
+    translate var(--oc-layer-in) var(--oc-ease-out),
+    display var(--oc-layer-in) allow-discrete,
+    overlay var(--oc-layer-in) allow-discrete;
+}
+
+@starting-style {
+  .oc-barmenu:popover-open {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--oc-enter-shift));
+  }
+}
+
+.oc-barmenu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--oc-barmenu-item-height);
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-barmenu-item-radius);
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-barmenu-font);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-barmenu__item svg {
+  flex: none;
+  color: var(--site-text-3);
+  stroke-width: var(--oc-icon-stroke);
+}
+
+/* The menu of the avatar is the longest: in a low window its rows are lower, so Log out stays in view */
+@media (height < 780px) {
+  .oc-account + .oc-barmenu {
+    --oc-barmenu-item-height: var(--oc-size-md);
+  }
+}
+
+/* A tab in the More menu: the same icon as in a bar with icons */
+.oc-barmenu__item > .oc-nav__icon {
+  display: block;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  color: var(--site-text-3);
+}
+
+/* The row the keys are on shows the same fill as under the pointer, and a ring when the keyboard put it there. */
+.oc-barmenu__item:hover,
+.oc-barmenu__item:focus,
+.oc-barmenu__head:hover,
+.oc-barmenu__head:focus {
+  outline: none;
+  background: var(--site-hover);
+}
+
+.oc-barmenu__item:focus-visible,
+.oc-barmenu__head:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-bar-focus-offset);
+  border-radius: var(--oc-barmenu-item-radius);
+}
+
+.oc-barmenu__item:active,
+.oc-barmenu__head:active {
+  background: var(--site-pressed);
+}
+
+.oc-barmenu__item[aria-current='page'] {
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-barmenu__item[aria-current='page']::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  background: var(--site-accent-text);
+  clip-path: polygon(14% 52%, 4% 62%, 38% 94%, 98% 22%, 88% 12%, 37% 72%);
+}
+
+.oc-barmenu__sep {
+  height: var(--oc-border);
+  margin: var(--oc-menu-padding) calc(-1 * var(--oc-menu-padding));
+  background: var(--site-line-soft);
+}
+
+/* First line of the account menu: the handle in its rank color, then the rank and the rating. */
+.oc-barmenu__head {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  padding: var(--oc-menu-head-padding);
+  border-radius: var(--oc-barmenu-item-radius);
+  color: var(--site-text);
+  text-decoration: none;
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-barmenu__head-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.oc-barmenu__head-name {
+  max-width: 220px;
+  overflow: hidden;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-barmenu__head-sub {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* A row with a label and a choice: the language. The choice follows the mock's small segmented control. */
+.oc-barmenu__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-4);
+  min-height: var(--oc-barmenu-item-height);
+  padding: 0 0 0 var(--oc-space-2);
+  color: var(--site-text-2);
+}
+
+.oc-barmenu__choice {
+  display: flex;
+  gap: var(--oc-segmented-padding);
+  padding: var(--oc-segmented-padding);
+  border-radius: var(--oc-segmented-radius);
+  background: var(--oc-segmented-track);
+}
+
+.oc-barmenu__choice a {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--oc-segmented-height-sm) - 2 * var(--oc-segmented-padding));
+  padding: var(--oc-segmented-item-padding);
+  border-radius: var(--oc-segmented-item-radius);
+  color: var(--site-text-2);
+  font: var(--oc-segmented-font);
+  font-weight: var(--oc-weight-medium);
+  text-decoration: none;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-barmenu__choice a:hover {
+  color: var(--site-text);
+}
+
+.oc-barmenu__choice a:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-bar-focus-offset);
+  border-radius: var(--oc-segmented-item-radius);
+}
+
+.oc-barmenu__choice a[aria-current='true'] {
+  background: var(--oc-segmented-thumb);
+  box-shadow: var(--oc-segmented-thumb-shadow);
+  color: var(--site-text);
+}
+
+/* The tab editor: a title, one row per tab as high and as round as a menu row, and two buttons that stay in view. */
+.oc-tabs-pop.oc-barmenu {
+  width: 290px;
+  animation: none;
+}
+
+.oc-tabs-pop.oc-barmenu:popover-open {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.oc-barmenu > .oc-tabs-head {
+  flex: none;
+  padding: 6px var(--oc-space-2) var(--oc-space-2);
+}
+
+.oc-barmenu .oc-tabs-title {
+  color: var(--site-text);
+  font: var(--oc-barmenu-font);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-barmenu .oc-tabs-sub {
+  margin-top: 2px;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  text-wrap: balance;
+}
+
+.oc-barmenu > .oc-tabs-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.oc-barmenu .oc-tabs-row {
+  gap: var(--oc-space-1);
+  box-sizing: border-box;
+  height: var(--oc-barmenu-item-height);
+  padding: 0 var(--oc-space-2) 0 var(--oc-space-1);
+  border-radius: var(--oc-barmenu-item-radius);
+}
+
+.oc-barmenu .oc-tabs-name {
+  color: var(--site-text);
+  font: var(--oc-barmenu-font);
+}
+
+.oc-barmenu .oc-tabs-grip {
+  height: 24px;
+  border-radius: var(--oc-radius-sm);
+}
+
+.oc-barmenu .oc-tabs-grip:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-bar-focus-offset);
+  box-shadow: none;
+}
+
+.oc-barmenu > .oc-tabs-foot {
+  flex: none;
+  margin: var(--oc-menu-padding) calc(-1 * var(--oc-menu-padding)) 0;
+  padding: var(--oc-menu-padding) var(--oc-menu-padding) 0;
+  border-top: var(--oc-border) solid var(--site-line-soft);
+}
+
+/* All tags of a problem row (ui/row-tags-panel.ts): links that wrap */
+.oc-tagpop.oc-barmenu {
+  width: max-content;
+  min-width: min(240px, calc(100vw - 2 * var(--oc-layer-edge)));
+  max-width: min(320px, calc(100vw - 2 * var(--oc-layer-edge)));
+  padding: var(--oc-space-3);
+}
+
+.oc-tagpop__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--oc-space-2);
+}
+
+.oc-tagpop__tags > .oc-chip {
+  max-width: 100%;
+  text-decoration: none;
+}
+
+/* The columns of a table (components/columns-button): a row for each, and Reset, which stays in view */
+.oc-columns.oc-barmenu {
+  width: 240px;
+}
+
+.oc-columns__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oc-columns__row {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  box-sizing: border-box;
+  height: var(--oc-barmenu-item-height);
+  margin: 0;
+  padding: 0 var(--oc-space-2) 0 var(--oc-space-1);
+  border-radius: var(--oc-barmenu-item-radius);
+  transition: transform var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-columns__row:hover {
+  background: var(--site-hover);
+}
+
+.oc-columns__row[data-lifted] {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(var(--site-hover) 0 0), var(--oc-menu-background);
+  cursor: grabbing;
+  transition: none;
+}
+
+.oc-columns__grip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text-3);
+  cursor: grab;
+  touch-action: none;
+}
+
+.oc-columns__no-grip {
+  flex: none;
+  width: 24px;
+}
+
+.oc-columns__grip:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-bar-focus-offset);
+}
+
+.oc-columns__label {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font: var(--oc-barmenu-font);
+}
+
+.oc-columns__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-columns__foot {
+  margin: var(--oc-menu-padding) calc(-1 * var(--oc-menu-padding)) 0;
+  padding: var(--oc-menu-padding) var(--oc-menu-padding) 0;
+  border-top: var(--oc-border) solid var(--site-line-soft);
+}
+
+/* Codeforces' notification panel: its rows and its links drawn as rows of a menu */
+:--oc-header-bell-panel {
+  z-index: auto;
+  width: var(--oc-bell-panel-width);
+  cursor: default;
+}
+
+:--oc-header-bell-panel:focus-visible {
+  outline: none;
+}
+
+:--oc-header-bell-panel-link {
+  color: var(--site-link);
+  text-decoration: none;
+}
+
+:--oc-header-bell-panel-link:hover {
+  text-decoration: underline;
+}
+
+:--oc-header-bell-panel-row {
+  display: flow-root;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-barmenu-item-radius);
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-barmenu-font);
+  overflow-wrap: anywhere;
+}
+
+:--oc-header-bell-panel-row:hover {
+  background: var(--site-hover);
+}
+
+:--oc-header-bell-panel-picture {
+  margin: 0 var(--oc-space-4) 0 0; /* Codeforces draws the picture at half size, which halves the margin too. */
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+}
+
+:--oc-header-bell-panel-time {
+  margin: 2px 0 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-header-bell-panel-none {
+  margin: 0;
+  padding: var(--oc-space-4) var(--oc-space-2);
+  border: 0;
+  color: var(--site-text-2);
+  font: var(--oc-barmenu-font);
+  text-align: center;
+}
+
+:--oc-header-bell-panel-history {
+  margin: var(--oc-menu-padding) calc(-1 * var(--oc-menu-padding)) 0;
+  padding: var(--oc-menu-padding) var(--oc-menu-padding) 0;
+  border: 0;
+  border-top: var(--oc-border) solid var(--site-line-soft);
+  text-align: left;
+}
+
+:--oc-header-bell-panel-history-link {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--oc-barmenu-item-height);
+  padding: 0 var(--oc-space-2);
+  border-radius: var(--oc-barmenu-item-radius);
+  color: var(--site-link);
+  font: var(--oc-barmenu-font);
+  text-decoration: none;
+}
+
+:--oc-header-bell-panel-history-link:hover {
+  background: var(--site-hover);
+  text-decoration: none;
+}
+
+:--oc-header-bell-panel-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-bar-focus-offset);
+}
+
+:--oc-header-bell-panel-history-link:focus-visible {
+  border-radius: var(--oc-barmenu-item-radius);
+}

@@ -1,0 +1,484 @@
+/*
+ * The inside of Codeforces' popups. The card, its place, the cross and the title are the dialog's (kit/dialog.css);
+ * fields, buttons and tables come from their own kits. Here is only what one popup needs on top.
+ */
+
+/* Label and field tables: the message sits right under its field, and the button that sends ends the box. */
+:--oc-popup-form-table {
+  max-width: 100%;
+}
+
+:--oc-popup-form-label-cell {
+  min-width: 0;
+  padding-right: var(--oc-space-4);
+  vertical-align: top;
+}
+
+:--oc-popup-form-message {
+  padding-bottom: var(--oc-space-1);
+}
+
+:--oc-popup-form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--oc-space-3);
+  margin-top: var(--oc-space-3);
+}
+
+:--oc-popup-form-foot-cell {
+  padding-top: var(--oc-space-4);
+  text-align: end;
+}
+
+:--oc-popup-form-send {
+  margin: 0;
+}
+
+/* A text that was kept (adapters/popup-texts.ts), under the form it belongs to. */
+.oc-popup-text-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-2) var(--oc-space-3);
+  margin-top: var(--oc-space-4);
+  padding: var(--oc-space-2) var(--oc-space-3);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface-2);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+:--oc-popup-waiting-image {
+  filter: var(--oc-bitmap-filter);
+}
+
+/* A narrow window has no room for two columns: the label stands over its field. */
+@media (width < 640px) {
+  :--oc-popup-form-table,
+  :--oc-popup-form-body,
+  :--oc-popup-form-row {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  :--oc-popup-form-cell {
+    display: block;
+    width: auto;
+    height: auto;
+    padding-right: 0;
+  }
+
+  :--oc-popup-form-field {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  :--oc-popup-form-help-spacer {
+    display: none;
+  }
+}
+
+:--oc-popup-lock-warning {
+  color: var(--site-bad);
+  font: var(--oc-text-ui);
+}
+
+:--oc-popup-lock-code {
+  max-height: 45vh;
+  margin: var(--oc-space-2) 0 0;
+}
+
+:--oc-popup-start-time-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-3);
+  width: auto;
+  max-width: calc(var(--oc-dialog-width) - 2 * var(--oc-dialog-padding));
+}
+
+:--oc-popup-start-time-line {
+  display: block;
+  width: auto;
+}
+
+:--oc-popup-start-time-cell {
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  text-align: start;
+}
+
+:--oc-popup-start-time-field {
+  min-width: 7.5em;
+  margin: 0;
+}
+
+:--oc-popup-start-time-help {
+  order: 1;
+  flex-basis: 100%;
+}
+
+:--oc-popup-start-time-help-spacer {
+  display: none;
+}
+
+:--oc-popup-compare-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--oc-space-2) var(--oc-space-4);
+}
+
+:--oc-popup-compare-cell {
+  display: block;
+  padding: 0;
+}
+
+:--oc-popup-compare-label {
+  display: block;
+  margin: 0 0 var(--oc-field-gap);
+  color: var(--site-text-2);
+  font: var(--oc-label-font);
+}
+
+:--oc-popup-compare-answer {
+  max-width: 100%;
+  margin: var(--oc-space-4) 0 0;
+  overflow: auto;
+}
+
+/* The body of the popup scrolls, so the protocol has no scroll of its own and its long lines wrap. */
+:--oc-popup-protocol {
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+}
+
+:--oc-popup-protocol-text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-code-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:--oc-popup-changes {
+  width: auto;
+  max-width: min(var(--oc-dialog-text-width), 100%);
+  overflow: visible;
+  font: var(--oc-text-body);
+}
+
+:--oc-popup-changes-added {
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-ok-soft);
+  color: var(--site-text);
+  text-decoration-color: var(--site-ok);
+}
+
+:--oc-popup-changes-removed {
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-bad-soft);
+  color: var(--site-text);
+  text-decoration-color: var(--site-bad);
+}
+
+:--oc-popup-lists-box {
+  max-width: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+}
+
+/* The title of the lists stands at the left like every other title, and the filter goes to the right end. */
+:--oc-popup-lists-box :--oc-table-title {
+  justify-content: flex-start;
+}
+
+:--oc-popup-lists-box :--oc-table-caption-tools {
+  margin-left: auto;
+}
+
+:--oc-popup-lists-cell {
+  text-align: start;
+}
+
+:--oc-popup-participant-history {
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--oc-size-lg);
+}
+
+:--oc-popup-participant-history :--oc-verdict {
+  vertical-align: middle;
+}
+
+:--oc-popup-locked-word {
+  color: var(--site-warn);
+}
+
+/* "hack it!" is the one thing to do in this list, so it is a button among the words. */
+:--oc-popup-hack,
+:--oc-popup-hack:visited {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--oc-button-height-sm);
+  padding: var(--oc-button-padding-sm);
+  border-radius: var(--oc-button-radius);
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font: var(--oc-button-font);
+  font-size: var(--oc-button-font-size-sm);
+  font-weight: var(--oc-button-weight);
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+:--oc-popup-hack:hover {
+  background: var(--site-accent-hover);
+  text-decoration: none;
+}
+
+:--oc-popup-hack:active {
+  background: var(--site-accent-pressed);
+}
+
+:--oc-popup-hack:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* What the program read has a tint, what it wrote has none: the two sides are told apart without reading the marks. */
+:--oc-interaction-line {
+  margin: 0;
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: 0;
+  color: var(--site-text);
+  font: var(--oc-code-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:--oc-interaction-line-in {
+  background: var(--site-accent-soft);
+}
+
+:--oc-interaction-line-out {
+  background: none;
+}
+
+:--oc-interaction-direction {
+  color: var(--site-text);
+  user-select: none;
+}
+
+:--oc-interaction-no-line-end {
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-bad-line);
+}
+
+:--oc-interaction-cut {
+  padding: var(--oc-space-1) var(--oc-space-2) 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+/* Name, then the two copy buttons; in a narrow window they wrap under the name instead of over the log. */
+:--oc-popup-file-with-log {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+:--oc-popup-file-with-log-name {
+  flex: 1 1 auto;
+  order: -1;
+  box-shadow: none;
+}
+
+:--oc-popup-file-with-log-data {
+  flex: 1 1 100%;
+  padding: var(--oc-space-2) 0;
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+.oc-popup-history__actions {
+  display: inline-flex;
+  gap: var(--oc-space-2);
+  margin-left: auto;
+}
+
+@media (width < 640px) {
+  :--oc-popup-test-files {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oc-popup-history__row {
+    display: flex;
+    flex-wrap: wrap;
+    padding: var(--oc-space-1) 0;
+  }
+
+  .oc-popup-head .oc-subhead__top {
+    flex-wrap: wrap;
+  }
+
+  .oc-popup-head .oc-subhead__actions {
+    margin-left: 0;
+  }
+}
+
+/* Its script writes only a top at the edge of the window, so the margin brings the box to the place of a dialog. */
+:--oc-drafts {
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: min(var(--oc-dialog-text-width), calc(100vw - 2 * var(--oc-dialog-edge)));
+  margin: var(--oc-dialog-top) auto 0;
+  padding: var(--oc-dialog-padding);
+  border: 0;
+  border-radius: var(--oc-dialog-radius);
+  background: var(--oc-dialog-background);
+  box-shadow: var(--oc-dialog-shadow);
+  color: var(--site-text);
+  font: var(--oc-text-body);
+}
+
+:--oc-drafts-title {
+  margin: 0 0 var(--oc-space-4);
+  padding: 0 var(--oc-dialog-close-size) 0 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+}
+
+:--oc-drafts-close,
+.oc-picture-close {
+  position: absolute;
+  inset: var(--oc-space-3) var(--oc-space-3) auto auto;
+  box-sizing: border-box;
+  width: var(--oc-dialog-close-size);
+  height: var(--oc-dialog-close-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-button-radius);
+  background: transparent;
+  color: var(--site-text-2);
+  font-size: 0;
+  line-height: 0;
+  cursor: pointer;
+}
+
+:--oc-drafts-close::before,
+.oc-picture-close::before {
+  content: '';
+  display: block;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  margin: calc((var(--oc-dialog-close-size) - var(--oc-icon-size)) / 2);
+  background: currentcolor;
+  mask: var(--oc-icon-x) center / contain no-repeat;
+}
+
+:--oc-drafts-close:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-drafts-close:active {
+  background: var(--site-pressed);
+}
+
+:--oc-drafts-close:focus-visible,
+:--oc-drafts-use:focus-visible,
+.oc-picture-close:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: calc(-1 * var(--oc-focus-width));
+}
+
+:--oc-drafts-list {
+  max-height: calc(var(--oc-dialog-max-height) - 2 * var(--oc-dialog-padding) - var(--oc-space-10));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+:--oc-drafts-text {
+  margin: 0;
+  padding: var(--oc-code-padding);
+  border: 0;
+  border-radius: var(--oc-code-radius);
+  background: var(--site-well);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-soft);
+  color: var(--site-text);
+  font: var(--oc-code-font);
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+:--oc-drafts-use {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--oc-button-height-sm);
+  margin: var(--oc-space-2) 0 var(--oc-space-4);
+  padding: var(--oc-button-padding-sm);
+  border-radius: var(--oc-button-radius);
+  background: var(--oc-button-background);
+  box-shadow: inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color);
+  color: var(--site-text);
+  font: var(--oc-button-font);
+  font-size: var(--oc-button-font-size-sm);
+  font-weight: var(--oc-button-weight);
+}
+
+:--oc-drafts-use:hover {
+  background: color-mix(in oklab, var(--site-text) 5%, var(--oc-button-background));
+}
+
+/* A drawing with a clear ground keeps the light tile that it has in the post. */
+:--oc-picture-overlay {
+  background: var(--site-scrim);
+}
+
+:--oc-picture-overlay-picture {
+  box-sizing: border-box;
+  padding: var(--oc-prose-ink-tile-padding);
+  border-radius: var(--oc-radius-lg);
+  background: linear-gradient(var(--oc-prose-ink-tile), var(--oc-prose-ink-tile)) var(--site-bg);
+  box-shadow: var(--oc-dialog-shadow);
+}
+
+.oc-picture-close {
+  background: var(--oc-dialog-background);
+  box-shadow: var(--oc-toast-shadow);
+}
+
+.oc-picture-close:hover {
+  background: linear-gradient(var(--site-hover), var(--site-hover)) var(--oc-dialog-background);
+  color: var(--site-text);
+}
+
+/* The comment editor brings its own room, and its bars stick to the edges of the popup, under the cross. */
+:--oc-popup-comment-edit {
+  isolation: isolate;
+  width: 760px;
+  max-width: 100%;
+  padding: 0;
+}
+
+:--oc-popup-comment-edit::before {
+  content: none;
+}

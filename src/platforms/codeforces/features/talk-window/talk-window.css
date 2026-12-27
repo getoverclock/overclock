@@ -1,0 +1,302 @@
+/*
+ * The own half of the message window: tools, panels, the question before a text is dropped, and the foot. They are
+ * children of Codeforces' form; its history, the field and Send are in skin/kit/talk.css.
+ */
+
+.oc-talk-window__title {
+  order: 1;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--oc-space-4) 60px var(--oc-space-3) var(--oc-talk-window-edge, var(--oc-space-4));
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+}
+
+.oc-talk-window__rank {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-talk-window__day {
+  align-self: center;
+  margin: var(--oc-space-4) 0 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+}
+
+/* The clock stands beside its bubble, so no line of a message gives way to it */
+.oc-talk-window__time {
+  position: absolute;
+  bottom: 4px;
+  left: calc(100% + 8px);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-oc-talk-side='own'] > .oc-talk-window__time {
+  right: calc(100% + 8px);
+  left: auto;
+}
+
+.oc-talk-window__face {
+  position: absolute;
+  bottom: 0;
+  left: -38px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--oc-radius-full);
+  object-fit: cover;
+}
+
+.oc-talk-window__code {
+  margin: 6px 0;
+  border-radius: 10px;
+  background: color-mix(in oklab, currentcolor 10%, transparent);
+  overflow: hidden;
+}
+
+/* A card of the page: a tint of the bubble would take the contrast of the words */
+[data-oc-talk-side='own'] .oc-talk-window__code {
+  background: var(--site-surface);
+  color: var(--site-text);
+}
+
+.oc-talk-window__code:has(> :focus-visible) {
+  outline: 2px solid currentcolor;
+  outline-offset: 1px;
+}
+
+.oc-talk-window__hello {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  order: 2;
+  gap: var(--oc-space-1);
+  grid-column: 1 / -1;
+  min-height: 260px;
+  padding: var(--oc-space-5);
+  border-top: var(--oc-border) solid var(--site-line);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-align: center;
+}
+
+.oc-talk-window__hello > img {
+  width: 84px;
+  height: 84px;
+  margin-bottom: var(--oc-space-3);
+  border-radius: var(--oc-radius-full);
+  object-fit: cover;
+}
+
+.oc-talk-window__hello > p {
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  overflow-wrap: anywhere;
+}
+
+.oc-talk-window__tools {
+  order: 4;
+  grid-column: 1 / -1;
+  padding: var(--oc-space-2) var(--oc-space-3) 0;
+  border-top: var(--oc-border) solid var(--site-line);
+}
+
+.oc-talk-window__tools[hidden] {
+  display: none;
+}
+
+/* A line without height over the field, so the hint takes no room of its own */
+.oc-talk-window__placeholder {
+  z-index: 1;
+  order: 6;
+  grid-column: 2;
+  height: 0;
+  padding: 0 16px;
+  overflow: visible;
+  color: var(--site-text-2);
+  font: var(--oc-text-body);
+  line-height: 58px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.oc-talk-window__placeholder[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.oc-talk-window__lead {
+  display: flex;
+  align-self: end;
+  order: 7;
+  grid-column: 1;
+  margin: calc(var(--oc-space-2) + 3px) var(--oc-space-1) calc(var(--oc-space-2) + 3px) var(--oc-space-2);
+}
+
+.oc-talk-window__round {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-full);
+  background: none;
+  color: var(--site-accent-text);
+  cursor: pointer;
+}
+
+.oc-talk-window__round[hidden] {
+  display: none;
+}
+
+.oc-talk-window__round:hover,
+.oc-talk-window__round[aria-expanded='true'] {
+  background: var(--site-hover);
+}
+
+form[data-oc-talk-stepped] .oc-talk-window__round:focus,
+.oc-talk-window__round:focus-visible {
+  outline: var(--oc-focus-ring);
+}
+
+.oc-talk-window__arrow {
+  z-index: 1;
+  order: 9;
+  grid-column: 3;
+  justify-self: start;
+  height: 0;
+  margin-left: calc(var(--oc-space-2) + 11px);
+  overflow: visible;
+  color: var(--site-text-2);
+  pointer-events: none;
+}
+
+.oc-talk-window__arrow > .oc-rich-editor__icon {
+  translate: 0 calc(-1 * var(--oc-space-2) - 31px);
+  transition: opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+form[data-oc-talk-sending] > .oc-talk-window__arrow > .oc-rich-editor__icon {
+  opacity: 0.5;
+}
+
+form[data-oc-talk-written] > .oc-talk-window__arrow {
+  color: var(--site-on-accent);
+}
+
+.oc-talk-window__question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  order: 5;
+  gap: var(--oc-space-2);
+  grid-column: 1 / -1;
+  margin: var(--oc-space-2) var(--oc-talk-window-edge, var(--oc-space-4)) 0;
+  padding: var(--oc-space-3);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface-2);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-talk-window__tools + .oc-rich-editor__panel {
+  order: 4;
+  grid-column: 1 / -1;
+  margin: var(--oc-space-2) var(--oc-talk-window-edge, var(--oc-space-4)) 0;
+}
+
+.oc-talk-window__question[hidden] {
+  display: none;
+}
+
+.oc-talk-window__question > p {
+  flex: 1 1 240px;
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-talk-window__foot {
+  order: 10;
+  grid-column: 1 / -1;
+  padding: 0 var(--oc-talk-window-edge, var(--oc-space-4)) var(--oc-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px var(--oc-space-4);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  text-align: center;
+}
+
+.oc-talk-window__status {
+  color: var(--site-warn);
+  font-weight: var(--oc-weight-medium);
+}
+
+/* One of them is a link, and the site has a colour of its own for links. */
+.oc-talk-window__foot .oc-talk-window__link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text-2);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentcolor 40%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.oc-talk-window__foot .oc-talk-window__link[hidden],
+.oc-talk-window__status:not(:empty) ~ .oc-talk-window__keys {
+  display: none;
+}
+
+.oc-talk-window__foot .oc-talk-window__link:hover {
+  color: var(--site-text);
+}
+
+.oc-talk-window__link:focus-visible {
+  border-radius: var(--oc-radius-sm);
+  outline: var(--oc-focus-ring);
+}
+
+/* It stays in the page for screen readers, which hear of a change only there */
+.oc-talk-window__status:empty {
+  position: absolute;
+}
+
+/* On its way, not sent: Codeforces has not answered yet */
+.oc-talk-window__sending {
+  animation: oc-talk-arrive var(--oc-dur-4) var(--oc-ease-out) backwards;
+}
+
+/* A finger needs more height than a line of small text */
+@media (width < 600px) {
+  .oc-talk-window__foot {
+    padding-bottom: var(--oc-space-1);
+  }
+
+  .oc-talk-window__link {
+    min-height: 32px;
+  }
+
+  .oc-talk-window__keys {
+    display: none;
+  }
+}
+
+@media (hover: none), (height < 640px) {
+  .oc-talk-window__keys {
+    display: none;
+  }
+}

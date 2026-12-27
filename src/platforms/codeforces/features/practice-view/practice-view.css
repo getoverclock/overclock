@@ -1,0 +1,1526 @@
+/*
+ * My practice: a view over the page at #oc-practice. Its root covers the window and scrolls; in palette themes the site
+ * bar floats above it, so the content passes under the bar as on every other page.
+ */
+
+html.oc-view-open {
+  overflow: hidden;
+}
+
+/*
+ * The page under the view is not painted, so its moves while it loads cost nothing. Not `visibility`: the contrast
+ * guard passes over hidden text and would not come back to it.
+ */
+html.oc-view-open.oc-view-starting body > div:not(.oc-bar-wrap),
+html.oc-view-open body > [inert] {
+  clip-path: inset(50%);
+}
+
+/* The kit forces its declarations, so the bar and the focus rings below are reached through their tokens */
+html.oc-view-open .oc-bar-wrap {
+  --oc-bar-layer: calc(var(--oc-overlay-z) - 19);
+
+  /* The page behind the view may have scrolled the bar away */
+  --oc-bar-position: sticky;
+
+  /* The page's scrollbar is gone and the view has its own: without this the bar would jump by half its width */
+  margin-right: var(--oc-view-scrollbar, 0);
+}
+
+.oc-practice {
+  --oc-practice-edge: var(--oc-page-pad, var(--oc-space-6));
+  --oc-practice-column: 32px;
+
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--oc-overlay-z) - 20);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scroll-padding-block: calc(var(--oc-practice-top, 0px) + var(--oc-space-4)) var(--oc-space-6);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  text-align: left;
+  background: var(--site-bg);
+}
+
+/* Rows scroll away under this band, so none shows above the floating site bar or through it */
+.oc-practice::before {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: block;
+  height: var(--oc-practice-band, 0);
+  margin-bottom: calc(-1 * var(--oc-practice-band, 0px));
+  background: var(--site-bg);
+  content: '';
+}
+
+.oc-practice [hidden] {
+  display: none !important;
+}
+
+.oc-practice h1,
+.oc-practice h2,
+.oc-practice p {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.oc-practice h1,
+.oc-practice h2 {
+  text-wrap: balance;
+}
+
+.oc-practice a:focus-visible,
+.oc-practice button:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* ---------- Page: the site's own column ---------- */
+
+.oc-practice__page {
+  box-sizing: border-box;
+  max-width: var(--oc-page-max, 1320px);
+  margin: 0 auto;
+  padding: calc(var(--oc-practice-top, 0px) + var(--oc-space-6)) var(--oc-practice-edge) var(--oc-space-10);
+  container: oc-practice / inline-size;
+}
+
+/* The icon of Close, not its hover box, ends on the edge of the page column */
+.oc-practice__window-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 44px;
+  padding-right: calc(
+    max(var(--oc-practice-edge), (100% - var(--oc-page-max, 1320px)) / 2 + var(--oc-practice-edge)) - 6px
+  );
+  padding-left: max(var(--oc-practice-edge), (100% - var(--oc-page-max, 1320px)) / 2 + var(--oc-practice-edge));
+  background: var(--site-bg);
+  box-shadow: inset 0 -1px 0 var(--site-line);
+}
+
+.oc-practice__window-close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+.oc-practice__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-3) var(--oc-space-6);
+  min-height: 48px;
+  margin-bottom: var(--oc-space-6);
+}
+
+.oc-practice__head-text {
+  min-width: 0;
+}
+
+.oc-practice .oc-practice__h1 {
+  color: var(--site-text);
+  font: var(--oc-text-title);
+}
+
+.oc-practice .oc-practice__h1:focus {
+  --oc-focus-ring: none;
+
+  outline: none;
+}
+
+.oc-practice__window-bar .oc-practice__h1 {
+  font: var(--oc-text-title-s);
+}
+
+.oc-practice .oc-practice__sentence {
+  min-height: 20px;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-practice__head-tools,
+.oc-practice__weeks {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+}
+
+/* The icon of Close, not its hover box, ends on the edge of the column */
+.oc-practice__head-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin-right: -6px;
+}
+
+/* In the first paint the buttons only keep their room: they have nothing to act on */
+.oc-practice-cover .oc-practice__head-buttons {
+  visibility: hidden;
+}
+
+/* Until the bar was measured once: where it will end, and 0 in Classic, which has none */
+.oc-practice-cover {
+  --oc-practice-top: var(--oc-bar-reserve, 0px);
+}
+
+.oc-practice-cover .oc-practice__log {
+  position: relative;
+}
+
+/* At the places they had last time, whatever stood between them */
+.oc-practice-cover .oc-practice__log > .oc-practice__day-head,
+.oc-practice-cover .oc-practice__log > .oc-practice__card {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.oc-practice__day-bone {
+  width: 96px;
+  height: 12px;
+}
+
+.oc-practice__sentence-bone {
+  display: inline-block;
+  width: 120px;
+  height: 12px;
+  vertical-align: middle;
+}
+
+/* As wide as the strip with its label */
+.oc-practice__weeks-bone {
+  display: block;
+  width: 524px;
+  height: 12px;
+}
+
+.oc-practice__weeks-label {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* ---------- Strip: the last 28 days in one neutral level, with a dot on the days of a contest ---------- */
+
+.oc-practice__strip {
+  display: flex;
+  gap: 3px;
+}
+
+.oc-practice .oc-practice__strip > [data-day] {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-hover);
+}
+
+.oc-practice .oc-practice__strip > [data-monday]:not(:first-child) {
+  margin-left: 5px;
+}
+
+.oc-practice .oc-practice__strip > [data-active] {
+  background: color-mix(in oklab, var(--site-text) 45%, var(--site-surface));
+  cursor: pointer;
+}
+
+.oc-practice__strip > [data-run]::after {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-accent);
+  content: '';
+}
+
+.oc-practice__strip > [data-today]:not(:focus-visible) {
+  outline: 1.5px solid var(--site-text);
+  outline-offset: 1.5px;
+}
+
+/* ---------- Columns ---------- */
+
+.oc-practice__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: var(--oc-space-8);
+}
+
+/* Alone the log is as wide as beside the column: wider, the facts of a row lose their name */
+.oc-practice__columns[data-single] {
+  grid-template-columns: minmax(0, 920px);
+}
+
+.oc-practice__log {
+  min-width: 0;
+  container: oc-practice-log / inline-size;
+}
+
+.oc-practice__tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-4);
+  min-height: var(--oc-size-lg);
+}
+
+.oc-practice__segment-count {
+  display: none;
+  color: var(--site-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-mark-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1) var(--oc-space-4);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-mark-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* The dot of a mark with a note, in the middle of a box as wide as the marks beside it */
+.oc-mark-legend__note {
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+}
+
+.oc-mark-legend__note::before {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-text);
+  content: '';
+}
+
+.oc-practice .oc-practice__legend--below {
+  display: none;
+  margin-top: var(--oc-space-4);
+  padding-inline: var(--oc-space-1);
+}
+
+.oc-practice__next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-2) var(--oc-space-4);
+  min-height: var(--oc-size-md);
+  margin-top: var(--oc-space-4);
+  padding-inline: var(--oc-space-1);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-wrap: pretty;
+}
+
+.oc-practice__next-actions {
+  display: flex;
+  flex: none;
+  gap: var(--oc-space-2);
+}
+
+.oc-practice__slot:not(:empty) {
+  margin-bottom: var(--oc-space-4);
+}
+
+.oc-practice__notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-2) var(--oc-space-4);
+  padding: var(--oc-space-2) var(--oc-space-2) var(--oc-space-2) var(--oc-space-4);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-warn-soft);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-practice__notice > .oc-button {
+  flex: none;
+}
+
+.oc-practice .oc-practice__more {
+  display: flex;
+  margin: var(--oc-space-5) auto 0;
+}
+
+.oc-practice .oc-practice__all-contests {
+  display: block;
+  width: fit-content;
+  margin: var(--oc-space-5) auto 0;
+  color: var(--site-accent-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+}
+
+/* ---------- Day groups and dividers ---------- */
+
+.oc-practice__card {
+  overflow: hidden;
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-card-background);
+  box-shadow: inset 0 0 0 1px var(--site-line);
+}
+
+/* Contest rows, then the problems solved on their own */
+.oc-practice__day > .oc-practice__card + .oc-practice__card {
+  margin-top: var(--oc-space-2);
+}
+
+/* The edge lies over the rows, whose hover fill would cover an inset line of the card */
+.oc-practice__rows {
+  position: relative;
+  box-shadow: none;
+}
+
+.oc-practice__rows::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--site-line);
+  content: '';
+  pointer-events: none;
+}
+
+.oc-practice__list {
+  margin-top: var(--oc-space-4);
+}
+
+.oc-practice__list > * + .oc-practice__day {
+  margin-top: var(--oc-space-5);
+}
+
+.oc-practice__list > .oc-practice__divider + .oc-practice__day {
+  margin-top: var(--oc-space-1);
+}
+
+.oc-practice__day-head {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-md);
+  margin-bottom: var(--oc-space-1);
+  padding-inline: var(--oc-space-1);
+}
+
+.oc-practice__day-head > h2 {
+  font: var(--oc-text-title-s);
+}
+
+.oc-practice__date {
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+}
+
+.oc-practice__sum {
+  margin-left: auto;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-practice__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  min-height: var(--oc-size-md);
+  margin-top: var(--oc-space-6);
+  padding-inline: var(--oc-space-1);
+}
+
+.oc-practice__divider:first-child {
+  margin-top: 0;
+}
+
+.oc-practice__divider + .oc-practice__card {
+  margin-top: var(--oc-space-1);
+}
+
+.oc-practice__divider::after {
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: var(--site-line);
+  content: '';
+}
+
+.oc-practice__divider[data-gap]::after {
+  background: repeating-linear-gradient(90deg, var(--site-line-strong) 0 4px, transparent 4px 8px);
+}
+
+.oc-practice__divider > .oc-practice__sum {
+  order: 2;
+  margin-left: 0;
+}
+
+.oc-practice__divider-label {
+  color: var(--site-text-3);
+  font: var(--oc-text-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Rows: one grid, so the icon, the text and the right column share their edges in every row ---------- */
+
+.oc-practice__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--oc-practice-column) minmax(0, 1fr) auto 44px;
+  align-items: center;
+  column-gap: var(--oc-space-3);
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: var(--oc-space-2) var(--oc-space-4);
+}
+
+.oc-practice__row[data-row='run'] {
+  min-height: 64px;
+  padding-block: var(--oc-space-3);
+}
+
+.oc-practice__row + .oc-practice__row {
+  box-shadow: inset 0 1px 0 var(--site-line-soft);
+}
+
+.oc-practice__row:hover {
+  background: var(--site-hover);
+}
+
+.oc-practice__row.is-new {
+  animation: oc-practice-in var(--oc-dur-2) var(--oc-ease-out);
+}
+
+@keyframes oc-practice-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The name's hit area is the whole row; marks and the note button lie above it */
+.oc-practice .oc-practice__cover::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.oc-practice .oc-practice__row .oc-practice__name,
+.oc-practice .oc-practice__row .oc-practice__title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--site-text);
+  font: 500 14px/20px var(--oc-font-sans);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-practice .oc-practice__row .oc-practice__title {
+  font-weight: var(--oc-weight-text);
+}
+
+.oc-practice .oc-practice__cover:focus-visible {
+  --oc-focus-ring: none;
+
+  outline: none;
+}
+
+.oc-practice .oc-practice__cover:focus-visible::after {
+  border-radius: var(--oc-radius-md);
+  outline: var(--oc-focus-width) solid var(--oc-focus-color);
+  outline-offset: -3px;
+}
+
+.oc-practice__text {
+  min-width: 0;
+}
+
+.oc-practice__line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--oc-space-3);
+  min-width: 0;
+}
+
+.oc-practice__row[data-row='upsolve'] .oc-practice__line {
+  gap: var(--oc-space-2);
+}
+
+.oc-practice__key {
+  flex: none;
+  min-width: 52px;
+  color: var(--site-text-2);
+  font: var(--oc-text-mono-small);
+}
+
+.oc-practice__meta {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-practice__meta b,
+.oc-practice__kind {
+  color: var(--site-text-2);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-practice__kind {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  font: var(--oc-text-small);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-practice__when {
+  position: relative;
+  z-index: 1;
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-practice__live {
+  color: var(--site-ok);
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-practice__live::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+  content: '';
+  vertical-align: 1px;
+}
+
+.oc-practice__end {
+  display: flex;
+  grid-column: -2 / -1;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-practice__run-count {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: end;
+}
+
+.oc-practice__run-extra {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-practice__rating {
+  color: var(--oc-practice-rank);
+  font: 600 13px/20px var(--oc-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-practice__facts {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--oc-space-3);
+  min-width: 0;
+  min-height: var(--oc-size-sm);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-practice__facts > span {
+  flex: none;
+  white-space: nowrap;
+}
+
+.oc-practice__facts > .oc-practice__fact-contest {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oc-practice__facts > [data-tip] {
+  position: relative;
+  z-index: 1;
+}
+
+.oc-practice__signs {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  margin-block: -2px;
+  margin-left: calc(-1 * var(--oc-space-1));
+}
+
+.oc-practice__fact-retry {
+  color: var(--site-text-2);
+}
+
+.oc-practice .oc-practice__note,
+.oc-practice .oc-practice__retry,
+.oc-practice__saved {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+}
+
+.oc-practice .oc-practice__note,
+.oc-practice .oc-practice__retry {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-text-2);
+  cursor: pointer;
+}
+
+.oc-practice .oc-practice__note:hover,
+.oc-practice .oc-practice__retry:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+/* The icon, not its hover box, ends on the right edge of the rows */
+.oc-practice__retry-box {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin-right: -5px;
+}
+
+.oc-practice__retry-box:not(:last-child) {
+  margin-right: 0;
+}
+
+.oc-practice .oc-practice__retry {
+  color: var(--site-text-3);
+}
+
+.oc-practice .oc-practice__retry[data-planned] {
+  color: var(--site-accent-text);
+}
+
+.oc-practice__retry-day {
+  margin-left: auto;
+  padding-left: var(--oc-space-4);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* The Left open filter: tries, date and the retry button keep a column each */
+.oc-practice__card[data-list='open'] .oc-practice__row {
+  grid-template-columns: var(--oc-practice-column) minmax(0, 1fr) auto auto;
+}
+
+.oc-practice__card[data-list='open'] .oc-practice__end {
+  gap: var(--oc-space-2);
+}
+
+.oc-practice__card[data-list='open'][data-ratings] .oc-practice__end {
+  min-width: 69px;
+}
+
+.oc-practice__facts > .oc-practice__fact-work {
+  min-width: 48px;
+  text-align: right;
+}
+
+.oc-practice__facts > .oc-practice__fact-date {
+  min-width: 72px;
+  text-align: right;
+}
+
+/* The fill of a saved star on the Save button of the problem page */
+.oc-practice__saved {
+  color: var(--site-accent);
+}
+
+.oc-practice__saved > svg {
+  fill: currentcolor;
+}
+
+/* The marks group covers the gaps between its marks, so a click beside a mark opens nothing */
+.oc-practice__marks {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--oc-space-1);
+}
+
+/* A dot under the letter: this problem has a note */
+.oc-practice__marks > .oc-mark[data-note] {
+  position: relative;
+}
+
+.oc-practice__marks > .oc-mark[data-note]::after {
+  position: absolute;
+  bottom: 3px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+  content: '';
+}
+
+/* ---------- The icon column ---------- */
+
+.oc-practice__glyph {
+  display: grid;
+  place-self: center;
+  width: 18px;
+  height: 18px;
+}
+
+.oc-practice__glyph > svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oc-practice__glyph[data-state='solved'] {
+  color: var(--site-ok);
+}
+
+.oc-practice__glyph[data-state='solved'] circle {
+  fill: currentcolor;
+  stroke: none;
+}
+
+.oc-practice__glyph[data-state='solved'] path {
+  stroke: var(--site-on-status);
+  stroke-width: 2.2;
+}
+
+.oc-practice__glyph[data-state='open'] {
+  color: var(--site-bad);
+}
+
+.oc-practice__glyph[data-state='open'] path {
+  fill: currentcolor;
+  stroke: none;
+}
+
+.oc-practice__glyph[data-state='none'],
+.oc-practice__glyph[data-state='looked'] {
+  color: var(--site-text-3);
+}
+
+.oc-practice .oc-practice__row .oc-practice__emblem {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: var(--oc-size-lg);
+  height: var(--oc-size-lg);
+}
+
+.oc-practice .oc-practice__row .oc-practice__emblem--small {
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  border-radius: var(--oc-radius-sm);
+}
+
+.oc-practice__emblem--gym > svg {
+  width: auto;
+  height: auto;
+}
+
+/*
+ * The letter tile takes the glyph's column, so the contest number starts where the names of contests start and the lines
+ * under a row keep their edge.
+ */
+.oc-practice__row[data-tile] > .oc-practice__text,
+.oc-practice__open[data-tile] > .oc-practice__line {
+  grid-column: 1 / 3;
+}
+
+/* Runs from right to left, so the tile, last in the page, is drawn first: see problem-tile.css */
+.oc-practice .oc-practice__key--tile {
+  --oc-problem-tile-gap: calc(var(--oc-practice-column) + var(--oc-space-3) - var(--oc-problem-tile-width));
+
+  align-self: center;
+  min-width: 0;
+  direction: rtl;
+  white-space: nowrap;
+}
+
+.oc-practice__looked {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  color: var(--site-text-3);
+}
+
+.oc-practice__looked > svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Aside ---------- */
+
+.oc-practice__aside {
+  display: grid;
+  gap: var(--oc-space-4);
+  min-width: 0;
+}
+
+.oc-practice__aside-head {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-lg);
+  padding-inline: var(--oc-space-1);
+}
+
+.oc-practice__aside-head > h2 {
+  font: var(--oc-text-title-s);
+}
+
+.oc-practice__count {
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-practice .oc-practice__open {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--oc-space-0) var(--oc-space-2);
+  padding: 10px 12px;
+}
+
+.oc-practice__open + .oc-practice__open {
+  box-shadow: inset 0 1px 0 var(--site-line-soft);
+}
+
+.oc-practice .oc-practice__open:hover {
+  background: var(--site-hover);
+}
+
+.oc-practice__open > .oc-practice__end {
+  gap: var(--oc-space-1);
+}
+
+.oc-practice .oc-practice__open[data-tile] {
+  grid-template-columns: var(--oc-problem-tile-width) minmax(0, 1fr) auto;
+}
+
+.oc-practice__open .oc-practice__key--tile {
+  --oc-problem-tile-gap: var(--oc-space-2);
+}
+
+/* The button is higher than the line and must not stretch it */
+.oc-practice__open .oc-practice__retry-box {
+  margin-block: -4px;
+}
+
+/* Beside the log the retry button waits for the pointer or the keyboard; the Left open filter always shows it */
+.oc-practice__open .oc-practice__retry {
+  opacity: 0;
+}
+
+.oc-practice__open:hover .oc-practice__retry,
+.oc-practice__open:focus-within .oc-practice__retry,
+.oc-practice__open .oc-practice__retry[aria-expanded='true'] {
+  opacity: 1;
+}
+
+/* The colour mode beside the log: five chips on top of each other would be louder than the names */
+.oc-practice__open .oc-rating-level {
+  width: 20px;
+  min-width: 0;
+  height: 8px;
+  padding: 0;
+  border-radius: var(--oc-radius-xs);
+  font-size: 0;
+}
+
+.oc-practice__open .oc-practice__glyph {
+  width: 16px;
+  height: 16px;
+}
+
+.oc-practice__open .oc-practice__line {
+  gap: var(--oc-space-2);
+}
+
+.oc-practice__open .oc-practice__key {
+  min-width: 0;
+}
+
+.oc-practice .oc-practice__open .oc-practice__title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-practice__open-facts {
+  display: flex;
+  grid-column: 2 / -1;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+/* A long contest name gives way, so the tries and the date stay whole */
+.oc-practice__open-facts > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oc-practice__open-contest + .oc-practice__open-rest {
+  flex: none;
+}
+
+/* The label of the ghost button starts on the edge of the glyphs above it */
+.oc-practice__aside-foot {
+  padding: var(--oc-space-1);
+  box-shadow: inset 0 1px 0 var(--site-line-soft);
+}
+
+.oc-practice .oc-practice__link-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  min-height: 44px;
+  padding-inline: var(--oc-space-3);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  text-decoration: none;
+}
+
+.oc-practice__link-row + .oc-practice__link-row {
+  box-shadow: inset 0 1px 0 var(--site-line-soft);
+}
+
+.oc-practice .oc-practice__link-row:hover {
+  background: var(--site-hover);
+}
+
+.oc-practice .oc-practice__link-row > svg {
+  color: var(--site-text-3);
+}
+
+.oc-practice .oc-practice__link-row:focus-visible {
+  --oc-focus-offset: -3px;
+}
+
+.oc-practice .oc-practice__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.oc-practice__link > b {
+  font-weight: var(--oc-weight-medium);
+}
+
+/* 20 px wide, as the icon column of the rows above */
+.oc-practice__link > svg {
+  margin-inline: 2px;
+  color: var(--site-text-2);
+}
+
+/* Beside letter tiles the icon starts on their edge, and its words on the edge of the contest numbers */
+html[data-oc-problem-id='tile'] .oc-practice__link > svg {
+  margin-inline: 0 calc(var(--oc-problem-tile-width) - var(--oc-space-4));
+}
+
+.oc-practice .oc-practice__revise {
+  position: relative;
+  z-index: 1;
+  min-height: var(--oc-size-sm);
+  margin: 0;
+  padding: 0 var(--oc-space-1);
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: none;
+  color: var(--site-accent-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.oc-practice .oc-practice__revise:hover {
+  text-decoration: underline;
+}
+
+/* ---------- States ---------- */
+
+.oc-practice__state .oc-empty__title {
+  color: var(--site-text);
+}
+
+.oc-practice__state .oc-empty__text {
+  max-width: 420px;
+}
+
+.oc-practice__state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--oc-space-2);
+}
+
+/* Not the row of filters, which is there from the first paint */
+.oc-practice__loading .oc-practice__next,
+.oc-practice__loading .oc-practice__list,
+.oc-practice__loading .oc-practice__aside {
+  animation: oc-skeleton-appear 1ms linear var(--oc-skeleton-delay) both;
+}
+
+.oc-practice__loading-text {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+.oc-practice__loading .oc-practice__row:hover,
+.oc-practice .oc-practice__loading .oc-practice__open:hover {
+  background: none;
+}
+
+/* A bone keeps the line of the text it stands for */
+.oc-practice__bone-line {
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.oc-practice__bone-line.oc-practice__meta,
+.oc-practice__bone-line.oc-practice__open-facts {
+  height: 16px;
+}
+
+.oc-practice__bone {
+  display: block;
+  height: 12px;
+}
+
+.oc-practice__bone--emblem {
+  width: var(--oc-size-lg);
+  height: var(--oc-size-lg);
+  border-radius: var(--oc-radius-md);
+}
+
+.oc-practice__bone--glyph {
+  justify-self: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--oc-radius-full);
+}
+
+.oc-practice__open > .oc-practice__bone--glyph {
+  width: 16px;
+  height: 16px;
+}
+
+/* The tile that comes in its place */
+html[data-oc-problem-id='tile'] .oc-practice .oc-practice__bone--glyph {
+  justify-self: start;
+  width: var(--oc-problem-tile-width);
+  height: var(--oc-problem-tile-height);
+  border-radius: var(--oc-problem-tile-radius);
+}
+
+html[data-oc-problem-id='tile'] .oc-practice__loading .oc-practice__open {
+  grid-template-columns: var(--oc-problem-tile-width) minmax(0, 1fr) auto;
+}
+
+.oc-practice__bone--mark {
+  width: var(--oc-size-md);
+  height: var(--oc-size-md);
+  border-radius: var(--oc-radius-sm);
+}
+
+.oc-practice__end > .oc-practice__bone {
+  margin-left: auto;
+}
+
+.oc-practice .oc-practice__log-end {
+  margin-top: var(--oc-space-6);
+}
+
+@container oc-practice (width >= 900px) {
+  .oc-practice__aside {
+    position: sticky;
+    top: calc(var(--oc-practice-top, 0px) + var(--oc-space-4));
+  }
+
+  /* Classic: under the bar with the title */
+  .oc-practice__window-bar:not([hidden]) ~ .oc-practice__page .oc-practice__aside {
+    top: calc(44px + var(--oc-space-4));
+  }
+}
+
+@media (hover: none) {
+  .oc-practice__open .oc-practice__retry-box {
+    display: none;
+  }
+}
+
+/* ---------- Narrow ---------- */
+
+/* One line for the facts and one for the marks from the first draw on, whatever the contest list and the problems bring */
+.oc-practice__row[data-late] .oc-practice__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container oc-practice-log (width < 790px) {
+  .oc-practice__row[data-late] > .oc-practice__marks {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .oc-practice__row[data-late] > .oc-practice__marks > .oc-mark {
+    flex: 0 1 var(--oc-size-lg);
+    min-width: 20px;
+  }
+}
+
+@container oc-practice (width < 900px) {
+  .oc-practice__columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--oc-space-6);
+  }
+
+  /* Here the boxes come after the log, which the first paint does not know yet */
+  .oc-practice-cover .oc-practice__aside {
+    display: none;
+  }
+
+  .oc-practice__segment-count {
+    display: inline;
+  }
+
+  .oc-practice__segment-count:empty {
+    display: none;
+  }
+}
+
+/* A contest whose marks would leave its name less than 200 px puts them on a line of their own */
+@container oc-practice-log (width < 720px) {
+  .oc-practice__tools > .oc-practice__legend {
+    display: none;
+  }
+
+  .oc-practice .oc-practice__legend--below {
+    display: flex;
+  }
+}
+
+@container oc-practice-log (width < 700px) {
+  .oc-practice__row[data-width='m'] > .oc-practice__marks {
+    grid-row: 2;
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+    margin-top: var(--oc-space-2);
+  }
+}
+
+@container oc-practice-log (width < 790px) {
+  .oc-practice__row[data-width='l'] > .oc-practice__marks {
+    grid-row: 2;
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+    margin-top: var(--oc-space-2);
+  }
+}
+
+@container oc-practice-log (width < 890px) {
+  .oc-practice__row[data-width='xl'] > .oc-practice__marks {
+    grid-row: 2;
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+    margin-top: var(--oc-space-2);
+  }
+}
+
+@container oc-practice-log (width < 1290px) {
+  .oc-practice__row[data-width='xxl'] > .oc-practice__marks {
+    grid-row: 2;
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+    margin-top: var(--oc-space-2);
+  }
+}
+
+@container oc-practice (width < 760px) {
+  .oc-practice__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+
+  .oc-practice__head-tools {
+    display: contents;
+  }
+
+  .oc-practice__weeks {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    min-height: 20px;
+  }
+
+  .oc-practice__weeks:empty {
+    display: none;
+  }
+
+  .oc-practice__weeks-label {
+    display: none;
+  }
+
+  .oc-practice__weeks-bone {
+    width: 437px;
+  }
+}
+
+@container oc-practice (width < 620px) {
+  .oc-practice__strip {
+    gap: 2px;
+  }
+
+  /* Too narrow for a finger */
+  .oc-practice .oc-practice__strip > [data-day] {
+    width: 7px;
+    pointer-events: none;
+  }
+
+  .oc-practice .oc-practice__strip > [data-monday]:not(:first-child) {
+    margin-left: 2px;
+  }
+
+  .oc-practice__weeks-bone {
+    width: 258px;
+  }
+
+  .oc-practice__head-buttons .oc-kbd {
+    display: none;
+  }
+}
+
+@container oc-practice-log (width < 620px) {
+  .oc-practice__next,
+  .oc-practice__notice {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Two lines and the button under them, as the Continue line has */
+  .oc-practice__loading .oc-practice__next,
+  .oc-practice__next[data-room] {
+    justify-content: flex-start;
+    min-height: 76px;
+  }
+
+  .oc-practice__loading .oc-practice__row[data-row='problem'] {
+    min-height: 54px;
+  }
+
+  /* The first button stands on the edge of the text above it, and that one is Continue */
+  .oc-practice__next-actions > .oc-button--ghost {
+    order: 1;
+  }
+
+  .oc-practice__notice {
+    padding: var(--oc-space-3) var(--oc-space-4);
+  }
+
+  .oc-practice__row {
+    grid-template-columns: var(--oc-practice-column) minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .oc-practice__row > .oc-practice__glyph {
+    align-self: start;
+    margin-top: 1px;
+  }
+
+  .oc-practice__row > .oc-practice__marks,
+  .oc-practice__row > .oc-practice__facts {
+    grid-row: 2;
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+    margin-top: var(--oc-space-2);
+  }
+
+  .oc-practice__row > .oc-practice__facts {
+    min-height: 0;
+    margin-top: var(--oc-space-0);
+  }
+
+  .oc-practice__card[data-list='open'] .oc-practice__row {
+    grid-template-columns: var(--oc-practice-column) minmax(0, 1fr) auto;
+  }
+
+  .oc-practice__facts > .oc-practice__fact-work,
+  .oc-practice__facts > .oc-practice__fact-date {
+    min-width: 0;
+  }
+
+  /* Sizes for a finger. With this gap the 7 marks of a usual round fit one line at 360 px */
+  .oc-practice__marks {
+    gap: var(--oc-space-1);
+  }
+
+  .oc-practice__marks > .oc-mark,
+  .oc-practice__bone--mark {
+    min-width: var(--oc-size-lg);
+    height: var(--oc-size-lg);
+  }
+
+  .oc-practice__loading .oc-practice__marks {
+    flex-wrap: nowrap;
+  }
+
+  .oc-practice__signs {
+    margin-block: -6px;
+  }
+
+  .oc-practice .oc-practice__note {
+    width: var(--oc-size-lg);
+    height: var(--oc-size-lg);
+  }
+
+  .oc-practice__saved {
+    height: var(--oc-size-lg);
+  }
+
+  .oc-practice .oc-practice__retry {
+    width: var(--oc-size-lg);
+    height: var(--oc-size-lg);
+  }
+
+  .oc-practice__retry-box {
+    margin-block: -6px;
+    margin-right: -9px;
+  }
+
+  .oc-practice__row > .oc-practice__marks:empty {
+    display: none;
+  }
+
+  .oc-practice .oc-practice__row .oc-practice__name,
+  .oc-practice .oc-practice__row .oc-practice__title {
+    white-space: normal;
+  }
+
+  .oc-practice .oc-practice__row[data-late] .oc-practice__name {
+    white-space: nowrap;
+  }
+
+  /* Every row of the Left open filter has two lines */
+  .oc-practice .oc-practice__card[data-list='open'] .oc-practice__title {
+    white-space: nowrap;
+  }
+
+  .oc-practice__row .oc-practice__key {
+    min-width: 0;
+  }
+
+  .oc-practice__row[data-row='upsolve'] .oc-practice__line {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .oc-practice__row[data-row='upsolve'] > .oc-practice__text {
+    grid-column: 2 / -1;
+  }
+
+  .oc-practice__row[data-row='upsolve'] .oc-practice__name {
+    flex: 1 0 100%;
+  }
+
+  .oc-practice__row[data-row='upsolve'] .oc-practice__when {
+    flex: 0 1 auto;
+  }
+}
+
+@media (width < 620px) {
+  .oc-practice {
+    --oc-practice-edge: var(--oc-space-4);
+  }
+}

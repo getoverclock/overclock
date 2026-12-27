@@ -1,0 +1,74 @@
+/*
+ * Tokens of the form controls that the mock writes as literals in its kit. Each one defaults to the mock's value or
+ * to a system token, so a design system changes them without a kit rule.
+ */
+
+:--oc-root {
+  --oc-field-gap: 6px;
+
+  /*
+   * A field in Codeforces' label and field tables. Narrower than the mock's field column, because the settings photo
+   * and the submit hints share the row; the main column stops growing at 1440 px, so the width stops there too.
+   */
+  --oc-form-table-field-width: clamp(200px, 26vw, 400px);
+  --oc-form-settings-field-width: min(360px, 100cqi);
+  --oc-form-settings-photo-width: 184px;
+  --oc-submit-problem-field-width: 280px;
+  --oc-input-number-min-width: calc(var(--oc-input-height) * 2);
+  --oc-field-padding-sm: 0 8px;
+  --oc-select-padding-right: 30px;
+  --oc-select-padding-right-sm: 26px;
+
+  /* The select chevron as two strokes, so it takes the theme's tertiary text color. */
+  --oc-select-chevron-color: var(--site-text-3);
+  --oc-select-chevron:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.75px),
+      var(--oc-select-chevron-color) calc(50% - 0.75px) calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    ),
+    linear-gradient(
+      -45deg,
+      transparent calc(50% - 0.75px),
+      var(--oc-select-chevron-color) calc(50% - 0.75px) calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    );
+  --oc-select-chevron-size: 4px 4px;
+  --oc-select-chevron-position: right 15.5px center, right 12px center;
+  --oc-select-list-min-width: 96px;
+  --oc-select-list-max-width: 480px;
+
+  /* Eleven rows and a half, so a cut row shows that the list goes on. */
+  --oc-select-list-max-height: calc(var(--oc-menu-item-height) * 11.5 + var(--oc-menu-padding));
+  --oc-textarea-min-height: 88px;
+  --oc-suggestions-min-width: 240px;
+  --oc-suggestion-line: 20px;
+  --oc-textarea-padding-block: var(--oc-space-2);
+  --oc-checkbox-mark: 10px;
+  --oc-autofill-wash: color-mix(in oklab, var(--site-accent) 7%, var(--oc-input-background));
+  --oc-input-hover-border: color-mix(in oklab, var(--oc-input-border-color), var(--site-text) 22%);
+  --oc-input-focus-ring: color-mix(in oklab, var(--site-accent) 24%, transparent);
+  --oc-input-invalid-ring: color-mix(in oklab, var(--site-bad) 18%, transparent);
+
+  /* Gym difficulty picker: Codeforces' script works in 25 px cells; the star is the mock's 16 px star in each. */
+  --oc-star-picker-cell: 25px;
+  --oc-star-picker-empty: var(--site-text-3);
+  --oc-star-picker-filled: var(--site-accent);
+  --oc-star-picker-preview: color-mix(in oklab, var(--site-accent) 55%, transparent);
+  --oc-icon-star-cell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4.5 -4.5 25 25'%3E%3Cpath d='M8 2l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3l-3.7 2 .8-4.1L2 6.3l4.2-.5L8 2z'/%3E%3C/svg%3E");
+
+  /* Filter bar above a table: inline control inset, the widest value, a text field, the popover's width range. */
+  --oc-filter-bar-inset: 10px;
+  --oc-filter-bar-min-width: 480px;
+  --oc-filter-bar-value-max-width: 200px;
+  --oc-filter-bar-field-width: 160px;
+  --oc-filter-bar-hint-field-width: 184px;
+  --oc-filter-bar-panel-min-width: 240px;
+  --oc-filter-bar-panel-max-width: 360px;
+
+  /* The problemset toolbar as it is drawn: the rating chips behind their menu, all chips, and the two extras. */
+  --oc-filter-bar-chips-room: 293.5px;
+  --oc-filter-bar-chips-room-wide: 668.5px;
+  --oc-filter-bar-extras-room: 144px;
+}

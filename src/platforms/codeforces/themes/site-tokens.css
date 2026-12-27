@@ -1,0 +1,216 @@
+/*
+ * Site tokens: the colors, radii and sizes every restyled Codeforces element and Overclock site component uses.
+ * Each theme sets the same names, so a component written once looks right in all of them.
+ */
+
+html {
+  /* The friend star: one vivid gold in every look, with an edge that keeps it defined on light and dark pages */
+  --oc-friend: oklch(80.5% 0.165 83deg);
+  --oc-friend-edge: color-mix(in oklab, var(--oc-friend) 60%, var(--site-text));
+
+  /* A ==highlight== in a note: marker yellow, pale on light looks and a translucent tint on dark ones */
+  --oc-mark: light-dark(oklch(93% 0.11 100deg), oklch(82% 0.15 95deg / 28%));
+
+  /*
+   * The row of a solved and of a tried problem (D250): fill, fill under the pointer or the focus, ink, quiet ink, and
+   * the tile of a solved one. Every color takes the hue of the theme and nothing else from it, so the fill is as rich
+   * in a muted theme. The hue stays inside green and inside red: some themes have a yellow or a blue "ok" and a pink
+   * "bad". A red hue above 180 is one below 0. Red is darker than green, so the two differ without their hues.
+   * On a wide gamut screen the fills take more chroma (D256). The cap of the last one keeps it inside Display P3: past it
+   * the screen would change its hue.
+   */
+  --oc-row-green: oklch(from var(--site-ok) l c clamp(140, h, 155));
+  --oc-row-red: oklch(from var(--site-bad) l c clamp(24, h - 360 * clamp(0, (h - 180) * 1000, 1), 29));
+  --oc-row-solved: light-dark(
+    oklch(from var(--oc-row-green) 82% calc(0.2 * var(--oc-gamut, 1)) h),
+    oklch(from var(--oc-row-green) 77% calc(0.2 * var(--oc-gamut, 1)) h)
+  );
+  --oc-row-solved-active: light-dark(
+    oklch(from var(--oc-row-green) 76% calc(0.2 * var(--oc-gamut, 1)) h),
+    oklch(from var(--oc-row-green) 83% calc(0.2 * var(--oc-gamut, 1)) h)
+  );
+  --oc-row-solved-ink: oklch(from var(--oc-row-green) 17% 0.035 h);
+  --oc-row-solved-ink-soft: oklch(from var(--oc-row-green) 27% 0.055 h);
+  --oc-row-solved-tile: oklch(from var(--oc-row-green) 20% 0.045 h);
+  --oc-row-solved-tile-ink: oklch(from var(--oc-row-green) 86% 0.16 h);
+  --oc-row-tried: oklch(from var(--oc-row-red) 65% calc(0.225 * var(--oc-gamut, 1)) h);
+  --oc-row-tried-active: oklch(from var(--oc-row-red) 69% min(0.25, 0.21 * var(--oc-gamut, 1)) h);
+  --oc-row-tried-ink: oklch(from var(--oc-row-red) 15% 0.03 h);
+  --oc-row-tried-ink-soft: oklch(from var(--oc-row-red) 17% 0.035 h);
+  --oc-row-gap: 2px;
+  --oc-row-gap-color: var(--site-surface);
+  --oc-row-page-text: var(--site-text);
+
+  /* Own messages in Talks: the accent of the theme, over a part of the colour wheel from top to bottom, never pale */
+  --oc-talk-own-top: oklch(from var(--site-accent) l max(c, 0.11) calc(h + 18));
+  --oc-talk-own-bottom: oklch(from var(--site-accent) l max(c, 0.11) calc(h - 8));
+
+  /* A video picture is dark in every look, and so is what stands on it */
+  --oc-video-ground: rgb(24 24 27);
+  --oc-video-ink: rgb(255 255 255);
+  --oc-video-veil: rgb(0 0 0 / 68%);
+  --site-bg: #fff;
+  --site-surface: #fff;
+  --site-surface-2: #f7f8fa;
+  --site-hover: #f1f3f6;
+  --site-pressed: #e8ebf0;
+  --site-line: #e4e7ec;
+  --site-line-strong: #d0d5dd;
+  --site-text: #0b1220;
+  --site-text-2: #475467;
+  --site-text-3: #667085;
+  --site-link: #1d5fd1;
+  --site-accent: #2563eb;
+  --site-accent-soft: #eaf1ff;
+  --site-on-accent: #fff;
+  --site-ok: #15803d;
+  --site-bad: #dc2626;
+  --site-warn: #b45309;
+  --site-ok-soft: #e8f7ee;
+  --site-bad-soft: #fdecec;
+  --site-warn-soft: #fef3c7;
+  --site-shadow-color: #0b1220;
+  --site-chart-1: var(--site-accent);
+  --site-chart-2: #7c3aed;
+  --site-chart-3: #0891b2;
+  --site-syntax-comment: #59636e;
+  --site-syntax-keyword: #cf222e;
+  --site-syntax-string: #0a3069;
+  --site-syntax-number: #0550ae;
+  --site-syntax-function: #8250df;
+  --site-syntax-type: #953800;
+  --site-focus: 0 0 0 3px rgb(37 99 235 / 35%);
+  --site-shadow-pop: 0 1px 2px rgb(16 24 40 / 6%), 0 12px 32px -8px rgb(16 24 40 / 18%);
+  --site-radius-xs: 6px;
+  --site-radius-sm: 8px;
+  --site-radius-md: 12px;
+  --site-radius-lg: 16px;
+  --site-radius-full: 999px;
+  --site-control-h: 32px;
+  --site-control-h-compact: 24px;
+  --site-control-h-large: 40px;
+  --site-space-1: 4px;
+  --site-space-2: 8px;
+  --site-space-3: 12px;
+  --site-space-4: 16px;
+  --site-space-6: 24px;
+  --site-space-8: 32px;
+  --site-text-small: 500 12px/16px var(--site-font);
+  --site-text-control: 500 13px/20px var(--site-font);
+  --site-text-body: 400 14px/22px var(--site-font);
+  --site-text-title-s: 600 16px/24px var(--site-font);
+  --site-ease: cubic-bezier(0.2, 0, 0, 1);
+  --site-font: 'Overclock Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, system-ui, sans-serif;
+
+  /* Rank colors in the shade that reaches 4.5:1 on this theme's backgrounds; ranks.ts uses the same values */
+  --oc-rank-gray: #696969;
+  --oc-rank-green: #007b00;
+  --oc-rank-cyan: #02766f;
+  --oc-rank-blue: #00f;
+  --oc-rank-violet: #a0a;
+  --oc-rank-orange: #9e5700;
+  --oc-rank-red: #d60000;
+  --oc-rank-legendary: #a00;
+  --oc-rank-unrated: #6b7280;
+
+  /* The same ranks for type of 24 px and up, emblems and bars: 3:1 on light, 4.5:1 on dark (displayRankColors in ranks.ts) */
+  --oc-rank-display-gray: #808080;
+  --oc-rank-display-green: #008000;
+  --oc-rank-display-cyan: #04988f;
+  --oc-rank-display-blue: #00f;
+  --oc-rank-display-violet: #a0a;
+  --oc-rank-display-orange: #cc6f02;
+  --oc-rank-display-red: #f00;
+  --oc-rank-display-legendary: #a00;
+
+  /* Accepted and rejected table rows */
+  --site-row-ok: var(--site-ok-soft);
+  --site-row-bad: var(--site-bad-soft);
+  --site-row-ok-ink: var(--site-ok);
+  --site-row-bad-ink: var(--site-bad);
+
+  /* Rating graph: Codeforces' own band colors in every theme, never dimmed by mode (see the P3 rule at the end) */
+  --oc-rank-newbie-band: #ced2d9;
+  --oc-rank-newbie-band-text: oklch(30% 0.03 262deg);
+  --oc-rank-pupil-band: #7f7;
+  --oc-rank-pupil-band-text: oklch(30% 0.099 144deg);
+  --oc-rank-specialist-band: #7db;
+  --oc-rank-specialist-band-text: oklch(30% 0.059 170deg);
+  --oc-rank-expert-band: #aaf;
+  --oc-rank-expert-band-text: oklch(30% 0.1 283deg);
+  --oc-rank-candidate-master-band: #f8f;
+  --oc-rank-candidate-master-band-text: oklch(30% 0.1 327deg);
+  --oc-rank-master-band: #fc8;
+  --oc-rank-master-band-text: oklch(30% 0.063 74deg);
+  --oc-rank-international-master-band: #fb5;
+  --oc-rank-international-master-band-text: oklch(30% 0.063 75deg);
+  --oc-rank-grandmaster-band: #f77;
+  --oc-rank-grandmaster-band-text: oklch(30% 0.1 22deg);
+  --oc-rank-international-grandmaster-band: #f33;
+  --oc-rank-international-grandmaster-band-text: oklch(22% 0.08 27deg);
+  --oc-rank-legendary-grandmaster-band: #a00;
+  --oc-rank-legendary-grandmaster-band-text: #fff;
+  --oc-rating-line: oklch(82% 0.17 85deg);
+  --oc-rating-casing: oklch(30% 0.07 70deg / 85%);
+  --oc-rating-point: oklch(93% 0.19 100deg);
+  --oc-rating-best: #f00;
+  --oc-rating-best-fill: #fff;
+
+  /* Rank emblems: Codeforces' rank colors at full strength in every theme, and the light and dark mixed into them */
+  --oc-emblem-gray: #808080;
+  --oc-emblem-green: #008000;
+  --oc-emblem-cyan: #03a89e;
+  --oc-emblem-blue: #00f;
+  --oc-emblem-violet: #a0a;
+  --oc-emblem-orange: #ff8c00;
+  --oc-emblem-red: #f00;
+  --oc-emblem-light: #fff;
+  --oc-emblem-deep: #000;
+  --oc-emblem-on-orange: #2b1700;
+
+  /* The plate of a contest outside the divisions on a card of Board: the ink of a light theme, and bronze from the gold of
+     a dark one, whose ink would glare */
+  --oc-emblem-plain: light-dark(var(--site-text), oklch(from var(--site-warn) 47% 0.1 h));
+  --oc-emblem-on-plain: light-dark(var(--site-surface), #fff);
+  --oc-rating-pill: oklch(30% 0.07 70deg / 88%);
+  --oc-rating-on-pill: #fff;
+  --oc-rating-separator: rgb(255 255 255 / 45%);
+  --oc-rating-grid: rgb(0 0 0 / 8%);
+}
+
+html.oc-ui-dark {
+  --oc-rank-gray: #a3a3a3;
+  --oc-rank-green: #4ade80;
+  --oc-rank-cyan: #2dd4bf;
+  --oc-rank-blue: #7c9cff;
+  --oc-rank-violet: #d58cff;
+  --oc-rank-orange: #fdaa4a;
+  --oc-rank-red: #ff7575;
+  --oc-rank-legendary: #ff8a8a;
+  --oc-rank-unrated: #9aa0a6;
+  --oc-rank-display-green: #049503;
+  --oc-rank-display-cyan: #03a89e;
+  --oc-rank-display-blue: #1c59fe;
+  --oc-rank-display-violet: #e004e0;
+  --oc-rank-display-orange: #ff8c00;
+  --oc-rank-display-legendary: #ff0704;
+}
+
+/*
+ * Rating graph bands on P3 screens: the same lightness and hue as Codeforces' band colors, with up to a quarter more
+ * chroma. Light and dark themes share them: the graph is a vivid panel in both.
+ */
+@media (color-gamut: p3) {
+  html {
+    --oc-rank-newbie-band: oklch(86.3% 0.013 261.8deg);
+    --oc-rank-pupil-band: oklch(89.4% 0.237 143.5deg);
+    --oc-rank-specialist-band: oklch(82.6% 0.135 169.8deg);
+    --oc-rank-expert-band: oklch(77.1% 0.13 283.2deg);
+    --oc-rank-candidate-master-band: oklch(79.8% 0.222 327.3deg);
+    --oc-rank-master-band: oklch(87.5% 0.127 73.8deg);
+    --oc-rank-international-master-band: oklch(83.7% 0.174 74.6deg);
+    --oc-rank-grandmaster-band: oklch(73% 0.208 22.1deg);
+    --oc-rank-international-grandmaster-band: oklch(64.9% 0.296 27deg);
+    --oc-rank-legendary-grandmaster-band: oklch(46.3% 0.212 29.2deg);
+  }
+}

@@ -1,0 +1,301 @@
+/*
+ * Contests: contest lists, problem lists and the contest sidebar.
+ * Parts: action (the act column links), participant count link, description link, group name.
+ */
+@custom-selector :--oc-contest-action span.act-item, .act-item a, .act-item span;
+@custom-selector :--oc-contest-participants
+  a.contestParticipantCountLinkMargin,
+  .contestParticipantCountLinkMargin span,
+  .contestParticipantCountLinkMargin img;
+@custom-selector :--oc-contest-description-link a.contest-description-link;
+@custom-selector :--oc-contest-group-name a.groupName;
+@custom-selector :--oc-contest-unrated div.unrated-allowed;
+@custom-selector :--oc-contest-state span.contest-state-regular;
+
+/* Contest list frame, questions and the compact problem set. */
+@custom-selector :--oc-contest-list div.contestList, div.contests-table;
+@custom-selector :--oc-contest-list-title .contestList div.contest-name;
+@custom-selector :--oc-contest-list-status span.contest-status;
+@custom-selector :--oc-contest-question-text div.question-content, div.question-response;
+@custom-selector :--oc-contest-compact div.compact-problemset, div.problem-frames, .compact-problemset > div;
+@custom-selector :--oc-contest-submitted-info #submittedProblemFiles, #submittedProblemLimits;
+
+/*
+ * Page parts around a contest's tables: the line break Codeforces writes before the first block of the standings and
+ * of My submissions, and the native "Sort by" row of a status page once the filter bar holds its choice (marked by
+ * the status-sort-order adapter).
+ */
+@custom-selector :--oc-contest-leading-break
+  #pageContent > br:has(~ div[data-oc-contest-heading]),
+  #pageContent > br:has(~ .datatable .status-frame-datatable);
+@custom-selector :--oc-contest-order-row #pageContent > div[data-oc-order-in-filter-bar];
+
+/*
+ * Contest, gym and group lists (design v2). The contest-rows adapter marks each row's parts (data-oc-contest-*).
+ * Parts: title block, name, division, second line (writers or gym facts) and one gym fact, standings link, the
+ * primary Enter of a running contest, Register, ghost row actions (Enter in a gym, Virtual), the quiet "Before
+ * registration" note, the live countdown, parts the mock does not show, participant and solver count links and
+ * their icon, group name, difficulty stars, date (written by the contest-short-dates adapter), the start link
+ * around it, the time line the adapter folds into the date, and the line break before it.
+ */
+@custom-selector :--oc-contest-title div[data-oc-contest-title];
+@custom-selector :--oc-contest-name a[data-oc-contest-name], span[data-oc-contest-name];
+@custom-selector :--oc-contest-division span[data-oc-contest-division];
+@custom-selector :--oc-contest-sub div[data-oc-contest-sub];
+@custom-selector :--oc-contest-sub-fact div[data-oc-contest-sub] > div.small;
+@custom-selector :--oc-contest-sub-next div[data-oc-contest-sub] > div.small + div.small;
+@custom-selector :--oc-contest-sub-writer div[data-oc-contest-sub] > br + a;
+@custom-selector :--oc-contest-sub-break div[data-oc-contest-sub] > br;
+@custom-selector :--oc-contest-act-primary a[data-oc-contest-act='enter-primary'];
+@custom-selector :--oc-contest-register a[data-oc-contest-act='register'];
+@custom-selector :--oc-contest-count-head th[data-oc-contest-head='count'];
+@custom-selector :--oc-contest-registered span[data-oc-contest-registered], div[data-oc-contest-registered];
+@custom-selector :--oc-contest-row-action .datatable tr[data-contestid] a.red-link;
+@custom-selector :--oc-contest-act-ghost
+  a[data-oc-contest-act='enter'],
+  a[data-oc-contest-act='standings'],
+  a[data-oc-contest-act='virtual'];
+@custom-selector :--oc-contest-opens span[data-oc-contest-opens];
+@custom-selector :--oc-contest-opens-time span[data-oc-contest-opens] > span.countdown;
+@custom-selector :--oc-contest-actions span[data-oc-contest-actions];
+@custom-selector :--oc-contest-live td[data-oc-contest-live] > div:last-child;
+@custom-selector :--oc-contest-hidden
+  a[data-oc-contest-act='hidden'],
+  span[data-oc-contest-label=''],
+  div[data-oc-contest-label=''],
+  div[data-oc-contest-standings=''],
+  td[data-oc-contest-cell='name'] > br;
+
+/*
+ * List cells and heads (the adapter names each column): name, start, length, count, state and action cells, the
+ * state cell of a past row, the heads, the start's day, separator and clock, the registration notes under Register,
+ * and the signed-in user's solved mark (some, all).
+ */
+@custom-selector :--oc-contest-name-cell td[data-oc-contest-cell='name'];
+@custom-selector :--oc-contest-row-start
+  tr[data-oc-contest-row] > td:first-child,
+  tr[data-oc-contest-row] > td[data-oc-col-edge~='start'],
+  table[data-oc-contest-table] th[data-oc-contest-head]:first-child,
+  table[data-oc-contest-table] th[data-oc-contest-head][data-oc-col-edge~='start'];
+@custom-selector :--oc-contest-row-end
+  tr[data-oc-contest-row] > td:last-child,
+  tr[data-oc-contest-row] > td[data-oc-col-edge~='end'],
+  table[data-oc-contest-table] th[data-oc-contest-head]:last-child,
+  table[data-oc-contest-table] th[data-oc-contest-head][data-oc-col-edge~='end'];
+@custom-selector :--oc-contest-start-cell td[data-oc-contest-cell='start'];
+@custom-selector :--oc-contest-length-cell td[data-oc-contest-cell='length'];
+@custom-selector :--oc-contest-count-cell td[data-oc-contest-cell='count'];
+@custom-selector :--oc-contest-state-cell td[data-oc-contest-cell='state'];
+@custom-selector :--oc-contest-past-state-cell tr[data-oc-contest-row='past'] > td[data-oc-contest-cell='state'];
+@custom-selector :--oc-contest-action-cell td[data-oc-contest-cell='action'];
+@custom-selector :--oc-contest-name-head th[data-oc-contest-head='name'];
+@custom-selector :--oc-contest-start-head th[data-oc-contest-head='start'];
+@custom-selector :--oc-contest-number-head th[data-oc-contest-head='length'], th[data-oc-contest-head='count'];
+@custom-selector :--oc-contest-state-head th[data-oc-contest-head='state'];
+@custom-selector :--oc-contest-action-head th[data-oc-contest-head='action'];
+@custom-selector :--oc-contest-when-day td[data-oc-contest-cell='start'] span[data-oc-when-day];
+@custom-selector :--oc-contest-when-year td[data-oc-contest-cell='start'] span[data-oc-when-year];
+@custom-selector :--oc-contest-when-far td[data-oc-contest-cell='start'] span[data-oc-when-far];
+@custom-selector :--oc-contest-when-sep td[data-oc-contest-cell='start'] span[data-oc-when-sep];
+@custom-selector :--oc-contest-when-clock td[data-oc-contest-cell='start'] span[data-oc-when-clock];
+@custom-selector :--oc-contest-note td[data-oc-contest-cell='action'] > div[data-oc-contest-note];
+@custom-selector :--oc-contest-solved td[data-oc-contest-cell='state'] > div[data-oc-contest-solved];
+@custom-selector :--oc-contest-solved-all td[data-oc-contest-cell='state'] > div[data-oc-contest-solved='all'];
+@custom-selector :--oc-contest-participants-link a.contestParticipantCountLinkMargin;
+@custom-selector :--oc-contest-participants-icon
+  .contestParticipantCountLinkMargin img,
+  a[title='Participants solved the problem'][href^='/contest/'] > img,
+  a[title='Participants solved the problem'][href^='/gym/'] > img;
+@custom-selector :--oc-contest-solvers-link
+  a[title='Participants solved the problem'][href^='/contest/'],
+  a[title='Participants solved the problem'][href^='/gym/'];
+@custom-selector :--oc-contest-group-link a.groupName;
+
+/*
+ * The contest list as rows or cards (Lineup, Board): the table's own parts that the layout turns into a grid, the head
+ * row, a row of each list, the handle links past the ones a row or a card names, the label of a running contest, the
+ * waiting line, and the row actions each layout leaves out.
+ */
+@custom-selector :--oc-contest-lines div[data-oc-contest-form='rows'];
+@custom-selector :--oc-contest-upcoming-holder
+  .contestList > .datatable > div[data-oc-table-holder],
+  .datatable[data-oc-contest-form='cards'] > div[data-oc-table-holder];
+@custom-selector :--oc-contest-list-in-hero .datatable[data-oc-contest-all-in-hero] > div:not(.oc-contest-hero);
+@custom-selector :--oc-contest-words-after-round div[data-oc-contest-label='over'], span[data-oc-contest-label='over'];
+@custom-selector :--oc-contest-words-beside-results
+  span[data-oc-contest-actions]:has(> a[data-oc-contest-act='standings']) > span;
+@custom-selector :--oc-contest-short-list .datatable[data-oc-contest-short];
+@custom-selector :--oc-contest-short-cell .datatable[data-oc-contest-short] tr[data-contestid] > td;
+@custom-selector :--oc-contest-empty-state
+  table[data-oc-contest-no-state] th[data-oc-contest-head='state'],
+  table[data-oc-contest-no-state] td[data-oc-contest-cell='state'];
+@custom-selector :--oc-contest-to-all div[data-oc-contests-to-all];
+@custom-selector :--oc-contest-upcoming-list .contestList > .datatable;
+@custom-selector :--oc-contest-upcoming-list-waiting .contestList .datatable[data-oc-contest-list-waits];
+@custom-selector :--oc-contest-past-block .contestList > .contests-table;
+@custom-selector :--oc-contest-past-block-alone .contestList > .contests-table:not(.datatable ~ div);
+@custom-selector :--oc-contest-past-list .contests-table > .datatable;
+@custom-selector :--oc-contest-past-pages
+  .contestList > .contests-table > div.pagination,
+  .contestList > .contests-table > .custom-links-pagination;
+@custom-selector :--oc-contest-row-in-hero tr[data-oc-contest-row][data-oc-contest-in-hero];
+@custom-selector :--oc-contest-past-action-cell tr[data-oc-contest-row='past'] > td[data-oc-contest-cell='action'];
+@custom-selector :--oc-contest-row-later tr[data-oc-contest-row][data-oc-contest-later];
+@custom-selector :--oc-contest-repeated-box #sidebar > [data-oc-contest-repeats-list];
+@custom-selector :--oc-contest-attention-box #sidebar > .sidebox:has(.contest-state-phase);
+
+/*
+ * The first box that shows once the page leaves the attention box out: read, and before the list is read. Then the same
+ * in the Focused aside, which leaves more boxes out.
+ */
+@custom-selector :--oc-contest-aside-lead
+  #sidebar
+    > div.sidebox:not([data-oc-contest-repeats-list], [data-oc-filter-bar-source], [data-oc-aside-off='always']):not(
+      div:not([data-oc-contest-repeats-list], [data-oc-filter-bar-source], [data-oc-aside-off='always']) ~ div
+    );
+@custom-selector :--oc-contest-aside-lead-unread
+  #sidebar
+    > div.sidebox:not([data-oc-filter-bar-source], [data-oc-aside-off='always']):not(
+      div:not(:has(.contest-state-phase), [data-oc-filter-bar-source], [data-oc-aside-off='always']) ~ div
+    );
+@custom-selector :--oc-contest-focused-lead
+  #sidebar
+    > div.sidebox:not([data-oc-contest-repeats-list], [data-oc-filter-bar-source], [data-oc-aside-off]):not(
+      div:not([data-oc-contest-repeats-list], [data-oc-filter-bar-source], [data-oc-aside-off]) ~ div
+    );
+@custom-selector :--oc-contest-focused-lead-unread
+  #sidebar
+    > div.sidebox:not([data-oc-filter-bar-source], [data-oc-aside-off]):not(
+      div:not(:has(.contest-state-phase), [data-oc-filter-bar-source], [data-oc-aside-off]) ~ div
+    );
+@custom-selector :--oc-contest-sub-writer-cut div[data-oc-contest-sub] > a[data-oc-contest-cut];
+@custom-selector :--oc-contest-note-with-help
+  td[data-oc-contest-cell='action'] > div[data-oc-contest-note]:has(> i[title]);
+@custom-selector :--oc-contest-action-cell-upcoming
+  tr[data-oc-contest-row='upcoming'] > td[data-oc-contest-cell='action'];
+@custom-selector :--oc-contest-action-cell-running
+  tr[data-oc-contest-row='upcoming'] > td[data-oc-contest-cell='action'][data-oc-contest-phase='running'];
+@custom-selector :--oc-contest-note-running
+  tr[data-oc-contest-row='upcoming']
+    > td[data-oc-contest-cell='action'][data-oc-contest-phase='running']
+    > div[data-oc-contest-note];
+@custom-selector :--oc-contest-words-while-running
+  td[data-oc-contest-phase='running'] > span[data-oc-contest-actions] > span;
+@custom-selector :--oc-contest-cell-upcoming tr[data-oc-contest-row='upcoming'] > td[data-oc-contest-cell];
+@custom-selector :--oc-contest-table-upcoming table[data-oc-contest-table='upcoming'];
+@custom-selector :--oc-contest-table-mixed table[data-oc-contest-table='mixed'];
+@custom-selector :--oc-contest-note-help td[data-oc-contest-cell='action'] > div[data-oc-contest-note] > i[title];
+@custom-selector :--oc-contest-state-said td[data-oc-contest-said];
+@custom-selector :--oc-contest-actions-past tr[data-oc-contest-row='past'] span[data-oc-contest-actions];
+@custom-selector :--oc-contest-act-enter-unregistered
+  span[data-oc-contest-actions]:has(> a[href^='/contestRegistration/']) > a[data-oc-contest-act='enter-primary'];
+@custom-selector :--oc-contest-table table[data-oc-contest-table];
+@custom-selector :--oc-contest-table-without-name [data-oc-hidden-cols~='name'] table[data-oc-contest-table];
+@custom-selector :--oc-contest-table-body table[data-oc-contest-table] > tbody;
+@custom-selector :--oc-contest-head-row table[data-oc-contest-table] > tbody > tr:not([data-contestid]);
+@custom-selector :--oc-contest-head-cell table[data-oc-contest-table] th[data-oc-contest-head];
+@custom-selector :--oc-contest-row tr[data-oc-contest-row];
+@custom-selector :--oc-contest-row-upcoming tr[data-oc-contest-row='upcoming'];
+@custom-selector :--oc-contest-cell tr[data-oc-contest-row] > td[data-oc-contest-cell];
+@custom-selector :--oc-contest-action-break td[data-oc-contest-cell='action'] > br;
+@custom-selector :--oc-contest-solved-beside-result
+  td[data-oc-contest-cell='state'] > .oc-contest-result:not(:empty) ~ div[data-oc-contest-solved];
+@custom-selector :--oc-contest-meta-link .oc-contest-meta a;
+@custom-selector :--oc-contest-participants-icon-box a.contestParticipantCountLinkMargin > span;
+@custom-selector :--oc-contest-participants-drawn-icon a.contestParticipantCountLinkMargin span[data-oc-icon='user'];
+@custom-selector :--oc-contest-sub-handle div[data-oc-contest-sub] > a;
+@custom-selector :--oc-contest-sub-writer-after-3 div[data-oc-contest-sub] > a:nth-of-type(n + 4);
+@custom-selector :--oc-contest-state-upcoming tr[data-oc-contest-row='upcoming'] > td[data-oc-contest-cell='state'];
+@custom-selector :--oc-contest-state-testing td[data-oc-contest-phase='testing'];
+@custom-selector :--oc-contest-state-running td[data-oc-contest-live];
+@custom-selector :--oc-contest-running-label td[data-oc-contest-live] > div[data-oc-contest-label];
+@custom-selector :--oc-contest-actions-running
+  span[data-oc-contest-actions]:has(> a[data-oc-contest-act='enter-primary']);
+@custom-selector :--oc-contest-register-while-running
+  span[data-oc-contest-actions] > a[href^='/contestRegistration/'][data-oc-contest-act='hidden'];
+@custom-selector :--oc-contest-standings-while-running
+  span[data-oc-contest-actions] > a[data-oc-contest-act='enter-primary'] ~ a[data-oc-contest-act='standings'];
+
+/* Groups list: the cell with the group name and its description, the name line, the description, the star's holder. */
+@custom-selector :--oc-contest-group-cell td[data-oc-group-cell];
+@custom-selector :--oc-contest-group-name-line td > div[data-oc-group-line];
+@custom-selector :--oc-contest-group-description
+  td > div.notice:is([title='Group description'], [data-oc-cut-tip='Group description']);
+@custom-selector :--oc-contest-group-star td > span[data-oc-group-star];
+
+/* A user's contests: the name cell and head, the number cells and heads, the links in them, the title change cell. */
+@custom-selector :--oc-contest-user-name
+  table.user-contests-table td[data-oc-col='name'],
+  table.user-contests-table th[data-oc-col='name'];
+@custom-selector :--oc-contest-user-number
+  table.user-contests-table td[data-oc-col='rank'],
+  table.user-contests-table th[data-oc-col='rank'],
+  table.user-contests-table td[data-oc-col='solved'],
+  table.user-contests-table th[data-oc-col='solved'],
+  table.user-contests-table td[data-oc-col='change'],
+  table.user-contests-table th[data-oc-col='change'],
+  table.user-contests-table td[data-oc-col='rating'],
+  table.user-contests-table th[data-oc-col='rating'];
+@custom-selector :--oc-contest-user-link table.user-contests-table td > a:not(.rated-user);
+@custom-selector :--oc-contest-user-title table.user-contests-table td[data-oc-col='title'];
+@custom-selector :--oc-contest-user-handles .user-contests-table td[data-oc-col='title'] > div[data-oc-handle-change];
+
+/*
+ * The rating change of a contest; Codeforces colors it inline: green for a rise, gray for a fall and for no change. The
+ * rating-change-sign adapter marks which one it is.
+ */
+@custom-selector :--oc-contest-user-change table.user-contests-table td[data-oc-col='change'] > span[style*='color'];
+@custom-selector :--oc-contest-user-change-rise
+  table.user-contests-table td[data-oc-col='change'] > span[data-oc-change='rise'];
+@custom-selector :--oc-contest-user-change-fall
+  table.user-contests-table td[data-oc-col='change'] > span[data-oc-change='fall'];
+@custom-selector :--oc-contest-stars div[data-oc-contest-stars];
+@custom-selector :--oc-contest-gym-stars div[data-oc-contest-stars] > img;
+@custom-selector :--oc-contest-when span[data-oc-when];
+@custom-selector :--oc-contest-when-link a[href^='https://www.timeanddate.com/']:not(.ttypography *);
+@custom-selector :--oc-contest-when-merged span[data-oc-when-merged];
+@custom-selector :--oc-contest-when-break span[data-oc-when-iso] + br:has(+ span[data-oc-when-merged]);
+
+/*
+ * Contest dashboard aside (contest box and materials). Parts: star action (the drawn star), name link, phase, practice line, materials
+ * list, item, link, language mark, remove cross. Also in a gym's aside: the texts of "About Contest" and the rule
+ * between them, and the "search by problem name" choice under the Find button.
+ */
+@custom-selector :--oc-contest-about-text
+  #sidebar .sidebox > div.smaller:has(~ hr),
+  #sidebar .sidebox > hr ~ div.smaller;
+@custom-selector :--oc-contest-about-rule #sidebar .sidebox > hr;
+@custom-selector :--oc-contest-gym-search-choice #sidebar label[for='searchByProblemCheckbox'];
+@custom-selector :--oc-contest-box #sidebar table.rtable[data-oc-contest-box];
+@custom-selector :--oc-contest-box-body #sidebar table.rtable[data-oc-contest-box] > tbody;
+@custom-selector :--oc-contest-box-row #sidebar table.rtable[data-oc-contest-box] > tbody > tr;
+@custom-selector :--oc-contest-box-head #sidebar table.rtable[data-oc-contest-box] th;
+@custom-selector :--oc-contest-box-cell #sidebar table.rtable[data-oc-contest-box] td;
+@custom-selector :--oc-contest-box-star-cell #sidebar table.rtable[data-oc-contest-box] td.bottom;
+@custom-selector :--oc-contest-box-star-action
+  #sidebar table.rtable[data-oc-contest-box] td.bottom span[data-oc-icon-action];
+@custom-selector :--oc-contest-box-star #sidebar table.rtable[data-oc-contest-box] td.bottom img.toggle-favourite;
+@custom-selector :--oc-contest-box-name #sidebar table.rtable[data-oc-contest-box] th a;
+@custom-selector :--oc-contest-box-phase #sidebar .rtable span.contest-state-phase;
+@custom-selector :--oc-contest-box-regular #sidebar .rtable td:not(.bottom) > span.contest-state-regular;
+@custom-selector :--oc-contest-materials #sidebar .sidebar-menu ul:has(> li > span);
+@custom-selector :--oc-contest-materials-item #sidebar .sidebar-menu li:has(> span > a);
+@custom-selector :--oc-contest-materials-link #sidebar .sidebar-menu li > span > a;
+@custom-selector :--oc-contest-materials-locale span.resource-locale;
+@custom-selector :--oc-contest-materials-remove #sidebar img.delete-resource-link;
+@custom-selector :--oc-contest-materials-remove-slot #sidebar .sidebar-menu li > span:has(> img.delete-resource-link);
+
+/*
+ * Contest dashboard blocks under the problem list (marked by the contest-problem-columns adapter): the "Complete
+ * problemset" line and its link, the questions section, its "Ask a question" holder and the link's box, and the
+ * questions table frame.
+ */
+@custom-selector :--oc-contest-problems-footer #pageContent > div[data-oc-problems-footer];
+@custom-selector :--oc-contest-problems-footer-link #pageContent > div[data-oc-problems-footer] > a;
+@custom-selector :--oc-contest-questions-section #pageContent > div[data-oc-questions-section];
+@custom-selector :--oc-contest-questions-action #pageContent > div[data-oc-questions-section] > div.action-link;
+@custom-selector :--oc-contest-questions-action-box
+  #pageContent > div[data-oc-questions-section] > div.action-link > div;
+@custom-selector :--oc-contest-questions-action-icon
+  #pageContent > [data-oc-questions-section] > .action-link span[data-oc-icon];
+@custom-selector :--oc-contest-questions-frame #pageContent > div[data-oc-questions-section] > div.datatable;

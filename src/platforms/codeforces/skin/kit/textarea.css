@@ -1,0 +1,75 @@
+/* Text area (the mock's oc-input.oc-textarea): the input anatomy that grows, resized vertically. */
+
+:--oc-textarea {
+  box-sizing: border-box;
+  min-height: var(--oc-textarea-min-height);
+  margin: 0;
+  padding: var(--oc-textarea-padding-block) 10px;
+  border: 0;
+  border-radius: var(--oc-input-radius);
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  outline: 0;
+  resize: vertical;
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+/* The resize grip is hidden; dragging the bottom right corner still resizes vertically. */
+:--oc-textarea::-webkit-resizer {
+  background: transparent;
+}
+
+:--oc-textarea::placeholder {
+  color: var(--site-text-3);
+  opacity: 1;
+}
+
+:--oc-textarea:hover {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-hover-border);
+}
+
+:--oc-textarea:focus,
+:--oc-textarea:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-accent),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-focus-ring);
+  outline: 0;
+}
+
+:--oc-textarea:user-invalid {
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-bad),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-invalid-ring);
+}
+
+:--oc-textarea:read-only {
+  color: var(--site-text-2);
+}
+
+:--oc-textarea:disabled {
+  opacity: var(--oc-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:--oc-textarea-in-card,
+:--oc-textarea-in-card:hover,
+:--oc-textarea-in-card:focus,
+:--oc-textarea-in-card:focus-visible {
+  border-radius: 0 0 var(--oc-radius-lg) var(--oc-radius-lg);
+  background: none;
+  box-shadow: none;
+}
+
+/* Source, input and output: code, so the mono face. */
+:--oc-textarea-code {
+  font: var(--oc-text-mono-small);
+  tab-size: 4;
+}
+
+:--oc-textarea-one-line {
+  min-height: var(--oc-input-height);
+  height: var(--oc-input-height);
+  padding-block: calc((var(--oc-input-height) - 20px) / 2);
+}

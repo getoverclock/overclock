@@ -1,0 +1,42 @@
+/* Home: the shell of the page `/` (marked by the page-shell adapter). Its posts are the blog component's. */
+@custom-selector :--oc-home-shell #body[data-oc-home];
+
+/*
+ * The boxes of the aside on home: any box, the next contests, the streams and the recent actions. Of the next contests:
+ * the box and the title.
+ */
+@custom-selector :--oc-home-box #sidebar > .sidebox;
+@custom-selector :--oc-home-next #sidebar > .sidebox[data-oc-aside-block='pay-attention'];
+@custom-selector :--oc-home-next-box [data-oc-aside-block='pay-attention'];
+@custom-selector :--oc-home-streams #sidebar > .sidebox[data-oc-aside-block='streams'];
+@custom-selector :--oc-home-next-title [data-oc-aside-block='pay-attention'] > div.caption;
+
+/*
+ * The two lists of people, top rated and top contributors: the box, its table, a row after the fifth of top rated and a
+ * cell. Top contributors, the second one, is closed until a click.
+ */
+@custom-selector :--oc-home-people-table .sidebox.top-contributed > table.rtable;
+@custom-selector :--oc-home-people-later
+  .sidebox.top-contributed:not(.top-contributed ~ div) > table tr:nth-child(n + 7);
+@custom-selector :--oc-home-people-place .sidebox.top-contributed > table.rtable td:first-child;
+@custom-selector :--oc-home-people-name .sidebox.top-contributed > table.rtable td:nth-child(2);
+@custom-selector :--oc-home-contributors-table .top-contributed ~ .top-contributed > table;
+@custom-selector :--oc-home-contributors-title .top-contributed ~ .top-contributed > div.caption;
+@custom-selector :--oc-home-contributors-link
+  .top-contributed ~ .top-contributed > .bottom-links td[style*='text-align:right'];
+@custom-selector :--oc-home-contributors-closed-part
+  .top-contributed ~ .top-contributed:not([data-oc-open]) > table,
+  .top-contributed ~ .top-contributed:not([data-oc-open]) > .bottom-links;
+
+/* One stream: its box, its title, who streams and when. */
+@custom-selector :--oc-home-stream .sidebox ._StreamsSidebarFrame_stream;
+@custom-selector :--oc-home-stream-next .sidebox ._StreamsSidebarFrame_stream + ._StreamsSidebarFrame_stream;
+@custom-selector :--oc-home-stream-name .sidebox ._StreamsSidebarFrame_stream > ._StreamsSidebarFrame_name;
+@custom-selector :--oc-home-stream-user .sidebox ._StreamsSidebarFrame_stream > ._StreamsSidebarFrame_user;
+@custom-selector :--oc-home-stream-time .sidebox ._StreamsSidebarFrame_stream > ._StreamsSidebarFrame_timeMark;
+@custom-selector :--oc-home-streams-note .sidebox .moreRunningStreamsSidebarNote;
+
+/* The first box while what it holds is still being parsed, so nothing says yet that it is the next contests. */
+@custom-selector :--oc-home-box-unread
+  #sidebar:not([data-oc-aside-read]) > div.sidebox:first-of-type:not([data-oc-aside-block]);
+@custom-selector :--oc-home-recent #sidebar > .sidebox[data-oc-aside-block='recent-actions'];

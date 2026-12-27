@@ -1,0 +1,533 @@
+/*
+ * The extension popup: its own 360 px document. It draws with the tokens and roles of the applied theme, and with
+ * Overclock Light or Overclock Dark by the system while the site look is Classic (main.ts sets the attributes).
+ * Anatomy: the design mock's popup.html, kit-appearance.css and the oc-popup rules of kit-pages.css.
+ */
+
+.oc-popup-loading body {
+  visibility: hidden;
+}
+
+html {
+  background: var(--site-bg);
+  scrollbar-color: color-mix(in oklab, var(--site-text) 24%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.oc-popup {
+  width: 360px;
+  margin: 0;
+  background: var(--site-bg);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.oc-popup [hidden] {
+  display: none;
+}
+
+/*
+ * Chrome shows at most 600 px of a popup. While "All settings" is closed the popup is never taller, whatever rows
+ * the sections hold: a theme list gives up rows first, and the Appearance section scrolls when that is not enough.
+ */
+.oc-popup:has(> main > #more[hidden]) {
+  display: flex;
+  flex-direction: column;
+  max-height: 600px;
+
+  & > main,
+  & .oc-settings__section:has(> .oc-appearance) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  & .oc-settings__section:has(> .oc-appearance) {
+    overflow-y: auto;
+  }
+
+  & .oc-appearance,
+  & .oc-themepicks {
+    min-height: 0;
+  }
+
+  /* A flex item with a set height would give up pixels before the list does */
+  & > .oc-popup__head,
+  & > .oc-popup__foot,
+  & .oc-settings__section:not(:has(> .oc-appearance)),
+  & .oc-settings__label,
+  & .oc-appearance > .oc-segmented,
+  & .oc-appearance > .oc-addtheme,
+  & .oc-appearance__note,
+  & .oc-themepick {
+    flex: none;
+  }
+
+  & .oc-themes {
+    min-height: var(--oc-theme-row-height);
+  }
+}
+
+.oc-popup h1,
+.oc-popup h2,
+.oc-popup p {
+  margin: 0;
+}
+
+/* ---------- Head, sections, rows, foot ---------- */
+.oc-popup__head {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  height: 52px;
+  padding: 0 var(--oc-space-4);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+}
+
+/* The product logo: the drawing is inline SVG with its own brand colors */
+.oc-popup__logo {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.oc-popup__name {
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+}
+
+.oc-popup__for {
+  margin-left: auto;
+  color: var(--site-text-3);
+}
+
+.oc-popup__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  height: 44px;
+  padding: 0 var(--oc-space-4);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+
+  & > :first-child {
+    margin-right: auto;
+  }
+
+  & .oc-icon {
+    transition: rotate var(--oc-dur-2) var(--oc-ease-out);
+  }
+
+  & [aria-expanded='true'] .oc-icon {
+    rotate: 180deg;
+  }
+}
+
+#more > .oc-settings__section {
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+/* ---------- Notice of a remote flag ---------- */
+.oc-popup__notice {
+  flex: none;
+  padding: var(--oc-space-3) var(--oc-space-4);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line-soft);
+  font: var(--oc-text-small);
+  color: var(--site-text);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* One low row: the theme list above needs the room */
+.oc-popup__pictures {
+  flex: none;
+  padding-block: 0;
+}
+
+/* Its first row has no help and so no room of its own under the title */
+#practice {
+  padding-top: var(--oc-space-1);
+}
+
+/* ---------- Pause: the state on top while Overclock does not run, else one quiet row over the foot ---------- */
+.oc-popup__state {
+  cursor: default;
+
+  &:has(small) {
+    padding: 0;
+  }
+
+  & > .oc-button {
+    flex: none;
+  }
+}
+
+.oc-popup__pause {
+  flex: none;
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+.oc-popup__pause-opener {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0 var(--oc-space-4);
+  border: 0;
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    color: var(--site-text);
+  }
+
+  &:focus-visible {
+    outline: var(--oc-focus-ring);
+    outline-offset: calc(-1 * var(--oc-focus-width));
+  }
+
+  & > svg {
+    transition: rotate var(--oc-dur-2) var(--oc-ease-out);
+  }
+
+  &[aria-expanded='true'] > svg {
+    rotate: 180deg;
+  }
+}
+
+.oc-popup__pauses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--oc-space-2);
+  padding: 0 var(--oc-space-4) var(--oc-space-3);
+
+  & > small {
+    grid-column: 1 / -1;
+    font: var(--oc-text-small);
+    color: var(--site-text-2);
+  }
+}
+
+/* The popup is too narrow for a text and its choices side by side */
+.oc-settings__row:has(> .oc-segmented) {
+  flex-wrap: wrap;
+  gap: var(--oc-space-2) var(--oc-space-3);
+
+  & > :first-child {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- Appearance control ---------- */
+.oc-appearance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+  margin-top: 6px;
+}
+
+/* The mock's fill: each option takes the room its label needs, so "Match system" is not cut */
+.oc-appearance > .oc-segmented {
+  display: flex;
+  width: 100%;
+
+  & > button {
+    flex: 1 1 auto;
+  }
+}
+
+.oc-appearance__note {
+  font: var(--oc-text-small);
+  color: var(--site-text-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Theme list ---------- */
+.oc-themes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  /* Whole rows only (main.ts fits the height that is left); the bar says that the list scrolls */
+  max-height: calc(6 * var(--oc-theme-row-height));
+  margin: 0 calc(-1 * var(--oc-space-2));
+  overflow-y: auto;
+  outline: 0;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+
+  /* Only a bar drawn with ::-webkit-scrollbar stays on a Mac, and it needs both of these at auto */
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+
+  &:focus-visible {
+    outline: 0;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: var(--oc-radius-full);
+    background: var(--site-line-strong);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--site-text-3);
+  }
+
+  & > .oc-theme {
+    scroll-snap-align: start;
+  }
+}
+
+.oc-theme {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  flex: none;
+  height: var(--oc-theme-row-height);
+  padding: 0 var(--oc-space-2);
+  border-radius: var(--oc-menu-item-radius);
+  color: var(--site-text);
+  cursor: default;
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+
+  &:hover {
+    background: var(--site-hover);
+  }
+
+  /* The row under the arrow key cursor: the page shows this theme until Enter or Escape */
+  &.is-active {
+    background: var(--site-selected);
+  }
+
+  &[aria-selected='true'] .oc-theme__name {
+    font-weight: var(--oc-weight-medium);
+  }
+}
+
+.oc-themes:focus-visible .oc-theme.is-active {
+  outline: var(--oc-focus-ring);
+  outline-offset: calc(-1 * var(--oc-focus-width));
+}
+
+.oc-theme__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-theme__meta {
+  font: var(--oc-text-small);
+  color: var(--site-text-3);
+}
+
+/* The check marks the kept theme; it holds its place on the other rows so names and states line up */
+.oc-theme__check {
+  color: var(--site-accent-text);
+  visibility: hidden;
+
+  [aria-selected='true'] > & {
+    visibility: visible;
+  }
+}
+
+/* A row that is an action, not a theme: its icon takes the swatch's place so the names stay on one line */
+.oc-theme__glyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--oc-swatch-width);
+  color: var(--site-text-3);
+}
+
+/* ---------- Swatch: the theme in four of its own roles, set by data-theme on the swatch ---------- */
+.oc-swatch {
+  display: grid;
+  grid-template-columns: 1fr 10px;
+  grid-template-rows: 1fr 1fr;
+  flex: none;
+  width: var(--oc-swatch-width);
+  height: var(--oc-swatch-height);
+  border-radius: var(--oc-swatch-radius);
+  background: var(--site-bg);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+  color: var(--site-text);
+  overflow: clip;
+
+  &::before {
+    content: 'Aa';
+    grid-row: 1 / span 2;
+    place-self: center;
+    font: var(--oc-text-caption);
+    font-weight: var(--oc-weight-strong);
+    line-height: 1;
+  }
+
+  & > i {
+    background: var(--site-surface-2);
+  }
+
+  & > i:first-child {
+    background: var(--site-accent);
+  }
+}
+
+/* ---------- Match system: one theme for a light system, one for a dark system ---------- */
+.oc-themepicks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-1);
+
+  & > .oc-themes {
+    max-height: calc(4 * var(--oc-theme-row-height) + 2 * var(--oc-space-1));
+    margin: 0;
+    padding: var(--oc-space-1);
+    scroll-padding: var(--oc-space-1);
+    border-radius: var(--oc-radius-md);
+    background: var(--site-surface);
+    box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  }
+
+  /* The open list needs this line's room to show a second theme */
+  &:has(> .oc-themes) + .oc-appearance__note {
+    display: none;
+  }
+}
+
+.oc-themepick {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  width: 100%;
+  height: var(--oc-size-lg);
+  margin: 0;
+  padding: 0 var(--oc-space-2) 0 var(--oc-space-3);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    box-shadow var(--oc-dur-2) var(--oc-ease-out);
+
+  &:hover,
+  &[aria-expanded='true'] {
+    box-shadow: inset 0 0 0 var(--oc-border) var(--site-line-strong);
+  }
+
+  &:active {
+    background: color-mix(in oklab, var(--site-text) 4%, var(--site-surface));
+  }
+
+  & > .oc-icon:last-child {
+    color: var(--site-text-3);
+    transition: rotate var(--oc-dur-2) var(--oc-ease-out);
+  }
+
+  &[aria-expanded='true'] > .oc-icon:last-child {
+    rotate: 180deg;
+  }
+}
+
+.oc-themepick__label {
+  flex: none;
+  width: 80px;
+  white-space: nowrap;
+  color: var(--site-text-2);
+}
+
+/* ---------- Your own themes: a quiet row after the list opens the file and paste inputs ---------- */
+.oc-themes__add {
+  width: calc(100% + 2 * var(--oc-space-2));
+  margin: calc(-1 * var(--oc-space-2)) calc(-1 * var(--oc-space-2)) 0;
+  border: 0;
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--site-text);
+  }
+
+  &:active {
+    background: var(--site-pressed);
+  }
+
+  &[aria-expanded='true'] {
+    color: var(--site-text);
+  }
+}
+
+.oc-addtheme {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oc-space-2);
+
+  & textarea {
+    width: 100%;
+    min-height: 60px;
+    resize: vertical;
+    font: var(--oc-text-mono-small);
+  }
+}
+
+/* The open form takes the height of four theme rows */
+.oc-appearance:has(.oc-addtheme) > .oc-themes {
+  max-height: calc(2 * var(--oc-theme-row-height));
+}
+
+.oc-addtheme__actions {
+  display: flex;
+  gap: var(--oc-space-2);
+}
+
+.oc-addtheme__error {
+  font: var(--oc-text-small);
+  color: var(--site-bad);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.oc-addtheme__mine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-sm);
+}
+
+/* The popup opened in a tab to import a backup: the same column, centred on the page */
+.oc-popup-page .oc-popup {
+  margin: var(--oc-space-8) auto;
+}

@@ -1,0 +1,1793 @@
+/*
+ * Profile in palette themes: the profile card in its Standard layout with the parts every card uses, the card picker,
+ * then the rating graph and the activity heatmap as sections with one title row structure and a hairline.
+ */
+
+.oc-profile-hero[data-oc-rank='gray'],
+.oc-profile-hero [data-oc-rank='gray'],
+.oc-graph-card-value[data-oc-rank='gray'] {
+  --rank: var(--rank-gray);
+  --oc-rank-type: var(--oc-rank-display-gray);
+}
+
+.oc-profile-hero[data-oc-rank='green'],
+.oc-profile-hero [data-oc-rank='green'],
+.oc-graph-card-value[data-oc-rank='green'] {
+  --rank: var(--rank-green);
+  --oc-rank-type: var(--oc-rank-display-green);
+}
+
+.oc-profile-hero[data-oc-rank='cyan'],
+.oc-profile-hero [data-oc-rank='cyan'],
+.oc-graph-card-value[data-oc-rank='cyan'] {
+  --rank: var(--rank-cyan);
+  --oc-rank-type: var(--oc-rank-display-cyan);
+}
+
+.oc-profile-hero[data-oc-rank='blue'],
+.oc-profile-hero [data-oc-rank='blue'],
+.oc-graph-card-value[data-oc-rank='blue'] {
+  --rank: var(--rank-blue);
+  --oc-rank-type: var(--oc-rank-display-blue);
+}
+
+.oc-profile-hero[data-oc-rank='violet'],
+.oc-profile-hero [data-oc-rank='violet'],
+.oc-graph-card-value[data-oc-rank='violet'] {
+  --rank: var(--rank-violet);
+  --oc-rank-type: var(--oc-rank-display-violet);
+}
+
+.oc-profile-hero[data-oc-rank='orange'],
+.oc-profile-hero [data-oc-rank='orange'],
+.oc-graph-card-value[data-oc-rank='orange'] {
+  --rank: var(--rank-orange);
+  --oc-rank-type: var(--oc-rank-display-orange);
+}
+
+.oc-profile-hero[data-oc-rank='red'],
+.oc-profile-hero [data-oc-rank='red'],
+.oc-graph-card-value[data-oc-rank='red'] {
+  --rank: var(--rank-red);
+  --oc-rank-type: var(--oc-rank-display-red);
+}
+
+.oc-profile-hero[data-oc-rank='black'],
+.oc-profile-hero [data-oc-rank='black'],
+.oc-graph-card-value[data-oc-rank='black'] {
+  --rank: var(--rank-black);
+  --oc-rank-type: var(--rank-black);
+}
+
+/* The band colour of a rank, for the ladder, the wash behind the rank block and the player card's glow */
+.oc-profile-hero[data-oc-band='newbie'],
+.oc-profile-hero [data-oc-band='newbie'] {
+  --oc-band: var(--oc-rank-newbie-band);
+  --oc-band-tint: var(--oc-rank-newbie-tint);
+}
+
+.oc-profile-hero[data-oc-band='pupil'],
+.oc-profile-hero [data-oc-band='pupil'] {
+  --oc-band: var(--oc-rank-pupil-band);
+  --oc-band-tint: var(--oc-rank-pupil-tint);
+}
+
+.oc-profile-hero[data-oc-band='specialist'],
+.oc-profile-hero [data-oc-band='specialist'] {
+  --oc-band: var(--oc-rank-specialist-band);
+  --oc-band-tint: var(--oc-rank-specialist-tint);
+}
+
+.oc-profile-hero[data-oc-band='expert'],
+.oc-profile-hero [data-oc-band='expert'] {
+  --oc-band: var(--oc-rank-expert-band);
+  --oc-band-tint: var(--oc-rank-expert-tint);
+}
+
+.oc-profile-hero[data-oc-band='candidate-master'],
+.oc-profile-hero [data-oc-band='candidate-master'] {
+  --oc-band: var(--oc-rank-candidate-master-band);
+  --oc-band-tint: var(--oc-rank-candidate-master-tint);
+}
+
+.oc-profile-hero[data-oc-band='master'],
+.oc-profile-hero [data-oc-band='master'] {
+  --oc-band: var(--oc-rank-master-band);
+  --oc-band-tint: var(--oc-rank-master-tint);
+}
+
+.oc-profile-hero[data-oc-band='international-master'],
+.oc-profile-hero [data-oc-band='international-master'] {
+  --oc-band: var(--oc-rank-international-master-band);
+  --oc-band-tint: var(--oc-rank-international-master-tint);
+}
+
+.oc-profile-hero[data-oc-band='grandmaster'],
+.oc-profile-hero [data-oc-band='grandmaster'] {
+  --oc-band: var(--oc-rank-grandmaster-band);
+  --oc-band-tint: var(--oc-rank-grandmaster-tint);
+}
+
+.oc-profile-hero[data-oc-band='international-grandmaster'],
+.oc-profile-hero [data-oc-band='international-grandmaster'] {
+  --oc-band: var(--oc-rank-international-grandmaster-band);
+  --oc-band-tint: var(--oc-rank-international-grandmaster-tint);
+}
+
+.oc-profile-hero[data-oc-band='legendary-grandmaster'],
+.oc-profile-hero [data-oc-band='legendary-grandmaster'] {
+  --oc-band: var(--oc-rank-legendary-grandmaster-band);
+  --oc-band-tint: var(--oc-rank-legendary-grandmaster-tint);
+}
+
+/*
+ * The card, one surface in every layout. The rules up to the picker draw Standard and the parts the cards share;
+ * profile-cards.css holds what the other three change.
+ */
+.oc-profile-hero {
+  /* One shade of a rank on the whole card: the emblem, the bar and the glow take the colour of the large type */
+  --oc-emblem-gray: var(--oc-rank-display-gray);
+  --oc-emblem-green: var(--oc-rank-display-green);
+  --oc-emblem-cyan: var(--oc-rank-display-cyan);
+  --oc-emblem-blue: var(--oc-rank-display-blue);
+  --oc-emblem-violet: var(--oc-rank-display-violet);
+  --oc-emblem-orange: var(--oc-rank-display-orange);
+  --oc-emblem-red: var(--oc-rank-display-red);
+
+  display: block;
+  margin: 0;
+  padding: var(--oc-space-6);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-xl);
+  background: var(--site-surface);
+  color: var(--site-text);
+  container: oc-profile-card / inline-size;
+}
+
+/* A theme sets the tint itself where the plain mix would leave the large type under 3:1 (rankTints in ranks.ts) */
+.oc-profile-hero[data-oc-pc='standard'][data-oc-band] {
+  background:
+    radial-gradient(
+      620px 440px at 0 0,
+      var(--oc-band-tint, color-mix(in oklab, var(--oc-band) var(--oc-profile-rank-wash), transparent)) 0,
+      transparent 100%
+    ),
+    var(--site-surface);
+}
+
+.oc-profile-card {
+  display: grid;
+  grid-template-columns: 416px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head head photo'
+    'rank facts photo';
+  align-items: start;
+  gap: var(--oc-space-5) var(--oc-space-8);
+}
+
+.oc-profile-hero-no-photo .oc-profile-card {
+  grid-template-columns: 416px minmax(0, 1fr);
+  grid-template-areas:
+    'head head'
+    'rank facts';
+}
+
+/* The line under the name takes the full width of the head, so it stays one line beside four buttons */
+.oc-profile-card-head {
+  display: grid;
+  grid-area: head;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 0 var(--oc-space-4);
+  min-width: 0;
+  min-height: 68px;
+}
+
+.oc-profile-card-head > .oc-profile-card-who {
+  display: contents;
+}
+
+.oc-profile-card-head .oc-profile-hero-who {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.oc-profile-card-who {
+  min-width: 0;
+}
+
+.oc-profile-hero-name {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font: var(--oc-profile-handle-font);
+}
+
+/* The handle carries its own size: the page's heading name also matches the h1 and wins there */
+.oc-profile-hero-handle,
+.oc-profile-hero-handle:hover {
+  min-width: 0;
+  border-radius: var(--oc-radius-xs);
+  color: var(--oc-rank-type, var(--site-text));
+  font: var(--oc-profile-handle-font);
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.oc-profile-hero[data-oc-pc='standard'] .oc-profile-hero-name[data-oc-length='longest'] > .oc-profile-hero-handle {
+  font: 700 32px/36px var(--oc-font-display);
+}
+
+.oc-profile-hero-handle:focus-visible,
+.oc-institute-link:focus-visible,
+.oc-profile-hero-place-link:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 2px;
+}
+
+.oc-profile-hero-separator {
+  opacity: 0.6;
+}
+
+.oc-profile-hero-badges {
+  display: inline-flex;
+  gap: var(--oc-space-1);
+}
+
+.oc-profile-hero-badge {
+  width: 24px;
+  height: 24px;
+  border: 0;
+}
+
+.oc-profile-hero-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  margin: var(--oc-space-1) 0 0 -17px;
+  clip-path: inset(-4px -4px -4px 13px);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+/* Every item carries the dot before it. The line starts 17 px early and is cut there, so no row begins or ends on one */
+.oc-profile-hero-item {
+  position: relative;
+  min-width: 0;
+  padding: 0 0 0 17px;
+}
+
+.oc-profile-hero-item::before {
+  position: absolute;
+  left: 0;
+  width: 17px;
+  color: var(--site-text-3);
+  text-align: center;
+  content: '·' / '';
+}
+
+.oc-profile-hero-seen {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+}
+
+.oc-profile-hero-online {
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0 0;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-ok);
+}
+
+.oc-profile-hero-up {
+  color: var(--site-ok);
+  font-weight: 600;
+}
+
+.oc-profile-hero-first-letter {
+  color: var(--rank-first);
+}
+
+.oc-profile-hero-actions {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: start;
+  gap: var(--oc-space-2);
+  margin: 6px 0 0;
+}
+
+/* The button of the rank up moment draws itself later; its place is there from the first frame */
+.oc-pc-relive {
+  flex: none;
+  min-width: 226px;
+  min-height: 50px;
+}
+
+/* Rank block: emblem, title, rating with its last change, the ladder of all ranks, next rank and peak */
+.oc-rank-hero {
+  grid-area: rank;
+  min-width: 0;
+}
+
+.oc-rank-hero-top {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-5);
+}
+
+.oc-rank-hero-emblem {
+  flex: none;
+  line-height: 0;
+}
+
+.oc-rank-hero-text {
+  min-width: 0;
+}
+
+.oc-rank-hero-title {
+  color: var(--oc-rank-type, var(--site-text-2));
+  font: var(--oc-profile-rank-font);
+  letter-spacing: -0.02em;
+}
+
+.oc-rank-hero-title-long {
+  font: var(--oc-profile-rank-long-font);
+}
+
+.oc-profile-hero:not([data-oc-band]) .oc-rank-hero-title {
+  color: var(--site-text-2);
+}
+
+.oc-rank-hero-none {
+  margin: var(--oc-space-1) 0 0;
+  color: var(--site-text-2);
+  font: 450 14px/20px var(--oc-font-sans);
+}
+
+.oc-rank-hero-figure {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--oc-space-3);
+  margin: var(--oc-space-1) 0 0;
+}
+
+/* Proportional figures: a tabular 1 starts 5 px right of the title's edge */
+.oc-rank-hero-rating {
+  color: var(--oc-rank-type, var(--site-text));
+  font: var(--oc-profile-rating-font);
+  letter-spacing: -0.04em;
+}
+
+/* The box is as wide as its text will be, so the rating stays where it is when the page's contest data arrives */
+.oc-rank-change {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 52px;
+  padding: 0 0 7px;
+}
+
+.oc-rank-change-chip {
+  display: inline-flex;
+  align-items: center;
+  height: var(--oc-size-sm);
+  padding: 0 10px;
+  border-radius: var(--oc-radius-full);
+  color: var(--site-text-2);
+  font: 700 12px/16px var(--oc-font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-rank-change[data-oc-tone] > .oc-rank-change-chip {
+  background: var(--oc-profile-inset);
+}
+
+.oc-rank-change[data-oc-tone='up'] > .oc-rank-change-chip {
+  background: var(--site-ok-soft);
+  color: var(--site-ok);
+}
+
+.oc-rank-change-age {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+}
+
+.oc-rank-ladder {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 12px;
+  margin: var(--oc-space-6) 0 0;
+}
+
+.oc-rank-ladder-band {
+  position: relative;
+  flex: 1 1 0;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--oc-band);
+}
+
+.oc-rank-ladder-band:first-child {
+  border-radius: 6px 2px 2px 6px;
+}
+
+.oc-rank-ladder-band:last-child {
+  border-radius: 2px 6px 6px 2px;
+}
+
+.oc-rank-ladder-current {
+  flex-grow: 3.2;
+  height: 12px;
+}
+
+.oc-rank-ladder-empty {
+  opacity: 0.55;
+}
+
+.oc-rank-ladder-pin {
+  position: absolute;
+  top: 50%;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-text);
+  transform: translate(-50%, -50%);
+}
+
+.oc-rank-ladder-now {
+  width: 6px;
+  height: 22px;
+  box-shadow: 0 0 0 3px var(--site-surface);
+}
+
+.oc-rank-ladder-peak {
+  width: 2px;
+  height: 18px;
+  opacity: 0.72;
+}
+
+@media (forced-colors: active) {
+  /* The browser paints a plate behind text, and the one of these tall figures covers the title above them */
+  .oc-rank-hero-rating {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  /* The bands say their rank by color alone */
+  .oc-rank-ladder {
+    forced-color-adjust: none;
+  }
+
+  .oc-rank-ladder-pin {
+    background: CanvasText;
+  }
+
+  .oc-rank-ladder-now {
+    box-shadow: 0 0 0 3px Canvas;
+  }
+}
+
+.oc-rank-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--oc-space-1) var(--oc-space-4);
+  min-height: 28px;
+  margin: var(--oc-space-3) 0 0;
+  color: var(--site-text-2);
+  font: 450 13px/20px var(--oc-font-sans);
+}
+
+.oc-rank-hero-number {
+  color: var(--site-text);
+  font: var(--oc-profile-stat-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.oc-rank-hero-next-rank,
+.oc-rank-hero-peak-rank {
+  color: var(--rank, var(--site-text));
+  font-weight: 600;
+}
+
+.oc-rank-hero-peak {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--oc-space-2);
+}
+
+.oc-rank-hero-peak > .oc-emblem {
+  align-self: center;
+}
+
+.oc-rank-hero-peak .oc-rank-hero-number {
+  color: var(--oc-rank-type);
+  font: 700 22px/28px var(--oc-font-display);
+}
+
+.oc-rank-hero-at-peak {
+  color: var(--site-text);
+  font-weight: 600;
+}
+
+/* Facts: one plate for the institution and the place, then the number tiles */
+.oc-profile-card-facts {
+  display: grid;
+  grid-area: facts;
+  gap: var(--oc-space-3);
+  min-width: 0;
+}
+
+.oc-institute {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-4);
+  box-sizing: border-box;
+  min-width: 0;
+  height: 76px;
+  padding: var(--oc-space-2) var(--oc-space-4) var(--oc-space-2) var(--oc-space-2);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface-2);
+}
+
+.oc-institute-link,
+.oc-institute-link:visited,
+.oc-institute-link:hover {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  min-width: 0;
+  border-radius: var(--oc-radius-md);
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+.oc-institute-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: var(--oc-radius-md);
+  background: var(--oc-profile-inset);
+}
+
+.oc-institute-mark .oc-institution-glyph-cut {
+  fill: var(--oc-profile-inset);
+}
+
+/* Logos are drawn for a white page in every theme */
+.oc-institute-mark-logo {
+  background: var(--oc-emblem-light);
+  box-shadow: inset 0 0 0 var(--oc-border) color-mix(in oklab, var(--oc-emblem-deep) 10%, transparent);
+}
+
+.oc-institute-mark img {
+  width: 80%;
+  height: 80%;
+  border: 0;
+  object-fit: contain;
+}
+
+.oc-institute-flag {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 6px;
+  border-radius: var(--oc-radius-md);
+  background: var(--oc-profile-inset);
+}
+
+.oc-institute-flag > .oc-ico {
+  color: var(--site-text-2);
+}
+
+.oc-institute-flag .oc-profile-hero-flag {
+  width: 28px;
+  height: 20px;
+}
+
+.oc-institute-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.oc-institute-label {
+  color: var(--site-text-3);
+  font: var(--oc-label-font);
+}
+
+.oc-institute-name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--site-text);
+  font: 600 16px/20px var(--oc-font-sans);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.oc-institute-link:hover .oc-institute-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oc-institute-note {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-institute-place {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  max-width: 45%;
+  height: var(--oc-size-md);
+  padding: 0 var(--oc-space-3) 0 var(--oc-space-2);
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-full);
+  background: var(--oc-profile-inset);
+  color: var(--site-text);
+  font: 550 13px/20px var(--oc-font-sans);
+}
+
+.oc-profile-hero-flag {
+  flex: none;
+  width: 20px;
+  height: 14px;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 0 var(--oc-border) var(--site-line-soft);
+}
+
+.oc-profile-hero-place-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-profile-hero-place-link,
+.oc-profile-hero-place-link:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.oc-profile-hero-place-link:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oc-stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 56px;
+  gap: var(--oc-space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.oc-stat-tiles-tall {
+  grid-auto-rows: 100px;
+}
+
+.oc-stat-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--oc-space-2) var(--oc-space-4);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface-2);
+}
+
+.oc-stat-tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.oc-stat-tile-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--site-text-3);
+  font: var(--oc-label-font);
+  white-space: nowrap;
+}
+
+.oc-stat-tile-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--oc-space-3);
+  min-width: 0;
+  margin: 0;
+}
+
+.oc-stat-tile-value {
+  color: var(--site-text);
+  font: var(--oc-profile-stat-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-stat-tiles-tall .oc-stat-tile-value {
+  font: 650 22px/28px var(--oc-font-display);
+}
+
+/* On the own profile "Friend of" and "My friends" share the place of one tile: every other tile is two columns wide */
+.oc-stat-tiles-own {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.oc-stat-tiles-own > .oc-stat-tile {
+  grid-column: span 2;
+}
+
+.oc-stat-tiles-own > .oc-stat-tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.oc-stat-tiles-own > .oc-stat-tile-friend-of:nth-child(even),
+.oc-stat-tiles-own > .oc-stat-tile-friend-of:nth-child(even) + .oc-stat-tile-my-friends {
+  grid-column: span 1;
+}
+
+@container oc-profile-card (width >= 480px) {
+  .oc-stat-tiles-own > .oc-stat-tile-friend-of:nth-child(even),
+  .oc-stat-tiles-own > .oc-stat-tile-friend-of:nth-child(even) + .oc-stat-tile-my-friends {
+    padding-inline: var(--oc-space-3);
+  }
+}
+
+/* The link covers its whole box, so a click anywhere in it opens the friend list */
+.oc-my-friends {
+  position: relative;
+}
+
+.oc-my-friends-link,
+.oc-my-friends-link:visited,
+.oc-my-friends-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.oc-my-friends-link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--oc-radius-lg);
+  content: '';
+}
+
+/* These two have no padding beside their text, so the ring would cut through it */
+.oc-card-cell .oc-my-friends-link::after {
+  left: calc(-1 * var(--oc-space-2));
+}
+
+.oc-pc-menu-fact .oc-my-friends-link::after {
+  inset-inline: calc(-1 * var(--oc-space-2));
+}
+
+.oc-my-friends-link:focus-visible {
+  outline: none;
+}
+
+.oc-my-friends-link:focus-visible::after {
+  outline: var(--oc-focus-ring);
+  outline-offset: -2px;
+}
+
+.oc-my-friends-arrow {
+  display: inline-flex;
+  flex: none;
+  margin-left: var(--oc-space-1);
+  color: var(--site-text-3);
+  vertical-align: -1px;
+  transition: translate var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-my-friends:hover .oc-my-friends-link {
+  color: var(--site-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oc-my-friends:hover .oc-my-friends-arrow {
+  color: var(--site-text);
+  translate: 2px 0;
+}
+
+.oc-stat-tile .oc-my-friends-arrow {
+  align-self: center;
+  margin-left: 0;
+}
+
+/* One line high: the part for the last month wraps to a second line and is cut there when the two do not fit */
+.oc-late-note {
+  display: flex;
+  flex: 1 1 min-content;
+  flex-wrap: wrap;
+  height: 16px;
+  overflow: hidden;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+/* A visible note would count as a layout shift when its text arrives */
+.oc-late-note[data-oc-empty] {
+  visibility: hidden;
+}
+
+.oc-stat-tile-note {
+  justify-content: flex-end;
+}
+
+/* The column has its width before the picture loads, and a picture is never higher than the columns beside it, so
+   nothing moves. The picture is fitted, never cut and never drawn larger */
+.oc-profile-hero-photo {
+  display: grid;
+  grid-area: photo;
+  place-items: center;
+  width: 225px;
+}
+
+.oc-profile-hero-photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 225px;
+  max-height: 300px;
+  border: 0;
+  border-radius: var(--oc-radius-lg);
+}
+
+/* 900 to 1179 px with a picture: the plate right of the rating, ladder and foot under both, the tiles in one row */
+@container oc-profile-card (900px <= width < 1180px) {
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-profile-card {
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+    grid-template-areas:
+      'head head photo'
+      'rank plate photo'
+      'ladder ladder photo'
+      'foot foot photo'
+      'tiles tiles tiles';
+    row-gap: 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-rank-hero,
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-profile-card-facts {
+    display: contents;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-rank-hero-top {
+    grid-area: rank;
+    margin: var(--oc-space-5) 0 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-rank-ladder {
+    grid-area: ladder;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-rank-hero-foot {
+    grid-area: foot;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-institute {
+    grid-area: plate;
+    align-self: center;
+    margin: var(--oc-space-5) 0 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-stat-tiles {
+    grid-area: tiles;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-auto-rows: 56px;
+    margin: var(--oc-space-5) 0 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-stat-tile:last-child {
+    grid-column: auto;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-stat-tile-value {
+    font: var(--oc-profile-stat-font);
+  }
+}
+
+/* The tiles stand in one row here, so the pair always shares one place */
+@container oc-profile-card (860px <= width < 1180px) {
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-stat-tile-friend-of:not(:last-child) {
+    grid-column: span 1;
+    padding-inline: var(--oc-space-3);
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo)
+    .oc-stat-tile:not(.oc-stat-tile-friend-of)
+    + .oc-stat-tile-my-friends {
+    grid-column: span 2;
+  }
+}
+
+/* Two rows where half a tile is too narrow for "My friends": the pair stands under the other tiles */
+@container oc-profile-card (720px <= width < 860px) {
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo)
+    .oc-stat-tiles-own:has(> .oc-stat-tile-friend-of) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo)
+    .oc-stat-tiles-own:has(> .oc-stat-tile-friend-of)
+    > .oc-stat-tile:is(
+      .oc-stat-tile-friend-of,
+      .oc-stat-tile-my-friends,
+      :nth-last-child(n + 3):nth-last-child(-n + 4)
+    ) {
+    grid-column: span 3;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo)
+    .oc-stat-tiles-own:has(> .oc-stat-tile-friend-of):has(> :nth-child(5))
+    > .oc-stat-tile:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo)
+    .oc-stat-tiles-own:not(:has(> .oc-stat-tile-friend-of))
+    > .oc-stat-tile-my-friends {
+    grid-column: span 2;
+  }
+}
+
+@container oc-profile-card (width < 480px) {
+  .oc-stat-tiles-own:has(> .oc-stat-tile-friend-of) > .oc-stat-tile:nth-child(3):nth-last-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .oc-stat-tiles-own > .oc-stat-tile-friend-of:nth-child(even),
+  .oc-stat-tiles-own > .oc-stat-tile-friend-of:nth-child(even) + .oc-stat-tile-my-friends {
+    grid-column: span 2;
+  }
+}
+
+@container oc-profile-card (860px <= width < 1000px) {
+  .oc-profile-hero[data-oc-pc='standard'] .oc-stat-tile-my-friends > .oc-stat-tile-line {
+    gap: 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard'] .oc-stat-tiles-own > .oc-stat-tile-friend-of:not(:last-child),
+  .oc-profile-hero[data-oc-pc='standard'] .oc-stat-tiles-own > .oc-stat-tile-friend-of + .oc-stat-tile-my-friends {
+    padding-inline: var(--oc-space-2);
+  }
+}
+
+@container oc-profile-card (900px <= width < 1040px) {
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-institute {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--oc-space-2);
+    height: auto;
+    min-height: 76px;
+    padding: var(--oc-space-3);
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-institute-place {
+    max-width: 100%;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-stat-tile {
+    padding: var(--oc-space-2) var(--oc-space-3);
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-stat-tile-line {
+    gap: 0 var(--oc-space-2);
+  }
+}
+
+@container oc-profile-card (720px <= width < 900px) {
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-profile-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'head photo'
+      'rank photo'
+      'facts facts';
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-stat-tiles {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-auto-rows: 56px;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-stat-tile:last-child {
+    grid-column: auto;
+  }
+
+  .oc-stat-tile {
+    padding: var(--oc-space-2) var(--oc-space-3);
+  }
+
+  .oc-stat-tile-line {
+    gap: 0 var(--oc-space-2);
+  }
+}
+
+@container oc-profile-card (width < 920px) {
+  .oc-profile-hero-no-photo .oc-profile-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'rank'
+      'facts';
+  }
+
+  .oc-stat-tiles-tall {
+    grid-auto-rows: 56px;
+  }
+
+  .oc-stat-tiles-tall .oc-stat-tile-value {
+    font: var(--oc-profile-stat-font);
+  }
+}
+
+@container oc-profile-card (width < 720px) {
+  .oc-profile-card,
+  .oc-profile-hero-no-photo .oc-profile-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--oc-space-4);
+  }
+
+  .oc-profile-card {
+    grid-template-areas:
+      'photo'
+      'head'
+      'rank'
+      'facts';
+  }
+
+  .oc-profile-card-head {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .oc-profile-hero-actions {
+    flex-wrap: wrap;
+    grid-row: 3;
+    margin: var(--oc-space-4) 0 0;
+  }
+
+  /* The buttons start at the left edge here, so the menu opens from there and stays on the screen */
+  .oc-profile-hero[data-oc-pc='standard'] .oc-pc-more,
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-pc-more {
+    position: static;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard'] .oc-pc-menu,
+  .oc-profile-hero[data-oc-pc='quiet'] .oc-pc-menu {
+    right: auto;
+    left: 0;
+  }
+
+  /* A small picture beside the name; the lines under both take the full width */
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-profile-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-areas:
+      'photo name'
+      'who who'
+      'actions actions'
+      'rank rank'
+      'facts facts';
+    column-gap: var(--oc-space-3);
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-profile-card-head {
+    display: contents;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-profile-hero-name {
+    grid-area: name;
+    flex-wrap: wrap;
+    align-self: center;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-profile-hero-who {
+    grid-area: who;
+    margin-top: 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard']:not(.oc-profile-hero-no-photo) .oc-profile-hero-actions {
+    grid-area: actions;
+    margin: 0;
+  }
+
+  .oc-profile-hero[data-oc-pc='standard'] .oc-profile-hero-photo {
+    width: 72px;
+    height: 72px;
+    overflow: hidden;
+    border-radius: var(--oc-radius-md);
+    background: var(--site-surface-2);
+  }
+
+  .oc-profile-hero[data-oc-pc='standard'] .oc-profile-hero-photo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  .oc-institute-name {
+    -webkit-line-clamp: 3;
+  }
+
+  .oc-profile-hero-handle,
+  .oc-profile-hero-handle:hover,
+  .oc-profile-hero[data-oc-pc='standard'] .oc-profile-hero-name[data-oc-length='longest'] > .oc-profile-hero-handle {
+    font: 700 30px/34px var(--oc-font-display);
+  }
+
+  .oc-profile-hero-item::before {
+    display: none;
+  }
+
+  .oc-rank-hero-top {
+    gap: 14px;
+  }
+
+  .oc-rank-hero-emblem .oc-emblem {
+    width: auto;
+    height: 104px;
+  }
+
+  .oc-rank-hero-title {
+    font: 700 26px/30px var(--oc-font-display);
+  }
+
+  .oc-rank-hero-title-long {
+    font: 700 22px/26px var(--oc-font-display);
+  }
+
+  .oc-rank-hero-rating {
+    font: 700 56px/56px var(--oc-font-display);
+  }
+
+  .oc-rank-change {
+    padding: 0 0 var(--oc-space-1);
+  }
+
+  .oc-institute {
+    flex-wrap: wrap;
+    gap: var(--oc-space-2);
+    height: auto;
+    min-height: 76px;
+  }
+
+  .oc-institute-place {
+    max-width: 100%;
+  }
+
+  .oc-stat-tiles,
+  .oc-stat-tiles-tall {
+    grid-auto-rows: minmax(56px, auto);
+  }
+
+  .oc-stat-tile-line {
+    flex-wrap: wrap;
+  }
+
+  .oc-stat-tile-note {
+    justify-content: flex-start;
+  }
+}
+
+@container oc-profile-card (width < 480px) {
+  /* Some notes need a line of their own here. All get one, so a tile keeps its height when the texts arrive */
+  .oc-stat-tile-note {
+    flex-basis: 100%;
+  }
+}
+
+@container oc-profile-card (width < 400px) {
+  /* Four buttons and the longest tile texts fit 262 px, the content width of a 360 px window */
+  .oc-profile-hero:not([data-oc-pc='compact']) .oc-pc-btn {
+    padding: 0 var(--oc-space-3);
+  }
+
+  .oc-profile-hero:not([data-oc-pc='compact']) .oc-pc-btn .oc-ico {
+    display: none;
+  }
+
+  .oc-stat-tile {
+    padding: var(--oc-space-2) 10px;
+  }
+
+  .oc-rank-hero-figure {
+    flex-wrap: wrap;
+    gap: 6px var(--oc-space-3);
+  }
+
+  /* As wide as "+142 11 mo ago", so it is beside or under the rating from the start */
+  .oc-rank-change {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--oc-space-2);
+    min-width: 116px;
+    padding: 0;
+  }
+}
+
+/* The buttons of the card and the More menu */
+.oc-profile-hero .oc-pc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: var(--oc-size-lg);
+  padding: 0 14px;
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-full);
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: 600 13px/20px var(--oc-font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-profile-hero .oc-pc-icon-btn {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--oc-size-lg);
+  height: var(--oc-size-lg);
+  padding: 0;
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-full);
+  background: var(--site-surface);
+  color: var(--site-text-2);
+  cursor: pointer;
+  transition: background var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-profile-hero .oc-pc-btn:hover,
+.oc-profile-hero .oc-pc-icon-btn:hover,
+.oc-profile-hero .oc-pc-icon-btn[aria-expanded='true'] {
+  border-color: var(--site-line-strong);
+  background: var(--site-surface-2);
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+.oc-profile-hero .oc-pc-btn[aria-disabled='true'] {
+  color: var(--site-text-3);
+  cursor: default;
+}
+
+.oc-profile-hero .oc-pc-btn-failed > .oc-ico {
+  color: var(--site-bad);
+}
+
+.oc-profile-hero .oc-pc-btn[aria-pressed='true'] .oc-ico {
+  color: var(--site-warn);
+  fill: currentcolor;
+}
+
+.oc-profile-hero .oc-pc-btn:focus-visible,
+.oc-profile-hero .oc-pc-icon-btn:focus-visible,
+.oc-profile-hero .oc-pc-menu-item:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 1px;
+}
+
+.oc-profile-hero .oc-pc-menu {
+  min-width: 220px;
+  width: max-content;
+  padding: var(--oc-space-1);
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: var(--site-raised);
+  box-shadow: var(--oc-shadow-pop);
+}
+
+.oc-profile-hero .oc-pc-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  width: 100%;
+  height: var(--oc-size-md);
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-radius-sm);
+  background: transparent;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.oc-profile-hero .oc-pc-menu-item:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+.oc-profile-hero .oc-pc-menu-sep {
+  height: var(--oc-border);
+  margin: var(--oc-space-1) 0;
+  background: var(--site-line);
+}
+
+.oc-profile-hero .oc-pc-email {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-profile-hero .oc-pc-menu-facts {
+  margin: 0;
+  padding: var(--oc-space-1) 0;
+}
+
+.oc-profile-hero .oc-pc-menu-fact {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--oc-space-4);
+  padding: 2px var(--oc-space-2);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+}
+
+.oc-profile-hero .oc-pc-menu-fact-value {
+  margin: 0;
+  color: var(--site-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Only Compact leaves the date out of the card */
+.oc-profile-hero:not([data-oc-pc='compact']) .oc-pc-menu-registered {
+  display: none;
+}
+
+/* The drawing of a card in its picker and in Customize profile, on the holder of the size */
+.oc-card-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.oc-card-thumb-part {
+  fill: var(--site-line-strong);
+}
+
+.oc-card-thumb-rank {
+  fill: var(--rank-cyan);
+}
+
+.oc-card-thumb-picture {
+  fill: var(--site-text-3);
+}
+
+/* From the first paint until the profile card is built, so the card never replaces a box that was on screen */
+:--oc-root.oc-pc-on[data-oc-pc-wait] :--oc-profile-userbox-frame {
+  visibility: hidden;
+}
+
+/* The sections arrive over the footer, which must not be in the first window until then. */
+:--oc-root.oc-pc-on :--oc-profile-page-content {
+  min-height: 100vh;
+}
+
+/* Rating graph and activity heatmap: sections on the page, no box, one title row structure */
+:--oc-profile-rating-box,
+:--oc-profile-activity-box {
+  margin: var(--oc-profile-part-gap) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:--oc-profile-section-off {
+  display: none;
+}
+
+/* The graph's final height from the first paint: the page script grows the 300 px placeholder at document idle */
+:--oc-profile-rating-box {
+  min-height: calc(
+    var(--oc-plot-head-row) + var(--oc-space-2) + var(--oc-border) + var(--oc-space-3) + var(--oc-graph-height)
+  );
+  font: var(--oc-text-small);
+}
+
+:--oc-profile-activity {
+  margin: 0;
+  padding: 0;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+:--oc-profile-activity-head {
+  display: flex;
+  padding-top: 0;
+  padding-left: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1) var(--oc-space-2);
+  min-height: var(--oc-plot-head-row);
+  margin: 0 0 var(--oc-space-3);
+  padding-bottom: var(--oc-space-2);
+  border-bottom: var(--oc-border) solid var(--site-line);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-profile-activity-selector {
+  order: 1;
+  float: none;
+  right: auto;
+  bottom: auto;
+
+  /* The 32 px select stays inside the 28 px row of every section title */
+  margin: -2px 0;
+}
+
+/* The list is parsed before our title comes, which then fills the row beside it */
+:--oc-profile-activity-head:not(:has(> .oc-heat-head)) > :--oc-profile-activity-selector {
+  margin-left: auto;
+}
+
+/* The owner's privacy choice sits on the left of the row under the heatmap, the level key on its right */
+:--oc-profile-activity-box {
+  position: relative;
+}
+
+:--oc-profile-activity-privacy {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+}
+
+:--oc-profile-activity-privacy-label {
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+.oc-heat-head {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--oc-space-1) var(--oc-space-2);
+  min-width: 0;
+}
+
+.oc-heat-head-title {
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+}
+
+.oc-heat-head-sub {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-profile-activity-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: var(--oc-input-height-sm);
+  margin: var(--oc-space-3) 0 0;
+  padding-right: var(--oc-heat-gutter-right);
+  font: var(--oc-text-small);
+}
+
+:--oc-profile-activity-counters {
+  display: none;
+}
+
+.oc-heat-scale {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+  align-items: center;
+  gap: var(--oc-heat-gap);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-heat-scale > i {
+  width: var(--oc-heat-scale-cell);
+  height: var(--oc-heat-scale-cell);
+  border-radius: var(--oc-heat-radius);
+  background: var(--oc-heat-empty);
+}
+
+.oc-heat-scale > i:first-of-type {
+  margin-left: var(--oc-space-1);
+}
+
+.oc-heat-scale > i:last-of-type {
+  margin-right: var(--oc-space-1);
+}
+
+/* Overclock's heatmap: one column per week, whole pixel cells spread to fill the column, edges of the rating plot */
+:--oc-profile-activity-frame {
+  container: oc-activity / inline-size;
+}
+
+:--oc-chart-activity-host,
+.oc-heat {
+  min-height: calc(
+    var(--oc-heat-month-row) + 7 *
+      round(down, calc((100cqw - var(--oc-heat-gutter-left) - var(--oc-heat-gutter-right) - 52 * 3px) / 53), 1px) + 6 *
+      3px
+  );
+}
+
+@container oc-activity (width < 580px) {
+  :--oc-chart-activity-host,
+  .oc-heat {
+    min-height: calc(var(--oc-heat-month-row) + 7 * 8px + 6 * 2px);
+  }
+}
+
+:--oc-chart-activity-replaced,
+:--oc-root[data-oc-activity-wait] :--oc-profile-activity-frame {
+  display: none;
+}
+
+/* The drawing is still empty: what would change with the days shows with them. */
+:--oc-profile-activity-frame[aria-busy='true'] .oc-heat-head-sub,
+:--oc-profile-activity-frame[aria-busy='true'] :--oc-profile-activity-foot,
+:--oc-profile-activity-frame[aria-busy='true'] :--oc-profile-activity-privacy {
+  visibility: hidden;
+}
+
+.oc-heat {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.oc-heat-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Under 580 px of room a day would be smaller than 8 px: the weeks scroll beside the weekday names */
+.oc-heat[data-oc-heat-scrolls] .oc-heat-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  animation: oc-heat-weeks-go-on linear;
+  animation-timeline: scroll(self inline);
+}
+
+/* The weeks fade out at an edge where more of them follow */
+@keyframes oc-heat-weeks-go-on {
+  0% {
+    mask: linear-gradient(to left, transparent, currentcolor 24px, currentcolor calc(100% - 24px), currentcolor);
+  }
+
+  1%,
+  99% {
+    mask: linear-gradient(to left, transparent, currentcolor 24px, currentcolor calc(100% - 24px), transparent);
+  }
+
+  100% {
+    mask: linear-gradient(to left, currentcolor, currentcolor 24px, currentcolor calc(100% - 24px), transparent);
+  }
+}
+
+/* A mask would cut the focus ring */
+.oc-heat[data-oc-heat-scrolls] .oc-heat-scroll:focus-visible {
+  animation: none;
+}
+
+.oc-heat[data-oc-heat-scrolls] .oc-heat-months,
+.oc-heat[data-oc-heat-scrolls] .oc-heat-grid {
+  column-gap: var(--oc-heat-gap);
+  width: max-content;
+}
+
+/* The name of a month that starts in the last weeks ends at the last day, because the box cuts what is beyond it */
+.oc-heat[data-oc-heat-scrolls] .oc-heat-month[data-oc-heat-month-last] {
+  grid-column-end: -1;
+  justify-self: end;
+}
+
+.oc-heat-months,
+.oc-heat-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--oc-heat-columns), var(--oc-heat-cell));
+  justify-content: space-between;
+}
+
+.oc-heat-months {
+  height: var(--oc-heat-month-row);
+}
+
+.oc-heat-month {
+  overflow: visible;
+  color: var(--chart-axis);
+  font: var(--oc-chart-label-font);
+  white-space: nowrap;
+}
+
+.oc-heat-body {
+  display: flex;
+  margin-right: var(--oc-heat-gutter-right);
+}
+
+.oc-heat-days {
+  display: grid;
+  flex: none;
+  grid-template-rows: repeat(7, var(--oc-heat-cell));
+  row-gap: var(--oc-heat-gap);
+  align-items: center;
+  width: var(--oc-heat-gutter-left);
+  margin-top: var(--oc-heat-month-row);
+  padding-right: var(--oc-space-2);
+  box-sizing: border-box;
+  color: var(--chart-axis);
+  font: var(--oc-chart-label-font);
+  text-align: right;
+}
+
+.oc-heat-grid {
+  grid-template-rows: repeat(7, var(--oc-heat-cell));
+  grid-auto-flow: column;
+  row-gap: var(--oc-heat-gap);
+}
+
+.oc-heat-grid > i {
+  border-radius: var(--oc-heat-radius);
+  background: var(--oc-heat-empty);
+}
+
+.oc-heat-grid > i:hover {
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-text-3);
+}
+
+.oc-heat-grid > .oc-heat-pad {
+  visibility: hidden;
+}
+
+.oc-heat-scale > i[data-level='1'],
+.oc-heat-grid > i[data-level='1'] {
+  background: var(--oc-activity-1);
+}
+
+.oc-heat-scale > i[data-level='2'],
+.oc-heat-grid > i[data-level='2'] {
+  background: var(--oc-activity-2);
+}
+
+.oc-heat-scale > i[data-level='3'],
+.oc-heat-grid > i[data-level='3'] {
+  background: var(--oc-activity-3);
+}
+
+.oc-heat-scale > i[data-level='4'],
+.oc-heat-grid > i[data-level='4'] {
+  background: var(--oc-activity-4);
+}
+
+/*
+ * Settings: the photo is a narrow side column of the user box, so it never covers the form. The row runs from the
+ * right, so flex-start keeps the photo there while the form is not yet beside it.
+ */
+:--oc-profile-userbox-framed {
+  justify-content: flex-start;
+  gap: var(--oc-column-gap);
+}
+
+:--oc-profile-side {
+  margin: 0;
+}
+
+:--oc-profile-userbox-photo {
+  width: 100%;
+  border-radius: var(--oc-radius-lg);
+}
+
+:--oc-profile-userbox-framed > :--oc-profile-side {
+  flex: 0 0 var(--oc-form-settings-photo-width);
+  min-width: 0;
+}
+
+:--oc-profile-userbox-framed-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Beside the photo a field column of 360 px does not fit, so the photo goes over the form */
+@media (width < 700px) {
+  :--oc-profile-userbox-framed {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  :--oc-profile-userbox-framed > :--oc-profile-side {
+    flex: none;
+  }
+
+  :--oc-profile-userbox-framed-info {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* A box sits right before its label; Codeforces puts it at the far end of a 75% label column. */
+:--oc-profile-settings-checks {
+  display: block;
+  width: auto;
+}
+
+:--oc-profile-settings-check-row {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-lg);
+}
+
+:--oc-profile-settings-check-cell {
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  white-space: normal;
+}
+
+/* Friends: the star is a row action, shown on the hovered row only. */
+:--oc-profile-friend-star {
+  opacity: 0;
+  transition: opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-profile-friend-star-shown {
+  opacity: 1;
+}
+
+:--oc-profile-list-name,
+:--oc-profile-list-name-head {
+  text-align: left;
+  white-space: nowrap;
+}

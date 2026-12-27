@@ -1,0 +1,52 @@
+/*
+ * Table filter: the quick filter of a table title (row count, magnifier, input), and the problemset toolbar that
+ * Overclock adds above the table (rating chips, Random unsolved, Hide solved). The toolbar sits on the page with no
+ * card, 12 px above the table it filters. Chips, buttons and the switch keep their own components.
+ */
+
+:--oc-table-filter-count {
+  padding: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The magnifier bitmap gives way to a quiet 24 px icon button drawn from the search mark; it keeps its click */
+:--oc-table-filter-toggle {
+  content: linear-gradient(transparent, transparent);
+  box-sizing: border-box;
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  padding: 0;
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-text-3);
+  mask: var(--oc-table-search-mark) center / var(--oc-icon-size) no-repeat;
+  filter: none;
+  opacity: 1;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-table-filter-toggle:hover {
+  background: var(--site-text);
+}
+
+:--oc-table-filter-input {
+  height: var(--oc-size-sm);
+  padding: 0 var(--oc-space-2) 0 var(--oc-space-5);
+  border: var(--oc-border) solid var(--site-line-strong);
+  border-radius: var(--oc-radius-sm);
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: var(--oc-text-small);
+}
+
+:--oc-table-filter-input:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-table-filter-corner {
+  display: none;
+}

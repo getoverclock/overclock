@@ -1,0 +1,375 @@
+/* The language picker on the submit panel and on Codeforces' own submit pages: a trigger and a searchable list. */
+
+.oc-lang-picker {
+  position: relative;
+  min-width: 0;
+}
+
+/* The real select stays in the form for its value; Codeforces' Custom Test styles would otherwise show it */
+.oc-lang-picker > select[hidden] {
+  display: none !important;
+}
+
+.oc-lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--site-space-2);
+  max-width: 280px;
+  height: var(--site-control-h);
+  padding: 0 var(--site-space-2);
+  border: 0;
+  border-radius: var(--site-radius-sm);
+  background: transparent;
+  color: var(--site-text-2);
+  font: var(--site-text-control);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.oc-lang-trigger:hover,
+.oc-lang-trigger[aria-expanded='true'] {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.oc-lang-trigger:active {
+  background: var(--site-pressed);
+}
+
+.oc-lang-trigger:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-lang-trigger > .oc-ico {
+  flex: none;
+  color: var(--site-text-3);
+}
+
+.oc-lang-trigger-logo {
+  display: inline-flex;
+  flex: none;
+}
+
+.oc-lang-trigger-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-lang-trigger-version {
+  flex: none;
+  margin-left: calc(var(--site-space-1) - var(--site-space-2));
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-lang-trigger-version[hidden] {
+  display: none;
+}
+
+.oc-lang-picker .oc-lang-ico {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+.oc-lang-mono {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--site-radius-xs);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+  color: var(--site-text-2);
+  font: 600 9px/1 var(--site-font);
+  letter-spacing: -0.02em;
+}
+
+.oc-lang-pop {
+  position: absolute;
+  top: calc(100% + var(--site-space-1));
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  max-width: calc(100vw - var(--site-space-8));
+  padding: var(--site-space-1);
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius-md);
+  background: var(--site-surface);
+  box-shadow: var(--site-shadow-pop);
+  color: var(--site-text);
+  font: var(--site-text-control);
+  animation: oc-lang-pop-in 160ms ease-out;
+}
+
+.oc-lang-picker.is-start .oc-lang-pop {
+  right: auto;
+  left: 0;
+}
+
+.oc-lang-picker.is-above .oc-lang-pop {
+  top: auto;
+  bottom: calc(100% + var(--site-space-1));
+}
+
+.oc-lang-pop[hidden] {
+  display: none;
+}
+
+@keyframes oc-lang-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-lang-pop {
+    animation: none;
+  }
+}
+
+/* Two classes so Codeforces' `.table-form input { padding: 0.1em }` on its submit page does not win */
+.oc-lang-pop .oc-lang-search {
+  box-sizing: border-box;
+  flex: none;
+  width: 100%;
+  height: var(--site-control-h);
+  margin: 0 0 var(--site-space-1);
+  padding: 0 var(--site-space-2);
+  border: 1px solid var(--site-line-strong);
+  border-radius: var(--site-radius-sm);
+  background: var(--site-surface-2);
+  color: var(--site-text);
+  font: var(--site-text-control);
+}
+
+.oc-lang-search::placeholder {
+  color: var(--site-text-3);
+}
+
+.oc-lang-search:focus {
+  outline: 2px solid var(--site-accent);
+  outline-offset: -2px;
+}
+
+.oc-lang-list {
+  max-height: min(420px, 60vh, var(--oc-lang-list-room, 420px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.oc-lang-section-title {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--site-space-2);
+  color: var(--site-text-2);
+  font: 600 12px/16px var(--site-font);
+}
+
+.oc-lang-section-title[hidden],
+.oc-lang-section[hidden],
+.oc-lang-group[hidden],
+.oc-lang-option[hidden],
+.oc-lang-empty[hidden] {
+  display: none;
+}
+
+.oc-lang-group:not([hidden]) ~ .oc-lang-group:not([hidden]),
+.oc-lang-section + .oc-lang-section-title {
+  margin-top: var(--site-space-1);
+  box-shadow: inset 0 1px 0 var(--site-line);
+}
+
+.oc-lang-group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-2);
+  height: 24px;
+  margin-top: var(--site-space-1);
+  padding: 0 var(--site-space-2);
+  color: var(--site-text-2);
+  font: 600 12px/16px var(--site-font);
+}
+
+.oc-lang-group-title > .oc-lang-ico,
+.oc-lang-group-title > .oc-lang-mono {
+  opacity: 0.85;
+}
+
+.oc-lang-option {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: var(--site-space-2);
+  height: var(--site-control-h);
+  padding: 0 var(--site-space-2);
+  border-radius: var(--site-radius-sm);
+  color: var(--site-text);
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+.oc-lang-option.is-active {
+  background: var(--site-hover);
+}
+
+.oc-lang-option:active {
+  background: var(--site-pressed);
+}
+
+.oc-lang-option[aria-selected='true'] {
+  background: var(--site-accent-soft);
+  font-weight: 600;
+}
+
+.oc-lang-option[aria-selected='true'].is-active {
+  box-shadow: inset 0 0 0 1px var(--site-accent);
+}
+
+.oc-lang-option-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-lang-check {
+  display: inline-flex;
+  visibility: hidden;
+  color: var(--site-accent);
+}
+
+.oc-lang-option[aria-selected='true'] .oc-lang-check {
+  visibility: visible;
+}
+
+.oc-lang-empty {
+  padding: var(--site-space-3) var(--site-space-2);
+  color: var(--site-text-3);
+}
+
+/*
+ * Skinned looks: the trigger takes the select anatomy of the design system and the list the menu anatomy (oc-menu),
+ * from the same tokens as the kit. Classic keeps the rules above.
+ */
+html[data-oc-ds] .oc-lang-trigger {
+  gap: var(--oc-button-gap);
+  height: var(--oc-button-height-sm);
+  padding: var(--oc-button-padding-sm);
+  border-radius: var(--oc-button-radius);
+  font: var(--oc-button-font);
+  font-size: var(--oc-button-font-size-sm);
+  font-weight: var(--oc-button-weight);
+  letter-spacing: var(--oc-tracking-ui);
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+html[data-oc-ds] .oc-lang-trigger-version {
+  margin-left: calc(var(--oc-space-1) - var(--oc-button-gap));
+  font: var(--oc-text-small);
+}
+
+html[data-oc-ds] .oc-lang-mono {
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-accent-soft);
+  box-shadow: none;
+  color: var(--site-accent-text);
+  font: var(--oc-text-caption);
+  font-size: 9px;
+  font-weight: var(--oc-weight-strong);
+}
+
+html[data-oc-ds] .oc-lang-pop {
+  top: calc(100% + var(--oc-space-1));
+  width: 340px;
+  padding: var(--oc-menu-padding);
+  border: 0;
+  border-radius: var(--oc-menu-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-menu-shadow);
+  font: var(--oc-menu-font);
+  animation: oc-lang-pop-in var(--oc-dur-2) var(--oc-ease-out);
+}
+
+html[data-oc-ds] .oc-lang-pop .oc-lang-search {
+  height: var(--oc-input-height);
+  margin: 0 0 var(--oc-menu-padding);
+  padding: var(--oc-input-padding);
+  border: 0;
+  border-radius: var(--oc-menu-item-radius);
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  font: var(--oc-input-font);
+}
+
+html[data-oc-ds] .oc-lang-pop .oc-lang-search:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-accent);
+}
+
+html[data-oc-ds] .oc-lang-section-title {
+  height: var(--oc-size-sm);
+  padding: 0 var(--oc-space-2);
+  color: var(--site-text-2);
+  font: var(--oc-text-caption);
+  letter-spacing: var(--oc-tracking-caption);
+}
+
+html[data-oc-ds] .oc-lang-group:not([hidden]) ~ .oc-lang-group:not([hidden]),
+html[data-oc-ds] .oc-lang-section + .oc-lang-section-title {
+  margin-top: var(--oc-menu-padding);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+html[data-oc-ds] .oc-lang-group-title {
+  height: var(--oc-size-sm);
+  padding: 0 var(--oc-space-2);
+  color: var(--site-text-2);
+  font: var(--oc-text-caption);
+  letter-spacing: var(--oc-tracking-caption);
+}
+
+html[data-oc-ds] .oc-lang-option {
+  height: var(--oc-menu-item-height);
+  border-radius: var(--oc-menu-item-radius);
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+html[data-oc-ds] .oc-lang-option.is-active {
+  background: var(--site-hover);
+}
+
+html[data-oc-ds] .oc-lang-option:active {
+  background: var(--site-pressed);
+}
+
+html[data-oc-ds] .oc-lang-option[aria-selected='true'] {
+  background: none;
+  font-weight: var(--oc-weight-medium);
+}
+
+html[data-oc-ds] .oc-lang-option[aria-selected='true'].is-active {
+  background: var(--site-hover);
+  box-shadow: none;
+}
+
+html[data-oc-ds] .oc-lang-check {
+  color: var(--site-accent-text);
+}
+
+html[data-oc-ds] .oc-lang-empty {
+  padding: var(--oc-space-3) var(--oc-space-2);
+  font: var(--oc-text-ui);
+}

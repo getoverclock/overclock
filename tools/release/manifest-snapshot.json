@@ -1,0 +1,49 @@
+{
+  "permissions": ["alarms", "scripting", "storage", "unlimitedStorage"],
+  "optional_permissions": ["notifications"],
+  "host_permissions": ["https://codeforces.com/*"],
+  "optional_host_permissions": [],
+  "content_script_matches": {
+    "content-scripts/codeforces-mathjax.js": ["https://codeforces.com/*"],
+    "content-scripts/codeforces-rating-graph.js": ["https://codeforces.com/profile/*"],
+    "content-scripts/codeforces.js": ["https://codeforces.com/*"]
+  },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" },
+  "externally_connectable": null,
+  "commands": null,
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*",
+        "languages/*",
+        "flags/*",
+        "institutions/*",
+        "maps/*",
+        "places/*",
+        "ranks/*",
+        "share-pictures/*"
+      ],
+      "matches": ["https://codeforces.com/*"]
+    }
+  ],
+  "license_files": [
+    "LICENSE-ARTWORK.txt",
+    "LICENSE-lava.txt",
+    "LICENSE-note-editor.txt",
+    "LICENSE.txt",
+    "THIRD-PARTY-LICENSES.txt",
+    "THIRD-PARTY-NOTICES.txt",
+    "TRADEMARK.txt",
+    "flags/LICENSE.txt",
+    "fonts/LICENSE-garamond.txt",
+    "fonts/LICENSE-geist.txt",
+    "fonts/LICENSE-home-marks.txt",
+    "fonts/LICENSE-inter.txt",
+    "fonts/LICENSE-jetbrains-mono.txt",
+    "institutions/logo-attribution.json",
+    "languages/LICENSE-devicon.txt",
+    "maps/LICENSE.txt",
+    "places/places.json"
+  ],
+  "max_zip_bytes": 11660000
+}

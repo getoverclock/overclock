@@ -1,0 +1,21 @@
+/*
+ * API help: the documentation pages under /apiHelp. The text is one .ttypography block right under the tab row.
+ * Parts: doc (the text block), method title (one h3 per method), parameter table, its head cell, its cell, the
+ * parameter name, the label that opens a return value or example line.
+ * The method index in the aside: toc box, toc list, group label (Methods, Return objects), link, code link.
+ */
+@custom-selector :--oc-api-doc #pageContent[data-oc-tab-row] > .ttypography;
+@custom-selector :--oc-api-method-title #pageContent[data-oc-tab-row] > .ttypography > h3;
+@custom-selector :--oc-api-params #pageContent[data-oc-tab-row] > .ttypography > table;
+@custom-selector :--oc-api-params-head-cell #pageContent[data-oc-tab-row] > .ttypography > table th;
+@custom-selector :--oc-api-params-cell #pageContent[data-oc-tab-row] > .ttypography > table td;
+@custom-selector :--oc-api-params-cell-first #pageContent[data-oc-tab-row] > .ttypography > table td:first-child;
+@custom-selector :--oc-api-param-name #pageContent[data-oc-tab-row] > .ttypography > table td > strong;
+@custom-selector :--oc-api-line-label #pageContent[data-oc-tab-row] > .ttypography > p > strong:first-child;
+@custom-selector :--oc-api-toc #sidebar .sidebar-menu;
+@custom-selector :--oc-api-toc-list #sidebar .sidebar-menu > ul;
+@custom-selector :--oc-api-toc-item #sidebar .sidebar-menu > ul > li:has(> a);
+@custom-selector :--oc-api-toc-group #sidebar .sidebar-menu > ul > strong;
+@custom-selector :--oc-api-toc-link #sidebar .sidebar-menu > ul > li > a;
+@custom-selector :--oc-api-toc-code-link #sidebar .sidebar-menu > ul + ul a;
+@custom-selector :--oc-api-page-title #pageContent[data-oc-tab-row] > .ttypography > h1;

@@ -1,0 +1,774 @@
+/*
+ * The ratings of a place: the tabs of the places, the head of a chosen place and the sidebar about the people of the
+ * list. The list has 800 px, the sidebar the width of the one on home; the boxes have no frame, only "Your place" is a
+ * card. Every row of the sidebar has its mark in the first 28 px, so all names start on one line.
+ */
+
+:--oc-ratings-columns {
+  row-gap: 28px;
+}
+
+@media (width >= 1180px) {
+  :--oc-ratings-columns {
+    grid-template-columns: minmax(0, 800px) var(--oc-aside-width-home);
+    justify-content: space-between;
+  }
+}
+
+/* Tabs. Names and counts arrive after the first paint: a basis from the content would move them to another line then. */
+.oc-tabs.oc-place-tabs {
+  flex: 1 1 0;
+  gap: var(--oc-space-1);
+  margin-inline-start: var(--oc-space-3);
+}
+
+.oc-place-tabs__line {
+  flex: none;
+  width: var(--oc-border);
+  height: var(--oc-space-4);
+  margin: 0 var(--oc-space-2);
+  background: var(--site-line-strong);
+}
+
+.oc-tab.oc-place-tab {
+  display: inline-flex;
+  gap: 7px;
+  height: var(--oc-size-lg);
+  padding: 0 11px;
+  border-radius: var(--oc-radius-md);
+}
+
+.oc-tab.oc-place-tab[aria-current='page'] {
+  background: var(--site-selected);
+}
+
+/* A row that does not fit starts at the open place (Chrome 133). World and Friends are in view without a scroll. */
+.oc-place-tabs__line ~ .oc-tab.oc-place-tab[aria-current='page'] {
+  scroll-initial-target: nearest;
+}
+
+.oc-tab.oc-place-tab::after {
+  content: none;
+}
+
+/* The hidden second line keeps the width of the strong label, so the row stays when another tab is the open one */
+.oc-place-tab__name {
+  display: grid;
+  max-width: 180px;
+}
+
+.oc-place-tab__name > span,
+.oc-place-tab__name::after {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.oc-place-tab__name::after {
+  content: attr(data-label);
+  height: 0;
+  font-weight: var(--oc-weight-strong);
+  visibility: hidden;
+}
+
+.oc-place-tab > small {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-place-tab > .oc-place-tile {
+  --oc-place-tile: 18px;
+}
+
+/* The mark of an organization */
+.oc-place-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: var(--oc-place-tile, 20px);
+  height: var(--oc-place-tile, 20px);
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-surface-2);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--site-text) 10%, transparent);
+  color: var(--site-text-2);
+}
+
+.oc-place-tile--logo {
+  padding: 1px;
+  background: var(--site-knob);
+}
+
+.oc-place-tile > .oc-ico {
+  width: 58%;
+  height: 58%;
+}
+
+.oc-place-tile > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The head of a chosen place: its name opens the list of places */
+.oc-place-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--oc-space-3);
+  margin: 0 0 var(--oc-space-5);
+}
+
+.oc-place-head__mark > .oc-place-tile {
+  --oc-place-tile: 40px;
+
+  border-radius: var(--oc-radius-sm);
+}
+
+.oc-place-head .oc-loc-flag--head,
+.oc-place-head__mark {
+  margin-top: 4px;
+}
+
+.oc-place-head__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.oc-place-head h2 {
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.oc-place-head .oc-loc-control {
+  display: flex;
+  max-width: 100%;
+}
+
+.oc-place-head__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-weight-strong) 20px/26px var(--oc-font-sans);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.oc-loc-title {
+  border-radius: var(--oc-radius-xs);
+  cursor: pointer;
+}
+
+.oc-loc-title:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 2px;
+}
+
+.oc-loc-title > .oc-ico {
+  flex: none;
+  color: var(--site-text-3);
+}
+
+.oc-loc-title:hover > .oc-ico,
+.oc-loc-title[aria-expanded='true'] > .oc-ico {
+  color: var(--site-text);
+}
+
+.oc-loc-title > .oc-loc-value {
+  display: flex;
+  overflow: hidden;
+  min-width: 0;
+  max-width: none;
+}
+
+/* As high as a chip before the other spellings are known */
+.oc-place-head__facts {
+  display: flex;
+  align-items: center;
+  gap: 0 var(--oc-space-4);
+  min-height: var(--oc-chip-height);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oc-place-head[data-oc-open] .oc-place-head__facts {
+  flex-wrap: wrap;
+  row-gap: var(--oc-space-1);
+}
+
+.oc-place-head__fact {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.oc-place-head__fact > a {
+  color: inherit;
+}
+
+/*
+ * A photo without a good cut for the whole head stands at the right of the text. The text takes its own width first and
+ * the photo gets what is left, up to 336 px, so it never comes under the text. With less than 160 px left it is not
+ * drawn, and the head is as low as one without a photo. Its height comes from here and not from the file, so nothing
+ * moves when the file arrives.
+ */
+.oc-place-head--side {
+  align-items: center;
+  gap: 0;
+}
+
+.oc-place-head__main {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: flex-start;
+  gap: var(--oc-space-3);
+  min-width: 0;
+}
+
+.oc-place-head__picture {
+  container-type: inline-size;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.oc-place-picture {
+  display: none;
+  box-sizing: border-box;
+  width: min(336px, 100% - var(--oc-space-3));
+  height: 120px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-md);
+  background: none;
+  cursor: pointer;
+}
+
+@container (width >= 172px) {
+  .oc-place-picture {
+    display: block;
+  }
+}
+
+:--oc-root[data-oc-place-pictures-off] .oc-place-head__picture,
+:--oc-root[data-oc-place-pictures-off] .oc-place-head__pin {
+  display: none;
+}
+
+.oc-place-picture__photo {
+  display: block;
+  height: 100%;
+  background: var(--oc-place-photo) center / cover no-repeat;
+  mask:
+    linear-gradient(to right, transparent, var(--site-text) 45%),
+    linear-gradient(to bottom, transparent, var(--site-text) 22%, var(--site-text) 74%, transparent),
+    linear-gradient(to left, transparent, var(--site-text) 9%);
+  mask-composite: intersect;
+
+  /* On a screen of 150%, Chrome leaves the pixels at the edge out of the mask and draws a line there. */
+  clip-path: inset(1px);
+}
+
+.oc-place-picture:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: -2px;
+}
+
+/*
+ * A photo over the whole head. The text stands on a wash of the page's own ground, which fades along one S curve from
+ * the end of the text to 280 px after it. Fewer stops leave corners in the curve, and a plain sky shows each as an edge.
+ * The two strengths are the least that keep 4.5 to 1 in every theme on a photo of any color.
+ */
+:--oc-root:not([data-oc-place-pictures-off]) .oc-place-head--wide {
+  --oc-place-wash: light-dark(
+    color-mix(in srgb, var(--site-bg) 90%, transparent),
+    color-mix(in srgb, var(--site-bg) 82%, transparent)
+  );
+  --oc-place-wash-to: to right;
+  --oc-place-wash-start: calc(100% - 280px);
+  --oc-place-wash-step: 35px;
+
+  position: relative;
+  align-items: stretch;
+  height: 168px;
+}
+
+.oc-place-head--wide > .oc-place-head__picture {
+  container-type: normal;
+  position: absolute;
+  inset: 0;
+}
+
+.oc-place-head--wide .oc-place-picture {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-lg);
+}
+
+.oc-place-head--wide .oc-place-picture__photo {
+  mask: none;
+  clip-path: none;
+}
+
+.oc-place-head--wide .oc-place-picture:focus-visible {
+  outline-offset: 2px;
+}
+
+:--oc-root:not([data-oc-place-pictures-off]) .oc-place-head--wide > .oc-place-head__main {
+  position: relative;
+  box-sizing: border-box;
+  align-items: center;
+  max-width: 100%;
+  padding: 0 280px 0 var(--oc-space-5);
+  border-radius: var(--oc-radius-lg);
+  background: linear-gradient(
+    var(--oc-place-wash-to),
+    var(--oc-place-wash) var(--oc-place-wash-start),
+    color-mix(in srgb, var(--oc-place-wash) 95.7%, transparent)
+      calc(var(--oc-place-wash-start) + var(--oc-place-wash-step)),
+    color-mix(in srgb, var(--oc-place-wash) 84.4%, transparent)
+      calc(var(--oc-place-wash-start) + 2 * var(--oc-place-wash-step)),
+    color-mix(in srgb, var(--oc-place-wash) 68.4%, transparent)
+      calc(var(--oc-place-wash-start) + 3 * var(--oc-place-wash-step)),
+    color-mix(in srgb, var(--oc-place-wash) 50%, transparent)
+      calc(var(--oc-place-wash-start) + 4 * var(--oc-place-wash-step)),
+    color-mix(in srgb, var(--oc-place-wash) 31.6%, transparent)
+      calc(var(--oc-place-wash-start) + 5 * var(--oc-place-wash-step)),
+    color-mix(in srgb, var(--oc-place-wash) 15.6%, transparent)
+      calc(var(--oc-place-wash-start) + 6 * var(--oc-place-wash-step)),
+    color-mix(in srgb, var(--oc-place-wash) 4.3%, transparent)
+      calc(var(--oc-place-wash-start) + 7 * var(--oc-place-wash-step)),
+    transparent calc(var(--oc-place-wash-start) + 8 * var(--oc-place-wash-step))
+  );
+  pointer-events: none;
+}
+
+/* The place among all countries arrives after the first paint, and the wash keeps its width then */
+:--oc-root:not([data-oc-place-pictures-off]) .oc-place-head--wide[data-oc-ratings-country-head] > .oc-place-head__main {
+  min-width: min(100%, 610px);
+}
+
+.oc-place-head--wide .oc-loc-flag--head,
+.oc-place-head--wide .oc-place-head__text {
+  pointer-events: auto;
+}
+
+:--oc-root:not([data-oc-place-pictures-off]) .oc-place-head--wide .oc-place-head__text {
+  flex: 0 1 auto;
+}
+
+:--oc-root:not([data-oc-place-pictures-off]) .oc-place-head--wide .oc-loc-flag--head {
+  margin-top: 0;
+}
+
+:--oc-root:not([data-oc-place-pictures-off]) .oc-place-head--wide .oc-loc-title > .oc-ico,
+:--oc-root:not([data-oc-place-pictures-off]) .oc-place-head--wide .oc-place-head__facts {
+  color: var(--site-text);
+}
+
+/* A phone has no room beside the text, so the photo shows over it and the wash comes from below */
+@media (width < 640px) {
+  :--oc-root:not([data-oc-place-pictures-off]) .oc-place-head--wide > .oc-place-head__main {
+    flex: 1 1 100%;
+    align-items: flex-end;
+
+    --oc-place-wash-to: to top;
+    --oc-place-wash-start: 76px;
+    --oc-place-wash-step: 11px;
+
+    padding: 0 var(--oc-space-4) var(--oc-space-3);
+  }
+}
+
+.oc-place-head__pin {
+  display: inline-flex;
+  flex: none;
+  color: var(--site-text-3);
+}
+
+.oc-place-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  margin: 0;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+}
+
+.oc-place-notice__text {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+/* `:any-link` outweighs the rule that gives every link of a component the colour around it */
+.oc-place-notice > .oc-place-notice__link:any-link {
+  flex: none;
+  color: var(--site-accent-text);
+  font-weight: var(--oc-weight-medium);
+}
+
+/* Sidebar */
+.oc-places {
+  display: flex;
+  flex-direction: column;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+}
+
+.oc-place-box,
+.oc-place-you {
+  margin: 0 0 var(--oc-aside-gap);
+}
+
+.oc-place-box__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+  height: var(--oc-size-xs);
+  margin: 0 0 var(--oc-space-2);
+}
+
+.oc-place-box__head > h3 {
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-card-title-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-place-box__head > span {
+  flex: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-place-row {
+  display: grid;
+  position: relative;
+  grid-template-columns:
+    max(var(--oc-aside-mark-column), calc(var(--oc-place-chars, 0) * 1ch + var(--oc-space-2)))
+    minmax(0, 1fr) auto;
+  align-items: center;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--oc-size-lg);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.oc-place-row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--oc-space-2));
+  border-radius: var(--oc-radius-sm);
+}
+
+.oc-place-row:hover::before {
+  background: var(--site-hover);
+}
+
+.oc-place-row:hover {
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+.oc-place-row:focus-visible {
+  outline: 0;
+}
+
+.oc-place-row:focus-visible::before {
+  outline: var(--oc-focus-ring);
+  outline-offset: -2px;
+}
+
+/* A name with its place under it: a larger mark, and 12 px of clear room between the text of two rows */
+.oc-place-row[data-oc-two-lines] {
+  grid-template-columns: calc(28px + var(--oc-space-3)) minmax(0, 1fr) auto;
+  height: 48px;
+}
+
+.oc-place-row[data-oc-two-lines] > .oc-place-tile {
+  --oc-place-tile: 28px;
+}
+
+.oc-place-row--rank {
+  min-height: var(--oc-size-md);
+}
+
+.oc-place-row__place {
+  justify-self: start;
+  width: calc(var(--oc-place-chars, 0) * 1ch);
+  color: var(--site-text-3);
+  text-align: right;
+}
+
+.oc-place-row__name {
+  display: grid;
+  min-width: 0;
+  padding-inline-end: var(--oc-space-3);
+  color: var(--site-text);
+}
+
+.oc-place-row__name > b,
+.oc-place-row__name > small,
+.oc-place-row__name > .oc-place-handle {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-place-row__name > b {
+  font-weight: var(--oc-weight-medium);
+}
+
+.oc-place-row__name > small {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-place-row__count {
+  color: var(--site-text-2);
+}
+
+.oc-place-row__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--oc-list-rank);
+}
+
+.oc-place-handle {
+  color: var(--oc-list-rank);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-place-handle__first {
+  color: var(--site-text);
+}
+
+.oc-place-ranks {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin: 6px 0 var(--oc-space-2);
+}
+
+.oc-place-ranks > i {
+  flex: var(--oc-share, 1) 1 0;
+  min-width: 6px;
+  border-radius: 2px;
+  background: var(--oc-list-rank);
+}
+
+.oc-place-ranks > i:first-child {
+  border-start-start-radius: 4px;
+  border-end-start-radius: 4px;
+}
+
+.oc-place-ranks > i:last-child {
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+}
+
+.oc-place-box__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-xs);
+  background: none;
+  color: var(--site-text-2);
+  font: var(--oc-weight-regular, 450) 12px/20px var(--oc-font-sans);
+  cursor: pointer;
+}
+
+.oc-place-box__more:hover {
+  color: var(--site-text);
+}
+
+.oc-place-box__more:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 2px;
+}
+
+.oc-place-box__more > .oc-ico {
+  color: var(--site-text-3);
+}
+
+.oc-place-box__more[aria-expanded='true'] > .oc-ico {
+  transform: rotate(180deg);
+}
+
+/* The colleges of an open city, one step in */
+.oc-place-city {
+  padding: 0 0 var(--oc-space-2) var(--oc-aside-mark-column);
+}
+
+.oc-place-city > .oc-place-row--all:any-link {
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--site-accent-text);
+  font-weight: var(--oc-weight-medium);
+}
+
+/* Your place */
+.oc-place-you {
+  padding: var(--oc-space-4);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+.oc-place-you__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--oc-space-3);
+}
+
+.oc-place-you__top > .oc-button {
+  flex: none;
+}
+
+.oc-place-you h3 {
+  margin: 0 0 2px;
+  padding: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-place-you__line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: var(--oc-size-lg);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.oc-place-you__place {
+  color: var(--site-text);
+  font: var(--oc-weight-strong) 28px/32px var(--oc-font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.022em;
+}
+
+.oc-place-you__of {
+  color: var(--site-text-3);
+  font: var(--oc-weight-medium) 15px/32px var(--oc-font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+}
+
+.oc-place-you__next {
+  overflow: hidden;
+  margin: var(--oc-space-3) 0 0;
+  padding: var(--oc-space-3) 0 0;
+  border-top: var(--oc-border) solid var(--site-line-soft);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The pager of the list */
+:--oc-ratings-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin: var(--oc-space-6) 0 0;
+}
+
+:--oc-ratings-pager-list {
+  margin-inline-start: auto;
+}
+
+:--oc-ratings-pager-arrow {
+  display: none;
+}
+
+/* A link of the pager is a page number; this one is a button */
+.oc-button.oc-ratings-pager__next:any-link {
+  padding: 0 var(--oc-space-3);
+}
+
+.oc-ratings-pager__range {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+:--oc-ratings-pager > .oc-ratings-pager__other:any-link {
+  margin-inline-start: var(--oc-space-2);
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+}
+
+:--oc-ratings-pager > .oc-ratings-pager__other:any-link:hover {
+  color: var(--site-accent-text);
+  text-decoration: underline;
+}
+
+/* On a phone the facts wrap and the search takes a row of its own */
+@media (width < 640px) {
+  .oc-tabs.oc-place-tabs {
+    flex-basis: 100%;
+    order: 1;
+    margin-inline-start: 0;
+  }
+
+  .oc-place-head__facts {
+    flex-wrap: wrap;
+  }
+
+  .oc-place-head .oc-loc-spellings {
+    flex-basis: 100%;
+  }
+
+  .oc-loc-bar-row > .oc-loc-scope,
+  .oc-loc-bar-row > .oc-filter-bar__tools,
+  .oc-loc-bar-row .oc-list-search {
+    flex: 1 1 100%;
+  }
+
+  .oc-place-notice {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+}

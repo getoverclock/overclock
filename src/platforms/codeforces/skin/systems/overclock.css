@@ -1,0 +1,12 @@
+/*
+ * The Overclock design system: the default. The token contract in _defaults.css holds Overclock's shape, density,
+ * elevation, motion and layout, so this file sets only what is Overclock's own identity: its typefaces.
+ * Another design system is another file like rail.css.
+ */
+
+:--oc-root {
+  --oc-font-sans:
+    'Overclock Geist', 'Overclock Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', system-ui, sans-serif;
+  --oc-font-mono: 'Overclock Mono', 'Overclock Geist Mono', ui-monospace, 'SF Mono', menlo, monospace;
+  --oc-tracking-ui: 0em;
+}

@@ -1,0 +1,84 @@
+/*
+ * Tokens of the reading components (prose, statements, code, math) that the mock writes as literals in its kit.
+ * Each one defaults to the mock's value or to a system token, so a design system changes them without a kit rule.
+ */
+
+:--oc-root {
+  --oc-prose-heading-margin: var(--oc-space-8) 0 10px;
+  --oc-prose-heading-small-font: var(--oc-text-title-s);
+  --oc-prose-list-indent: 22px;
+
+  /* Comfortable reading width: running text fills its column, as on Codeforces. */
+  --oc-prose-text-measure: none;
+  --oc-small-text-measure: none;
+  --oc-statement-text-measure: none;
+  --oc-statement-measure: none;
+
+  /* Room for a three digit number, its period and the marker gap in the list's own font. */
+  --oc-prose-list-indent-ordered: 4ch;
+
+  /* 0.9 of the text it sits in, rounded to whole pixels so it lands on the type scale (13 px in posts, 15 px in statements). */
+  --oc-prose-code-font: var(--oc-weight-text) round(0.9em, 1px) / 1.4 var(--oc-font-mono);
+  --oc-prose-code-padding: 1px 4px;
+  --oc-prose-code-radius: var(--oc-radius-xs);
+  --oc-prose-image-radius: var(--oc-radius-md);
+  --oc-prose-image-filter: none;
+  --oc-prose-image-hover-filter: none;
+  --oc-prose-table-font: var(--oc-text-ui);
+  --oc-prose-table-cell-padding: 6px 12px;
+  --oc-prose-rule-margin: var(--oc-space-6) 0;
+
+  /* A transparent image with dark ink: no tile on a light page (see the mode branch below). */
+  --oc-prose-ink-tile: transparent;
+  --oc-prose-ink-tile-padding: 0;
+  --oc-prose-ink-tile-filter: var(--oc-bitmap-filter);
+  --oc-statement-head-gap: 12px;
+  --oc-statement-facts-gap: var(--oc-space-1) var(--oc-space-3);
+  --oc-samples-columns: minmax(0, 2fr) minmax(160px, 1fr);
+  --oc-samples-data-padding: var(--oc-code-padding);
+  --oc-sample-gutter: var(--oc-sample-edge);
+  --oc-sample-edge: 16px;
+  --oc-sample-bar: 2px;
+  --oc-sample-chip: 16px;
+  --oc-sample-line: 20px;
+  --oc-sample-chip-font: 600 11px/16px var(--oc-font-sans);
+  --oc-sample-band-rest: color-mix(in oklab, var(--site-text) 4%, transparent);
+  --oc-sample-band-active: color-mix(in oklab, var(--site-accent) 16%, transparent);
+  --oc-samples-label-gap: 12px;
+  --oc-code-head-padding: 0 8px 0 16px;
+  --oc-code-line-number-width: 28px;
+  --oc-math-tex-size: 1.1em;
+
+  /* The limits line icons: clock, memory and a terminal for standard input and output, all 16 px with a 1.5 stroke. */
+  --oc-icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M8 4.5V8l2.5 1.5'/%3E%3C/svg%3E");
+  --oc-icon-memory: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='10' height='8' rx='1.5'/%3E%3Cpath d='M6 4V2M10 4V2M6 14v-2M10 14v-2M6 7.5h4'/%3E%3C/svg%3E");
+  --oc-icon-terminal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='12' height='10' rx='2'/%3E%3Cpath d='M5 6.5 7 8l-2 1.5M8.75 10h2.25'/%3E%3C/svg%3E");
+  --oc-facts-icon-gap: 6px;
+  --oc-icon-size-sm: 14px;
+  --oc-math-script-size: 0.72em;
+}
+
+/*
+ * Narrow reading width, a saved choice: one column on every reading page, 76 characters for a statement and 88 for
+ * posts, comments, help and the other pages. The measure sits on the frame and not on the text in it, so the title, the text, code, tables,
+ * pictures and the foot end on one edge, and the page can center what the reader sees.
+ */
+:--oc-root[data-oc-reading='narrow'] {
+  --oc-statement-measure: calc(76 * var(--oc-measure-char-ratio) * var(--oc-text-read-size));
+  --oc-statement-text-measure: var(--oc-measure-statement);
+  --oc-prose-measure: calc(88 * var(--oc-measure-char-ratio) * var(--oc-text-read-size));
+  --oc-editor-card-max-width: var(--oc-statement-measure);
+
+  /* Text under the reading size, such as a comment: 88 characters at the size of the paragraph that takes it */
+  --oc-small-text-measure: calc(88 * var(--oc-measure-char-ratio) * 1em);
+}
+
+/* mode: a transparent statement image drawn with dark ink cannot take a color role, so a dark page gives it a light tile. */
+:--oc-root[data-oc-mode='dark'] {
+  --oc-prose-ink-tile: color-mix(in oklab, var(--site-text) 92%, var(--site-bg));
+  --oc-prose-ink-tile-padding: var(--oc-space-2);
+  --oc-prose-ink-tile-filter: none;
+
+  /* A photo or diagram drawn for a white page glares on a dark one; dimmed at rest, full brightness on hover. */
+  --oc-prose-image-filter: brightness(0.82);
+}

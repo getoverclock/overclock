@@ -1,0 +1,183 @@
+/*
+ * The native half of the comment editor: Codeforces' own form, text area and preview as one card. Overclock's half
+ * (head, tools, foot) is features/comment-editor/comment-editor.css. Place and size follow only from the attribute
+ * data-oc-editor-place on the card; inline it is one column, whose bars can stick because their box is the whole card.
+ */
+
+/* The browser keeps the caret clear of the two bars, so no script measures it on every key. */
+:--oc-root[data-oc-writing] {
+  scroll-padding: calc(var(--oc-bar-stuck-height) + 104px) 0 80px;
+}
+
+:--oc-comment-card {
+  --oc-editor-edge: calc(var(--oc-comment-avatar-size) + var(--oc-comment-gap) + var(--oc-space-3));
+  --oc-editor-text-font: 450 13.5px/21px var(--oc-font-mono);
+  --oc-editor-bar-top: var(--oc-bar-stuck-height);
+
+  display: flex;
+  flex-direction: column;
+  container: oc-comment-editor / inline-size;
+  margin: 0 calc(-1 * var(--oc-space-3) - var(--oc-border));
+  padding: 0;
+  border: var(--oc-border) solid var(--site-line-strong);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-surface);
+  color: var(--site-text);
+  scroll-margin: calc(var(--oc-bar-stuck-height) + var(--oc-space-4)) 0 var(--oc-space-4);
+}
+
+:--oc-comment-card-focus {
+  border-color: color-mix(in oklab, var(--site-accent) 70%, var(--site-line-strong));
+}
+
+:--oc-comment-card-host {
+  grid-column: 1 / -1;
+}
+
+:--oc-comment-card-glue {
+  display: contents;
+}
+
+:--oc-comment-card-gone {
+  display: none;
+}
+
+/* Not `display`: Codeforces' script comes 2.5 s after the form and writes an inline one five times a second. */
+:--oc-comment-card-drafts {
+  visibility: hidden;
+}
+
+:--oc-comment-card-text-box {
+  position: relative;
+  display: block;
+  order: 2;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+:--oc-comment-card-text {
+  field-sizing: content;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 132px;
+  margin: 0;
+  padding: 14px var(--oc-space-3) var(--oc-space-4) var(--oc-editor-edge);
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text);
+  caret-color: var(--site-accent);
+  font: var(--oc-editor-text-font);
+  font-variant-ligatures: none;
+  tab-size: 4;
+  resize: vertical;
+}
+
+:--oc-comment-card-text::placeholder {
+  color: var(--site-text-3);
+  font: var(--oc-text-body);
+  opacity: 1;
+}
+
+:--oc-comment-card-text:focus,
+:--oc-comment-card-text:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+:--oc-comment-card-text:read-only {
+  color: var(--site-text-2);
+}
+
+:--oc-comment-card-preview {
+  order: 4;
+  margin: 0;
+  padding: var(--oc-space-1) var(--oc-space-3) var(--oc-space-2) var(--oc-editor-edge);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Codeforces fades the preview in with an inline display, so it is taken out of the flow instead. */
+:--oc-comment-card-preview-off {
+  position: absolute;
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+:--oc-comment-card-preview-old {
+  color: var(--site-text-2);
+}
+
+:--oc-comment-card-preview-title {
+  display: none;
+}
+
+:--oc-comment-card-preview-old :--oc-comment-card-preview-content {
+  opacity: 0.55;
+}
+
+:--oc-comment-posted {
+  margin-inline: calc(-1 * var(--oc-space-3));
+  padding-inline: var(--oc-space-3);
+  border-radius: var(--oc-radius-md);
+  background: var(--site-ok-soft);
+}
+
+:--oc-comment-posted-head::after {
+  content: 'Posted';
+  color: var(--site-ok);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-comment-edited-head::after {
+  content: 'Saved';
+}
+
+/* In a popup the dialog is the card (kit/popup.css), and the bars stick to its edges. */
+:--oc-comment-card-popup {
+  --oc-editor-edge: var(--oc-space-4);
+  --oc-editor-bar-top: 0;
+
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  background: none;
+}
+
+:--oc-comment-edit-waits-part {
+  display: none;
+}
+
+:--oc-comment-edit-waits-text {
+  width: 100%;
+  height: 220px;
+}
+
+@media (width < 760px) {
+  :--oc-comment-card {
+    --oc-editor-edge: var(--oc-space-3);
+    --oc-editor-text-font: 450 16px/24px var(--oc-font-mono);
+
+    margin-inline: calc(-1 * var(--oc-space-2) - var(--oc-border));
+  }
+
+  :--oc-comment-card-text {
+    min-height: 144px;
+    padding-block: var(--oc-space-3);
+  }
+}

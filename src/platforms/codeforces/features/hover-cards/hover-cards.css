@@ -1,0 +1,395 @@
+/*
+ * Hover card: more facts about a link (a user, a problem, a contest). It is a popover in the top layer; the layer
+ * rule in components.css owns its position and its entrance and exit, and the script sets left, top and data-side.
+ */
+.oc-hovercard {
+  flex-direction: column;
+  gap: var(--oc-space-3);
+  box-sizing: border-box;
+  width: var(--oc-hovercard-width);
+  max-width: calc(100vw - 2 * var(--oc-layer-edge));
+  padding: var(--oc-hovercard-padding);
+  border: 0;
+  border-radius: var(--oc-hovercard-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-hovercard-shadow);
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  overflow: hidden;
+  text-align: left;
+}
+
+.oc-hovercard:popover-open {
+  display: flex;
+}
+
+/* A card in a row that already shows the main facts: only the facts the row lacks */
+.oc-hovercard.is-compact {
+  width: max-content;
+  max-width: var(--oc-hovercard-width);
+  padding: var(--oc-space-2) var(--oc-hovercard-padding);
+}
+
+.oc-hovercard.is-compact .oc-hovercard__facts {
+  display: flex;
+  gap: var(--oc-space-6);
+  padding-top: 0;
+  box-shadow: none;
+}
+
+.oc-hovercard__body {
+  display: contents;
+}
+
+.oc-hovercard__head {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  min-width: 0;
+}
+
+.oc-hovercard__title {
+  overflow: hidden;
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-hovercard__sub {
+  overflow: hidden;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-hovercard__sub.oc-mono {
+  font: var(--oc-text-mono-small);
+}
+
+.oc-hovercard__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--oc-space-3);
+  padding-top: var(--oc-space-3);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+.oc-hovercard__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.oc-hovercard__fact b {
+  overflow: hidden;
+  color: var(--rank, var(--site-text));
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-hovercard__fact span {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-hovercard__fact.is-high b {
+  color: var(--site-ok);
+}
+
+.oc-hovercard__fact.is-low b {
+  color: var(--site-bad);
+}
+
+.oc-hovercard__line {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-width: 0;
+  color: var(--site-text-2);
+}
+
+.oc-hovercard__line.oc-faint {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-hovercard__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin: 0 calc(-1 * var(--oc-hovercard-padding)) calc(-1 * var(--oc-hovercard-padding));
+  padding: 10px var(--oc-hovercard-padding);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-hovercard__foot b {
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-hovercard__foot > .oc-grow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Who did what, on a page of another person. A long handle gives way, the status next to it never does. */
+.oc-hovercard__people {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) max-content minmax(max-content, 1fr);
+  gap: var(--oc-space-2) var(--oc-space-3);
+  align-items: center;
+  padding-top: var(--oc-space-3);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line-soft);
+}
+
+.oc-hovercard__person {
+  display: contents;
+}
+
+.oc-hovercard__who {
+  overflow: hidden;
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-hovercard__count {
+  color: var(--rank, var(--site-text-3));
+  text-align: right;
+  white-space: nowrap;
+}
+
+.oc-hovercard__line > .oc-ico {
+  flex: none;
+  color: var(--site-text-3);
+  stroke-width: var(--oc-icon-stroke);
+}
+
+/* Shared pieces the base stylesheet does not draw yet, scoped to the card */
+.oc-hovercard .oc-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.oc-hovercard .oc-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-hovercard .oc-handle {
+  color: var(--rank, var(--site-text));
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-hovercard .oc-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-surface-2);
+  box-shadow: 0 0 0 var(--oc-border) var(--site-line);
+  color: var(--site-text-2);
+  font: var(--oc-text-title-s);
+  text-transform: uppercase;
+}
+
+.oc-hovercard .oc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.oc-hovercard .oc-rating {
+  flex: none;
+  background: color-mix(in oklab, var(--rank, var(--site-text-3)) 13%, transparent);
+  color: var(--rank, var(--site-text-3));
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-hovercard .oc-rating-hidden {
+  flex: none;
+}
+
+.oc-hovercard .oc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oc-space-1) var(--oc-space-3);
+  min-width: 0;
+}
+
+.oc-hovercard .oc-tag {
+  position: relative;
+  color: var(--site-text-2);
+  font: var(--oc-text-small);
+  white-space: nowrap;
+}
+
+/* The middle dot follows a tag, so a wrapped line never starts with one */
+.oc-hovercard .oc-tag:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  right: calc(-0.5 * var(--oc-space-3) - 1px);
+  width: 2px;
+  height: 2px;
+  border-radius: var(--oc-radius-full);
+  background: var(--site-text-3);
+}
+
+.oc-hovercard .oc-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--site-text-2);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+}
+
+.oc-hovercard .oc-verdict::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--oc-radius-full);
+  background: currentcolor;
+}
+
+.oc-hovercard .oc-verdict--ok {
+  color: var(--site-ok);
+}
+
+.oc-hovercard .oc-verdict--warn {
+  color: var(--site-warn);
+}
+
+/* The color of "Upsolved" in the contest tracker of a profile */
+.oc-hovercard .oc-verdict--later {
+  color: var(--site-accent-text);
+}
+
+.oc-hovercard .oc-verdict--none {
+  color: var(--site-text-3);
+}
+
+.oc-hovercard .oc-spark {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 36px;
+  overflow: visible;
+}
+
+.oc-hovercard .oc-spark polyline {
+  fill: none;
+  stroke: var(--rank, var(--site-accent));
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* User card: rank colors come from Codeforces' rank classes on the title and the rating facts */
+.oc-hovercard[data-kind='user'] .oc-hovercard__title {
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-usercard__name {
+  overflow: hidden;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-usercard__line .oc-grow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* :any-link lifts the rule above the one in tokens.css that takes the underline off every link */
+.oc-usercard__line .oc-usercard__link:any-link {
+  flex: 0 1 auto;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentcolor 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+.oc-usercard__line .oc-usercard__link:any-link:hover {
+  color: var(--site-text);
+  text-decoration-color: currentcolor;
+}
+
+.oc-usercard__error:empty {
+  display: none;
+}
+
+.oc-usercard__error {
+  color: var(--site-bad);
+  font: var(--oc-text-small);
+}
+
+.oc-hovercard__foot.oc-usercard__foot {
+  padding-block: var(--oc-space-3);
+}
+
+.oc-usercard__actions {
+  display: flex;
+  flex: 1;
+  gap: var(--oc-space-2);
+}
+
+.oc-usercard__actions > .oc-button {
+  flex: 1;
+}
+
+.oc-usercard__friend[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.oc-usercard__star {
+  width: 13px;
+  height: 13px;
+}
+
+.oc-usercard__star path {
+  fill: var(--oc-friend);
+  stroke: var(--oc-friend-edge);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* A friend's button reads "Friend" at rest and says what a click does on hover and focus */
+.oc-usercard__remove,
+.oc-usercard__friend.is-friend:is(:hover, :focus-visible) .oc-usercard__is {
+  display: none;
+}
+
+.oc-usercard__friend.is-friend:is(:hover, :focus-visible) .oc-usercard__remove {
+  display: inline;
+}
+
+.oc-usercard__friend.is-friend:is(:hover, :focus-visible) {
+  --oc-button-ink: var(--site-bad);
+}
+
+.oc-usercard__friend.is-friend:is(:hover, :focus-visible) .oc-usercard__star {
+  display: none;
+}

@@ -1,0 +1,106 @@
+/*
+ * Popup prototypes: hidden blocks that Codeforces scripts clone into a dialog (source view, test view, diff,
+ * contest filter, catalog edit). Parts: none. They are never drawn in place.
+ */
+@custom-selector :--oc-popup-prototype
+  div.test-for-popup-proto,
+  div.source-popup,
+  div.submissions-diff-popup,
+  div.diffHtmlTarget,
+  div.contestFilterPopupProto,
+  div.contest-copy-popup,
+  div.add-submission-to-problem-solutions-box,
+  div._CatalogViewFrame_catalogFolderEditPopupProto,
+  div._CatalogViewFrame_catalogBlogEntryEditPopupProto;
+
+/*
+ * The inside of each popup, where the dialog's shared parts (catalog/dialog.css) are not enough.
+ * Parts: form table, form cell, help spacer, foot (the row of the button that sends), waiting picture.
+ */
+@custom-selector :--oc-popup-form-table #facebox div.content table.table-form;
+@custom-selector :--oc-popup-form-label-cell #facebox td.field-name;
+@custom-selector :--oc-popup-form-cell #facebox table.table-form > * > tr > td;
+@custom-selector :--oc-popup-form-body #facebox table.table-form > tbody;
+@custom-selector :--oc-popup-form-row #facebox table.table-form > * > tr;
+@custom-selector :--oc-popup-form-field
+  #facebox table.table-form input:not([type='submit'], [type='button'], [type='hidden']),
+  #facebox table.table-form select,
+  #facebox table.table-form textarea;
+@custom-selector :--oc-popup-form-help-spacer #facebox tr.subscription-row > td:first-child:not([data-oc-rest]);
+@custom-selector :--oc-popup-form-message #facebox div.shiftUp;
+@custom-selector :--oc-popup-form-foot-cell #facebox table.table-form tr:last-child > td[colspan];
+@custom-selector :--oc-popup-form-foot
+  #facebox .table-form tr:last-child > td > div,
+  #facebox div.lock-problem-form > div:last-child;
+@custom-selector :--oc-popup-form-send #facebox td[colspan] input.submit, #facebox button.lock-problem-button;
+@custom-selector :--oc-popup-waiting-image #facebox img.waitingIndicator;
+
+/* Lock a problem. Parts: the word about the locked subproblems, the code. */
+@custom-selector :--oc-popup-lock-warning
+  #facebox div.lock-problem-form > div.error,
+  #facebox div.lock-problem-form span.twinProblemsList;
+@custom-selector :--oc-popup-lock-code #facebox div.lock-problem-form pre;
+
+/* New start of a virtual contest: the two fields and the button in one row, so the calendar covers no control. */
+@custom-selector :--oc-popup-start-time-row #facebox div.change-virtual-contest-start-time-form tbody;
+@custom-selector :--oc-popup-start-time-line #facebox div.change-virtual-contest-start-time-form tr;
+@custom-selector :--oc-popup-start-time-cell #facebox div.change-virtual-contest-start-time-form td;
+@custom-selector :--oc-popup-start-time-field
+  #facebox div.change-virtual-contest-start-time-form td > input:not([type]);
+@custom-selector :--oc-popup-start-time-help #facebox div.change-virtual-contest-start-time-form tr.subscription-row;
+@custom-selector :--oc-popup-start-time-help-spacer
+  #facebox div.change-virtual-contest-start-time-form tr.subscription-row > td:first-child:not([data-oc-rest]);
+
+/* Compare two submissions: three cells with a field or the button. The answer comes under the form. */
+@custom-selector :--oc-popup-compare-row #facebox form.getDiffForm tr;
+@custom-selector :--oc-popup-compare-cell #facebox form.getDiffForm td;
+@custom-selector :--oc-popup-compare-label #facebox form.getDiffForm label;
+@custom-selector :--oc-popup-compare-answer #facebox div.diffHtmlTarget > pre;
+
+/* The judge's protocol, and the changes of a statement (its words come with their colors inline). */
+@custom-selector :--oc-popup-protocol #facebox div.information-box > div.protocol;
+@custom-selector :--oc-popup-protocol-text #facebox div.information-box > div.protocol > pre;
+@custom-selector :--oc-popup-changes #facebox div.diff-popup;
+@custom-selector :--oc-popup-changes-added #facebox div.diff-popup ins;
+@custom-selector :--oc-popup-changes-removed #facebox div.diff-popup del;
+
+/* Lists of users. Parts: the box with a size of its own, the title of its table. */
+@custom-selector :--oc-popup-lists-box #facebox div.userListsFacebox > div;
+@custom-selector :--oc-popup-lists-cell #facebox .userListsFacebox td, #facebox .userListsFacebox th;
+
+/* The history of a participant (a double press on a name in the standings): lines of bare text. */
+@custom-selector :--oc-popup-participant-history #facebox div.history-div;
+@custom-selector :--oc-popup-locked-word
+  #facebox div.history-div span[style*='darkorange'],
+  #facebox div.history span[style*='darkorange'];
+@custom-selector :--oc-popup-hack #facebox div.history-div a[href*='/challenge/'];
+
+/* The log of an interactive problem, in the source popup and on the page of a submission. */
+@custom-selector :--oc-interaction-line div.interactionLog > pre;
+@custom-selector :--oc-interaction-line-in div.interactionLog > pre.IN;
+@custom-selector :--oc-interaction-line-out div.interactionLog > pre.OUT;
+@custom-selector :--oc-interaction-direction div.interactionLog > pre > span.direction;
+@custom-selector :--oc-interaction-no-line-end div.interactionLog span.noNewLine;
+@custom-selector :--oc-interaction-cut div.interactionLog > div.truncatedNote;
+@custom-selector :--oc-popup-file-with-log
+  #facebox div.popup-interaction-log-div,
+  #facebox div.popup-model-solution-interaction-log-div;
+@custom-selector :--oc-popup-file-with-log-name
+  #facebox div.popup-interaction-log-div > div.name,
+  #facebox div.popup-model-solution-interaction-log-div > div.name;
+@custom-selector :--oc-popup-file-with-log-data #facebox div.file > div.interactionLog;
+
+/* Drafts of a comment: a box of its own on the body, placed by its script at the top of the window. */
+@custom-selector :--oc-drafts div.drafts-popup;
+@custom-selector :--oc-drafts-title div.drafts-popup > h1;
+@custom-selector :--oc-drafts-close div.drafts-popup > div.drafts-close;
+@custom-selector :--oc-drafts-list div.drafts-popup > div.drafts-entries;
+@custom-selector :--oc-drafts-text div.drafts-popup pre.drafts-entry-body;
+@custom-selector :--oc-drafts-use div.drafts-popup span.drafts-button;
+
+/* The large picture of a post. */
+@custom-selector :--oc-picture-overlay div#imagePopup;
+@custom-selector :--oc-picture-overlay-picture img#popupImage;
+
+/* The edit of a comment, dressed by the comment editor: the editor is the whole popup (catalog/comment-editor.css). */
+@custom-selector :--oc-popup-comment-edit #facebox div.content[data-oc-has-editor];

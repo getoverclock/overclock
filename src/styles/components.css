@@ -1,0 +1,1632 @@
+/*
+ * Overclock's own components: one implementation for every look. Each rule reads design tokens (--oc-*) and color
+ * roles (--site-*). A palette theme gets them from the skin engine; Classic gets them from the Classic set in
+ * tokens.css. No rule names a look, a theme or a mode. Anatomy and states follow the design mock (components.json).
+ * A class in a selector list after the mock's name (oc-btn after oc-button) is an older name kept until the last
+ * feature that still writes it is ported.
+ */
+
+/* ---------- Button ---------- */
+.oc-button,
+.oc-btn,
+.oc-icon-btn {
+  --oc-button-h: var(--oc-button-height);
+  --oc-button-ink: var(--site-text);
+  --oc-button-fill: var(--oc-button-background);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--oc-button-gap);
+  box-sizing: border-box;
+  height: var(--oc-button-h);
+  margin: 0;
+  padding: var(--oc-button-padding);
+  border: 0;
+  border-radius: var(--oc-button-radius);
+  background: var(--oc-button-fill);
+  box-shadow:
+    inset 0 0 0 var(--oc-button-border-width) var(--oc-button-border-color),
+    var(--oc-button-shadow);
+
+  /* Above the link colors Codeforces sets on a:link and a:visited */
+  color: var(--oc-button-ink) !important;
+  font: var(--oc-button-font);
+  font-weight: var(--oc-button-weight);
+  letter-spacing: var(--oc-tracking-ui);
+  text-decoration: none;
+  text-transform: var(--oc-button-text-transform);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    box-shadow var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out),
+    scale var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-button:hover,
+.oc-btn:hover,
+.oc-icon-btn:hover {
+  background: color-mix(in oklab, var(--site-text) 5%, var(--oc-button-fill));
+  text-decoration: none;
+}
+
+.oc-button:active,
+.oc-btn:active,
+.oc-icon-btn:active {
+  background: color-mix(in oklab, var(--site-text) 9%, var(--oc-button-fill));
+  scale: var(--oc-button-press-scale);
+}
+
+.oc-button:focus-visible,
+.oc-btn:focus-visible,
+.oc-icon-btn:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-button:disabled,
+.oc-button[aria-disabled='true'],
+.oc-btn:disabled,
+.oc-icon-btn:disabled {
+  opacity: var(--oc-disabled-opacity);
+  pointer-events: none;
+}
+
+.oc-button > svg,
+.oc-btn > svg {
+  margin: 0 -1px;
+  color: var(--site-text-2);
+}
+
+.oc-button--sm {
+  --oc-button-h: var(--oc-button-height-sm);
+
+  padding: var(--oc-button-padding-sm);
+  font-size: var(--oc-button-font-size-sm);
+}
+
+.oc-button--xs {
+  --oc-button-h: var(--oc-button-height-xs);
+
+  gap: var(--oc-space-1);
+  padding: var(--oc-button-padding-xs);
+  border-radius: var(--oc-button-radius-xs);
+  font-size: var(--oc-button-font-size-xs);
+}
+
+.oc-button--lg {
+  --oc-button-h: var(--oc-button-height-lg);
+
+  padding: var(--oc-button-padding-lg);
+  border-radius: var(--oc-button-radius-lg);
+  font-size: var(--oc-button-font-size-lg);
+}
+
+.oc-button--icon,
+.oc-icon-btn {
+  width: var(--oc-button-h);
+  padding: 0;
+}
+
+.oc-button--icon > svg,
+.oc-icon-btn > svg {
+  margin: 0;
+}
+
+.oc-button--primary,
+.oc-btn-primary {
+  --oc-button-ink: var(--oc-button-primary-color);
+  --oc-button-fill: var(--oc-button-primary-background);
+
+  box-shadow: var(--oc-button-primary-shadow);
+  font-weight: var(--oc-button-weight-primary);
+}
+
+.oc-button--primary:hover,
+.oc-btn-primary:hover {
+  background: var(--site-accent-hover);
+}
+
+.oc-button--primary:active,
+.oc-btn-primary:active {
+  background: var(--site-accent-pressed);
+}
+
+.oc-button--primary:disabled,
+.oc-button--primary[aria-disabled='true'],
+.oc-btn-primary:disabled {
+  --oc-button-ink: var(--site-text-3);
+  --oc-button-fill: var(--site-selected);
+
+  box-shadow: none;
+}
+
+.oc-button--primary > svg,
+.oc-btn-primary > svg,
+.oc-button--danger > svg {
+  color: inherit;
+}
+
+.oc-button--ghost,
+.oc-btn-ghost {
+  --oc-button-ink: var(--site-text-2);
+
+  background: transparent;
+  box-shadow: none;
+}
+
+.oc-button--ghost:hover,
+.oc-btn-ghost:hover {
+  --oc-button-ink: var(--site-text);
+
+  background: var(--site-hover);
+}
+
+.oc-button--ghost:active,
+.oc-btn-ghost:active {
+  --oc-button-ink: var(--site-text);
+
+  background: var(--site-pressed);
+}
+
+.oc-button--ghost[aria-pressed='true'] {
+  --oc-button-ink: var(--site-text);
+
+  background: var(--site-selected);
+}
+
+.oc-button--danger {
+  --oc-button-ink: var(--site-bad);
+
+  box-shadow:
+    inset 0 0 0 var(--oc-button-border-width) var(--site-bad-line),
+    var(--oc-button-shadow);
+}
+
+.oc-button--danger:hover {
+  background: var(--site-bad-soft);
+}
+
+.oc-button--danger:active {
+  background: color-mix(in oklab, var(--site-bad) 9%, var(--site-bad-soft));
+}
+
+/* Loading: the button keeps its width and shows the spinner in place of its label */
+.oc-button.is-loading {
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.oc-button.is-loading::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--oc-spinner-size);
+  height: var(--oc-spinner-size);
+  border: var(--oc-spinner-stroke) solid color-mix(in oklab, var(--oc-button-ink) 30%, transparent);
+  border-top-color: var(--oc-button-ink);
+  border-radius: 50%;
+  animation: oc-spin var(--oc-spinner-turn) linear infinite;
+}
+
+/* ---------- Spinner: inside a control or next to a line of text. A region uses the skeleton ---------- */
+.oc-spinner {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--oc-spinner-size);
+  height: var(--oc-spinner-size);
+  border: var(--oc-spinner-stroke) solid color-mix(in oklab, currentcolor 22%, transparent);
+  border-top-color: currentcolor;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: oc-spin var(--oc-spinner-turn) linear infinite;
+}
+
+.oc-spinner--lg {
+  --oc-spinner-size: 20px;
+  --oc-spinner-stroke: 2px;
+}
+
+@keyframes oc-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* ---------- Chip: a value the user picked or can toggle. Soft fill, never an outline ---------- */
+.oc-chip {
+  --oc-chip-ink: var(--site-text);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-chip-gap);
+  box-sizing: border-box;
+  height: var(--oc-chip-height);
+  margin: 0;
+  padding: var(--oc-chip-padding);
+  border: 0;
+  border-radius: var(--oc-chip-radius);
+  background: var(--oc-chip-background);
+  box-shadow: inset 0 0 0 var(--oc-chip-border-width) var(--site-line-strong);
+  color: var(--oc-chip-ink) !important;
+  font: var(--oc-chip-font);
+  letter-spacing: var(--oc-tracking-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+button.oc-chip,
+a.oc-chip {
+  cursor: pointer;
+}
+
+button.oc-chip:hover,
+a.oc-chip:hover {
+  background: var(--site-pressed);
+}
+
+.oc-chip[aria-pressed='false'] {
+  --oc-chip-ink: var(--site-text-2);
+
+  background: transparent;
+}
+
+.oc-chip[aria-pressed='false']:hover {
+  --oc-chip-ink: var(--site-text);
+
+  background: var(--site-hover);
+}
+
+.oc-chip[aria-pressed='false']:active {
+  background: var(--site-pressed);
+}
+
+.oc-chip[aria-pressed='true'],
+.oc-chip.is-on {
+  --oc-chip-ink: var(--site-accent-text);
+
+  background: var(--site-accent-soft);
+}
+
+.oc-chip:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-chip:disabled,
+.oc-chip[aria-disabled='true'] {
+  opacity: var(--oc-disabled-opacity);
+  pointer-events: none;
+}
+
+.oc-chip__remove {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin: 0 -4px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-xs);
+  background: none;
+  color: var(--site-text-3);
+  cursor: pointer;
+}
+
+.oc-chip__remove:hover {
+  background: var(--site-pressed);
+  color: var(--site-text);
+}
+
+/* ---------- Icon and mono text: an inline svg drawn with the current color, a run of monospaced text ---------- */
+.oc-icon {
+  flex: none;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--oc-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oc-icon--sm {
+  width: 14px;
+  height: 14px;
+}
+
+.oc-mono {
+  font-family: var(--oc-font-mono);
+  font-size: 0.94em;
+}
+
+/* ---------- Segmented control: one track, a raised thumb on the chosen option ---------- */
+.oc-segmented,
+.oc-seg {
+  display: inline-flex;
+  gap: var(--oc-segmented-padding);
+  box-sizing: border-box;
+  height: var(--oc-segmented-height);
+  padding: var(--oc-segmented-padding);
+  border-radius: var(--oc-segmented-radius);
+  background: var(--oc-segmented-track);
+}
+
+.oc-segmented > button,
+.oc-seg-btn {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: auto;
+  margin: 0;
+  padding: var(--oc-segmented-item-padding);
+  border: 0;
+  border-radius: var(--oc-segmented-item-radius);
+  background: transparent;
+  color: var(--site-text-2);
+  font: var(--oc-segmented-font);
+  font-weight: var(--oc-weight-medium);
+  letter-spacing: var(--oc-tracking-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out),
+    box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-segmented > button:hover,
+.oc-seg-btn:hover {
+  color: var(--site-text);
+}
+
+.oc-segmented > button:active,
+.oc-seg-btn:active {
+  background: var(--site-pressed);
+}
+
+.oc-segmented > button[aria-pressed='true'],
+.oc-segmented > button[aria-checked='true'],
+.oc-seg-btn.is-on {
+  background: var(--oc-segmented-thumb);
+  box-shadow: var(--oc-segmented-thumb-shadow);
+  color: var(--site-text);
+}
+
+.oc-segmented > button:focus-visible,
+.oc-seg-btn:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-segmented > button:disabled,
+.oc-seg-btn:disabled {
+  opacity: var(--oc-disabled-opacity);
+  pointer-events: none;
+}
+
+.oc-segmented--sm {
+  height: var(--oc-segmented-height-sm);
+}
+
+.oc-segmented--sm > button {
+  padding: 0 8px;
+  font-size: var(--oc-button-font-size-sm);
+}
+
+/* The control fills its row; each option takes the room its label needs */
+.oc-segmented--fill,
+.oc-seg {
+  display: flex;
+}
+
+/*
+ * ---------- Switch and checkbox: a label around a native input ----------
+ * The knob has the on-accent color in both states, so it is readable on the accent in every theme; the off track
+ * is a neutral strong enough to carry a light or a dark knob.
+ */
+.oc-switch,
+.oc-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-sm);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  cursor: pointer;
+  user-select: none;
+}
+
+.oc-switch input,
+.oc-switch-track {
+  --oc-switch-pad: calc((var(--oc-switch-height) - var(--oc-switch-knob)) / 2);
+
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--oc-switch-width);
+  height: var(--oc-switch-height);
+  margin: 0;
+  border: 0;
+  border-radius: var(--oc-switch-radius);
+  background: var(--site-line-strong);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-text-3);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-2) var(--oc-ease-out),
+    box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-switch input::after,
+.oc-switch-dot {
+  content: '';
+  position: absolute;
+  top: var(--oc-switch-pad);
+  left: var(--oc-switch-pad);
+  width: var(--oc-switch-knob);
+  height: var(--oc-switch-knob);
+  border-radius: var(--oc-switch-radius);
+  background: var(--site-knob);
+  box-shadow: var(--oc-shadow-xs);
+  transition: translate var(--oc-dur-3) var(--oc-ease-spring);
+}
+
+.oc-switch input:checked,
+.oc-switch.is-on .oc-switch-track {
+  background: var(--site-accent);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-accent);
+}
+
+.oc-switch input:checked::after,
+.oc-switch.is-on .oc-switch-dot {
+  translate: calc(var(--oc-switch-width) - var(--oc-switch-knob) - 2 * var(--oc-switch-pad)) 0;
+}
+
+.oc-switch input:focus-visible,
+.oc-checkbox input:focus-visible,
+.oc-switch input:focus-visible + .oc-switch-track {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* The older markup hides its input and draws the track as a sibling element */
+.oc-switch input:has(+ .oc-switch-track) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.oc-checkbox input {
+  display: grid;
+  flex: none;
+  place-content: center;
+  box-sizing: border-box;
+  width: var(--oc-checkbox-size);
+  height: var(--oc-checkbox-size);
+  margin: 0;
+  border: 0;
+  border-radius: var(--oc-checkbox-radius);
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-1) var(--oc-ease-out),
+    box-shadow var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-checkbox input::after {
+  content: '';
+  width: var(--oc-checkbox-mark);
+  height: var(--oc-checkbox-mark);
+  background: var(--site-on-accent);
+  clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 10%, 37% 71%);
+  scale: 0;
+  transition: scale var(--oc-dur-3) var(--oc-ease-spring);
+}
+
+.oc-checkbox input:hover {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-text-3);
+}
+
+.oc-checkbox input:active {
+  background: color-mix(in oklab, var(--site-text) 9%, var(--oc-input-background));
+}
+
+.oc-checkbox input:checked,
+.oc-checkbox input:indeterminate {
+  background: var(--site-accent);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-accent);
+}
+
+.oc-checkbox input:checked::after {
+  scale: 1;
+}
+
+.oc-checkbox input:indeterminate::after {
+  height: 2px;
+  clip-path: none;
+  scale: 1;
+}
+
+.oc-switch input:disabled,
+.oc-checkbox input:disabled {
+  opacity: var(--oc-disabled-opacity);
+  pointer-events: none;
+}
+
+/*
+ * A contrast theme of the system drops every shadow and every background that is not a system color, and these three
+ * controls draw their edge and their state with nothing else.
+ */
+@media (forced-colors: active) {
+  .oc-switch input,
+  .oc-switch-track,
+  .oc-checkbox input {
+    border: 1px solid ButtonText;
+    background: Canvas;
+  }
+
+  .oc-segmented,
+  .oc-seg {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  /* The knob is placed from inside the new border, so it moves back by the width of it */
+  .oc-switch input::after,
+  .oc-switch-dot {
+    margin: -1px;
+    background: ButtonText;
+  }
+
+  .oc-switch input:checked,
+  .oc-switch.is-on .oc-switch-track,
+  .oc-checkbox input:checked,
+  .oc-checkbox input:indeterminate {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .oc-switch input:checked::after,
+  .oc-switch.is-on .oc-switch-dot,
+  .oc-checkbox input::after {
+    background: HighlightText;
+  }
+
+  /* The browser paints a plate behind text, which would cover the fill of the chosen option */
+  .oc-segmented > button[aria-pressed='true'],
+  .oc-segmented > button[aria-checked='true'],
+  .oc-seg-btn.is-on {
+    outline-color: CanvasText;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+/* ---------- Text input: the anatomy and tokens of the skin's field (kit/input.css) ---------- */
+.oc-input {
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--oc-input-height);
+  margin: 0;
+  padding: var(--oc-input-padding);
+  border: 0;
+  border-radius: var(--oc-input-radius);
+  outline: 0;
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  color: var(--site-text);
+  font: var(--oc-input-font);
+  transition: box-shadow var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-input::placeholder {
+  color: var(--site-text-3);
+  opacity: 1;
+}
+
+.oc-input:hover {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-hover-border);
+}
+
+.oc-input:focus,
+.oc-input:focus-visible {
+  outline: 0;
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-accent),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-focus-ring);
+}
+
+/* :is() keeps the minifier from wrapping the whole list in :is(), which Chrome tests on every element. */
+.oc-input:is(:user-invalid),
+.oc-input[aria-invalid='true'] {
+  box-shadow:
+    inset 0 0 0 var(--oc-input-border-width) var(--site-bad),
+    0 0 0 var(--oc-input-ring-width) var(--oc-input-invalid-ring);
+}
+
+.oc-input:disabled {
+  opacity: var(--oc-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* ---------- Badge: a short read-only fact (a count, a state) ---------- */
+.oc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--oc-space-1);
+  box-sizing: border-box;
+  min-width: var(--oc-badge-height);
+  height: var(--oc-badge-height);
+  padding: var(--oc-badge-padding);
+  border-radius: var(--oc-badge-radius);
+  background: var(--site-hover);
+  color: var(--site-text-2);
+  font: var(--oc-badge-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/*
+ * A problem rating as the color of its level, without the number. The fill is the rank color at full strength; light
+ * looks take Codeforces' own shade, because their rank tokens are darkened for text. The selector names the badge too,
+ * so no part a design system restyles paints over the color.
+ */
+.oc-rating-level.oc-badge {
+  flex: none;
+  width: var(--oc-rating-level-width);
+  min-width: 0;
+  padding: 0;
+  background: var(--rank);
+  box-shadow: none;
+  cursor: default;
+  color: var(--oc-rank-ink) !important;
+  font: var(--oc-text-caption);
+  letter-spacing: 0;
+  forced-color-adjust: none;
+}
+
+html:not([data-oc-mode='dark']) .oc-rating-level.oc-badge {
+  background: var(--oc-rank-official);
+}
+
+.oc-badge--accent {
+  background: var(--site-accent-soft);
+  color: var(--site-accent-text);
+}
+
+.oc-badge--ok {
+  background: var(--site-ok-soft);
+  color: var(--site-ok);
+}
+
+.oc-badge--bad {
+  background: var(--site-bad-soft);
+  color: var(--site-bad);
+}
+
+.oc-badge--warn {
+  background: var(--site-warn-soft);
+  color: var(--site-warn);
+}
+
+/* ---------- Key hint ---------- */
+.oc-kbd {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--oc-kbd-size);
+  height: var(--oc-kbd-size);
+  margin: 0;
+  padding: 0 5px;
+  border: 0;
+  border-radius: var(--oc-kbd-radius);
+  background: var(--site-raised);
+  box-shadow:
+    inset 0 0 0 var(--oc-border) var(--site-line-strong),
+    0 1px 0 var(--site-line-strong);
+  color: var(--site-text-2);
+  font: var(--oc-kbd-font);
+  white-space: nowrap;
+}
+
+/* On the accent a chip in the surface colour reads as a hole in the button */
+.oc-button--primary .oc-kbd {
+  background: none;
+  box-shadow: inset 0 0 0 var(--oc-border) color-mix(in srgb, var(--site-on-accent) 48%, transparent);
+  color: var(--site-on-accent);
+}
+
+/* Codeforces' div.ttypography kbd sets a fixed gray bold; key hints inside a statement keep their own look */
+div.ttypography kbd.oc-kbd {
+  color: var(--site-text-2);
+  font: var(--oc-kbd-font);
+}
+
+/* ---------- Empty state ---------- */
+.oc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-10) var(--oc-space-6);
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.oc-empty .oc-button {
+  margin-top: var(--oc-space-2);
+}
+
+.oc-empty__mark {
+  display: grid;
+  place-items: center;
+  width: var(--oc-size-xl);
+  height: var(--oc-size-xl);
+  margin-bottom: var(--oc-space-1);
+  border-radius: var(--oc-radius-lg);
+  background: var(--site-hover);
+  color: var(--site-text-3);
+}
+
+.oc-empty__title {
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-empty__text {
+  max-width: 320px;
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  text-wrap: balance;
+}
+
+/*
+ * ---------- Problem mark: one problem of a contest ----------
+ * The states differ in shape as well as in hue: solid, ring, cut corner, plain.
+ */
+.oc-mark {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--oc-size-md);
+  height: var(--oc-size-md);
+  padding-inline: 5px;
+  border-radius: var(--oc-radius-sm);
+  background: color-mix(in oklab, var(--site-text) 7%, var(--site-surface));
+  color: var(--site-text-3);
+  font: 600 12px/16px var(--oc-font-mono);
+  text-decoration: none;
+}
+
+a.oc-mark[data-state] {
+  color: var(--site-text-3);
+  text-decoration: none;
+}
+
+.oc-mark[data-state='in'] {
+  background: var(--site-ok);
+}
+
+a.oc-mark[data-state='in'] {
+  color: var(--site-on-status);
+}
+
+.oc-mark[data-state='later'] {
+  background: var(--site-ok-soft);
+  box-shadow: inset 0 0 0 1.5px var(--site-ok);
+}
+
+a.oc-mark[data-state='later'] {
+  color: var(--site-ok);
+}
+
+.oc-mark[data-state='failed'] {
+  background: linear-gradient(
+      225deg,
+      var(--site-bad) 0 var(--oc-mark-cut, 6px),
+      transparent calc(var(--oc-mark-cut, 6px) + 0.5px)
+    )
+    var(--site-bad-soft);
+}
+
+a.oc-mark[data-state='failed'] {
+  color: var(--site-bad);
+}
+
+a.oc-mark:hover {
+  filter: brightness(1.08);
+}
+
+/* Marks stand 4 px apart: a ring with an offset would touch both neighbours */
+.oc-mark:focus-visible {
+  --oc-focus-offset: 0;
+
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+.oc-mark--key {
+  --oc-mark-cut: 5px;
+
+  flex: none;
+  width: 12px;
+  min-width: 0;
+  height: 12px;
+  padding: 0;
+  border-radius: 3px;
+}
+
+.oc-mark--key[data-state='untried'] {
+  box-shadow: inset 0 0 0 1px var(--site-line-strong);
+}
+
+/* ---------- Rating result: what a rated contest did to a rating ---------- */
+.oc-change {
+  font-weight: var(--oc-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-change--up {
+  color: var(--site-ok);
+}
+
+.oc-change--down {
+  color: var(--site-bad);
+}
+
+/* The hover card has the same number as a badge of its own */
+.oc-rating:not(.oc-badge) {
+  color: var(--rank, var(--site-text-3));
+  font-weight: var(--oc-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Skeleton: the shape of content that is loading, shown only after --oc-skeleton-delay ---------- */
+.oc-skeleton,
+.oc-skel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--oc-skeleton-radius);
+  background: var(--site-hover);
+  animation: oc-skeleton-appear 1ms linear var(--oc-skeleton-delay) both;
+}
+
+/* The shimmer moves with transform, which the compositor runs without a style recalculation in every frame */
+.oc-skeleton::after,
+.oc-skel::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: -200%;
+  width: 400%;
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in oklab, var(--site-text) 7%, transparent) 50%,
+      transparent 70%
+    )
+    0 0 / 50% 100%;
+  animation: oc-shimmer 0.7s linear infinite;
+}
+
+.oc-skeleton--text {
+  height: 0.7em;
+  margin-block: 0.4em;
+}
+
+@keyframes oc-skeleton-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oc-shimmer {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* ---------- Floating layers: menu, popover, tooltip ---------- */
+.oc-menu,
+.oc-popover {
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--oc-menu-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-menu-shadow);
+  color: var(--site-text);
+  font: var(--oc-menu-font);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+.oc-menu {
+  min-width: var(--oc-menu-min-width);
+  padding: var(--oc-menu-padding);
+}
+
+.oc-popover {
+  padding: var(--oc-space-3);
+}
+
+.oc-menu__item {
+  --oc-menu-ink: var(--site-text);
+
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--oc-menu-item-height);
+  margin: 0;
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-menu-item-radius);
+  background: none;
+  color: var(--oc-menu-ink) !important;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-menu__item > svg {
+  color: var(--site-text-3);
+}
+
+/* Inside a menu the row the keys are on shows the hover fill and no ring; the ring stays on the trigger */
+.oc-menu__item:hover,
+.oc-menu__item:focus-visible,
+.oc-menu__item.is-active {
+  outline: none;
+  background: var(--site-hover);
+  text-decoration: none;
+}
+
+.oc-menu__item:active {
+  background: var(--site-pressed);
+}
+
+/* Secondary text on a highlighted row of any menu or list: text-3 misses 4.5:1 on the hover and selected fills */
+.oc-menu__item:hover,
+.oc-menu__item:focus-visible,
+.oc-menu__item.is-active,
+.is-active[role='option'],
+.is-active[role='menuitem'] {
+  --site-text-3: var(--site-text-2);
+}
+
+.oc-menu__item:disabled,
+.oc-menu__item[aria-disabled='true'] {
+  opacity: var(--oc-disabled-opacity);
+  pointer-events: none;
+}
+
+.oc-menu__item[aria-current='page'] {
+  font-weight: var(--oc-weight-strong);
+}
+
+.oc-menu__item[aria-checked='true']::after,
+.oc-menu__item[aria-current='page']::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  background: var(--site-accent-text);
+  clip-path: polygon(14% 52%, 4% 62%, 38% 94%, 98% 22%, 88% 12%, 37% 72%);
+}
+
+/* A contrast theme of the system keeps a background only when it is a system color */
+@media (forced-colors: active) {
+  .oc-menu__item[aria-checked='true']::after,
+  .oc-menu__item[aria-current='page']::after {
+    background: ButtonText;
+  }
+}
+
+.oc-menu__item--danger {
+  --oc-menu-ink: var(--site-bad);
+}
+
+.oc-menu__item--danger > svg {
+  color: inherit;
+}
+
+.oc-menu__hint {
+  margin-left: auto;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+.oc-menu__label {
+  padding: 6px var(--oc-space-2) var(--oc-space-1);
+  color: var(--site-text-3);
+  font: var(--oc-text-caption);
+  letter-spacing: var(--oc-tracking-caption);
+}
+
+.oc-menu__sep {
+  height: var(--oc-border);
+  margin: var(--oc-menu-padding) calc(-1 * var(--oc-menu-padding));
+  background: var(--site-line-soft);
+}
+
+.oc-tooltip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  height: var(--oc-tooltip-height);
+  padding: 0 var(--oc-space-2);
+  border: 0;
+  border-radius: var(--oc-tooltip-radius);
+  background: var(--site-tooltip);
+  box-shadow: var(--oc-shadow-xs);
+  color: var(--site-on-tooltip);
+  font: var(--oc-tooltip-font);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.oc-tooltip .oc-kbd {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: color-mix(in oklab, currentcolor 16%, transparent);
+  box-shadow: none;
+  color: inherit;
+}
+
+/*
+ * An anchored layer opens as a popover (the popover attribute, open while :popover-open), so it sits in the
+ * browser's top layer. The script places it with top and left; --oc-layer-from is -1 under the trigger and 1 above
+ * it. Without the attribute the layer is static: always shown, no transition.
+ */
+.oc-menu[popover],
+.oc-popover[popover],
+.oc-hovercard[popover],
+.oc-tooltip[popover] {
+  --oc-layer-from: -1;
+  --oc-layer-travel: calc(var(--oc-layer-from) * var(--oc-enter-shift));
+
+  position: fixed;
+  inset: auto;
+  max-height: calc(100vh - 2 * var(--oc-layer-edge));
+  margin: 0;
+  opacity: 0;
+  translate: 0 var(--oc-layer-travel);
+  transition:
+    opacity var(--oc-layer-out) var(--oc-ease-in),
+    translate var(--oc-layer-out) var(--oc-ease-in),
+    display var(--oc-layer-out) allow-discrete,
+    overlay var(--oc-layer-out) allow-discrete;
+}
+
+.oc-menu[popover][data-side='top'],
+.oc-popover[popover][data-side='top'],
+.oc-hovercard[popover][data-side='top'] {
+  --oc-layer-from: 1;
+}
+
+.oc-tooltip[popover] {
+  --oc-layer-travel: var(--oc-tooltip-shift);
+
+  overflow: visible;
+}
+
+/* :is() keeps the minifier from wrapping the whole list in :is(), which Chrome tests on every element. */
+.oc-menu[popover]:is(:popover-open),
+.oc-popover[popover]:is(:popover-open),
+.oc-hovercard[popover]:is(:popover-open),
+.oc-tooltip[popover]:is(:popover-open) {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--oc-layer-in) var(--oc-ease-out),
+    translate var(--oc-layer-in) var(--oc-ease-out),
+    display var(--oc-layer-in) allow-discrete,
+    overlay var(--oc-layer-in) allow-discrete;
+}
+
+@starting-style {
+  .oc-menu[popover]:is(:popover-open),
+  .oc-popover[popover]:is(:popover-open),
+  .oc-hovercard[popover]:is(:popover-open),
+  .oc-tooltip[popover]:is(:popover-open) {
+    opacity: 0;
+    translate: 0 var(--oc-layer-travel);
+  }
+}
+
+/* ---------- Toast: rises from the screen edge when added to .oc-toasts; the hidden attribute dismisses it ---------- */
+.oc-toasts {
+  position: fixed;
+  right: var(--oc-space-4);
+  bottom: var(--oc-space-4);
+  z-index: var(--oc-overlay-z);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--oc-space-2);
+  padding: 0;
+  pointer-events: none;
+}
+
+/* An open side sheet covers the right edge, so the stack moves to its left */
+html.oc-sheet-open .oc-toasts {
+  right: calc(var(--oc-sheet-w, var(--oc-sheet-width)) + var(--oc-sheet-inset) + var(--oc-space-4));
+}
+
+.oc-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-3);
+  box-sizing: border-box;
+  width: var(--oc-toast-width);
+  max-width: calc(100vw - 2 * var(--oc-space-4));
+  min-height: var(--oc-toast-min-height);
+  max-height: calc(100vh - 2 * var(--oc-space-4));
+  padding: var(--oc-toast-padding);
+  overflow-y: auto;
+  border-radius: var(--oc-toast-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-toast-shadow);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+  pointer-events: auto;
+}
+
+.oc-toasts > .oc-toast {
+  transition:
+    opacity var(--oc-layer-in-large) var(--oc-ease-out),
+    translate var(--oc-layer-in-large) var(--oc-ease-out),
+    display var(--oc-layer-in-large) allow-discrete;
+}
+
+@starting-style {
+  .oc-toasts > .oc-toast {
+    opacity: 0;
+    translate: 0 var(--oc-toast-shift);
+  }
+}
+
+.oc-toasts > .oc-toast[hidden] {
+  display: none;
+  opacity: 0;
+  translate: 0 var(--oc-toast-shift);
+  transition:
+    opacity var(--oc-layer-out) var(--oc-ease-in),
+    translate var(--oc-layer-out) var(--oc-ease-in),
+    display var(--oc-layer-out) allow-discrete;
+}
+
+.oc-toast__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--site-hover);
+  color: var(--site-text-2);
+}
+
+.oc-toast--ok .oc-toast__mark {
+  background: var(--site-ok-soft);
+  color: var(--site-ok);
+}
+
+.oc-toast--bad .oc-toast__mark {
+  background: var(--site-bad-soft);
+  color: var(--site-bad);
+}
+
+.oc-toast--warn .oc-toast__mark {
+  background: var(--site-warn-soft);
+  color: var(--site-warn);
+}
+
+.oc-toast--run .oc-toast__mark {
+  border: 2px solid var(--site-line-strong);
+  border-top-color: var(--site-accent);
+  background: none;
+  animation: oc-spin 800ms linear infinite;
+}
+
+.oc-toast__body {
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.oc-toast__title {
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-toast__text {
+  overflow: hidden;
+  color: var(--site-text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-toast--message .oc-toast__text {
+  white-space: normal;
+  text-wrap: pretty;
+}
+
+.oc-toast--message > .oc-button {
+  flex: none;
+}
+
+.oc-toast--failed .oc-toast__progress > i {
+  background: var(--site-bad);
+}
+
+/* A toast that leaves by itself shows the time left as a thin line along its foot; the pointer on it stops the line */
+.oc-toast:has(.oc-toast__progress) {
+  position: relative;
+  overflow: clip;
+}
+
+.oc-toast__progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--site-line-soft);
+  pointer-events: none;
+}
+
+.oc-toast__progress > i {
+  display: block;
+  height: 100%;
+  background: var(--site-accent);
+  transform-origin: left;
+  animation: oc-toast-time-left var(--oc-toast-life) linear forwards;
+}
+
+.oc-toast:hover .oc-toast__progress > i {
+  animation-play-state: paused;
+}
+
+@keyframes oc-toast-time-left {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- Dialog and side sheet: the dialog element, open while [open] ---------- */
+.oc-dialog,
+.oc-sheet {
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--oc-space-6));
+  border: 0;
+  border-radius: var(--oc-dialog-radius);
+  background: var(--oc-menu-background);
+  box-shadow: var(--oc-dialog-shadow);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  letter-spacing: var(--oc-tracking-ui);
+}
+
+.oc-dialog {
+  width: var(--oc-dialog-width);
+  padding: var(--oc-dialog-padding);
+}
+
+.oc-dialog__title,
+.oc-sheet__title {
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  letter-spacing: var(--oc-tracking-title);
+}
+
+.oc-dialog__text {
+  margin-top: 6px;
+  color: var(--site-text-2);
+  font: var(--oc-text-body);
+  text-wrap: pretty;
+}
+
+.oc-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--oc-space-2);
+  margin-top: var(--oc-dialog-padding);
+}
+
+/* A modal dialog grows from 98 percent; the scrim fades with the same times */
+dialog:is(.oc-dialog, .oc-palette) {
+  opacity: 0;
+  scale: var(--oc-enter-scale);
+  transition:
+    opacity var(--oc-layer-out) var(--oc-ease-in),
+    scale var(--oc-layer-out) var(--oc-ease-in),
+    display var(--oc-layer-out) allow-discrete,
+    overlay var(--oc-layer-out) allow-discrete;
+}
+
+dialog:is(.oc-dialog, .oc-palette)[open] {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--oc-layer-in-large) var(--oc-ease-out),
+    scale var(--oc-layer-in-large) var(--oc-ease-out),
+    display var(--oc-layer-in-large) allow-discrete,
+    overlay var(--oc-layer-in-large) allow-discrete;
+}
+
+/* Every modal layer dims the page with the same scrim, a side sheet that is opened as a modal too */
+dialog:is(.oc-dialog, .oc-palette, .oc-sheet)::backdrop {
+  background: var(--site-scrim);
+  opacity: 0;
+  transition:
+    opacity var(--oc-layer-out) var(--oc-ease-in),
+    display var(--oc-layer-out) allow-discrete,
+    overlay var(--oc-layer-out) allow-discrete;
+}
+
+dialog:is(.oc-dialog, .oc-palette, .oc-sheet)[open]::backdrop {
+  opacity: 1;
+  transition:
+    opacity var(--oc-layer-in-large) var(--oc-ease-out),
+    display var(--oc-layer-in-large) allow-discrete,
+    overlay var(--oc-layer-in-large) allow-discrete;
+}
+
+@starting-style {
+  dialog:is(.oc-dialog, .oc-palette)[open] {
+    opacity: 0;
+    scale: var(--oc-enter-scale);
+  }
+
+  dialog:is(.oc-dialog, .oc-palette, .oc-sheet)[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The side sheet is not modal: the page behind stays usable. It slides in from the right edge */
+.oc-sheet {
+  position: fixed;
+  inset: var(--oc-sheet-inset) var(--oc-sheet-inset) var(--oc-sheet-inset) auto;
+  z-index: var(--oc-overlay-z);
+  flex-direction: column;
+  width: var(--oc-sheet-size, var(--oc-sheet-width));
+  max-width: calc(100vw - 2 * var(--oc-sheet-inset));
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  opacity: 0;
+  translate: var(--oc-sheet-shift) 0;
+  transition:
+    opacity var(--oc-layer-out) var(--oc-ease-in),
+    translate var(--oc-layer-out) var(--oc-ease-in),
+    display var(--oc-layer-out) allow-discrete;
+}
+
+.oc-sheet[open] {
+  display: flex;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--oc-layer-in-large) var(--oc-ease-out),
+    translate var(--oc-layer-in-large) var(--oc-ease-out),
+    display var(--oc-layer-in-large) allow-discrete;
+}
+
+@starting-style {
+  .oc-sheet[open] {
+    opacity: 0;
+    translate: var(--oc-sheet-shift) 0;
+  }
+}
+
+/*
+ * The reading width governs the page's main column only. A panel, dialog, popover or card has its own width (the user
+ * may drag it), so its content fills it: the narrow measure tokens set on the root stop here.
+ */
+dialog,
+div[popover],
+.oc-note {
+  --oc-prose-measure: none;
+  --oc-prose-text-measure: none;
+  --oc-statement-text-measure: none;
+  --oc-statement-measure: none;
+  --oc-comment-body-measure: none;
+  --oc-small-text-measure: none;
+  --oc-editor-card-max-width: none;
+}
+
+/* The resize handle on the sheet's inner edge: an 8 px hit area, a 2 px accent line with a grip while in use */
+.oc-sheet__resize {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 1;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: 0;
+}
+
+.oc-sheet__resize::before,
+.oc-sheet__resize::after {
+  position: absolute;
+  left: 0;
+  background: var(--site-accent);
+  content: '';
+  opacity: 0;
+  transition: opacity var(--oc-dur-1) var(--oc-ease-out);
+}
+
+.oc-sheet__resize::before {
+  inset-block: 0;
+  width: 2px;
+}
+
+.oc-sheet__resize::after {
+  top: 50%;
+  width: 4px;
+  height: var(--oc-size-md);
+  border-radius: 0 var(--oc-radius-full) var(--oc-radius-full) 0;
+  translate: 0 -50%;
+}
+
+.oc-sheet__resize:hover::before,
+.oc-sheet__resize:hover::after,
+.oc-sheet__resize:focus-visible::before,
+.oc-sheet__resize:focus-visible::after,
+.oc-sheet__resize[data-dragging]::before,
+.oc-sheet__resize[data-dragging]::after {
+  opacity: 1;
+}
+
+.oc-sheet__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-palette-input-height);
+  padding: 0 var(--oc-space-3) 0 var(--oc-space-5);
+  box-shadow: inset 0 calc(-1 * var(--oc-border)) 0 var(--site-line);
+}
+
+.oc-sheet__title {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--oc-space-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-sheet__key {
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-sheet__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+.oc-sheet__body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--oc-space-5);
+  overflow: auto;
+  color: var(--site-text-2);
+  font: var(--oc-text-body);
+}
+
+.oc-sheet__foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-3) var(--oc-space-5);
+  box-shadow: inset 0 var(--oc-border) 0 var(--site-line);
+}
+
+/* The page behind a modal layer does not scroll */
+html.oc-noscroll,
+html[data-oc-palette-open] {
+  overflow: hidden;
+}
+
+/* Reduced motion: every duration token is 0. The spinner is the only sign of work, so it keeps turning, slowly */
+@media (prefers-reduced-motion: reduce) {
+  .oc-skeleton,
+  .oc-skel,
+  .oc-skeleton::after,
+  .oc-skel::after {
+    animation: none !important;
+  }
+
+  .oc-spinner,
+  .oc-button.is-loading::after,
+  .oc-toast--run .oc-toast__mark {
+    animation: oc-spin 2.4s linear infinite !important;
+  }
+
+  .oc-toast__progress {
+    display: none;
+  }
+}
+
+/* Code token colours from the solution viewer's tokenizer and the note editor's code blocks */
+.oc-syntax {
+  & .t-k {
+    color: var(--syn-keyword, var(--site-bad));
+  }
+
+  & .t-t {
+    color: var(--syn-type, var(--site-accent-text));
+  }
+
+  & .t-s {
+    color: var(--syn-string, var(--site-ok));
+  }
+
+  & .t-n {
+    color: var(--syn-number, var(--site-accent-text));
+  }
+
+  & .t-p {
+    color: var(--syn-function, var(--site-warn));
+  }
+
+  & .t-c {
+    color: var(--syn-comment, var(--site-text-3));
+    font-style: italic;
+    font-synthesis-style: auto;
+  }
+}

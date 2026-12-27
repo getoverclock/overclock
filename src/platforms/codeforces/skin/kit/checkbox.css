@@ -1,0 +1,109 @@
+/*
+ * Checkbox and radio (the mock's oc-checkbox and oc-radio): a 16 px box on the well surface with a hairline; checked
+ * fills with the accent and shows a check or a dot that springs in.
+ */
+
+:--oc-checkbox,
+:--oc-checkbox-radio {
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--oc-checkbox-size);
+  height: var(--oc-checkbox-size);
+  min-width: var(--oc-checkbox-size);
+  min-height: var(--oc-checkbox-size);
+  margin: 0 var(--oc-space-2) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-checkbox-radius);
+  background: var(--oc-input-background);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--oc-input-border-color);
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  caret-color: var(--site-text);
+  accent-color: var(--site-accent);
+  vertical-align: middle;
+  top: 0;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--oc-dur-1) var(--oc-ease-out),
+    box-shadow var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-checkbox-radio {
+  border-radius: var(--oc-radius-full);
+}
+
+:--oc-checkbox::after {
+  content: '';
+  width: var(--oc-checkbox-mark);
+  height: var(--oc-checkbox-mark);
+  background: var(--site-on-accent);
+  clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 10%, 37% 71%);
+  scale: 0;
+  transition: scale var(--oc-dur-3) var(--oc-ease-spring);
+}
+
+:--oc-checkbox-radio::after {
+  content: '';
+  width: var(--oc-radio-dot);
+  height: var(--oc-radio-dot);
+  border-radius: var(--oc-radius-full);
+  background: var(--site-on-accent);
+  scale: 0;
+  transition: scale var(--oc-dur-3) var(--oc-ease-spring);
+}
+
+:--oc-checkbox:checked,
+:--oc-checkbox-radio:checked,
+:--oc-checkbox:indeterminate {
+  background: var(--site-accent);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-accent);
+}
+
+:--oc-checkbox:checked::after,
+:--oc-checkbox-radio:checked::after {
+  scale: 1;
+}
+
+:--oc-checkbox:indeterminate::after {
+  height: 2px;
+  clip-path: none;
+  scale: 1;
+}
+
+:--oc-checkbox:hover,
+:--oc-checkbox-radio:hover {
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-text-3);
+}
+
+:--oc-checkbox:active,
+:--oc-checkbox-radio:active {
+  background: color-mix(in oklab, var(--site-text) 9%, var(--oc-input-background));
+}
+
+:--oc-checkbox:checked:hover,
+:--oc-checkbox-radio:checked:hover,
+:--oc-checkbox:checked:active,
+:--oc-checkbox-radio:checked:active {
+  background: var(--site-accent);
+  box-shadow: inset 0 0 0 var(--oc-input-border-width) var(--site-accent);
+}
+
+:--oc-checkbox:focus-visible,
+:--oc-checkbox-radio:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-focus-offset);
+}
+
+:--oc-checkbox:disabled,
+:--oc-checkbox-radio:disabled {
+  opacity: var(--oc-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:--oc-checkbox-duplicate-setting {
+  display: none;
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "./theme.schema.json",
+  "$description": "Lamplight by Overclock, MIT: part of Overclock",
+  "$extensions": {
+    "io.github.dipankar-kumar-singh.overclock": {
+      "id": "lamplight",
+      "name": "Lamplight",
+      "kind": "dark",
+      "author": "Overclock",
+      "source": "part of Overclock",
+      "license": "MIT"
+    }
+  },
+  "base": {
+    "$type": "color",
+    "bg": { "$value": { "colorSpace": "srgb", "components": [0.149, 0.1412, 0.1333], "hex": "#262422" } },
+    "surface": { "$value": { "colorSpace": "srgb", "components": [0.1843, 0.1765, 0.1686], "hex": "#2f2d2b" } },
+    "text": { "$value": { "colorSpace": "srgb", "components": [0.9216, 0.9098, 0.8706], "hex": "#ebe8de" } },
+    "text2": { "$value": { "colorSpace": "srgb", "components": [0.7725, 0.7529, 0.7216], "hex": "#c5c0b8" } },
+    "text3": { "$value": { "colorSpace": "srgb", "components": [0.6784, 0.6627, 0.6275], "hex": "#ada9a0" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.3098, 0.302, 0.2863], "hex": "#4f4d49" } },
+    "accent": { "$value": { "colorSpace": "srgb", "components": [0.9647, 0.7804, 0.3333], "hex": "#f6c755" } },
+    "onAccent": { "$value": { "colorSpace": "srgb", "components": [0.1333, 0.102, 0.0706], "hex": "#221a12" } },
+    "link": { "$value": { "colorSpace": "srgb", "components": [0.9412, 0.7569, 0.4314], "hex": "#f0c16e" } },
+    "ok": { "$value": { "colorSpace": "srgb", "components": [0.5529, 0.7843, 0.5255], "hex": "#8dc886" } },
+    "bad": { "$value": { "colorSpace": "srgb", "components": [0.9412, 0.4824, 0.4471], "hex": "#f07b72" } },
+    "warn": { "$value": { "colorSpace": "srgb", "components": [0.9725, 0.6706, 0.3412], "hex": "#f8ab57" } },
+    "comment": { "$value": { "colorSpace": "srgb", "components": [0.6392, 0.6196, 0.5804], "hex": "#a39e94" } },
+    "keyword": { "$value": { "colorSpace": "srgb", "components": [0.9647, 0.7804, 0.3333], "hex": "#f6c755" } },
+    "string": { "$value": { "colorSpace": "srgb", "components": [0.6627, 0.8078, 0.5882], "hex": "#a9ce96" } },
+    "number": { "$value": { "colorSpace": "srgb", "components": [0.949, 0.6235, 0.4549], "hex": "#f29f74" } },
+    "function": { "$value": { "colorSpace": "srgb", "components": [0.8784, 0.8353, 0.6588], "hex": "#e0d5a8" } },
+    "type": { "$value": { "colorSpace": "srgb", "components": [0.5843, 0.7804, 0.8314], "hex": "#95c7d4" } }
+  }
+}

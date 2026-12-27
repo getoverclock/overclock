@@ -1,0 +1,280 @@
+/*
+ * Navigation (the mock's oc-nav): the row of tabs inside the bar, with one mark for the current tab that glides
+ * between pages and an optional light under the pointer. The site header feature builds it from Codeforces' main
+ * menu, which is hidden here. The mark and the light are placed by that script through --oc-nav-x, --oc-nav-y,
+ * --oc-nav-w, --oc-nav-h and --oc-nav-mx, set on the navigation itself. They are read here directly: a token
+ * declared on the root cannot see a value that is set further down.
+ */
+
+:--oc-nav {
+  display: none;
+}
+
+.oc-nav {
+  position: relative;
+  display: flex;
+  flex-direction: var(--oc-nav-direction);
+  align-items: var(--oc-nav-align);
+  align-self: var(--oc-nav-self);
+  gap: var(--oc-nav-gap);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--oc-nav-track-padding);
+  border-radius: var(--oc-nav-track-radius);
+  background: var(--oc-nav-track-background);
+  backdrop-filter: var(--oc-nav-track-blur);
+  box-shadow: var(--oc-nav-track-shadow);
+  isolation: isolate;
+}
+
+.oc-nav__item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: var(--oc-nav-item-justify);
+  gap: var(--oc-nav-item-gap);
+  box-sizing: border-box;
+  height: var(--oc-nav-item-height);
+  padding: var(--oc-nav-item-padding);
+  border: 0;
+  border-radius: var(--oc-nav-item-radius);
+  background: none;
+  color: var(--oc-nav-item-color);
+  font: var(--oc-nav-item-font);
+  font-family: 'Overclock Tabs', var(--oc-font-sans);
+  font-weight: var(--oc-nav-item-weight);
+  letter-spacing: var(--oc-tracking-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+.oc-nav__label {
+  display: grid;
+  justify-items: center;
+}
+
+/* Reserves the bold width, so the row never shifts when the selection changes. */
+.oc-nav__label::after {
+  content: attr(data-label) / '';
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--oc-nav-item-weight-current);
+  visibility: hidden;
+}
+
+.oc-nav__item:hover,
+.oc-nav__item[aria-expanded='true'] {
+  background: var(--oc-nav-item-hover-background);
+  color: var(--oc-nav-item-color-hover);
+}
+
+.oc-nav__item:active {
+  color: var(--oc-nav-item-color-current);
+}
+
+.oc-nav__item:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: var(--oc-bar-focus-offset);
+  border-radius: var(--oc-nav-item-radius);
+}
+
+/* The mark is under the current tab already, so a hover fill on it would draw the state twice. */
+.oc-nav__item[aria-current='page'],
+.oc-nav__item[data-current] {
+  background: none;
+  color: var(--oc-nav-item-color-current);
+  font-weight: var(--oc-nav-item-weight-current);
+}
+
+/* The icon of a tab: a mask, so it takes the tab's color. Shown by the icon modes and in the More menu. */
+.oc-nav__icon {
+  display: none;
+  flex: none;
+  width: var(--oc-nav-icon-size);
+  height: var(--oc-nav-icon-size);
+  background: currentcolor;
+  mask: var(--oc-icon-nav-default) center / contain no-repeat;
+}
+
+.oc-nav__item[aria-current='page'] > .oc-nav__icon,
+.oc-nav__item[data-current] > .oc-nav__icon {
+  color: var(--oc-nav-icon-color-current);
+}
+
+.oc-nav__more > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-more);
+}
+
+[data-key='/'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-home);
+}
+
+[data-key='/contests'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-contests);
+}
+
+[data-key='/problemset'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-problemset);
+}
+
+[data-key='#oc-practice'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-practice);
+}
+
+[data-key='/ratings'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-ratings);
+}
+
+[data-key='/gyms'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-gym);
+}
+
+[data-key='/edu/courses'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-edu);
+}
+
+[data-key='/calendar'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-calendar);
+}
+
+[data-key='/top'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-top);
+}
+
+[data-key='/groups/my'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-groups);
+}
+
+[data-key='/catalog'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-catalog);
+}
+
+[data-key='/apiHelp'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-api);
+}
+
+[data-key='/help'] > .oc-nav__icon {
+  mask-image: var(--oc-icon-nav-help);
+}
+
+/*
+ * The mark of the current tab: a box as wide as the tab, shaped and filled by the style. It has no transition: it
+ * moves with its tab when the row is measured again. When another tab becomes the current one it travels there in the
+ * time and on the curve below, which the script of the row reads (ui/bar-row.ts). It leaves with the press on a tab,
+ * so on the next page it is there already.
+ */
+.oc-nav__marker {
+  position: absolute;
+  top: var(--oc-nav-y, 0);
+  left: var(--oc-nav-x, 0);
+  z-index: 1;
+  width: var(--oc-nav-w, 0);
+  height: var(--oc-nav-h, 100%);
+  pointer-events: none;
+  transform-origin: 0 0;
+  animation-duration: var(--oc-dur-2);
+  animation-timing-function: var(--oc-ease-glide);
+}
+
+/* A page without a current tab */
+.oc-nav__marker[hidden] {
+  display: none;
+}
+
+.oc-nav__marker::before {
+  content: '';
+  position: absolute;
+  inset: var(--oc-nav-marker-inset);
+  border-radius: var(--oc-nav-marker-radius);
+  background: var(--oc-nav-marker-fill);
+  box-shadow: var(--oc-nav-marker-shadow);
+  filter: blur(var(--oc-nav-marker-blur));
+  mask-image: var(--oc-nav-marker-mask);
+  mask-composite: intersect;
+}
+
+.oc-nav__marker::after {
+  content: '';
+  position: absolute;
+  bottom: var(--oc-nav-edge-bottom);
+  left: var(--oc-nav-edge-left);
+  width: var(--oc-nav-edge-width);
+  height: var(--oc-nav-edge-height);
+  border-radius: var(--oc-nav-edge-height);
+  background: var(--oc-nav-edge-color);
+  box-shadow: var(--oc-nav-edge-glow);
+  mask-image: var(--oc-nav-edge-mask);
+  translate: var(--oc-nav-edge-shift);
+}
+
+/*
+ * The pointer light. Over the current item it adds nothing: that place is already lit. Its box is wider than the row by
+ * more than the light's radius, so the light of the first and the last tab is not cut on a straight line.
+ */
+.oc-nav__glow {
+  position: absolute;
+  inset: 0 -64px;
+  z-index: 0;
+  background: radial-gradient(
+    var(--oc-nav-glow-size) at calc(var(--oc-nav-mx, 50%) + 64px) var(--oc-nav-glow-y),
+    var(--oc-nav-glow-color),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--oc-dur-3) var(--oc-ease-out);
+}
+
+.oc-nav[data-hover='item'] .oc-nav__glow {
+  opacity: var(--oc-nav-glow-opacity);
+}
+
+/* Pressing gathers the light under the pointer. */
+.oc-nav[data-pressed] .oc-nav__glow {
+  --oc-nav-glow-size: var(--oc-nav-glow-size-pressed);
+  --oc-nav-glow-color: var(--oc-nav-glow-color-pressed);
+}
+
+/* "More": the last item of the row. Its chevron stands 2 px after the label, whatever the gap after an icon is. */
+.oc-nav__chev {
+  flex: none;
+  margin-left: calc(2px - var(--oc-nav-item-gap));
+  color: var(--site-text-3);
+  stroke-width: var(--oc-icon-stroke);
+}
+
+/*
+ * The bar's script measures the row before the first paint and moves the items that do not fit into "More", lowest
+ * priority first. It fits any layout the person chose and any label length, so there are no fixed widths here.
+ * Those items and an unneeded "More" leave the row but keep their size, so the script reads every width in its
+ * ResizeObserver callback, where layout is done, and never forces a layout of the page.
+ */
+.oc-nav__item.oc-nav__more,
+.oc-nav__item[data-overflow] {
+  position: absolute;
+  visibility: hidden;
+}
+
+.oc-nav[data-crowded] .oc-nav__item.oc-nav__more {
+  position: relative;
+  visibility: visible;
+}
+
+/* The first layout is only for that measure, so nothing of it counts as drawn and then moved. */
+.oc-nav:not([data-fitted]) > .oc-nav__item {
+  visibility: hidden;
+}
+
+/* Tabs the user keeps in More: listed in its menu, never in the row. */
+.oc-nav__item[data-in-more] {
+  display: none;
+}
+
+.oc-nav[data-fitted]:has(> .oc-nav__item[data-in-more]) > .oc-nav__item.oc-nav__more {
+  position: relative;
+  visibility: visible;
+}

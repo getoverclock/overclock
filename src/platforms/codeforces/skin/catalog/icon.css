@@ -1,0 +1,35 @@
+/*
+ * Icons: small bitmap and font icons.
+ * Parts: font (the icon- font classes), bitmap (content images outside statements, posts, votes and post feet), glyph (Codeforces' dark bitmap icons in tables and
+ * boxes), favourite star, friend star, flag, replaced bitmap (an image the bitmap-icons
+ * adapter drew as a line icon), drawn icon (that line icon), drawn icon that acts (it forwards a click to its image),
+ * drawn icon in its on state (a filled star or bookmark), rating star (a star that marks difficulty, not a toggle), the handle cell
+ * that keeps an empty flag slot, and a contest material link (a document, opened in a new tab).
+ */
+@custom-selector :--oc-icon-font i[class*='icon-'], i.diagnostics-icon;
+@custom-selector :--oc-icon-bitmap
+  #pageContent
+    img:not(
+      .ttypography img,
+      .problem-statement img,
+      .vote-for-comment img,
+      [class^='topic-vote-'] img,
+      .meta .right-meta img
+    );
+@custom-selector :--oc-icon-glyph
+  .datatable img[src*='/images/icons/'],
+  table.problems img[src*='/images/icons/'],
+  .roundbox img[src*='/images/icons/'];
+@custom-selector :--oc-icon-favourite img.add-favourite, img.toggle-favourite;
+@custom-selector :--oc-icon-friend img.friendStar;
+@custom-selector :--oc-icon-flag img.standings-flag;
+@custom-selector :--oc-icon-line i.las, .sidebar-caption-icon;
+@custom-selector :--oc-icon-replaced img[data-oc-icon-replaced];
+@custom-selector :--oc-icon-drawn span[data-oc-icon];
+@custom-selector :--oc-icon-drawn-action span[data-oc-icon-action];
+@custom-selector :--oc-icon-drawn-on
+  span[data-oc-icon='star-filled']:not([data-oc-icon-rating]),
+  span[data-oc-icon='bookmark-filled'];
+@custom-selector :--oc-icon-rating span[data-oc-icon-rating];
+@custom-selector :--oc-icon-no-country span[data-oc-no-country];
+@custom-selector :--oc-icon-material-link #sidebar .sidebar-menu li > span > a:has(> .resource-locale);

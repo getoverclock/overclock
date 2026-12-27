@@ -1,0 +1,1773 @@
+/* Data table: a panel (one hairline border, no shadow) holding a table of 40 px rows. Anatomy from the mock's oc-panel and oc-table. */
+
+:--oc-table-frame {
+  position: relative;
+  margin-bottom: var(--oc-space-4);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font: var(--oc-table-font);
+}
+
+:--oc-table-frame-under-filter {
+  clear: both;
+  margin-top: 0;
+}
+
+/* A table of under 5 columns takes its content width from the column's left edge, never stretched or centred */
+:--oc-table-content-width {
+  width: fit-content;
+  min-width: min(480px, 100%);
+  max-width: 100%;
+}
+
+/* The two tables of the Lists page fill the column, so they and their tools share both edges */
+:--oc-table-lists-section {
+  margin: 0 0 var(--oc-space-8);
+}
+
+:--oc-table-lists-frame {
+  width: auto;
+  margin-bottom: 0;
+}
+
+:--oc-table-corner {
+  display: none;
+}
+
+/* The panel is the holder, so the caption can sit above it as a section label and every panel fills its column */
+:--oc-table-holder {
+  margin: 0;
+  padding: 0;
+  border: var(--oc-card-border-width) solid var(--oc-card-border-color);
+  border-radius: var(--oc-card-radius);
+  background: var(--oc-card-background);
+  overflow-x: auto;
+  scrollbar-color: color-mix(in oklab, var(--site-text) 24%, transparent) transparent;
+}
+
+:--oc-table-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--oc-space-2);
+  min-height: var(--oc-size-sm);
+  margin: 0 0 var(--oc-space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--site-text);
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-table-caption-repeat {
+  display: none;
+}
+
+/*
+ * The filter bar takes the tools and the caption repeats the page: no empty row between the bar and the table. It asks
+ * for the bar, not for the tools in it, because the tools move only once the page is parsed.
+ */
+:--oc-table-title-emptied-by-filter-bar {
+  display: none;
+}
+
+/* The label pushes the page controls and tools to the right end of the row */
+:--oc-table-caption {
+  margin-right: auto;
+}
+
+:--oc-table-caption-tools {
+  display: flex;
+  position: static;
+  align-items: center;
+  gap: var(--oc-space-2);
+  height: var(--oc-size-sm);
+}
+
+/* The table's page controls and tools share one row: the label row, or the head row when no label is shown */
+:--oc-table-page-controls {
+  display: flex;
+  position: static;
+  float: none;
+  align-items: center;
+  margin: 0;
+  font: var(--oc-text-small);
+}
+
+:--oc-table-tools-in-head {
+  position: absolute;
+  z-index: 1;
+  top: var(--oc-card-border-width);
+  right: calc(var(--oc-card-border-width) + var(--oc-space-2));
+  height: var(--oc-table-head-height);
+  min-height: 0;
+  margin: 0;
+}
+
+/* Before the head of the solver counts, so the head and its counts end on one edge, 12 px from the table's */
+:--oc-table-tools-in-problem-head {
+  right: calc(var(--oc-card-border-width) + var(--oc-space-3) + var(--oc-table-count-width) + var(--oc-space-3));
+}
+
+/* With moved columns any column can be the last, so there the tools stand over the end, as on every other table */
+:--oc-table-tools-in-changed-problem-head {
+  right: calc(var(--oc-card-border-width) + var(--oc-space-2));
+}
+
+/* The same 28 px hit area as the search button of a filter bar */
+:--oc-table-tools-in-head :--oc-table-filter-toggle {
+  width: var(--oc-size-md);
+  height: var(--oc-size-md);
+}
+
+/*
+ * 24 px in the 34 px head row leaves the focus ring clear of the table border, and in the row over the table it is the
+ * height of the icon beside it. Codeforces sets a height of 17 px and a lift of 2 px inline: a floor beats the height,
+ * and top wins over bottom.
+ */
+:--oc-table-caption-tools :--oc-table-filter-input {
+  top: 0;
+  box-sizing: border-box;
+  min-height: var(--oc-size-sm);
+  vertical-align: middle;
+}
+
+/* Codeforces' "highlight a user list" glyph: a 24 px ghost icon button at the end of the tool row */
+:--oc-table-list-marker {
+  display: inline-grid;
+  order: 1;
+  place-items: center;
+  width: var(--oc-size-sm);
+  height: var(--oc-size-sm);
+  border-radius: var(--oc-radius-sm);
+  color: var(--site-text-3);
+  font-size: var(--oc-icon-size);
+  top: 0;
+  transition:
+    background var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-table-list-marker:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+/* Number and short columns take their content width, so the longest text column takes the spare width */
+:--oc-table-text-col {
+  text-align: left;
+}
+
+:--oc-table-short-col {
+  width: 1%;
+  white-space: nowrap;
+  text-align: left;
+}
+
+:--oc-table-num-col {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+:--oc-table-name-col {
+  min-width: 240px;
+  max-width: 560px;
+}
+
+/* A percent column would make a content width table as wide as its column, so its columns size to content */
+:--oc-table-content-width-cell {
+  width: auto;
+}
+
+/* In a table that fills its column the name stays on one line and ends with an ellipsis */
+:--oc-table-name-cell-dense {
+  width: 100%;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:--oc-table-head-icon::before {
+  content: '';
+  display: inline-block;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  background: currentcolor;
+  mask: var(--oc-table-star-mark) center / contain no-repeat;
+  vertical-align: middle;
+}
+
+:--oc-table {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  font: var(--oc-table-font);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-table-head-cell {
+  box-sizing: border-box;
+  height: var(--oc-table-head-height);
+  padding: var(--oc-table-cell-padding);
+  border: 0;
+  background: var(--oc-table-head-background);
+  box-shadow: inset 0 calc(-1 * var(--oc-table-divider-width)) 0 var(--site-line);
+  color: var(--oc-table-head-color);
+  font: var(--oc-table-head-font);
+  text-transform: var(--oc-table-head-transform);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Codeforces lets a person drag a column by its head. The line shows where the column will stand */
+:--oc-table-head-movable:hover {
+  cursor: grab;
+}
+
+:--oc-table-head-dragged {
+  opacity: 0.5;
+}
+
+:--oc-table-head-landing {
+  position: relative;
+}
+
+:--oc-table-head-landing::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--site-accent);
+}
+
+:--oc-table-head-landing-after::after {
+  inset: 0 0 0 auto;
+}
+
+/* The Columns button stands at the end of this head (components/columns-button) */
+:--oc-table-head-with-button {
+  position: relative;
+}
+
+:--oc-table-head-text {
+  text-align: left;
+}
+
+:--oc-table-head-end {
+  text-align: right;
+}
+
+:--oc-table-head-cell a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* A sortable head: the bitmap icons give way to the column name (the link's title) and one arrow */
+:--oc-table-sort-icon,
+:--oc-table-sort-meaning-icon {
+  display: none;
+}
+
+:--oc-table-sort-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oc-space-1);
+  height: var(--oc-size-sm);
+  margin: 0 -6px;
+  padding: 0 6px;
+  border-radius: var(--oc-radius-sm);
+  color: var(--oc-table-head-color);
+  font: var(--oc-table-head-font);
+  text-decoration: none;
+  transition:
+    background var(--oc-dur-2) var(--oc-ease-out),
+    color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-table-sort-link::before {
+  content: attr(title);
+}
+
+:--oc-table-sort-link::after {
+  content: '\2193\2191';
+  font: var(--oc-table-head-font);
+  letter-spacing: -0.15em;
+}
+
+:--oc-table-sort-link:hover {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+:--oc-table-sort-link:focus-visible {
+  outline: var(--oc-focus-width) solid var(--oc-focus-color);
+  outline-offset: var(--oc-focus-offset);
+}
+
+/* The row height is a floor: block padding holds for a cell of two lines, so it is one line taller, never cramped */
+:--oc-table-cell {
+  box-sizing: border-box;
+  height: var(--oc-table-row-height);
+  padding: var(--oc-table-cell-padding);
+  padding-block: var(--oc-table-cell-pad-y);
+  border: 0;
+  background: transparent;
+  box-shadow: inset 0 calc(-1 * var(--oc-table-divider-width)) 0 var(--oc-table-divider-color);
+  color: var(--site-text);
+  font: var(--oc-table-font);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  transition: background var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-table-cell-oneline {
+  white-space: nowrap;
+}
+
+:--oc-table-cell-dense {
+  height: var(--oc-table-row-height-dense);
+  padding: var(--oc-table-cell-padding-dense);
+  padding-block: var(--oc-table-cell-pad-y-dense);
+  text-align: left;
+}
+
+/* A 24 px button gives back what it is taller than the 20 px line, so its row keeps the height of the other rows */
+:--oc-table-cell-dense > .oc-button--xs {
+  margin-block: calc(-1 * var(--oc-space-0));
+  margin-inline-start: var(--oc-verdict-action-gap);
+  vertical-align: top;
+}
+
+:--oc-table-sup {
+  margin-inline-start: var(--oc-space-1);
+  font: var(--oc-text-caption);
+  vertical-align: baseline;
+}
+
+:--oc-table-sup-link {
+  color: var(--site-text-2);
+  font: var(--oc-text-caption);
+  text-decoration: none;
+}
+
+:--oc-table-zone {
+  display: none;
+}
+
+:--oc-table-cell-num {
+  text-align: right;
+}
+
+:--oc-table-cell-striped {
+  background: var(--oc-table-stripe);
+}
+
+:--oc-table-row:last-child > td {
+  box-shadow: none;
+}
+
+:--oc-table-row:hover > td {
+  background: var(--site-hover);
+}
+
+:--oc-table-row:focus-within > td,
+:--oc-table-row.oc-row-focus > td {
+  background: var(--site-selected);
+}
+
+/* The keyboard row (j, k) also carries a 3 px accent bar on its left edge, so it reads at 3:1 against its neighbours */
+:--oc-table-row-focus-start {
+  box-shadow:
+    inset 3px 0 0 var(--site-accent),
+    inset 0 calc(-1 * var(--oc-table-divider-width)) 0 var(--oc-table-divider-color);
+}
+
+:--oc-table-cell a {
+  text-decoration: none;
+}
+
+:--oc-table-id {
+  color: var(--site-text-3);
+}
+
+:--oc-table-id-link {
+  color: var(--site-text-3);
+}
+
+:--oc-table-name-link {
+  color: var(--site-text);
+  font-weight: var(--oc-table-name-weight);
+  text-decoration: none;
+  transition: color var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-table-name-link:hover {
+  color: var(--site-accent-text);
+}
+
+/* A problem cell: the name, then its tags on the same line, 16 px after it. Spare width is shared by every column */
+:--oc-table-name-cell {
+  text-align: left;
+}
+
+/* A problem list without tags (Favourite problems): the name takes the spare width, so the other columns stay together */
+:--oc-table-name-cell-without-tags {
+  --oc-table-name-share: auto;
+
+  width: 100%;
+  max-width: none;
+}
+
+/* Every name has the same share of the cell, so the tags of all rows start on one line; a longer name is cut */
+:--oc-table-problem-name {
+  display: inline-block;
+  float: none;
+  box-sizing: border-box;
+  width: var(--oc-table-name-share);
+  max-width: 100%;
+  height: var(--oc-button-height-xs);
+  overflow: clip;
+  line-height: var(--oc-button-height-xs);
+  text-overflow: ellipsis;
+  white-space: normal;
+  vertical-align: middle;
+}
+
+/* The peek button goes to a second line, out of sight, when it does not fit after the name, so only a name that is
+   too long itself ends with an ellipsis */
+:--oc-table-problem-name-one-line {
+  white-space: nowrap;
+}
+
+/* The space at the end of the name belongs to its nowrap, so the line can only break at a space of our own */
+:--oc-table-problem-name-one-line + .oc-row-tools::before {
+  content: '\200b';
+}
+
+/* The line above is as high as the peek button, so the button never moves the name off the row's line */
+:--oc-table-name-cell .oc-row-tools > .oc-button--xs {
+  vertical-align: top;
+}
+
+/* Codeforces caps every cell at 20em; a name cell with limits holds the longest name and its limits on one line */
+:--oc-table-name-cell-with-limits {
+  max-width: none;
+}
+
+/* A contest's problem list: the name takes its own width, the limits follow as one quiet line at the cell's end, so the cell is as wide as the longest name plus its limits */
+:--oc-table-problem-limits-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--oc-space-6);
+}
+
+:--oc-table-problem-name-before-limits {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:--oc-table-problem-limits {
+  flex: none;
+  margin-left: auto;
+  padding: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+:--oc-table-problem-limits-io {
+  display: none;
+}
+
+:--oc-table-problem-limits-file-io {
+  display: inline;
+}
+
+:--oc-table-problem-limits-file-io::after {
+  content: ' \00b7  ';
+  white-space: pre;
+}
+
+/* Solve state: a glyph before the id. Solved is a filled check, tried a half disc, untried keeps the room empty */
+:--oc-table-problem-id,
+:--oc-table-problem-id-head {
+  padding-left: var(--oc-table-state-column);
+  text-align: left;
+}
+
+/* The glyph floats, so the space Codeforces writes before the id collapses and the id starts on its head's edge */
+:--oc-table-problem-id::before {
+  content: '';
+  float: left;
+  width: var(--oc-icon-size);
+  height: var(--oc-icon-size);
+  margin-top: var(--oc-space-0);
+  margin-left: calc(var(--oc-space-3) - var(--oc-table-state-column));
+  margin-right: calc(var(--oc-table-state-column) - var(--oc-space-3) - var(--oc-icon-size));
+  border-radius: var(--oc-radius-full);
+}
+
+:--oc-table-problem-id-solved::before {
+  background: var(--site-ok);
+  mask: var(--oc-table-solved-mark) center / contain no-repeat;
+}
+
+:--oc-table-problem-id-tried::before {
+  box-shadow: inset 0 0 0 1.5px var(--site-warn);
+  background: linear-gradient(90deg, var(--site-warn) 50%, transparent 50%);
+}
+
+:--oc-table-name-link-solved:hover {
+  color: var(--site-accent-text);
+}
+
+/*
+ * Row tools keep their width when hidden, so a row never shifts. Hover or keyboard focus in the row shows them.
+ * Codeforces lifts the star 2 px with an inline bottom offset; top wins over bottom, so both tools sit on the row's centre.
+ */
+:--oc-table-rowtools {
+  top: 0;
+  opacity: 0;
+  transition: opacity var(--oc-dur-2) var(--oc-ease-out);
+}
+
+:--oc-table-rowtools-shown {
+  opacity: 1;
+}
+
+:--oc-table-count-cell {
+  text-align: right;
+}
+
+:--oc-table-count-link {
+  color: var(--site-text-2);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+:--oc-table-count-link:hover {
+  color: var(--site-accent-text);
+}
+
+/* As wide as the icon and a count of six digits: every icon of the column has one x, every count one right edge */
+:--oc-table-count-link-in-list {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: var(--oc-table-count-width);
+  vertical-align: top;
+}
+
+/* The page can arrive in a piece that ends before the first count, and the column must not grow when it comes */
+:--oc-table-count-head-in-list {
+  min-width: calc(var(--oc-table-count-width) + 2 * var(--oc-space-3));
+}
+
+:--oc-table-count-link-in-list > .oc-ico {
+  margin-right: auto;
+}
+
+:--oc-table-count-icon-in-columns {
+  margin-right: var(--oc-space-1);
+}
+
+:--oc-table-count-icon {
+  display: none;
+}
+
+/* A contest's problem list in columns: every column takes its content width and the name takes the rest. Rating and
+   chance keep a floor from the first paint, so the values that arrive later never move a column */
+:--oc-table-problem-columns-cell {
+  width: 1%;
+}
+
+/* Every cell is centred on the row: one line sits on the row's centre line, two lines form a centred block */
+:--oc-table-problem-columns-body-cell {
+  vertical-align: middle;
+}
+
+:--oc-table-name-cell-in-columns {
+  width: auto;
+  max-width: none;
+  white-space: normal;
+}
+
+/* A long name wraps to a second line and the row grows, so the table never scrolls sideways in its column */
+:--oc-table-problem-name-in-columns {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* The solve glyph sits in the id cell's padding, out of the text flow, so the letter starts on the head's edge */
+:--oc-table-problem-id-in-columns {
+  position: relative;
+}
+
+:--oc-table-problem-id-in-columns::before {
+  position: absolute;
+  top: calc(50% - var(--oc-icon-size) / 2);
+  left: var(--oc-card-padding, var(--oc-space-4));
+  margin: 0;
+}
+
+/* With no solved or tried row there is no status glyph, so the index starts on the card's inner edge */
+:--oc-table-problem-id-without-status {
+  padding-left: var(--oc-card-padding, var(--oc-space-4));
+}
+
+/* Problem names are the main content: one size, weight and color in every row, solved or not */
+:--oc-table-problem-name-link,
+:--oc-table-name-link-solved {
+  color: var(--site-text);
+  font: var(--oc-text-title-s);
+  line-height: var(--oc-button-height-xs);
+  vertical-align: top;
+}
+
+/* Codeforces' own height for the head cells of a problem list gives way to the head height of every table */
+:--oc-table-problem-columns-head-cell {
+  height: var(--oc-table-head-height);
+}
+
+/* Codeforces' filter tool is not needed for a contest's few problems; it stays in the page for its scripts */
+:--oc-table-tools-over-problem-columns {
+  display: none;
+}
+
+/* The submit and favourite tools stay in view, quiet until their row is hovered or focused */
+:--oc-table-rowtools-in-columns {
+  margin: 0;
+  opacity: 1;
+}
+
+:--oc-table-rowtools-in-columns-next {
+  margin-left: var(--oc-space-2);
+}
+
+:--oc-table-rowtools-icon-lit {
+  color: var(--site-text);
+}
+
+:--oc-table-rowtools-empty-column {
+  display: none;
+}
+
+:--oc-table-problem-limits-in-columns {
+  display: none;
+}
+
+:--oc-table-problem-col {
+  box-sizing: border-box;
+  max-width: none;
+  white-space: nowrap;
+  text-align: left;
+}
+
+:--oc-table-problem-col-rating {
+  min-width: 72px;
+  text-align: right;
+}
+
+:--oc-table-problem-col-chance {
+  min-width: 56px;
+  text-align: right;
+}
+
+/* Before the debrief fills it, the result column already holds the width of its usual two lines */
+:--oc-table-problem-col-result {
+  min-width: 128px;
+  white-space: normal;
+}
+
+:--oc-table-problem-col-result-absent {
+  display: none;
+}
+
+:--oc-table-problem-col-unrated {
+  display: none;
+}
+
+:--oc-table-problem-col-limits {
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Two of these lines are as high as a solver count with its in-contest line (20 px and 16 px). Every row has them, so
+ * a row keeps the height of the others when its in-contest line is hidden with its rating.
+ */
+:--oc-table-problem-limit {
+  display: block;
+  line-height: 18px;
+}
+
+:--oc-table-problem-limit::before {
+  content: '';
+  display: inline-block;
+  width: var(--oc-icon-size-sm);
+  height: var(--oc-icon-size-sm);
+  margin-right: var(--oc-space-1);
+  background: currentcolor;
+  mask: var(--oc-icon-clock) center / contain no-repeat;
+  vertical-align: -2px;
+  opacity: 0.8;
+}
+
+:--oc-table-problem-limit-memory::before {
+  mask-image: var(--oc-icon-memory);
+}
+
+/* Color alone marks an unusual limit: a heavier weight sets its line on other font metrics and makes the row taller */
+:--oc-table-problem-limit-unusual {
+  color: var(--site-text);
+}
+
+/*
+ * A verdict is never cut: its button goes under it first. The least width is that of the button with a test of two
+ * digits: a long table is painted before its last rows are read, and the first button there would move every row.
+ */
+:--oc-table-verdict-cell {
+  overflow: visible;
+  max-width: none;
+  min-width: 118px;
+  white-space: normal;
+}
+
+:--oc-table-status-problem {
+  text-overflow: ellipsis;
+}
+
+/* The room comes from the short name of the language first, then from a handle that is the same in every row and a long problem name */
+@container oc-main (width < 1250px) {
+  :--oc-table-short-language {
+    font-size: 0;
+  }
+
+  :--oc-table-short-language::before {
+    content: attr(data-oc-short-language);
+    font: var(--oc-table-font);
+    vertical-align: top;
+  }
+}
+
+@container oc-main (width < 1180px) {
+  :--oc-table-status-problem {
+    max-width: 140px;
+  }
+
+  :--oc-table-repeated-handle {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 72px;
+    text-overflow: ellipsis;
+    vertical-align: top;
+  }
+}
+
+/* A rating column shows each number in its rank color; it follows the cell rules so its color wins */
+:--oc-rating-number {
+  color: var(--rank);
+  font-weight: var(--oc-weight-medium);
+}
+
+/* With ratings hidden the column goes, except in a list with the rating of a solved problem to show */
+:--oc-root.oc-hide-rating.oc-reveal-solved :--oc-table-solved-rating-cell {
+  display: table-cell;
+}
+
+/* A table's note reads as a quiet caption under the table, on its left edge */
+
+/* Not drawn above the table, which it would push down and then let go */
+:--oc-table-note-above-table {
+  display: none;
+}
+
+:--oc-table-note {
+  margin: calc(var(--oc-space-2) - var(--oc-space-4)) 0 var(--oc-space-4);
+}
+
+:--oc-table-note-text {
+  width: auto;
+  margin: 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  text-align: left;
+}
+
+/* The last column reserves the measured width of the tools over the right end of the head row plus a 12 px gap; it
+   follows the cell rules so it wins over their padding */
+:--oc-table-last-column-under-tools {
+  padding-right: calc(var(--oc-table-tools-width, var(--oc-size-sm)) + var(--oc-space-2) + var(--oc-space-3));
+}
+
+/* The solver counts take their widest line, clear of the limits; the search tool sits in the head cell only, so the
+   counts end on the usual padding. This follows the tools rule so its padding wins */
+:--oc-table-count-cell-in-columns {
+  padding-right: var(--oc-space-4);
+  padding-left: var(--oc-space-4);
+  white-space: nowrap;
+}
+
+/* Moved columns: whichever stands at an edge of the card keeps the card's padding. A narrower row has its own */
+@container oc-main (width >= 640px) {
+  :--oc-table-problem-columns-moved-start {
+    padding-left: var(--oc-space-4);
+  }
+
+  :--oc-table-problem-columns-moved-end {
+    padding-right: var(--oc-space-4);
+  }
+}
+
+/* The filter bar holds controls that forward to these; they stay in the table, where Codeforces' scripts find them. */
+:--oc-table-native-tools-behind-filter-bar {
+  display: none;
+}
+
+/* A file input or output name of a contest problem, after its name, since the limits line is replaced by columns */
+.oc-pcol-io {
+  flex: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+}
+
+/* Under a contest's problem list: "Complete problemset" closes the table at its right edge; the questions section
+   follows one rhythm step lower, its "Ask a question" sits in the section's head row before the search, and its
+   table fills the same width as the problem list */
+:--oc-contest-problems-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin: calc(var(--oc-space-3) - var(--oc-space-4)) 0 0;
+  font: var(--oc-text-ui);
+}
+
+:--oc-contest-problems-footer-link {
+  display: inline-flex;
+  align-items: center;
+  height: var(--oc-size-sm);
+  color: var(--site-text-2);
+  text-decoration: none;
+}
+
+:--oc-contest-problems-footer-link:hover {
+  color: var(--site-accent-text);
+}
+
+:--oc-contest-questions-section {
+  display: grid;
+  margin: var(--oc-space-8) 0 0;
+}
+
+:--oc-contest-questions-action,
+:--oc-contest-questions-frame {
+  grid-area: 1 / 1;
+}
+
+:--oc-contest-questions-action {
+  z-index: 1;
+  place-self: start end;
+  margin: 0;
+}
+
+:--oc-contest-questions-action-box {
+  display: flex;
+  position: static;
+  align-items: center;
+  gap: 6px;
+  height: var(--oc-size-sm);
+  margin: 0 calc(var(--oc-size-sm) + var(--oc-space-3)) 0 0;
+  font: var(--oc-text-ui);
+  font-weight: var(--oc-weight-medium);
+  white-space: nowrap;
+}
+
+:--oc-contest-questions-frame {
+  width: auto;
+  max-width: none;
+  margin-bottom: 0;
+}
+
+/* The title, the link and the search button share one line; the drawing of the link gives way before they touch */
+@container oc-main (width < 400px) {
+  :--oc-contest-questions-action-icon {
+    display: none;
+  }
+
+  :--oc-contest-questions-action-box {
+    margin-right: calc(var(--oc-size-sm) + var(--oc-space-1));
+  }
+}
+
+/* In a narrow main column the solve chance gives way first, so a problem name keeps room for its words */
+@container oc-main (width < 820px) {
+  :--oc-table-problem-col-chance {
+    display: none;
+  }
+}
+
+/* A row has the height of its two limits from the start: the parser may stop inside the table, before the columns */
+:--oc-table-problem-columns-waiting-cell {
+  height: 52px;
+}
+
+/*
+ * With no room for a name beside its columns, a problem is two lines: the index and the whole width for the name, then
+ * its facts from the name's edge. Rows are flex boxes that wrap; the index hangs in the row's left padding, so every
+ * line after the first starts under the name.
+ */
+@container oc-main (width < 640px) {
+  /* The cells become lines under the name, so the bare table keeps its room unseen until they are there */
+  :--oc-table-problem-columns-waiting {
+    visibility: hidden;
+  }
+
+  :--oc-table-problem-columns-frame {
+    display: block;
+    width: 100%;
+  }
+
+  :--oc-table-problem-columns-row {
+    --oc-problem-state: var(--oc-table-state-column);
+    --oc-problem-index: calc(var(--oc-problem-state) + var(--oc-space-6));
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--oc-space-1) var(--oc-space-3);
+    padding: var(--oc-space-2) var(--oc-space-4) var(--oc-space-2) var(--oc-problem-index);
+    border-bottom: var(--oc-table-divider-width) solid var(--oc-table-divider-color);
+  }
+
+  :--oc-table-problem-columns-row-without-status {
+    --oc-problem-state: var(--oc-space-4);
+  }
+
+  :--oc-table-problem-columns-row:last-child {
+    border-bottom: 0;
+  }
+
+  :--oc-table-problem-columns-cell {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: left;
+  }
+
+  :--oc-table-problem-columns-row:hover {
+    background: var(--site-hover);
+  }
+
+  :--oc-table-problem-columns-row:focus-within {
+    background: var(--site-selected);
+  }
+
+  :--oc-table-problem-columns-id {
+    flex: 0 0 calc(var(--oc-problem-index) - var(--oc-space-3));
+    box-sizing: border-box;
+    order: -2;
+    margin-left: calc(-1 * var(--oc-problem-index));
+    padding-left: var(--oc-problem-state);
+  }
+
+  :--oc-table-name-cell-in-columns {
+    flex: 1 0 100%;
+    order: -1;
+  }
+
+  :--oc-table-problem-columns-row-without-id {
+    padding-left: var(--oc-space-4);
+  }
+
+  /* Room for the in-contest line, which comes a moment after the columns (features/problem-lists) */
+  :--oc-table-problem-columns-count {
+    min-height: 36px;
+  }
+
+  :--oc-table-problem-columns-rowtools {
+    order: 1;
+    margin-left: auto;
+  }
+
+  :--oc-table-problem-columns-fact-head {
+    display: none;
+  }
+}
+
+/*
+ * Too narrow for every fact of a problem on one line: the count starts a line of its own, with the row's tools after
+ * it, so a rating that comes, or a rating column that goes, later moves no other row.
+ */
+@container oc-main (width < 416px) {
+  :--oc-table-problem-columns-count {
+    /* All but the submit and favourite tools (51 px) and the gap before them */
+    flex: 1 0 calc(100% - 64px);
+  }
+}
+
+/*
+ * In a narrow window the rows are lower: the name and its tools, then rating, limits and solver count, then the result
+ * and the solves during the round. A running round has nothing for the third line, so its rows have two. `::before` and
+ * `::after` of the row end the first and the second line. A wider window keeps the rows above, however narrow its column.
+ */
+@media (width < 768px) {
+  @container oc-main (width < 640px) {
+    :--oc-table-problem-columns-row {
+      gap: var(--oc-space-0) var(--oc-space-2);
+      padding-top: var(--oc-space-1);
+      padding-bottom: var(--oc-space-1);
+    }
+
+    :--oc-table-problem-columns-row::before,
+    :--oc-table-problem-columns-row::after {
+      content: '';
+      flex: 0 0 100%;
+      order: 1;
+    }
+
+    :--oc-table-problem-columns-row::after {
+      order: 3;
+    }
+
+    :--oc-table-problem-columns-id {
+      flex-basis: calc(var(--oc-problem-index) - var(--oc-space-2));
+    }
+
+    :--oc-table-name-cell-in-columns {
+      /* All but the submit and favourite tools (51 px) and the gap before them */
+      flex-basis: calc(100% - 60px);
+    }
+
+    :--oc-table-problem-columns-rowtools {
+      order: 0;
+    }
+
+    :--oc-table-problem-col {
+      order: 2;
+    }
+
+    /* Closer than the other facts: a rating and five digits of solvers must fit beside them at 360 px */
+    :--oc-table-problem-col-limits {
+      display: flex;
+      gap: var(--oc-space-1);
+    }
+
+    /* As wide as "1.5 s", so the memory limits start on one edge */
+    :--oc-table-problem-limit {
+      min-width: 46px;
+    }
+
+    /* Each part of the result is an item of the row (features/contest-debrief), so the row wraps between them */
+    :--oc-table-problem-col-result {
+      display: contents;
+      white-space: nowrap;
+    }
+
+    /* The count ends the second line and the solves during the round (features/problem-lists) end the third */
+    :--oc-table-problem-columns-count {
+      display: contents;
+    }
+
+    :--oc-table-problem-columns-count-link {
+      order: 2;
+      margin-left: auto;
+    }
+
+    /* Room for the solves during the round, which come a moment after the columns */
+    :--oc-table-problem-columns-count::after {
+      content: '';
+      order: 5;
+      height: 16px;
+      margin-left: calc(-1 * var(--oc-space-2));
+    }
+
+    :--oc-table-problem-columns-count-in-round::after {
+      display: none;
+    }
+
+    /* The limits cell got a display of its own above */
+    :--oc-table-problem-columns-fact-head {
+      display: none;
+    }
+  }
+}
+
+/*
+ * Problem IDs as letter tiles (D179), drawn by components/problem-tile. The tile is the solve state too, so the glyph
+ * before the ID goes, and tile and head start where the glyph did. The table's own rules above stay the Plain form.
+ */
+:--oc-root[data-oc-problem-id='tile'] :--oc-table-tile-id {
+  padding-left: var(--oc-space-3);
+}
+
+:--oc-root[data-oc-problem-id='tile'] :--oc-table-tile-id-body::before {
+  display: none;
+}
+
+/* Runs from right to left, so the tile, last in the page, is drawn first: see problem-tile.css */
+:--oc-root[data-oc-problem-id='tile'] :--oc-table-tile-id-link {
+  display: inline-block;
+  direction: rtl;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* From the first row on: the columns of a contest's list come later, and the ID must not move then */
+:--oc-root[data-oc-problem-id='tile'] :--oc-table-tile-id-of-contest {
+  padding-left: var(--oc-card-padding, var(--oc-space-4));
+}
+
+/* The two-line rows of a narrow column: the name starts after the tile */
+@container oc-main (width < 640px) {
+  :--oc-root[data-oc-problem-id='tile'] :--oc-table-tile-row-in-columns {
+    --oc-problem-state: var(--oc-card-padding, var(--oc-space-4));
+    --oc-problem-index: calc(var(--oc-problem-state) + var(--oc-problem-tile-width) + var(--oc-space-3));
+  }
+}
+
+/*
+ * The row of a solved or a tried problem (D250), filled edge to edge: its colors are in themes/site-tokens.css. The row is
+ * painted, not its cells, so a wide row and the wrapped row of a narrow column have the same fill. Everything on it has
+ * the row's own ink, status and accent colors too, because no theme color is readable on both fills. The line under it
+ * is a gap in the color of the page surface, drawn inside the row, so rows with a fill are as high as the others.
+ */
+:--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-solved {
+  --oc-row-fill: var(--oc-row-solved);
+  --oc-row-fill-active: var(--oc-row-solved-active);
+  --oc-row-ink: var(--oc-row-solved-ink);
+  --oc-row-ink-soft: var(--oc-row-solved-ink-soft);
+}
+
+:--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-tried {
+  --oc-row-fill: var(--oc-row-tried);
+  --oc-row-fill-active: var(--oc-row-tried-active);
+  --oc-row-ink: var(--oc-row-tried-ink);
+  --oc-row-ink-soft: var(--oc-row-tried-ink-soft);
+}
+
+:--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged {
+  --site-text: var(--oc-row-ink);
+  --site-text-2: var(--oc-row-ink-soft);
+  --site-text-3: var(--oc-row-ink-soft);
+  --ink-2: var(--oc-row-ink-soft);
+  --site-ok: var(--oc-row-ink);
+  --site-warn: var(--oc-row-ink);
+  --site-accent: var(--oc-row-ink);
+  --site-accent-text: var(--oc-row-ink);
+  --site-hover: color-mix(in oklab, var(--oc-row-ink) 18%, transparent);
+  --oc-focus-color: var(--oc-row-ink);
+  --oc-tag-color: var(--oc-row-ink-soft);
+  --oc-tag-sep-color: var(--oc-row-ink-soft);
+  --oc-problem-number-color: var(--oc-row-ink-soft);
+  --oc-problem-tile-solved: var(--oc-row-solved-tile);
+  --oc-problem-tile-on-solved: var(--oc-row-solved-tile-ink);
+  --oc-problem-tile-tried: var(--oc-row-ink);
+  --oc-problem-tile-color: var(--oc-row-ink);
+  --oc-problem-tile-ring: 2px;
+  --oc-table-divider-width: var(--oc-row-gap);
+  --oc-table-divider-color: var(--oc-row-gap-color);
+
+  background: var(--oc-row-fill);
+  transition: background var(--oc-dur-1) var(--oc-ease-out);
+}
+
+:--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged:hover,
+:--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged:focus-within,
+:--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged.oc-row-focus {
+  background: var(--oc-row-fill-active);
+}
+
+:--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged > td {
+  background: transparent;
+  color: var(--oc-row-ink);
+}
+
+/* A rank color keeps the page surface behind it. The digits keep the right edge of the column */
+:--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged-rating {
+  margin-inline: -6px;
+  padding: var(--oc-space-0) 6px;
+  border-radius: var(--oc-badge-radius);
+  background: var(--site-surface);
+}
+
+/* Here the line is a border, so a wider one would make the row higher */
+@container oc-main (width < 640px) {
+  :--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged {
+    padding-bottom: calc(var(--oc-space-2) - var(--oc-row-gap) + var(--oc-border));
+  }
+
+  :--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged:last-child {
+    padding-bottom: var(--oc-space-2);
+  }
+}
+
+@media (width < 768px) {
+  @container oc-main (width < 640px) {
+    :--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged {
+      padding-bottom: calc(var(--oc-space-1) - var(--oc-row-gap) + var(--oc-border));
+    }
+
+    :--oc-root[data-oc-problem-rows='filled'] :--oc-table-row-judged:last-child {
+      padding-bottom: var(--oc-space-1);
+    }
+  }
+}
+
+/*
+ * The ratings leaderboard is an open list on the page: no frame, no lines, rows of 32 px and a title where the rank
+ * changes. A row is a grid, so every column has its place before the names arrive. The fill of a row reaches past its
+ * text on both sides, so the text keeps one edge with the page.
+ */
+:--oc-table-ratings-frame {
+  margin-bottom: 0;
+}
+
+:--oc-table-ratings-holder {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+:--oc-table-ratings-list {
+  --oc-list-place: max(var(--oc-size-lg), calc(var(--oc-list-place-digits, 1) * 1ch));
+  --oc-track-place: var(--oc-list-place);
+  --oc-track-who: var(--oc-list-who-width);
+  --oc-track-name: minmax(0, 1fr);
+  --oc-track-organization: minmax(0, 1.6fr);
+  --oc-track-since: 40px;
+  --oc-track-contests: 56px;
+  --oc-track-peak: 48px;
+  --oc-track-rating: 48px;
+
+  display: block;
+  font: var(--oc-text-ui);
+}
+
+/* No column Organization, so the handles have more room */
+:--oc-table-ratings-list-of-organization {
+  --oc-track-who: var(--oc-list-who-width-wide);
+}
+
+/* The Friends page: the place among the friends and, in brackets, the place among everyone */
+:--oc-table-ratings-list-with-two-places {
+  --oc-track-place: calc(var(--oc-list-place) + 0.4em + var(--oc-ratings-all-rank));
+}
+
+/* Without the names the handles take the spare width */
+:--oc-table-ratings-list-without-name {
+  --oc-track-who: minmax(0, 1fr);
+}
+
+/* The tracks stand in the order of the columns, which table-column-moves.ts writes once a person has moved one */
+:--oc-table-ratings-row {
+  display: grid;
+  position: relative;
+  grid-template-columns: var(
+    --oc-table-tracks,
+    var(--oc-track-place) var(--oc-track-who) var(--oc-track-name) var(--oc-track-organization) var(--oc-track-contests)
+      var(--oc-track-peak) var(--oc-track-rating)
+  );
+  align-items: center;
+  column-gap: var(--oc-space-4);
+  min-height: var(--oc-size-lg);
+}
+
+:--oc-table-ratings-row-of-organization {
+  grid-template-columns: var(
+    --oc-table-tracks,
+    var(--oc-track-place) var(--oc-track-who) var(--oc-track-name) var(--oc-track-since) var(--oc-track-contests)
+      var(--oc-track-peak) var(--oc-track-rating)
+  );
+}
+
+:--oc-table-ratings-row-hidden {
+  display: none;
+}
+
+:--oc-table-ratings-head-row {
+  min-height: var(--oc-size-sm);
+}
+
+:--oc-table-ratings-person::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0 calc(-1 * var(--oc-list-bleed));
+  border-radius: var(--oc-radius-md);
+  pointer-events: none;
+}
+
+:--oc-table-ratings-person:hover::before {
+  background: var(--site-surface);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--site-line);
+}
+
+:--oc-table-ratings-own::before,
+:--oc-table-ratings-own:hover::before {
+  background: var(--oc-list-own);
+  box-shadow: inset 0 0 0 var(--oc-border) var(--oc-list-own-line);
+}
+
+/* "Go to my row" moves the focus to a row: the ring follows the fill, which is wider than the row */
+:--oc-table-ratings-person:focus-visible {
+  outline: 0;
+}
+
+:--oc-table-ratings-person:focus-visible::before {
+  outline: var(--oc-focus-ring);
+  outline-offset: -1px;
+}
+
+:--oc-table-ratings-cell {
+  display: block;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+}
+
+:--oc-table-ratings-person:hover > td,
+:--oc-table-ratings-person:focus-within > td {
+  background: none;
+}
+
+/* The width of a head cell is set in Codeforces' markup: the floor gives it its column */
+:--oc-table-ratings-head-cell {
+  min-width: 100%;
+  font: var(--oc-weight-medium) 12px/16px var(--oc-font-sans);
+}
+
+:--oc-table-ratings-place-cell,
+:--oc-table-ratings-since-cell {
+  text-align: right;
+}
+
+/* By their place from the end, so they stand in their columns before the added columns are there */
+:--oc-table-ratings-contests-cell {
+  grid-column: var(--oc-at-contests, -4 / -3);
+  text-align: right;
+}
+
+:--oc-table-ratings-peak-cell {
+  grid-column: var(--oc-at-peak, -3 / -2);
+  text-align: right;
+}
+
+:--oc-table-ratings-rating-cell {
+  grid-column: var(--oc-at-rating, -2 / -1);
+  text-align: right;
+}
+
+:--oc-table-ratings-rating-body-cell {
+  color: var(--site-text);
+  font-weight: var(--oc-weight-strong);
+}
+
+:--oc-table-ratings-who-body-cell {
+  display: flex;
+  align-items: center;
+}
+
+:--oc-table-ratings-name-body-cell {
+  overflow: hidden;
+  color: var(--site-text-2);
+  text-overflow: ellipsis;
+}
+
+:--oc-table-ratings-own > td {
+  color: var(--site-text-2);
+}
+
+/* The mark and the name of an organization, in one line */
+.oc-list-organization {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: max-content;
+}
+
+.oc-list-organization > .oc-place-tile {
+  --oc-place-tile: 18px;
+}
+
+.oc-list-organization__name {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--site-text-2);
+  text-overflow: ellipsis;
+}
+
+a.oc-list-organization:hover .oc-list-organization__name {
+  color: var(--site-text);
+  text-decoration: underline;
+}
+
+/*
+ * The highest rating in the colour of its rank, quieter than the rating the list is sorted by. A rank colour has just
+ * 4.5 to 1 on the page, so on the soft fill it is a little stronger, and the fill does not let the row shine through.
+ */
+.oc-list-peak {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: var(--oc-badge-radius);
+  background: color-mix(in srgb, var(--oc-list-rank) 13%, var(--site-bg));
+  color: color-mix(in oklab, var(--oc-list-rank) 88%, var(--oc-color-end));
+  font: var(--oc-weight-medium) 13px/20px var(--oc-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+:--oc-table-ratings-own-rating {
+  color: var(--site-text);
+}
+
+/* The handle gives way to the star and to "You", and ends in an ellipsis */
+:--oc-table-ratings-handle {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+/* The size and the edge of the flags of the list */
+:--oc-table-ratings-no-country {
+  float: none;
+  flex: none;
+  height: 12px;
+  margin-top: 0;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--site-text) 12%, transparent);
+}
+
+:--oc-table-ratings-star {
+  flex: none;
+  margin-inline-start: 5px;
+}
+
+/* Over the places, not over the brackets */
+:--oc-table-ratings-two-ranks-head:nth-child(n) {
+  padding-right: calc(var(--oc-ratings-all-rank) + 1.1em);
+}
+
+/* The brackets of "14 (108)", all as wide as the longest of the page */
+:--oc-table-ratings-all-rank {
+  display: inline-block;
+  min-width: var(--oc-ratings-all-rank);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+:--oc-table-ratings-all-rank-hidden {
+  display: none;
+}
+
+/* The box of a flag in the lists above the table. The second pseudo-class outweighs the floating flag of `icon.css` */
+:--oc-table-ratings-flag:first-child:nth-child(1) {
+  flex: none;
+  width: 16px;
+  height: 12px;
+  margin-top: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--site-text) 12%, transparent);
+  object-fit: cover;
+}
+
+.oc-list-you {
+  flex: none;
+  margin-inline-start: var(--oc-space-2);
+  padding: 1px 7px;
+  border-radius: var(--oc-radius-xs);
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font: var(--oc-weight-strong) 11px/16px var(--oc-font-sans);
+}
+
+.oc-list-empty {
+  margin: var(--oc-space-6) 0;
+  color: var(--site-text-3);
+  font: var(--oc-text-ui);
+}
+
+/*
+ * The title of a rank is structure, so its words are neutral and the rank color stays with the people: the emblem in
+ * the column of the places, the name over the handles, its range, its people at the right, and a line under them.
+ */
+.oc-rank-band {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: var(--oc-space-2);
+  box-sizing: border-box;
+  height: 36px;
+  margin-top: var(--oc-space-4);
+  padding-inline-start: calc(var(--oc-track-place) + var(--oc-space-4));
+  color: var(--site-text-3);
+
+  /* The font of the rows, because the column of the places is measured in its digits */
+  font: var(--oc-text-ui);
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: var(--oc-aside-top);
+}
+
+.oc-rank-band[hidden] {
+  display: none;
+}
+
+.oc-rank-band:focus {
+  outline: 0;
+}
+
+tr:first-child + .oc-rank-band {
+  margin-top: var(--oc-space-2);
+}
+
+.oc-rank-band::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 calc(var(--oc-track-place) + var(--oc-space-4));
+  height: 1px;
+  background: var(--site-line);
+}
+
+.oc-rank-band__name {
+  position: relative;
+  color: var(--site-text);
+  font: 600 18px/24px var(--oc-font-sans);
+  letter-spacing: -0.012em;
+}
+
+/* Measured from the name, because the width of the places is counted in digits of the font of the rows, not of a title */
+.oc-rank-band__name > .oc-emblem {
+  position: absolute;
+  inset: 0 auto 0 calc(-16px - var(--oc-space-4));
+  margin-block: auto;
+  translate: -50% 2px;
+}
+
+/* Under this title the list starts again from the highest rating, with people who have no place */
+.oc-list-inactive {
+  display: flex;
+  align-items: baseline;
+  gap: var(--oc-space-2);
+  margin-top: var(--oc-space-8);
+  padding-top: var(--oc-space-4);
+  border-top: var(--oc-border) solid var(--site-line);
+  color: var(--site-text-3);
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: var(--oc-aside-top);
+}
+
+.oc-list-inactive[hidden] {
+  display: none;
+}
+
+.oc-list-inactive:focus {
+  outline: 0;
+}
+
+.oc-list-inactive__name {
+  flex: none;
+  color: var(--site-text);
+  font: var(--oc-text-title);
+  letter-spacing: var(--oc-tracking-title);
+}
+
+tr:first-child + .oc-list-inactive {
+  margin-top: var(--oc-space-4);
+  padding-top: 0;
+  border-top: 0;
+}
+
+.oc-list-inactive + .oc-rank-band {
+  margin-top: var(--oc-space-2);
+}
+
+.oc-rank-band__name,
+.oc-rank-band__people {
+  flex: none;
+}
+
+.oc-rank-band__range,
+.oc-rank-band__people {
+  font: var(--oc-text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-rank-band__range {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-rank-band__people {
+  margin-inline-start: auto;
+}
+
+/* The colour of a rank, for its part of the bar and its dot in the sidebar */
+[data-oc-rank-band='gray'] {
+  --oc-list-rank: var(--rank-gray);
+}
+
+[data-oc-rank-band='green'] {
+  --oc-list-rank: var(--rank-green);
+}
+
+[data-oc-rank-band='cyan'] {
+  --oc-list-rank: var(--rank-cyan);
+}
+
+[data-oc-rank-band='blue'] {
+  --oc-list-rank: var(--rank-blue);
+}
+
+[data-oc-rank-band='violet'] {
+  --oc-list-rank: var(--rank-violet);
+}
+
+[data-oc-rank-band='orange'] {
+  --oc-list-rank: var(--rank-orange);
+}
+
+[data-oc-rank-band='red'] {
+  --oc-list-rank: var(--rank-red);
+}
+
+/* Too narrow for every column: first the organization goes, then the peak. Rank, handle and rating always stay */
+@container oc-main (width < 720px) {
+  :--oc-table-ratings-list {
+    --oc-track-who: var(--oc-list-who-width-wide);
+  }
+
+  :--oc-table-ratings-row {
+    grid-template-columns: var(
+      --oc-table-tracks,
+      var(--oc-track-place) var(--oc-track-who) var(--oc-track-name) var(--oc-track-contests) var(--oc-track-peak)
+        var(--oc-track-rating)
+    );
+  }
+
+  :--oc-table-ratings-row-of-organization {
+    grid-template-columns: var(
+      --oc-table-tracks,
+      var(--oc-track-place) var(--oc-track-who) var(--oc-track-name) var(--oc-track-since) var(--oc-track-contests)
+        var(--oc-track-peak) var(--oc-track-rating)
+    );
+  }
+
+  :--oc-table-ratings-organization-cell {
+    display: none;
+  }
+}
+
+/* A narrow column shares its width between the handle and the name */
+@container oc-main (width < 640px) {
+  :--oc-table-ratings-list {
+    --oc-track-who: minmax(0, 1fr);
+  }
+
+  /* The longest name with a range and "continued from page 2" needs 640 px, and a range is never cut */
+  .oc-rank-band__range {
+    display: none;
+  }
+}
+
+@container oc-main (width < 560px) {
+  :--oc-table-ratings-row {
+    grid-template-columns: var(
+      --oc-table-tracks,
+      var(--oc-track-place) var(--oc-track-who) var(--oc-track-name) var(--oc-track-contests) var(--oc-track-rating)
+    );
+  }
+
+  :--oc-table-ratings-row-of-organization {
+    grid-template-columns: var(
+      --oc-table-tracks,
+      var(--oc-track-place) var(--oc-track-who) var(--oc-track-name) var(--oc-track-since) var(--oc-track-contests)
+        var(--oc-track-rating)
+    );
+  }
+
+  :--oc-table-ratings-contests-cell {
+    grid-column: var(--oc-at-contests, -3 / -2);
+  }
+
+  :--oc-table-ratings-peak-cell {
+    display: none;
+  }
+}
+
+/* A phone keeps what the page is about: rank, handle and rating, with no sideways scroll */
+@container oc-main (width < 480px) {
+  :--oc-table-ratings-row {
+    grid-template-columns: var(--oc-table-tracks, var(--oc-track-place) var(--oc-track-who) var(--oc-track-rating));
+  }
+
+  :--oc-table-ratings-name-cell,
+  :--oc-table-ratings-since-cell,
+  :--oc-table-ratings-contests-cell {
+    display: none;
+  }
+
+  /* A title is one line: the longest name of a rank beside the emblem, and the bare count of its people */
+  .oc-rank-band {
+    padding-inline-start: calc(32px + var(--oc-space-4));
+  }
+
+  .oc-rank-band::after {
+    inset-inline-start: calc(32px + var(--oc-space-4));
+  }
+
+  .oc-rank-band__name {
+    font-size: 16px;
+  }
+
+  .oc-rank-band__words {
+    display: none;
+  }
+}
+
+/*
+ * On a phone a wide table scrolls sideways under its search tool, and any head that comes to stand there lies under the
+ * tool. So the tool has its own line over the table, and the last column keeps no room for it (D200).
+ */
+@container oc-main (width < 600px) {
+  :--oc-table-tools-in-head {
+    position: static;
+    height: auto;
+    min-height: var(--oc-size-sm);
+    margin: 0 0 var(--oc-space-2);
+  }
+
+  :--oc-table-last-column-under-tools {
+    padding-right: var(--oc-space-3);
+  }
+}

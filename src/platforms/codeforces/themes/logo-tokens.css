@@ -1,0 +1,15 @@
+/*
+ * The colors of the Codeforces mark, for the redrawn logo in the top bar. The store build leaves this file out
+ * together with the logo (tools/build/store-build.ts).
+ */
+
+html {
+  --logo-bar-1: #f6c843;
+  --logo-bar-2: #1991ce;
+  --logo-bar-3: #ae1e24;
+}
+
+html.oc-ui-dark {
+  --logo-bar-2: #2ea3e3;
+  --logo-bar-3: #e0464d;
+}

@@ -1,0 +1,318 @@
+/*
+ * The card at the top of the ratings of an organization: the photo of its place behind the logo, the name and the
+ * facts, then a line about it, its people and what was made there. The first part is 88 px high, and higher only for a
+ * name on two lines, so a logo or a place that comes late moves nothing. The wash over the photo is the one of a country
+ * (kit/ratings-places.css), on the same ground.
+ */
+.oc-place-head.oc-org-card {
+  --oc-org-card-top: 88px;
+  --oc-org-card-inset: 13px;
+  --oc-org-photo-radius: calc(var(--oc-radius-lg) - var(--oc-border));
+
+  display: block;
+  box-sizing: border-box;
+  border: var(--oc-border) solid var(--site-line);
+  border-radius: var(--oc-radius-lg);
+}
+
+.oc-org-card__top {
+  display: flex;
+  position: relative;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--oc-org-card-top);
+}
+
+.oc-org-card__top > .oc-place-head__main {
+  flex: 1 1 auto;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--oc-org-card-inset) var(--oc-space-5);
+}
+
+.oc-org-card .oc-place-head__mark {
+  margin-top: 0;
+}
+
+.oc-org-card .oc-place-head__mark > .oc-place-tile {
+  --oc-place-tile: 48px;
+
+  border-radius: var(--oc-radius-md);
+}
+
+.oc-org-card .oc-place-head__title {
+  align-items: flex-start;
+  font: var(--oc-weight-strong) 18px/22px var(--oc-font-sans);
+  text-align: start;
+  white-space: normal;
+}
+
+.oc-org-card .oc-loc-title > .oc-ico {
+  margin-top: 3px;
+}
+
+/* A long name takes two lines, and on a phone as many as it needs */
+.oc-org-card .oc-loc-value-name {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: none;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.oc-org-card .oc-place-head__facts {
+  display: block;
+  min-height: 0;
+}
+
+.oc-org-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--oc-space-3);
+  min-width: 0;
+  min-height: 20px;
+}
+
+.oc-org-card__facts:empty {
+  display: none;
+}
+
+.oc-org-card__facts--people {
+  flex-wrap: nowrap;
+}
+
+.oc-org-card[data-oc-open] .oc-org-card__facts--people {
+  flex-wrap: wrap;
+  row-gap: var(--oc-space-1);
+}
+
+.oc-org-card .oc-loc-spellings > .oc-chip,
+.oc-org-card .oc-loc-spellings > .oc-button {
+  height: var(--oc-size-xs);
+}
+
+/* The quiet color of this button is too weak on a photo */
+.oc-org-card .oc-place-head--wide .oc-loc-spellings > .oc-button {
+  color: var(--site-text);
+}
+
+.oc-org-card__group {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oc-radius-xs);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.oc-org-card__group:hover {
+  text-decoration-color: currentcolor;
+}
+
+.oc-org-card__group:focus-visible {
+  outline: var(--oc-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Until the files are read, the list is not painted, because the height of the card would move it */
+:--oc-root[data-oc-organization-card-wait] :--oc-page-content {
+  visibility: hidden;
+}
+
+@media (width < 1180px) {
+  :--oc-root[data-oc-organization-card-wait] :--oc-sidebar {
+    visibility: hidden;
+  }
+}
+
+/* The files come more than 1.5 seconds late: the name stands where it stays, on one line, and the facts fill in */
+.oc-org-card[data-oc-waiting] .oc-org-card__top > .oc-place-head__main {
+  align-self: stretch;
+}
+
+.oc-org-card[data-oc-waiting] .oc-place-head__text {
+  align-self: flex-start;
+}
+
+.oc-org-card[data-oc-waiting] .oc-loc-value-name {
+  -webkit-line-clamp: 1;
+}
+
+.oc-org-card[data-oc-waiting] .oc-org-card__facts {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* The photo */
+.oc-org-card__top.oc-place-head--wide .oc-place-picture {
+  border: 0;
+  border-radius: var(--oc-org-photo-radius);
+}
+
+.oc-org-card__top.oc-place-head--side > .oc-place-head__picture {
+  align-self: stretch;
+}
+
+.oc-org-card__top.oc-place-head--side .oc-place-picture {
+  height: 100%;
+}
+
+.oc-org-card[data-oc-full] .oc-place-head--wide .oc-place-picture__photo {
+  mask: linear-gradient(to bottom, var(--site-text) 45%, transparent);
+}
+
+/* The strip is lower than the one of a country, so the photo keeps to its right part and shows its whole scene */
+@media (width >= 640px) {
+  /* A width of its own, so the spellings that come later never take the room of the photo */
+  .oc-org-card__top.oc-place-head--side > .oc-place-head__main {
+    flex: 0 0 max(500px, 100% - 300px);
+  }
+
+  .oc-org-card .oc-place-head--wide > .oc-place-head__picture {
+    inset: 0 0 0 auto;
+    width: min(480px, 60%);
+  }
+
+  .oc-org-card .oc-place-head--wide .oc-place-picture__photo,
+  .oc-org-card[data-oc-full] .oc-place-head--wide .oc-place-picture__photo {
+    mask:
+      linear-gradient(to right, transparent, var(--site-text) 50%),
+      linear-gradient(to bottom, var(--site-text) 45%, var(--oc-org-photo-end, transparent));
+    mask-composite: intersect;
+  }
+
+  .oc-org-card:not([data-oc-full]) .oc-place-head--wide {
+    --oc-org-photo-end: var(--site-text);
+  }
+}
+
+:--oc-root:not([data-oc-place-pictures-off]) .oc-org-card__top.oc-place-head--wide {
+  --oc-place-wash-start: max(440px, 100% - 280px);
+
+  height: auto;
+}
+
+/* The text keeps to the dark part of the wash, so what comes later never makes the wash wider */
+:--oc-root:not([data-oc-place-pictures-off]) .oc-org-card__top.oc-place-head--wide > .oc-place-head__main {
+  width: 100%;
+  padding: var(--oc-org-card-inset) max(var(--oc-space-5), min(280px, 100% - 440px)) var(--oc-org-card-inset)
+    var(--oc-space-5);
+  border-radius: var(--oc-org-photo-radius);
+}
+
+/* The line and the rows */
+.oc-org-card__body {
+  padding: var(--oc-space-1) var(--oc-space-5) var(--oc-space-3);
+}
+
+.oc-org-card__line {
+  margin: 0;
+  padding: 0;
+  color: var(--site-text);
+  font: var(--oc-weight-text) 15px/22px var(--oc-font-sans);
+  text-wrap: pretty;
+}
+
+.oc-org-card dl {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.oc-org-card__line + dl {
+  margin-top: var(--oc-space-2);
+}
+
+.oc-org-card__row {
+  display: flex;
+  gap: var(--oc-space-3);
+  font: var(--oc-text-ui);
+}
+
+.oc-org-card__row > dt {
+  flex: none;
+  width: 116px;
+  color: var(--site-text-3);
+  font-weight: inherit;
+}
+
+/* One line: a person who does not fit goes under its edge */
+.oc-org-card__row > dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--oc-space-4);
+  overflow: hidden;
+  min-width: 0;
+  height: 20px;
+  margin: 0;
+  color: var(--site-text-2);
+}
+
+.oc-org-card__item > b {
+  color: var(--site-text);
+  font-weight: var(--oc-weight-medium);
+  margin-inline-end: var(--oc-space-1);
+}
+
+/* Switched off: the logo, the name, the place and the counts, with no frame */
+:--oc-root[data-oc-organization-card-off] .oc-place-head.oc-org-card {
+  --oc-org-card-top: 0;
+  --oc-org-card-inset: 0;
+
+  border: 0;
+}
+
+:--oc-root[data-oc-organization-card-off] .oc-org-card > .oc-org-card__top.oc-org-card__top > .oc-place-head__main {
+  padding: 0;
+  background: none;
+}
+
+:--oc-root[data-oc-organization-card-off] .oc-org-card__fact,
+:--oc-root[data-oc-organization-card-off] .oc-org-card__body,
+:--oc-root[data-oc-organization-card-off] .oc-org-card .oc-place-head__picture {
+  display: none;
+}
+
+@media (width < 640px) {
+  .oc-org-card:not([data-oc-waiting]) .oc-loc-value-name {
+    -webkit-line-clamp: none;
+  }
+
+  /* The scene has 80 px over the text, and the wash comes from below as on a country */
+  :--oc-root:not([data-oc-place-pictures-off]) .oc-org-card__top.oc-place-head--wide > .oc-place-head__main {
+    --oc-place-wash-start: calc(100% - 80px);
+    --oc-place-wash-step: 10px;
+
+    align-items: flex-start;
+    padding: 80px var(--oc-space-4) var(--oc-org-card-inset);
+  }
+
+  .oc-org-card__top > .oc-place-head__main,
+  .oc-org-card__body {
+    padding-inline: var(--oc-space-4);
+  }
+
+  .oc-org-card__top.oc-org-card__top > .oc-place-head__main {
+    align-items: flex-start;
+  }
+
+  .oc-org-card__row,
+  .oc-org-card__row > dd,
+  .oc-org-card__item {
+    display: block;
+  }
+
+  .oc-org-card__row > dd {
+    height: auto;
+  }
+}

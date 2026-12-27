@@ -1,0 +1,28 @@
+/*
+ * Codeforces' form for a comment while Overclock's comment editor dresses it (features/comment-editor). The editor marks
+ * the parts, and no selector here reaches a form without those marks.
+ * Parts: card (the form), glue (boxes that dissolve), gone (parts the editor stands for), drafts (Codeforces'
+ * own button, which the editor's Drafts presses), text box, text, preview,
+ * its title and its content, the comment around the form with its two columns.
+ * States: the preview shown or not, and older than the text; a comment that was just posted.
+ */
+@custom-selector :--oc-comment-card [data-oc-editor-place];
+@custom-selector :--oc-comment-card-popup [data-oc-editor-place='popup'];
+@custom-selector :--oc-comment-edit-waits [data-oc-editor-waits];
+@custom-selector :--oc-comment-edit-waits-part [data-oc-editor-waits] > div;
+@custom-selector :--oc-comment-edit-waits-text #facebox [data-oc-editor-waits] > textarea;
+@custom-selector :--oc-comment-card-focus [data-oc-editor-place]:has(textarea:focus);
+@custom-selector :--oc-comment-card-glue [data-oc-editor-part='glue'];
+@custom-selector :--oc-comment-card-gone [data-oc-editor-part='gone'];
+@custom-selector :--oc-comment-card-drafts [data-oc-editor-part='text'] > .drafts-show-drafts;
+@custom-selector :--oc-comment-card-host .comment-table[data-oc-has-editor] > tbody > tr > td.right;
+@custom-selector :--oc-comment-card-text-box [data-oc-editor-part='text'];
+@custom-selector :--oc-comment-card-text [data-oc-editor-place] textarea[data-oc-editor-part='writing'];
+@custom-selector :--oc-comment-card-preview [data-oc-editor-place] div.previewBody;
+@custom-selector :--oc-comment-card-preview-off [data-oc-editor-place]:not([data-oc-preview='shown']) div.previewBody;
+@custom-selector :--oc-comment-card-preview-old [data-oc-preview-old] div.previewBody;
+@custom-selector :--oc-comment-card-preview-title [data-oc-editor-place] .previewBody > div:has(+ .comment-content);
+@custom-selector :--oc-comment-card-preview-content [data-oc-editor-place] .previewBody > div.comment-content;
+@custom-selector :--oc-comment-posted .comment-table[data-oc-comment-posted];
+@custom-selector :--oc-comment-edited-head .comment-table[data-oc-comment-posted='edit'] div.info:not(.reply);
+@custom-selector :--oc-comment-posted-head .comment-table[data-oc-comment-posted] div.info:not(.reply);

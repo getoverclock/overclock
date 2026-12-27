@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to Overclock</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="../../assets/logo/32.svg" width="32" height="32" alt="" />
+        <span>Overclock</span>
+      </div>
+      <nav aria-label="Steps">
+        <ol class="steps" id="steps"></ol>
+        <p class="count" id="count"></p>
+      </nav>
+    </header>
+    <main class="scroll" id="scroll">
+      <div class="main">
+        <div class="side">
+          <section class="step" data-step="look" aria-labelledby="h-look" hidden>
+            <div class="words">
+              <h1 id="h-look" tabindex="-1">Choose your look</h1>
+              <p class="lead">
+                Classic is Codeforces as you know it. Light and Dark redraw every page. You can change everything later.
+              </p>
+            </div>
+            <div class="ctl" id="looks"></div>
+          </section>
+          <section class="step" data-step="practice" aria-labelledby="h-practice" hidden>
+            <div class="words">
+              <h1 id="h-practice" tabindex="-1">How do you practise?</h1>
+              <p class="lead">These start the way Codeforces shows them. Change only what you want.</p>
+            </div>
+            <div class="ctl" id="rows"></div>
+          </section>
+          <section class="step step--counts" data-step="counts" aria-labelledby="h-counts" hidden>
+            <div class="words"><h1 id="h-counts" tabindex="-1"></h1></div>
+            <div class="ctl" id="counts"></div>
+          </section>
+          <section class="step step--ready" data-step="ready" aria-labelledby="h-ready" hidden>
+            <div class="words"><h1 id="h-ready" tabindex="-1">Ready. Try these first.</h1></div>
+            <div class="ctl" id="ready"></div>
+          </section>
+        </div>
+        <div class="stage">
+          <div class="arc">
+            <svg class="gauge" id="gauge" viewBox="0 0 1024 1024" aria-hidden="true"></svg>
+            <p class="read" id="read" aria-live="polite"></p>
+          </div>
+          <div class="frame"><div class="pv" id="preview" role="img"></div></div>
+        </div>
+      </div>
+    </main>
+    <footer class="foot">
+      <button class="below" id="below" type="button" tabindex="-1" hidden>More below</button>
+      <button class="back" id="back" type="button">Back</button>
+      <button class="skip" id="skip" type="button"></button>
+      <button class="go" id="go" type="button"></button>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

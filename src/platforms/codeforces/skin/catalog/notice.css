@@ -1,0 +1,41 @@
+/*
+ * Notices: notification links and the rows of the bell's dropdown of recent replies (the page frame draws the bell,
+ * its count and the dropdown frame).
+ * Parts: link, details row, details image, edge bell parts (the icon and count inside the page frame's hidden edge
+ * bell; named only, never styled here).
+ */
+@custom-selector :--oc-notice-link a.notice;
+
+/* A line of the site over a page, such as a coming restart. The note on a changed statement is the problem's own. */
+@custom-selector :--oc-notice-site div.alert:not(.diff-notifier);
+@custom-selector :--oc-notice-site-link div.alert:not(.diff-notifier) a;
+
+/* The cross that hides a line of the site, or the note on a changed statement. */
+@custom-selector :--oc-notice-close span.infobar-close, span.diff-notifier-close;
+
+/* The contest link of a post's announcement line. */
+@custom-selector :--oc-notice-topic-link div.topic a.notice;
+@custom-selector :--oc-notice-details-row
+  [class*='bell-details__'],
+  .bell-details div,
+  .bell-details span,
+  .bell-details a;
+@custom-selector :--oc-notice-details-image .bell-details img;
+@custom-selector :--oc-notice-edge-bell-parts .side-bell .icon-stack, .side-bell__count;
+@custom-selector :--oc-notice-text div.notice, span.notice;
+
+/* The links and words inside a small notice; not its icons, which have a size of their own. */
+@custom-selector :--oc-notice-small-part
+  .notice.small a,
+  .notice.small b,
+  .notice.small strong,
+  .notice.small em,
+  .notice.small span,
+  .notice.smaller a,
+  .notice.smaller b,
+  .notice.smaller strong,
+  .notice.smaller em,
+  .notice.smaller span;
+
+/* Paired problem and contest notices. */
+@custom-selector :--oc-notice-pair span.pairProblem, span.pairContest;

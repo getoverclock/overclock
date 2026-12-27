@@ -1,0 +1,116 @@
+/*
+ * Tokens of the community package (blog posts, the home feed, comments, Codeforces' dialogs and the calendar).
+ * Values are the design mock's (kit.css and kit-pages.css). Icons are masks: their stroke is drawn in currentcolor.
+ */
+
+:--oc-root {
+  /* blog posts */
+  --oc-post-gap: var(--oc-space-10);
+  --oc-post-title-font: var(--oc-text-read);
+  --oc-post-foot-font: var(--oc-text-ui);
+  --oc-byline-font: var(--oc-text-ui);
+  --oc-post-fade-height: 36px;
+
+  /* a post, in a feed and on its own page: the title, and the widest line, which the main column of a wide window fills */
+  --oc-post-feed-title-font: 600 28px/36px var(--oc-font-sans);
+  --oc-post-feed-title-tracking: -0.022em;
+  --oc-post-measure: 880px;
+
+  /* Room kept for the recent actions of home before they are parsed: less than its title, 10 rows of 54 px and the button take */
+  --oc-home-recent-min: 600px;
+  --oc-post-text-measure: var(--oc-post-measure);
+
+  /* the body of a post, in a feed and on its own page */
+  --oc-post-body-font: var(--oc-text-read);
+
+  /* One radius for pictures, tables and code in a post: the step for smooth corners is larger, and too round here. */
+  --oc-post-block-radius: min(var(--oc-radius-md), 8px);
+
+  /* toast mark: the inset of the mock's oc-toast__mark inside --oc-toast-padding */
+  --oc-toast-mark-top: 12px;
+  --oc-toast-mark-left: 16px;
+
+  /* catalog history: the change marks mix the status role toward the text so small text on its soft fill reads at 4.5 */
+  --oc-blog-catalog-removed-text: color-mix(in oklab, var(--site-bad) 62%, var(--site-text));
+  --oc-blog-catalog-added-text: color-mix(in oklab, var(--site-ok) 62%, var(--site-text));
+
+  /* post images: a diagram drawn on white turns dark in a dark theme; a photo keeps its colors inside a hairline */
+  --oc-post-diagram-filter: none;
+  --oc-post-photo-frame: transparent;
+  --oc-post-color-tile: transparent;
+  --oc-post-color-tile-padding: 0;
+
+  /* comments */
+  --oc-comment-avatar-size: 28px;
+  --oc-comment-gap: var(--oc-space-3);
+  --oc-comment-avatar-default-opacity: 1;
+  --oc-comment-anchor-gap: 0px;
+  --oc-comment-body-measure: none;
+  --oc-comment-text-measure: 640px;
+  --oc-comment-vote-font: 500 13px/20px var(--oc-font-sans);
+  --oc-thread-indent: 13px;
+  --oc-thread-inset: 27px;
+  --oc-vote-size: var(--oc-size-sm);
+  --oc-vote-radius: var(--oc-radius-sm);
+  --oc-vote-icon-size: 16px;
+
+  /* icons, from the mock's icons.svg */
+  --oc-icon-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E");
+  --oc-icon-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 13V3M4 7l4-4 4 4'/%3E%3C/svg%3E");
+  --oc-icon-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3v10M4 9l4 4 4-4'/%3E%3C/svg%3E");
+  --oc-icon-reply: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4L2.5 7.5 6 11M2.5 7.5h7a4 4 0 014 4v1'/%3E%3C/svg%3E");
+  --oc-icon-msg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4A1.5 1.5 0 014 2.5h8A1.5 1.5 0 0113.5 4v5.5A1.5 1.5 0 0112 11H7.5l-3 2.5V11H4a1.5 1.5 0 01-1.5-1.5V4z'/%3E%3C/svg%3E");
+  --oc-icon-fold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2.5l3 3 3-3M5 13.5l3-3 3 3'/%3E%3C/svg%3E");
+  --oc-icon-unfold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5.5l3-3 3 3M5 10.5l3 3 3-3'/%3E%3C/svg%3E");
+  --oc-icon-chev-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 4.5L10 8l-3.5 3.5'/%3E%3C/svg%3E");
+
+  /* tools of the Markdown editor of the site */
+  --oc-icon-markdown-bold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8'/%3E%3C/svg%3E");
+  --oc-icon-markdown-italic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 4h-9'/%3E%3Cpath d='M14 20H5'/%3E%3Cpath d='M15 4 9 20'/%3E%3C/svg%3E");
+  --oc-icon-markdown-bullet-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h12'/%3E%3Cpath d='M9 12h12'/%3E%3Cpath d='M9 18h12'/%3E%3Cpath d='M4 6h.01'/%3E%3Cpath d='M4 12h.01'/%3E%3Cpath d='M4 18h.01'/%3E%3C/svg%3E");
+  --oc-icon-markdown-number-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 6h11'/%3E%3Cpath d='M10 12h11'/%3E%3Cpath d='M10 18h11'/%3E%3Cpath d='M4 4h1v5'/%3E%3Cpath d='M4 9h2'/%3E%3Cpath d='M6.5 19.5H4c0-1 2.5-1.7 2.5-3S5 14.7 4 15.5'/%3E%3C/svg%3E");
+  --oc-icon-markdown-picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/%3E%3Cpath d='M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21'/%3E%3Cpath d='M9 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'/%3E%3C/svg%3E");
+  --oc-icon-markdown-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E");
+  --oc-icon-markdown-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 18l6-6-6-6'/%3E%3Cpath d='M8 6l-6 6 6 6'/%3E%3C/svg%3E");
+
+  /* dialogs */
+  --oc-toast-min-height: 52px;
+  --oc-dialog-close-size: var(--oc-size-lg);
+  --oc-dialog-wide-width: 960px;
+  --oc-dialog-text-width: 640px;
+  --oc-dialog-loading-height: 96px;
+  --oc-dialog-edge: var(--oc-space-4);
+  --oc-dialog-top: max(var(--oc-dialog-edge), 10vh);
+  --oc-dialog-max-height: calc(100dvh - var(--oc-dialog-top) - var(--oc-dialog-edge));
+  --oc-icon-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E");
+  --oc-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'%3E%3Crect x='5.5' y='5.5' width='8' height='8' rx='1.5'/%3E%3Cpath d='M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5'/%3E%3C/svg%3E");
+}
+
+/* The narrow reading width: a post is the reading column. The smaller text of a comment has as many characters in a line. */
+:--oc-root[data-oc-reading='narrow'] {
+  --oc-post-measure: var(--oc-prose-measure);
+  --oc-comment-text-measure: var(--oc-small-text-measure);
+}
+
+@media (width < 600px) {
+  :--oc-root {
+    --oc-comment-anchor-gap: var(--oc-space-8);
+    --oc-post-feed-title-font: 600 24px/30px var(--oc-font-sans);
+    --oc-post-body-font: 400 var(--oc-text-read-size)/26px var(--oc-font-sans);
+
+    /* 16 px for each level with the 1 px line: a fourth level comment keeps 224 px of text at 360 px */
+    --oc-thread-indent: 0px;
+    --oc-thread-inset: 15px;
+  }
+}
+
+/* mode: a diagram drawn on a white ground glares on a dark page; inverting it with a half turn of hue keeps its colors. */
+:--oc-root[data-oc-mode='dark'] {
+  --oc-post-diagram-filter: invert(0.88) hue-rotate(180deg);
+
+  /* Codeforces' default picture is a white disc, the brightest thing on a dark page */
+  --oc-comment-avatar-default-opacity: 0.8;
+  --oc-post-photo-frame: var(--site-line);
+  --oc-post-color-tile: var(--oc-prose-ink-tile);
+  --oc-post-color-tile-padding: var(--oc-space-2);
+}
